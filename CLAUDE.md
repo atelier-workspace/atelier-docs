@@ -40,16 +40,23 @@ we agree on a new rule.
    Alexandre's go-ahead on design decisions.
 2. **Walk through after coding.** After a change, go through each touched
    file: what changed and why. Point out the Rust concepts used.
-3. **Teach Rust as it shows up.** The first time a Rust concept appears
-   (ownership, borrowing, `Option`, traits, closures, lifetimes, macros…),
-   explain it briefly with a link to the Rust Book, and add it to the glossary
-   in [GUIDE.md](GUIDE.md).
+3. **Teach Rust as it shows up, from the Rust Book.** The first time a Rust
+   concept appears (ownership, borrowing, `Option`, traits, closures,
+   lifetimes, macros…), explain it based on
+   [The Rust Book](https://doc.rust-lang.org/book/): summarize what the Book
+   says, link the exact chapter, and add an analogy (JS, Python, Blueprints)
+   on top of it, never instead of it. Add the concept to the glossary in
+   [GUIDE.md](GUIDE.md).
 4. **Small steps.** One feature or concept at a time. Prefer several small,
    understandable changes over one big one.
-5. **Readable over clever.** Prefer explicit code to terse tricks. When an
+5. **Idiomatic Rust, always.** Write code, and correct Alexandre's code,
+   following Rust best practices: the Rust Book,
+   [API Guidelines](https://rust-lang.github.io/api-guidelines/), `rustfmt`
+   and `clippy`. When correcting, say which practice applies and why.
+6. **Readable over clever.** Prefer explicit code to terse tricks. When an
    advanced feature (generics, lifetimes, macros, `unsafe`) is truly needed,
    say why.
-6. **Let Alexandre code.** When a piece is small and well-scoped, offer it as
+7. **Let Alexandre code.** When a piece is small and well-scoped, offer it as
    an exercise with hints instead of writing it directly.
 
 ## Documentation rules
@@ -57,6 +64,14 @@ we agree on a new rule.
 - Every crate starts with a crate-level doc (`//!`): its purpose, its place in
   the architecture, and its main types.
 - Every module starts with a module doc (`//!`).
+- **Names describe their role.** Variables, functions and types are named
+  after what they mean in the app (`caret_block`, `selected_range`,
+  `slash_menu_query`), never `x`, `tmp`, `b`, `s` or other short names, except
+  for very conventional cases (`i` in a short index loop).
+- **Document the app, not the language.** Comments explain what the code does
+  for Atelier and why (behavior, rules, decisions). They don't explain Rust
+  itself (what an enum, a trait or `Option` is): that belongs in
+  [GUIDE.md](GUIDE.md) and in our conversations.
 - Every public item has a doc comment (`///`): what it does, why it exists,
   its invariants, and when it panics or fails. Add a short example when it
   helps.
