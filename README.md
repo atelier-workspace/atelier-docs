@@ -14,11 +14,14 @@ built for individuals. This repository holds the project's documentation.
 
 ## The repositories
 
+All in the [Atelier-BrainHelper](https://github.com/Atelier-BrainHelper)
+GitHub organization:
+
 | Repository | Content |
 |---|---|
-| `atelier-core` | The Rust library: data model and editing rules, no UI |
-| `atelier-desktop` | The desktop app (macOS, Linux, Windows) |
-| `atelier-docs` | This documentation |
+| [atelier-core](https://github.com/Atelier-BrainHelper/atelier-core) | The Rust library: data model and editing rules, no UI |
+| [atelier-desktop](https://github.com/Atelier-BrainHelper/atelier-desktop) | The desktop app (macOS, Linux, Windows) |
+| [atelier-docs](https://github.com/Atelier-BrainHelper/atelier-docs) | This documentation |
 
 ## Setting up a workspace
 
@@ -27,9 +30,9 @@ the top that imports the shared rules:
 
 ```bash
 mkdir Atelier && cd Atelier
-git clone <atelier-core> core
-git clone <atelier-desktop> desktop
-git clone <atelier-docs> docs
+git clone git@github.com:Atelier-BrainHelper/atelier-core.git core
+git clone git@github.com:Atelier-BrainHelper/atelier-desktop.git desktop
+git clone git@github.com:Atelier-BrainHelper/atelier-docs.git docs
 echo "@docs/CLAUDE.md" > CLAUDE.md
 ```
 

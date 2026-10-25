@@ -356,7 +356,8 @@ aux lettres → pair-à-pair (réseau local, puis Internet).
 ### L'organisation du code
 
 - ✅ **Plusieurs dépôts git** (décidé le 25 octobre 2026), sur le modèle de
-  l'organisation GitHub de Zen Browser : `core` (la logique), `desktop` (l'app),
+  l'organisation GitHub de Zen Browser. Notre organisation :
+  [Atelier-BrainHelper](https://github.com/Atelier-BrainHelper), avec `core` (la logique), `desktop` (l'app),
   `docs` (la documentation), puis plus tard les apps mobiles. Voir
   l'[ADR 0002](adr/0002-multiple-repositories.md), qui remplace
   l'[ADR 0001](adr/0001-single-repository.md).
