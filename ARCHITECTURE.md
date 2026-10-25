@@ -65,25 +65,26 @@ Several repositories, cloned side by side
 | *later* `atelier-ios`, `atelier-android` | | Mobile apps, through UniFFI bindings of the core |
 
 Inside `atelier-core`, one module (file) per object, plus modules for shared
-logic, interactions, the public API, storage and sync. Planned layout, to be
-built step by step together:
+logic, interactions, the public API, storage and sync. Current layout, with
+what comes next:
 
 ```
 core/src/
-├── lib.rs           # entry point: declares modules, chooses what is public
-├── ids.rs           # identifiers (PageId, BlockId, WorkspaceId)
+├── lib.rs              # entry point: declares modules, re-exports the public API
+├── ids.rs              # BlockId (later PageId, WorkspaceId)
+├── caret.rs            # Caret, a cursor position
+├── text.rs             # moving through text (graphemes, words)
 ├── block/
-│   ├── mod.rs       # the Block object
-│   └── kind.rs      # block types and their rules
+│   ├── mod.rs          # the Block object
+│   └── kind.rs         # block types, their labels and Markdown shortcuts
 ├── page/
-│   ├── mod.rs       # the Page object and its invariants
-│   └── editing.rs   # interactions between blocks: split, merge, turn into
-├── text.rs          # shared text helpers (graphemes, words)
-├── api.rs           # what apps may call: commands and events
-└── later: workspace.rs, history.rs, storage/, sync/, crypto/, index/, ffi/
-```
+│   ├── mod.rs          # the Page object
+│   ├── editing.rs      # interactions between blocks: split, merge, turn into
+│   └── invariants.rs   # page rules and their check (validate)
+└── test_support.rs     # helpers for unit tests
 
-Today everything still lives in `core/src/lib.rs`.
+next: api.rs (commands), workspace.rs, history.rs, storage/, sync/, crypto/, ffi/
+```
 
 ---
 

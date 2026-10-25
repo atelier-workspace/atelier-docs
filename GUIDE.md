@@ -22,7 +22,13 @@ Atelier/                    A plain folder (not a repository)
 ├── core/                   Repository atelier-core: the logic, no user interface
 │   ├── Cargo.toml          Name, version, dependencies
 │   ├── Cargo.lock          Exact versions of every dependency (generated)
-│   ├── src/lib.rs          Pages, blocks, editing operations + unit tests
+│   ├── src/
+│   │   ├── lib.rs          Entry point: module list and public API
+│   │   ├── ids.rs          BlockId
+│   │   ├── caret.rs        Caret (cursor position)
+│   │   ├── text.rs         Moving through text (graphemes, words)
+│   │   ├── block/          Block (mod.rs) and BlockKind (kind.rs)
+│   │   └── page/           Page (mod.rs), editing.rs, invariants.rs
 │   ├── tests/              Integration and property tests (see section 5)
 │   └── scripts/check.sh    All checks to run before a commit
 │
@@ -137,6 +143,26 @@ card). Normally they are compiled at build time with Apple's `metal` tool,
 which requires the full Xcode. With this option, they are compiled when the
 app starts, so the Command Line Tools are enough.
 
+**One file per object in the core.**
+Like actors in a game, each object has its own file: `block/` for blocks,
+`page/` for pages. What involves several blocks (splitting, merging) belongs
+to the page, because the page owns its blocks: a block can't reach its
+neighbours. Rules that depend only on a block's type (its label, its Markdown
+shortcut) live with the type, in `block/kind.rs`, so the app reads them from
+there instead of keeping its own copy.
+
+**Every block type is listed explicitly.**
+A `match` with a catch-all (`_ =>`) would silently give a new block type the
+default behavior (Heading 4 drawn at body size, for example). Listing every
+type makes the compiler point at each place to update when a type is added.
+
+**How GPUI draws the editor.**
+State lives in an entity (`Editor`). After a change, `cx.notify()` asks for a
+redraw; GPUI then calls `render`, which builds a fresh tree of elements
+(`div()`, text, canvas…), lays it out and paints it on the GPU. Keyboard
+shortcuts are bound to actions (`Backspace`, `Enter`…) that call the editor's
+methods.
+
 **Dependencies optimized in debug builds.**
 `[profile.dev.package."*"] opt-level = 2` in `Cargo.toml` compiles GPUI with
 optimizations even in debug mode, so the app stays smooth while we develop,
@@ -151,7 +177,7 @@ Four levels of tests, from the smallest to the biggest. `cargo test`
 
 | Level | Where | What it checks | Example |
 |---|---|---|---|
-| **Unit** | `#[cfg(test)] mod tests` at the bottom of `src/lib.rs` | One operation, one hand-picked example | `split_paragraph_in_the_middle` |
+| **Unit** | `#[cfg(test)] mod tests` at the bottom of each file in `src/` | One operation, one hand-picked example | `split_paragraph_in_the_middle` |
 | **Doc tests** | Code blocks inside `///` comments | That the examples in the docs are true | The example on `Page::split` |
 | **Integration** | `core/tests/editing.rs` | Realistic sessions through the public API, typed character by character | `writing_a_todo_list_and_ending_it` |
 | **Property** | `core/tests/properties.rs` | Rules that must hold for *any* input, tried on hundreds of random pages and edit sequences | `any_edit_sequence_keeps_the_page_valid` |
@@ -227,11 +253,50 @@ A type grouping named fields: `Block { id, kind, text }`.
 `impl Page { … }` attaches functions to a type. `Page::new(…)` is called on
 the type; `page.split(…)` on a value (it takes `self`).
 
+### Several `impl` blocks for one type
+A type can have several `impl` blocks, even in different files of the same
+crate. `Page` is defined in `page/mod.rs`, its editing methods are in
+`page/editing.rs` and its checks in `page/invariants.rs`: one object, split by
+topic, like a Blueprint whose functions are grouped in categories.
+
 ### `enum` and `match`
-An enum is a value that is exactly one of several variants, possibly carrying
-data: `BlockKind::Todo { checked: true }`. `match` handles each variant, and
-the compiler refuses to compile if you forget one.
+The Book (ch. 6) presents an enum as a type whose value is exactly one of
+several *variants*, and each variant can carry its own data:
+`BlockKind::Todo { checked: true }`. `match` compares a value against
+patterns, and must be *exhaustive*: every variant has to be handled, or the
+code doesn't compile. Think of a Blueprint "Switch on Enum" node where every
+output pin must be connected. A `_ =>` arm handles "everything else"; we avoid
+it on `BlockKind` so the compiler flags new types (see section 4).
 → [Book ch. 6](https://doc.rust-lang.org/book/ch06-00-enums.html)
+
+### Modules and files
+The Book (ch. 7) explains that a crate is a tree of modules, declared from
+the crate root (`lib.rs`) with `mod`. `mod page;` tells the compiler to read
+`page.rs` or `page/mod.rs`; a file that no `mod` declares is **not compiled
+at all**, even if it sits in `src/`. Unlike JavaScript, where any file can be
+imported directly, the tree must be declared top-down.
+→ [Book ch. 7.2](https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html)
+
+### Visibility: private, `pub(crate)`, `pub`
+Everything is private by default. The Book's rule (ch. 7.3): a private item
+is visible in its own module **and in that module's children**, never in its
+parents. So `lib.rs` (the parent) can't use a private function of
+`block/kind.rs` (a child).
+
+| Keyword | Visible from | Example in Atelier |
+|---|---|---|
+| *(none)* | the module and its children | `merge_into_previous`, used only in `page/editing.rs` |
+| `pub(crate)` | anywhere in the crate, not in the apps | `BlockKind::continues_on_enter` |
+| `pub` | everywhere, apps included | `Page::split` |
+
+→ [Book ch. 7.3](https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html)
+
+### `pub use` (re-exports)
+`pub use block::BlockKind;` in `lib.rs` makes `BlockKind` available as
+`atelier_core::BlockKind`, wherever it is actually defined. Like
+`export { BlockKind } from "./block/kind.js"` in JavaScript: files can move
+inside the core without changing the address the apps use.
+→ [Book ch. 7.4](https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html)
 
 ### `Option<T>`
 Rust has no `null`. A value that may be absent is an `Option`: either

@@ -112,14 +112,14 @@ Une page peut contenir des pages enfants, sans limite de profondeur.
 
 | Bloc | Priorité | Remarque |
 |---|---|---|
-| Texte | 🔥 | |
-| Titres 1 à 4 | 🔥 | |
-| Liste à puces | 🔥 | |
-| Liste numérotée | 🔥 | |
-| Liste à cocher (to-do) | 🔥 | ➕ Déjà dans le prototype, à garder |
-| Toggle (liste dépliable) | 🔥 | |
-| Callout | 🔥 | |
-| Citation | 🔥 | |
+| Texte | 🔥 | ✅ Dans le prototype |
+| Titres 1 à 4 | 🔥 | ✅ Dans le prototype (`#` à `####`) |
+| Liste à puces | 🔥 | ✅ Dans le prototype |
+| Liste numérotée | 🔥 | ✅ Dans le prototype |
+| Liste à cocher (to-do) | 🔥 | ✅ Dans le prototype |
+| Toggle (liste dépliable) | 🔥 | ✅ Le bloc existe ; il pourra se plier quand les blocs pourront s'imbriquer |
+| Callout | 🔥 | ✅ Dans le prototype, avec une icône fixe (💡) pour l'instant |
+| Citation | 🔥 | ✅ Dans le prototype |
 | Base de données (une vue d'une base existante, ou une nouvelle) | 🔥 | |
 | Lien vers une page (`@page`) | | Plus tard, configurable comme les [cards de Craft](https://support.craft.do/en/write-and-edit/styling/cards) |
 | Date | | |
@@ -160,6 +160,15 @@ Une page peut contenir des pages enfants, sans limite de profondeur.
 
 ### 6.4 Organisation et navigation
 
+- ✅ **Navigation entre les pages** (25 octobre 2026) : chaque sous-page
+  apparaît comme un bloc cliquable dans sa page parente ; cliquer dessus
+  ouvre la page. Des petites flèches ← → en haut de la fenêtre permettent de
+  revenir à la page précédente et d'avancer, **comme l'historique d'un
+  navigateur** (décidé le 25 octobre 2026).
+  Le fil d'Ariane (§6.1) permet de remonter à n'importe quelle page parente.
+- ✅ **Créer une page** : depuis le menu `/` (« Page »), ce qui crée une
+  sous-page à cet endroit et l'ouvre, comme Notion ; puis depuis la barre
+  latérale.
 - Barre latérale repliable, avec toutes les pages du workspace et la page
   courante mise en évidence
 - ➕ Pages favorites et pages récentes dans la barre latérale
@@ -212,7 +221,19 @@ Une page peut contenir des pages enfants, sans limite de profondeur.
 - Liste des raccourcis clavier
 - Notifications (son, mode silencieux…)
 
-### 6.9 La qualité de l'app elle-même
+### 6.9 Paramètres et raccourcis dans un fichier de configuration
+
+✅ Décidé le 25 octobre 2026, sur le modèle de VS Code et Zed :
+
+- tous les paramètres et **tous les raccourcis clavier** sont dans un fichier
+  de configuration lisible et modifiable à la main ;
+- l'écran **Paramètres** de l'app reflète ce fichier : modifier un paramètre
+  dans l'app modifie le fichier, et modifier le fichier met l'app à jour ;
+- on peut **ajouter et modifier des raccourcis** dans ce fichier.
+
+Format, emplacement et rechargement à chaud : à concevoir (ADR à venir).
+
+### 6.10 La qualité de l'app elle-même
 
 - ➕ **Versions de l'app numérotées** (`1.4.2` : majeure, mineure, correctif)
   avec un journal des changements lisible, pour chaque dépôt
@@ -382,11 +403,12 @@ aux lettres → pair-à-pair (réseau local, puis Internet).
 
 Ce qui existe :
 
-- un **mini-éditeur de blocs** qui tourne sur Mac : texte, titres, listes,
-  to-do, citations, séparateurs, menu `/`, raccourcis Markdown, accents et
-  emoji ;
-- le **modèle de page** (dépôt `atelier-core`), avec 34 tests, qui ont déjà
-  trouvé et corrigé deux bugs ;
+- un **mini-éditeur de blocs** qui tourne sur Mac : texte, titres 1 à 4,
+  listes, to-do, toggles, citations, callouts, séparateurs, menu `/`,
+  raccourcis Markdown, accents et emoji ;
+- le **cœur** (dépôt `atelier-core`), organisé en un fichier par objet
+  (`block/`, `page/`…), avec une soixantaine de tests, qui ont déjà trouvé et
+  corrigé deux bugs ;
 - la documentation (feuille de route, architecture, guide pour débuter en Rust).
 
 Ce qui est décidé pour la suite (25 octobre 2026) :
@@ -401,6 +423,13 @@ Ce qui est décidé pour la suite (25 octobre 2026) :
    fois.
 
 ## 13. Questions encore ouvertes
+
+- ✅ ~~Raccourci Markdown du toggle~~ → **aligné sur Notion** (25 octobre
+  2026) : `> ` crée un toggle, `" ` crée une citation. À implémenter.
+- ✅ ~~Raccourci ⌘⌥7~~ → Toggle, comme Notion. La citation n'a pas de
+  raccourci clavier (menu `/` et `" `).
+- ✅ ~~Icône du callout~~ → **modifiable** (25 octobre 2026). Demande de
+  stocker des propriétés par bloc : à concevoir.
 
 - ❓ Une tâche est-elle une page particulière, ou un objet à part entière comme
   dans Craft ?
@@ -417,7 +446,22 @@ Ce qui est décidé pour la suite (25 octobre 2026) :
 - ❓ Compatibilité de l'export Markdown avec Obsidian
 - ✅ ~~Nom définitif du projet~~ → **Atelier**
 
-## 14. Spécifications visuelles
+## 14. Retours de test du prototype
+
+Retours d'Alexandre du 25 octobre 2026 :
+
+| Retour | Statut |
+|---|---|
+| `---` ne crée pas de séparateur (reste trois tirets) | 🐛 Bug : le raccourci n'est vérifié qu'après un espace. À corriger, en commençant par un test qui échoue |
+| `>` doit créer un toggle, comme Notion | ✅ Fait par Alexandre (`" ` pour la citation, `| ` pour le callout) |
+| Le toggle ne se déplie pas | Attendu : il faut d'abord l'imbrication des blocs. ✅ Décidé : un **arbre** (chaque bloc peut avoir des enfants, comme Notion), le curseur désigne un bloc par son identifiant. Ordre : **les pages d'abord, l'imbrication ensuite** (ADR 0004 à écrire) |
+| L'icône du callout doit être modifiable | ✅ Décidé : propriétés par bloc, à concevoir |
+| Rendu du texte moins net que Zed | À étudier plus tard (anticrénelage, police, rendu en debug) |
+| Raccourcis et paramètres dans un fichier de config | ✅ Décidé (§6.9), à concevoir |
+| Pas de sélection au clavier sur plusieurs lignes (⇧↑, ⇧↓) | À faire : sélection sur plusieurs lignes et plusieurs blocs |
+| Les autres fonctions marchent | ✅ |
+
+## 15. Spécifications visuelles
 
 ### Polices
 
@@ -432,7 +476,7 @@ Ce qui est décidé pour la suite (25 octobre 2026) :
 ❓ À définir (la palette actuelle du prototype est proche de Notion :
 texte gris foncé chaud sur blanc, un accent bleu).
 
-## 15. Ressources
+## 16. Ressources
 
 Comment fonctionnent les blocs et les bases de données dans Notion et Craft :
 

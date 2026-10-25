@@ -236,7 +236,8 @@ Phase 6  v2 (mobile, AI, whiteboard…) ░░░░░░░░░░░░░�
 > in `core/`: basic blocks, `/` menu, Markdown shortcuts,
 > "Turn into…", IME, mouse, keyboard navigation. Code and docs in English,
 > working rules in `CLAUDE.md`, guide in `GUIDE.md`. Storage approach decided
-> (ADR 0003).
+> (ADR 0003). Core split into one module per object (`block/`, `page/`,
+> `text`, `caret`, `ids`); new block types Heading 4, Toggle and Callout.
 > Model test suite in place: unit, doc, integration and property tests
 > (`proptest`), which already found and fixed two bugs.
 > Still to do: multi-block selection, undo / redo, inline formatting, blinking
