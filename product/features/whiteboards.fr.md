@@ -1,0 +1,68 @@
+# Les whiteboards
+
+> [Accueil](../../README.md) › [Produit](../README.fr.md) › [Fonctionnalités](README.fr.md)
+
+✅ Idée validée le 30 octobre 2026 (conception à approfondir) :
+
+**Les objets d'un workspace :**
+
+```
+Workspace
+├── Bases de données   (contiennent des pages et des whiteboards)
+├── Whiteboards        (peuvent contenir des pages et des whiteboards)
+└── Pages              (contiennent des blocs, des pages, des whiteboards
+                        et des bases de données intégrées)
+
+Dans les blocs d'une page : un bloc peut afficher un whiteboard.
+```
+
+- Un **whiteboard** est un document à part entière, comme une page : il a un
+  titre, il a sa place dans l'arborescence, et il peut être une entrée d'une
+  base de données.
+- Une **page** peut avoir des enfants pages et whiteboards, et affiche des
+  blocs et des bases de données intégrées (« inline database »).
+- Un **whiteboard** peut avoir des enfants whiteboards et pages, et peut
+  afficher des blocs. (Ajouter les autres blocs et les bases de données dans un
+  whiteboard : à voir à l'usage.)
+
+**Deux façons de travailler, sur les mêmes données :**
+
+- **Sur ordinateur, de façon « linéaire » à la Notion** : je travaille dans des
+  pages. Au besoin, j'ajoute des blocs **manuscrits** (comme Craft) pour un
+  schéma ou du texte écrit à l'iPad ou à la tablette graphique. J'ajoute des
+  pages enfants dans ma page.
+- **Sur iPad ou tablette graphique, en carte mentale** : je travaille dans des
+  whiteboards, avec des petits dessins, des flèches, etc. J'y ajoute des liens
+  vers des pages et des pages enfants.
+
+**Liens partout, recherche unique :**
+
+- Depuis une page ou un whiteboard, je peux créer un lien vers n'importe quelle
+  page ou whiteboard, même hors de sa propre arborescence.
+- ✅ **Une seule fonction de recherche par nom**, très rapide, sert à la fois
+  pour la recherche globale (⌘K), pour créer un lien (`@`), et pour toutes les
+  autres recherches de documents. Elle s'appuie sur l'index des pages, toujours
+  en mémoire (ADR 0004).
+
+**Ce que fait chaque app** (✅ décidé le 30 octobre 2026) :
+
+| | iPad, puis tablette Android | Ordinateur (app desktop) |
+|---|---|---|
+| Créer un whiteboard | ✅ | ✅ |
+| Dessiner, écrire à la main | ✅ (Apple Pencil, stylet) | ❌ pas pour l'instant : pas de tablette graphique sur ordinateur |
+| Voir un whiteboard et s'y déplacer (défiler, zoomer) | ✅ | ✅, y compris les dessins faits sur iPad |
+| Ajouter des blocs, du texte, des liens `@`, des pages | ✅ | ✅ par glisser-déposer |
+| Blocs manuscrits venus de l'iPad | ✅ modifiables | **Contenu non modifiable**, mais on peut les **sélectionner, déplacer, supprimer**, et les **convertir en page de texte** |
+
+- La conversion en texte s'appuie sur le texte reconnu **sur l'iPad** au
+  moment de l'écriture (reconnaissance d'écriture du système), enregistré avec
+  le bloc manuscrit : l'ordinateur n'a pas besoin de savoir lire l'écriture.
+- Les traits sont enregistrés dans **notre propre format** (points, pression,
+  inclinaison, couleur, épaisseur), défini dans le cœur et partagé par toutes
+  les apps, et pas dans le format interne d'Apple : l'app Android et l'app
+  desktop doivent pouvoir les afficher.
+
+**Conséquence technique :** l'app desktop n'a pas besoin du stylet, mais doit
+savoir afficher beaucoup de traits et zoomer de façon fluide. C'est ce que
+vérifiera le prototype de whiteboard de la phase 0 pour le choix de GPUI
+(voir [§13](../open-questions.fr.md)).

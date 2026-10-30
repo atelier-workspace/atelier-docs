@@ -29,7 +29,7 @@ we agree on a new rule.
     to users is in English; translations (French first) come later through
     i18n. Keep user-facing strings easy to find;
   - reference documents written for Alexandre are in French and end in
-    `.fr.md` (for example [SPECS.fr.md](SPECS.fr.md)). Keep them in
+    `.fr.md` (for example the [product spec](product/README.fr.md)). Keep them in
     sync with the English docs when a decision changes.
 
 ## Teaching mode (the most important rule)
@@ -45,8 +45,8 @@ we agree on a new rule.
    lifetimes, macros…), explain it based on
    [The Rust Book](https://doc.rust-lang.org/book/): summarize what the Book
    says, link the exact chapter, and add an analogy (JS, Python, Blueprints)
-   on top of it, never instead of it. Add the concept to the glossary in
-   [GUIDE.md](GUIDE.md).
+   on top of it, never instead of it. Add the concept to the
+   [Rust glossary](guide/rust-glossary.md).
 4. **Small steps.** One feature or concept at a time. Prefer several small,
    understandable changes over one big one.
 5. **Idiomatic Rust, always.** Write code, and correct Alexandre's code,
@@ -71,15 +71,17 @@ we agree on a new rule.
 - **Document the app, not the language.** Comments explain what the code does
   for Atelier and why (behavior, rules, decisions). They don't explain Rust
   itself (what an enum, a trait or `Option` is): that belongs in
-  [GUIDE.md](GUIDE.md) and in our conversations.
+  the [guide](guide/README.md) and in our conversations.
 - Every public item has a doc comment (`///`): what it does, why it exists,
   its invariants, and when it panics or fails. Add a short example when it
   helps.
 - Non-trivial private functions are documented too.
 - Comments explain **why**, not what the next line obviously does.
 - Library crates enable `#![warn(missing_docs)]`.
-- Docs are updated **together with** the code: `GUIDE.md`, `ARCHITECTURE.md`,
-  `ROADMAP.md` and `SPECS.fr.md` in the docs repository.
+- Docs are updated **together with** the code, in the docs repository:
+  `guide/`, `architecture/`, `roadmap/` and `product/` (one page per topic;
+  see the map in [README.md](README.md)). New pages go in the right folder and
+  are linked from its index page.
 - Each significant decision gets an ADR (Architecture Decision Record) in
   `adr/NNNN-short-title.md` (docs repository): context, options, decision, consequences.
 
@@ -98,7 +100,7 @@ We test extensively, at every level, to build something solid.
     API, the way the app does.
   - **UI tests**: editor behavior driven through GPUI's test context.
   - **Benchmarks** (`criterion`): to enforce the performance budgets of
-    `ARCHITECTURE.md`.
+    [`architecture/desktop-interface.md`](architecture/desktop-interface.md).
 - Test names describe the behavior:
   `enter_on_empty_list_item_turns_it_into_text`.
 - Before every commit, the repository's `scripts/check.sh` must pass. It runs

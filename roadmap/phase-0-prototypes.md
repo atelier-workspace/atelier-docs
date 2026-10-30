@@ -1,0 +1,24 @@
+# Phase 0: Technical prototypes
+
+> [Home](../README.md) › [Roadmap](README.md)
+
+> **In progress.** Split into repositories `atelier-core`, `atelier-desktop`
+> and `atelier-docs` (ADR 0002). First GPUI block editor in `desktop/`, model
+> in `core/`: basic blocks, `/` menu, Markdown shortcuts,
+> "Turn into…", IME, mouse, keyboard navigation. Code and docs in English,
+> working rules in `CLAUDE.md`, guide in `guide/`. Storage approach decided
+> (ADR 0003). Core split into one module per object (`block/`, `page/`,
+> `text`, `caret`, `ids`); new block types Heading 4, Toggle and Callout.
+> Model test suite in place: unit, doc, integration and property tests
+> (`proptest`), which already found and fixed two bugs.
+> Still to do: multi-block selection, undo / redo, inline formatting, blinking
+> cursor, virtualization, performance measurements, CRDT and storage
+> prototypes, UI tests for the editor.
+
+| Topic | Steps | Success criteria |
+|---|---|---|
+| UI | Mini rich-text editor in GPUI. Compare with a GTK4 prototype if in doubt. | Smooth typing, selection, IME (accents, Japanese), copy-paste, < 16 ms per frame |
+| CRDT | Model a page of blocks in Loro. Benchmark with 10,000 blocks. | Correct merge between 2 devices, loading < 100 ms |
+| Storage | Encrypted log + snapshots in SQLite. | Nothing readable in plain text on disk |
+| Whiteboard | Small infinite canvas in GPUI: pan, zoom, draggable cards (text, page links), and display of pressure-varying strokes recorded elsewhere (handwriting is drawn on iPad and Android, not on desktop, see [whiteboards](../product/features/whiteboards.fr.md)). Pinch-to-zoom is missing in GPUI 0.2.2: zoom with Cmd + scroll or buttons. | 5,000 strokes at 60 fps, smooth zoom and pan, smooth card dragging. Decides, with the editor, whether we keep GPUI |
+| Decision | Write the ADRs (architecture decisions) in `adr/`. | Stack frozen for phase 1 |

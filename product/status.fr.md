@@ -1,0 +1,41 @@
+# Où on en est
+
+> [Accueil](../README.md) › [Produit](README.fr.md)
+
+**Phase 0 : prototypes techniques**, en cours.
+
+Ce qui existe :
+
+- un **mini-éditeur de blocs** qui tourne sur Mac : texte, titres 1 à 4,
+  listes, to-do, toggles, citations, callouts, séparateurs, menu `/`,
+  raccourcis Markdown, accents et emoji ;
+- le **cœur** (dépôt `atelier-core`), organisé en un fichier par objet
+  (`block/`, `page/`…), avec une soixantaine de tests, qui ont déjà trouvé et
+  corrigé deux bugs ;
+- la documentation (feuille de route, architecture, guide pour débuter en Rust).
+
+Ce qui est décidé pour la suite (25 octobre 2026) :
+
+1. **ralentir**, et reprendre le projet pas à pas pour qu'Alexandre comprenne
+   et valide chaque partie du code ;
+2. ✅ **éclater le projet en plusieurs dépôts** (`core`, `desktop`, `docs`,
+   fait le 25 octobre 2026) ;
+3. ✅ passer les textes de l'interface **en anglais** et renommer le projet en
+   **Atelier** dans le code (fait) ;
+4. **réorganiser le cœur en un fichier par objet**, ensemble, une étape à la
+   fois.
+
+## Retours de test du prototype
+
+Retours d'Alexandre du 25 octobre 2026 :
+
+| Retour | Statut |
+|---|---|
+| `---` ne crée pas de séparateur (reste trois tirets) | 🐛 Bug : le raccourci n'est vérifié qu'après un espace. À corriger, en commençant par un test qui échoue |
+| `>` doit créer un toggle, comme Notion | ✅ Fait par Alexandre (`" ` pour la citation, `| ` pour le callout) |
+| Le toggle ne se déplie pas | Attendu : il faut d'abord l'imbrication des blocs. ✅ Décidé : un **arbre** (chaque bloc peut avoir des enfants, comme Notion), le curseur désigne un bloc par son identifiant. Ordre : **les pages d'abord, l'imbrication ensuite** ([ADR 0004](../adr/0004-pages-and-block-tree.md)) |
+| L'icône du callout doit être modifiable | ✅ Décidé : propriétés par bloc, à concevoir |
+| Rendu du texte moins net que Zed | À étudier plus tard (anticrénelage, police, rendu en debug) |
+| Raccourcis et paramètres dans un fichier de config | ✅ Décidé ([§6.9](features/settings.fr.md)), à concevoir |
+| Pas de sélection au clavier sur plusieurs lignes (⇧↑, ⇧↓) | À faire : sélection sur plusieurs lignes et plusieurs blocs |
+| Les autres fonctions marchent | ✅ |

@@ -1,0 +1,55 @@
+# Map of the project
+
+> [Home](../README.md) › [Guide](README.md)
+
+Atelier is split into several git repositories, cloned side by side in one
+folder ([ADR 0002](../adr/0002-multiple-repositories.md)):
+
+```
+Atelier/                    A plain folder (not a repository)
+├── CLAUDE.md               One line: imports docs/CLAUDE.md
+│
+├── core/                   Repository atelier-core: the logic, no user interface
+│   ├── Cargo.toml          Name, version, dependencies
+│   ├── Cargo.lock          Exact versions of every dependency (generated)
+│   ├── src/
+│   │   ├── lib.rs          Entry point: module list and public API
+│   │   ├── ids.rs          BlockId
+│   │   ├── caret.rs        Caret (cursor position)
+│   │   ├── text.rs         Moving through text (graphemes, words)
+│   │   ├── block/          Block (mod.rs) and BlockKind (kind.rs)
+│   │   └── page/           Page (mod.rs), editing.rs, invariants.rs
+│   ├── tests/              Integration and property tests (see section 5)
+│   └── scripts/check.sh    All checks to run before a commit
+│
+├── desktop/                Repository atelier-desktop: the app people run
+│   ├── Cargo.toml          Depends on GPUI and on ../core
+│   ├── src/
+│   │   ├── main.rs         Entry point: window, menu, shortcuts
+│   │   ├── editor.rs       The block editor: keyboard, mouse, IME, drawing
+│   │   ├── theme.rs        Colors and typography (design tokens)
+│   │   └── sample.rs       The demo page shown at launch
+│   └── scripts/check.sh
+│
+└── docs/                   Repository atelier-docs: this documentation
+    ├── README.md           Home: map of the documentation
+    ├── product/            Product spec (French), one page per topic
+    ├── roadmap/            Phases and schedule
+    ├── architecture/       Technical design
+    ├── guide/              This guide
+    ├── research/           Studies of other projects
+    ├── CLAUDE.md           Shared working rules
+    └── adr/                Architecture decisions, one file each
+```
+
+Each code repository also has a `target/` folder: build output, ignored by
+git, safe to delete.
+
+The split between `core` and `desktop` is the most important idea of the
+project:
+
+- **`core` is the brain.** It knows what a page is and how editing works. It
+  has no window, no GPU, no mouse. It can be tested on its own, and the future
+  mobile apps will reuse it unchanged.
+- **`desktop` is the shell.** It turns keyboard and mouse events into calls to
+  the core, and draws the result.

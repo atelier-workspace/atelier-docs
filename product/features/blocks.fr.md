@@ -1,0 +1,30 @@
+# Les blocs
+
+> [Accueil](../../README.md) › [Produit](../README.fr.md) › [Fonctionnalités](README.fr.md)
+
+| Bloc | Priorité | Remarque |
+|---|---|---|
+| Texte | 🔥 | ✅ Dans le prototype |
+| Titres 1 à 4 | 🔥 | ✅ Dans le prototype (`#` à `####`) |
+| Liste à puces | 🔥 | ✅ Dans le prototype |
+| Liste numérotée | 🔥 | ✅ Dans le prototype |
+| Liste à cocher (to-do) | 🔥 | ✅ Dans le prototype |
+| Toggle (liste dépliable) | 🔥 | ✅ Le bloc existe ; il pourra se plier quand les blocs pourront s'imbriquer |
+| Callout | 🔥 | ✅ Dans le prototype, avec une icône fixe (💡) pour l'instant |
+| Citation | 🔥 | ✅ Dans le prototype |
+| Base de données (une vue d'une base existante, ou une nouvelle) | 🔥 | |
+| Lien vers une page (`@page`) | | Plus tard, configurable comme les [cards de Craft](https://support.craft.do/en/write-and-edit/styling/cards) |
+| Date | | |
+| Code, avec coloration syntaxique | | |
+| LaTeX (équations) | | |
+| Diagramme écrit en texte (syntaxe Mermaid : diagrammes entité-relation, flux, séquences…) | | ✅ Ajouté le 30 octobre 2026, comme ceux de [l'architecture](../../architecture/data-model.md). 🔍 Mermaid est écrit en JavaScript : il faudra trouver ou écrire un moteur de rendu natif |
+| Image | | |
+| Vidéo | | |
+| Audio | | |
+| Tableau simple | | |
+| Séparateur | | Déjà dans le prototype |
+| Lien web (signet avec aperçu) | | |
+| Titres dépliables 1 à 4 | | |
+| Colonnes multiples | | |
+| Contenu web intégré | | 🔍 À étudier : pertinence, performance, confidentialité |
+| Fichier | | 🔍 Lien vers un fichier local, ou copie chiffrée dans l'app ? À discuter |

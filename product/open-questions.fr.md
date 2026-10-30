@@ -1,0 +1,33 @@
+# Questions ouvertes
+
+> [Accueil](../README.md) › [Produit](README.fr.md)
+
+- ✅ ~~Raccourci Markdown du toggle~~ → **aligné sur Notion** (25 octobre
+  2026) : `> ` crée un toggle, `" ` crée une citation. À implémenter.
+- ✅ ~~Raccourci ⌘⌥7~~ → Toggle, comme Notion. La citation n'a pas de
+  raccourci clavier (menu `/` et `" `).
+- ✅ ~~Icône du callout~~ → **modifiable** (25 octobre 2026). Demande de
+  stocker des propriétés par bloc : à concevoir.
+
+- ❓ Une tâche est-elle une page particulière, ou un objet à part entière comme
+  dans Craft ?
+- ❓ Le bloc « Fichier » : lien vers un fichier local, ou copie chiffrée dans
+  l'app ?
+- ❓ Mises à jour de l'app : intégrées, ou via un gestionnaire de paquets ?
+- ❓ Préfixe technique de nos bibliothèques Rust : « atelier » est déjà très
+  utilisé sur crates.io (`atelier_core`, `atelier-ws`…). Proposition : garder
+  `atelier-core` sans jamais publier sur crates.io.
+- ❓ Licence : AGPL (protège contre les copies fermées) ou plus permissive
+- ❓ GPUI ou autre chose pour l'interface (on tranche à la fin de la phase 0).
+  **Nouveau critère (30 octobre 2026) : les whiteboards.** Constat dans le code
+  de GPUI 0.2.2 : le dessin vectoriel existe (tracés, courbes), mais il n'y a
+  ni pression ni inclinaison du stylet, ni geste de pincement pour zoomer, ni
+  zoom global d'un groupe d'éléments. À vérifier par un petit prototype de
+  whiteboard en phase 0
+- ✅ ~~Identifiant des documents~~ → **un identifiant commun, `DocumentId`**,
+  pour les pages, les whiteboards et les bases de données (30 octobre 2026,
+  ADR 0004)
+- ❓ Loro ou Automerge pour la fusion des modifications
+- ❓ Modèle de financement : dons, boîte aux lettres payante, rien ?
+- ❓ Compatibilité de l'export Markdown avec Obsidian
+- ✅ ~~Nom définitif du projet~~ → **Atelier**

@@ -1,0 +1,158 @@
+# Rust glossary
+
+> [Home](../README.md) › [Guide](README.md)
+
+Concepts in the order you will meet them in the code. Each links to the
+[Rust Book](https://doc.rust-lang.org/book/), the official free tutorial.
+
+## Variables and mutability
+`let x = 5;` cannot change. `let mut x = 5;` can. Immutability by default
+makes code easier to reason about.
+→ [Book ch. 3.1](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html)
+
+## `String` vs `&str`
+`String` owns its text (it can grow). `&str` is a read-only view into text
+owned by someone else. `Block::text` is a `String`; `Page::title()` returns a
+`&str` pointing into it.
+→ [Book ch. 8.2](https://doc.rust-lang.org/book/ch08-02-strings.html)
+
+## Ownership and borrowing
+Rust's central idea. Every value has exactly one owner; when the owner goes
+away, the value is freed. No garbage collector, no manual `free`.
+You can lend a value without giving it away:
+- `&value`: a shared, read-only borrow (many at once);
+- `&mut value`: an exclusive, writable borrow (only one at a time).
+
+That's why methods are written `fn title(&self)` (reads the page) or
+`fn split(&mut self, …)` (modifies it). The compiler checks these rules, which
+rules out a whole family of bugs (data races, use-after-free).
+→ [Book ch. 4](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
+
+## `struct`
+A type grouping named fields: `Block { id, kind, text }`.
+→ [Book ch. 5](https://doc.rust-lang.org/book/ch05-00-structs.html)
+
+## `impl` and methods
+`impl Page { … }` attaches functions to a type. `Page::new(…)` is called on
+the type; `page.split(…)` on a value (it takes `self`).
+
+## Several `impl` blocks for one type
+A type can have several `impl` blocks, even in different files of the same
+crate. `Page` is defined in `page/mod.rs`, its editing methods are in
+`page/editing.rs` and its checks in `page/invariants.rs`: one object, split by
+topic, like a Blueprint whose functions are grouped in categories.
+
+## `enum` and `match`
+The Book (ch. 6) presents an enum as a type whose value is exactly one of
+several *variants*, and each variant can carry its own data:
+`BlockKind::Todo { checked: true }`. `match` compares a value against
+patterns, and must be *exhaustive*: every variant has to be handled, or the
+code doesn't compile. Think of a Blueprint "Switch on Enum" node where every
+output pin must be connected. A `_ =>` arm handles "everything else"; we avoid
+it on `BlockKind` so the compiler flags new types (see section 4).
+→ [Book ch. 6](https://doc.rust-lang.org/book/ch06-00-enums.html)
+
+## Modules and files
+The Book (ch. 7) explains that a crate is a tree of modules, declared from
+the crate root (`lib.rs`) with `mod`. `mod page;` tells the compiler to read
+`page.rs` or `page/mod.rs`; a file that no `mod` declares is **not compiled
+at all**, even if it sits in `src/`. Unlike JavaScript, where any file can be
+imported directly, the tree must be declared top-down.
+→ [Book ch. 7.2](https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html)
+
+## Visibility: private, `pub(crate)`, `pub`
+Everything is private by default. The Book's rule (ch. 7.3): a private item
+is visible in its own module **and in that module's children**, never in its
+parents. So `lib.rs` (the parent) can't use a private function of
+`block/kind.rs` (a child).
+
+| Keyword | Visible from | Example in Atelier |
+|---|---|---|
+| *(none)* | the module and its children | `merge_into_previous`, used only in `page/editing.rs` |
+| `pub(crate)` | anywhere in the crate, not in the apps | `BlockKind::continues_on_enter` |
+| `pub` | everywhere, apps included | `Page::split` |
+
+→ [Book ch. 7.3](https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html)
+
+## `pub use` (re-exports)
+`pub use block::BlockKind;` in `lib.rs` makes `BlockKind` available as
+`atelier_core::BlockKind`, wherever it is actually defined. Like
+`export { BlockKind } from "./block/kind.js"` in JavaScript: files can move
+inside the core without changing the address the apps use.
+→ [Book ch. 7.4](https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html)
+
+## `Option<T>`
+Rust has no `null`. A value that may be absent is an `Option`: either
+`Some(value)` or `None`. `backspace_at_start` returns `Option<Caret>`: `None`
+means "nothing happened". `if let Some(x) = …` and `let Some(x) = … else { … }`
+are short ways to handle it.
+
+## `Result<T, E>`
+Like `Option`, for operations that can fail: `Ok(value)` or `Err(error)`.
+`Page::validate()` returns `Result<(), InvariantError>`: `Ok(())` means
+"fine, nothing to return", `Err(e)` says which rule is broken. Rust has no
+exceptions: errors are ordinary values the caller must handle.
+→ [Book ch. 9](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
+
+## Returning `Option` to refuse an operation
+`replace_text`, `turn_into` and `insert_block_after` return `Option<Caret>`:
+`None` means "refused, nothing changed". The caller cannot forget that case,
+because it has to unwrap the `Option` to get the cursor. That's how the type
+system turns a rule ("never type on a divider") into something the compiler
+checks.
+
+## The `?` operator
+Inside a function that returns `Option` (or `Result`), `value?` means "if
+this is `None`, return `None` right now; otherwise give me the value". Used in
+`tests/properties.rs`: `page.replace_text(…)?`.
+
+## `let … else`
+`let Some(caret) = page.replace_text(…) else { return; };` keeps going with
+`caret` if the value is `Some`, and runs the `else` block (which must leave
+the function) otherwise.
+
+## `derive`
+`#[derive(Clone, Debug, PartialEq)]` asks the compiler to write standard
+behaviors for a type: copying, printing for debugging, comparing.
+
+## Traits
+A trait is a set of methods a type promises to provide, like an interface.
+`Editor` implements GPUI's `Render` trait (so GPUI can draw it) and
+`EntityInputHandler` (so the OS can send it text).
+→ [Book ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html)
+
+## `impl Into<String>`
+"Any type that can turn into a `String`". `Block::new(kind, "text")` and
+`Block::new(kind, my_string)` both work.
+
+## Closures and `move`
+Anonymous functions: `|b| b.kind == BlockKind::Numbered`. A `move` closure
+takes ownership of the variables it uses, needed when it runs later (GPUI
+calls our paint closures after `render` has returned).
+→ [Book ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html)
+
+## Iterators
+Chains like `blocks.iter().rev().take_while(…).count()` process sequences
+lazily and are as fast as hand-written loops.
+→ [Book ch. 13.2](https://doc.rust-lang.org/book/ch13-02-iterators.html)
+
+## `Rc<RefCell<T>>`
+`Rc` = several owners of one value. `RefCell` = permission to modify it
+through a shared reference, checked at runtime. Used once, for the layouts
+shared between the editor and its paint closures.
+→ [Book ch. 15](https://doc.rust-lang.org/book/ch15-00-smart-pointers.html)
+
+## Macros
+Names ending with `!` (`vec![…]`, `format!(…)`, `actions!(…)`) are macros:
+code that generates code at compile time.
+
+## Tests
+Functions marked `#[test]` inside a `#[cfg(test)] mod tests` block, run by
+`cargo test`. `assert_eq!(a, b)` fails the test if `a != b`. Files in a
+crate's `tests/` folder are integration tests: each is compiled as a separate
+program that can only use the crate's public API. See section 5.
+→ [Book ch. 11](https://doc.rust-lang.org/book/ch11-00-testing.html)
+
+## Dev-dependencies
+Libraries listed under `[dev-dependencies]` in a `Cargo.toml` are only
+compiled for tests (like `proptest`). They never end up in the app.

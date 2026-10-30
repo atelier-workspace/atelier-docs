@@ -1,0 +1,39 @@
+# Choix techniques et organisation
+
+> [Accueil](../README.md) › [Produit](README.fr.md)
+
+## Les choix techniques
+
+| Sujet | Choix | Statut |
+|---|---|---|
+| Langage du cœur | **Rust** | ✅ |
+| Interface desktop | **GPUI** (le framework de l'éditeur Zed) | 🔍 en test (phase 0) |
+| Interface mobile | Swift et Kotlin natifs, branchés sur le cœur Rust | ✅ principe, v2 |
+| Fusion des modifications (CRDT) | **Loro** (ou Automerge) | 🔍 à tester |
+| Stockage local | SQLite chiffré (SQLCipher), une base par workspace | ✅ ADR 0003 |
+| Chiffrement | XChaCha20-Poly1305, phrase de récupération de 12/24 mots | 🔍 |
+| Recherche | Index plein texte SQLite (FTS5), Tantivy si besoin | ✅ ADR 0003 |
+| Pair-à-pair | iroh | 🔍 |
+
+## L'organisation du code
+
+- ✅ **Plusieurs dépôts git** (décidé le 25 octobre 2026), sur le modèle de
+  l'organisation GitHub de Zen Browser. Notre organisation :
+  [Atelier-BrainHelper](https://github.com/Atelier-BrainHelper), avec `core` (la logique), `desktop` (l'app),
+  `docs` (la documentation), puis plus tard les apps mobiles. Voir
+  l'[ADR 0002](../adr/0002-multiple-repositories.md), qui remplace
+  l'[ADR 0001](../adr/0001-single-repository.md).
+- ✅ **Le cœur** contient toute la logique, sans aucune interface, et se teste
+  tout seul. Il est organisé **en un fichier par objet** (page, bloc, types de
+  blocs…), plus des fichiers pour la logique commune, les interactions entre
+  objets, l'API exposée aux apps, puis le stockage et la synchro.
+- ✅ **Les applications** affichent et appellent le cœur, uniquement par son
+  API (des commandes).
+- ✅ **Branches** : `proto` pour le travail au quotidien, `main` uniquement pour
+  les versions publiées.
+- ✅ **Nos conversations sont en français.** Tout ce qui est écrit dans le code
+  est en anglais (code, commentaires, docs techniques, messages de commit).
+  Exception : les documents de référence pour Alexandre, comme celui-ci.
+- ✅ **Tests très poussés à tous les niveaux** (unitaires, d'intégration, par
+  propriétés, d'interface, de performance).
+- ✅ Les règles de travail détaillées sont dans [CLAUDE.md](../CLAUDE.md).

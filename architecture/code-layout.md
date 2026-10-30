@@ -1,0 +1,36 @@
+# Code layout
+
+> [Home](../README.md) › [Architecture](README.md)
+
+Several repositories, cloned side by side
+([ADR 0002](../adr/0002-multiple-repositories.md)):
+
+| Repository | Folder | Role |
+|---|---|---|
+| `atelier-core` | `core/` | The Rust library: all the logic, no UI |
+| `atelier-desktop` | `desktop/` | GPUI app for macOS, Linux, Windows |
+| `atelier-docs` | `docs/` | Specs, roadmap, architecture, ADRs, guide |
+| *later* `atelier-mailbox` | `mailbox/` | Self-hosted sync server ("mailbox") |
+| *later* `atelier-ios`, `atelier-android` | | Mobile apps, through UniFFI bindings of the core |
+
+Inside `atelier-core`, one module (file) per object, plus modules for shared
+logic, interactions, the public API, storage and sync. Current layout, with
+what comes next:
+
+```
+core/src/
+├── lib.rs              # entry point: declares modules, re-exports the public API
+├── ids.rs              # BlockId (later PageId, WorkspaceId)
+├── caret.rs            # Caret, a cursor position
+├── text.rs             # moving through text (graphemes, words)
+├── block/
+│   ├── mod.rs          # the Block object
+│   └── kind.rs         # block types, their labels and Markdown shortcuts
+├── page/
+│   ├── mod.rs          # the Page object
+│   ├── editing.rs      # interactions between blocks: split, merge, turn into
+│   └── invariants.rs   # page rules and their check (validate)
+└── test_support.rs     # helpers for unit tests
+
+next: api.rs (commands), workspace.rs, history.rs, storage/, sync/, crypto/, ffi/
+```
