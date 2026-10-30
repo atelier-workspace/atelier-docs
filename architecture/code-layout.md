@@ -33,6 +33,7 @@ core/src/
 ├── workspace/
 │   ├── mod.rs          # the Workspace: index of documents, loaded pages, edit_page
 │   ├── store.rs        # PageStore trait, MemoryPageStore
+│   ├── history.rs      # undo and redo (page snapshots, ADR 0005)
 │   └── invariants.rs   # workspace rules and their check (validate)
 └── test_support.rs     # helpers for unit tests
 

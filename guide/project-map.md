@@ -19,7 +19,7 @@ Atelier/                    A plain folder (not a repository)
 │   │   ├── text.rs         Moving through text (graphemes, words)
 │   │   ├── block/          Block (mod.rs) and BlockKind (kind.rs)
 │   │   ├── page/           Page (mod.rs), editing.rs, invariants.rs
-│   │   └── workspace/      Workspace and its index (mod.rs), store.rs, invariants.rs
+│   │   └── workspace/      Workspace and its index (mod.rs), history.rs (undo), store.rs, invariants.rs
 │   ├── tests/              Integration and property tests (see section 5)
 │   └── scripts/check.sh    All checks to run before a commit
 │

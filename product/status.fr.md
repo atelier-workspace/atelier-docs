@@ -13,6 +13,9 @@ Ce qui existe :
   l'arbre des pages, `/page`, blocs-pages cliquables, flèches ← → (⌘[ ⌘]) et
   fil d'Ariane. Les pages vivent en mémoire tant que l'app est ouverte
   (pas encore d'enregistrement) ;
+- **annuler / rétablir** (30 octobre 2026) : ⌘Z et ⌘⇧Z, mot par mot pour la
+  frappe, y compris la création de pages ; ⌥⌫ et ⌘⌫ ; raccourcis adaptés au
+  clavier AZERTY ;
 - le **cœur** (dépôt `atelier-core`), organisé en un fichier par objet
   (`block/`, `page/`…), avec une soixantaine de tests, qui ont déjà trouvé et
   corrigé deux bugs ;

@@ -168,6 +168,22 @@ the index: the caller can't forget that second step. JavaScript callbacks
 work the same way (`array.map(x => …)`).
 → [Book ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html)
 
+A named function can be passed the same way, as a value: the editor's
+`delete_backward(deletion_start: impl Fn(&str, usize) -> usize, …)` gets
+`previous_boundary` for Backspace, `previous_word_start` for Option+Backspace
+and the closure `|_, _| 0` for Cmd+Backspace. One function, three keys. `Fn`
+(may run many times) is the most flexible of the three closure traits;
+`FnOnce` (runs once) accepts the most closures.
+→ [Book ch. 20.4](https://doc.rust-lang.org/book/ch20-04-advanced-functions-and-closures.html)
+
+## `std::mem::replace`
+Puts a new value in a variable and hands back the old one, in one move:
+`mem::replace(&mut self.root_documents, older_list)` restores the list kept
+by undo *and* returns the current one for redo, with no copy. Rust doesn't
+allow leaving a field empty even for an instant; `replace` (and `take`, which
+leaves the default value) are the way to swap values out of a `&mut`.
+→ [std::mem::replace](https://doc.rust-lang.org/std/mem/fn.replace.html)
+
 ## Iterators
 Chains like `blocks.iter().rev().take_while(…).count()` process sequences
 lazily and are as fast as hand-written loops.

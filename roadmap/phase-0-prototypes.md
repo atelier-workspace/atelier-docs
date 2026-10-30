@@ -11,7 +11,8 @@
 > `text`, `caret`, `ids`); new block types Heading 4, Toggle and Callout.
 > Model test suite in place: unit, doc, integration and property tests
 > (`proptest`), which already found and fixed two bugs.
-> Still to do: multi-block selection, undo / redo, inline formatting, blinking
+> Undo / redo done (ADR 0005).
+> Still to do: multi-block selection, inline formatting, blinking
 > cursor, virtualization, performance measurements, CRDT and storage
 > prototypes, UI tests for the editor.
 
