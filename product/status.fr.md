@@ -9,6 +9,10 @@ Ce qui existe :
 - un **mini-éditeur de blocs** qui tourne sur Mac : texte, titres 1 à 4,
   listes, to-do, toggles, citations, callouts, séparateurs, menu `/`,
   raccourcis Markdown, accents et emoji ;
+- des **pages et sous-pages** (30 octobre 2026) : barre latérale avec
+  l'arbre des pages, `/page`, blocs-pages cliquables, flèches ← → (⌘[ ⌘]) et
+  fil d'Ariane. Les pages vivent en mémoire tant que l'app est ouverte
+  (pas encore d'enregistrement) ;
 - le **cœur** (dépôt `atelier-core`), organisé en un fichier par objet
   (`block/`, `page/`…), avec une soixantaine de tests, qui ont déjà trouvé et
   corrigé deux bugs ;

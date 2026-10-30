@@ -5,6 +5,9 @@
   demand (Alexandre's performance review). The editing rules of nested blocks
   will be refined when we build them (step 2).
 - **Deciders**: Alexandre, Claude
+- **Implementation**: sections 1 to 3 (pages) built on 2026-10-30, with
+  `DocumentId` and `DocumentInfo`; `DocumentInfo::children` holds the
+  sub-pages. Section 4 (block tree) is next.
 
 ## Context
 

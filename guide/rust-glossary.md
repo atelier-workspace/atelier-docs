@@ -121,6 +121,37 @@ A trait is a set of methods a type promises to provide, like an interface.
 `EntityInputHandler` (so the OS can send it text).
 → [Book ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html)
 
+## Newtype pattern
+A struct with a single field that wraps an existing type to give it a
+meaning of its own: `struct DocumentId(Uuid)` and `struct BlockId(Uuid)`. The
+Book (ch. 20.3) shows it with `Millimeters` and `Meters`: same data, but the
+compiler refuses to pass one where the other is expected, at no runtime
+cost. Like a Blueprint variable typed "BP_Door reference" rather than
+"Actor": the editor won't plug a chest into it.
+→ [Book ch. 20.3](https://doc.rust-lang.org/book/ch20-03-advanced-types.html)
+
+## Generics: `<R>`
+A placeholder for "any type, decided by the caller". `Workspace::edit_page<R>`
+returns whatever the closure returns: a `Caret` when splitting, nothing when
+renaming. One function, checked by the compiler for every use, as fast as if
+it had been written for each type.
+→ [Book ch. 10.1](https://doc.rust-lang.org/book/ch10-01-syntax.html)
+
+## Trait objects: `Box<dyn Trait>`
+`Box<dyn PageStore>` is "some value that implements `PageStore`, chosen at
+runtime". The workspace calls `load_page` and `save_page` without knowing
+whether pages live in memory or in the encrypted database. Like a Blueprint
+Interface: any actor implementing it can be plugged in.
+→ [Book ch. 18.2](https://doc.rust-lang.org/book/ch18-02-trait-objects.html)
+
+## Collections: `HashMap`, `HashSet`, `VecDeque`
+The Book (ch. 8) presents the standard collections. `HashMap<K, V>` finds a
+value by its key in constant time (the workspace index, by `DocumentId`),
+like a Blueprint Map or a Python `dict`. `HashSet` is a set of unique keys
+(the pages unfolded in the sidebar). `VecDeque` is a list that is cheap to
+grow at both ends (the most recently used pages).
+→ [Book ch. 8](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+
 ## `impl Into<String>`
 "Any type that can turn into a `String`". `Block::new(kind, "text")` and
 `Block::new(kind, my_string)` both work.
@@ -129,6 +160,12 @@ A trait is a set of methods a type promises to provide, like an interface.
 Anonymous functions: `|b| b.kind == BlockKind::Numbered`. A `move` closure
 takes ownership of the variables it uses, needed when it runs later (GPUI
 calls our paint closures after `render` has returned).
+
+A function can take a closure as a parameter: `edit: impl FnOnce(&mut Page)
+-> R` means "a closure that receives the page, runs once, and returns an
+`R`". `Workspace::edit_page` lends the page to the closure, then updates
+the index: the caller can't forget that second step. JavaScript callbacks
+work the same way (`array.map(x => …)`).
 → [Book ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html)
 
 ## Iterators

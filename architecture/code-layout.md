@@ -20,7 +20,7 @@ what comes next:
 ```
 core/src/
 ├── lib.rs              # entry point: declares modules, re-exports the public API
-├── ids.rs              # BlockId (later PageId, WorkspaceId)
+├── ids.rs              # BlockId, DocumentId (later WorkspaceId)
 ├── caret.rs            # Caret, a cursor position
 ├── text.rs             # moving through text (graphemes, words)
 ├── block/
@@ -30,7 +30,11 @@ core/src/
 │   ├── mod.rs          # the Page object
 │   ├── editing.rs      # interactions between blocks: split, merge, turn into
 │   └── invariants.rs   # page rules and their check (validate)
+├── workspace/
+│   ├── mod.rs          # the Workspace: index of documents, loaded pages, edit_page
+│   ├── store.rs        # PageStore trait, MemoryPageStore
+│   └── invariants.rs   # workspace rules and their check (validate)
 └── test_support.rs     # helpers for unit tests
 
-next: api.rs (commands), workspace.rs, history.rs, storage/, sync/, crypto/, ffi/
+next: api.rs (commands), history.rs, storage/ (SQLCipher PageStore), sync/, crypto/, ffi/
 ```

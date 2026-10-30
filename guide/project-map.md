@@ -14,11 +14,12 @@ Atelier/                    A plain folder (not a repository)
 │   ├── Cargo.lock          Exact versions of every dependency (generated)
 │   ├── src/
 │   │   ├── lib.rs          Entry point: module list and public API
-│   │   ├── ids.rs          BlockId
+│   │   ├── ids.rs          BlockId, DocumentId
 │   │   ├── caret.rs        Caret (cursor position)
 │   │   ├── text.rs         Moving through text (graphemes, words)
 │   │   ├── block/          Block (mod.rs) and BlockKind (kind.rs)
-│   │   └── page/           Page (mod.rs), editing.rs, invariants.rs
+│   │   ├── page/           Page (mod.rs), editing.rs, invariants.rs
+│   │   └── workspace/      Workspace and its index (mod.rs), store.rs, invariants.rs
 │   ├── tests/              Integration and property tests (see section 5)
 │   └── scripts/check.sh    All checks to run before a commit
 │
@@ -26,9 +27,10 @@ Atelier/                    A plain folder (not a repository)
 │   ├── Cargo.toml          Depends on GPUI and on ../core
 │   ├── src/
 │   │   ├── main.rs         Entry point: window, menu, shortcuts
-│   │   ├── editor.rs       The block editor: keyboard, mouse, IME, drawing
+│   │   ├── editor/         The window: block editor (mod.rs), sidebar and top bar (sidebar.rs)
+│   │   ├── navigation.rs   Back and forward between pages
 │   │   ├── theme.rs        Colors and typography (design tokens)
-│   │   └── sample.rs       The demo page shown at launch
+│   │   └── sample.rs       The demo pages shown at launch
 │   └── scripts/check.sh
 │
 └── docs/                   Repository atelier-docs: this documentation
