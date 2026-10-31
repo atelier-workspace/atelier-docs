@@ -5,7 +5,7 @@
 | Area | Candidates | To validate |
 |---|---|---|
 | Core | **Rust** | — |
-| Desktop UI | **GPUI** (Zed) · alternatives: GTK4 + libadwaita (Linux), SwiftUI/AppKit (Mac), Slint, Iced, Xilem | Block editor, IME, accessibility, spellcheck |
+| Desktop UI | **GPUI** (Zed), chosen 2026-10-31 ([ADR 0006](../adr/0006-gpui-from-zed-repository.md)) · fallback if its support fades: native SwiftUI/AppKit (Mac) and GTK4 (Linux) apps | Spellcheck, accessibility of the editor (AccessKit) |
 | Mobile UI (v2) | Native Swift / Kotlin on top of the core through **UniFFI** | — |
 | CRDT / history | **Loro** · Automerge · Yrs | Performance on big pages, rich text, moving blocks |
 | Local storage | **SQLCipher** (encrypted SQLite), decided in ADR 0003 | Builds on all 3 OSes, cost on the perf budget |

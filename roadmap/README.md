@@ -38,7 +38,8 @@ Phase 6  v2 (mobile, AI, whiteboard…) ░░░░░░░░░░░░░�
 
 ## Open decisions
 
-- [ ] GPUI vs GTK4/SwiftUI: decided at the end of phase 0
+- [x] GPUI vs GTK4/SwiftUI → **GPUI**, from Zed's repository (2026-10-31):
+      [ADR 0006](../adr/0006-gpui-from-zed-repository.md)
 - [ ] Loro vs Automerge: decided at the end of phase 0
 - [x] Final project name → **Atelier** (2026-10-25)
 - [ ] Technical prefix for our crates: "atelier" is heavily used on crates.io

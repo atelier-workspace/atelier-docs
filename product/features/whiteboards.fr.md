@@ -63,6 +63,9 @@ Dans les blocs d'une page : un bloc peut afficher un whiteboard.
   desktop doivent pouvoir les afficher.
 
 **Conséquence technique :** l'app desktop n'a pas besoin du stylet, mais doit
-savoir afficher beaucoup de traits et zoomer de façon fluide. C'est ce que
-vérifiera le prototype de whiteboard de la phase 0 pour le choix de GPUI
-(voir [§13](../open-questions.fr.md)).
+savoir afficher beaucoup de traits et zoomer de façon fluide. Le prototype
+de la phase 0 (31 octobre 2026, `cargo run --release --example whiteboard`)
+le confirme avec GPUI : dessin, déplacement et pincement fluides avec 2 000
+traits. Reste à réduire la mémoire quand des milliers de traits sont
+affichés en même temps (traits simplifiés au dézoom, découpage en tuiles),
+voir l'[étude GPUI](../../research/gpui-evaluation.md).

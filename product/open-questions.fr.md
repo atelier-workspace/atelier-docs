@@ -24,12 +24,6 @@
   les systèmes ; en secours, une app native macOS et une app Linux. Le
   prototype de whiteboard (pincement, déplacement, dessin) est fluide ; reste
   à réduire la mémoire quand des milliers de traits sont affichés.
-- (Historique) GPUI ou autre chose pour l'interface (on tranche à la fin de la phase 0).
-  **Nouveau critère (30 octobre 2026) : les whiteboards.** Constat dans le code
-  de GPUI 0.2.2 : le dessin vectoriel existe (tracés, courbes), mais il n'y a
-  ni pression ni inclinaison du stylet, ni geste de pincement pour zoomer, ni
-  zoom global d'un groupe d'éléments. À vérifier par un petit prototype de
-  whiteboard en phase 0
 - ✅ ~~Identifiant des documents~~ → **un identifiant commun, `DocumentId`**,
   pour les pages, les whiteboards et les bases de données (30 octobre 2026,
   ADR 0004)

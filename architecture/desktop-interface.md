@@ -6,6 +6,10 @@
   command registered with an id, a label, a shortcut and an icon. Menus, the
   Cmd+K palette and shortcut tooltips are all generated from this single
   registry.
+- **GPUI**, from Zed's repository at a pinned commit
+  ([ADR 0006](../adr/0006-gpui-from-zed-repository.md)): one design for every
+  OS, drawn by GPUI, with the **Inter** font shipped in the app. Native: menu
+  bar, file dialogs, alerts, notifications, window blur.
 - **Design tokens** from the start (colors, spacing, type, radii, animation
   durations), in light and dark variants. Today: `desktop/src/theme.rs`.
 - **Performance budget**, measured continuously:

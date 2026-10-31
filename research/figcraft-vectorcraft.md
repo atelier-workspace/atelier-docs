@@ -98,8 +98,8 @@ handwritten strokes coming from the iPad.
 - **3D preview**: VectorCraft has a `three-d` crate (revolve, extrude, painter's
   algorithm, no GPU). Relevant to the far-backlog "3D model preview" block.
 - **A data point for the UI decision**: both apps reach a polished, native
-  result with egui + wgpu. If GPUI fails the phase 0 criteria, egui is a
-  serious candidate.
+  result with egui + wgpu. (GPUI was kept on 2026-10-31, ADR 0006; egui
+  stays a reference, for example for the whiteboard renderer.)
 
 ## Can we reuse their code?
 
