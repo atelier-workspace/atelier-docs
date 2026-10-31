@@ -16,6 +16,13 @@ Ce qui existe :
 - **annuler / rétablir** (30 octobre 2026) : ⌘Z et ⌘⇧Z, mot par mot pour la
   frappe, y compris la création de pages ; ⌥⌫ et ⌘⌫ ; raccourcis adaptés au
   clavier AZERTY ;
+- **grosses pages fluides** (31 octobre 2026) : seuls les blocs visibles sont
+  dessinés. Une page de 50 000 blocs s'ouvre en 0,2 s (au lieu de 3,7 s) et
+  occupe 164 Mo (au lieu de 2,6 Go) ; le défilement rapide ne saccade pas.
+  Test de charge : `cargo run --release -- --stress` ;
+- **supprimer une page** (30 octobre 2026) : « … » au survol d'une page dans
+  la barre latérale, puis « Delete ». Les sous-pages partent avec elle, et ⌘Z
+  ramène tout. La corbeille viendra avec l'enregistrement sur disque ;
 - le **cœur** (dépôt `atelier-core`), organisé en un fichier par objet
   (`block/`, `page/`…), avec une soixantaine de tests, qui ont déjà trouvé et
   corrigé deux bugs ;

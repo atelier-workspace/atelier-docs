@@ -66,9 +66,13 @@ is visible in its own module **and in that module's children**, never in its
 parents. So `lib.rs` (the parent) can't use a private function of
 `block/kind.rs` (a child).
 
+That rule is why the desktop's `editor/sidebar.rs` can call the private
+`Editor::delete_page` of `editor/mod.rs`: the sidebar is a child module.
+
 | Keyword | Visible from | Example in Atelier |
 |---|---|---|
 | *(none)* | the module and its children | `merge_into_previous`, used only in `page/editing.rs` |
+| `pub(super)` | the parent module and everything under it | `Workspace::take_document` (in `workspace/history.rs`, used by `workspace/mod.rs`) |
 | `pub(crate)` | anywhere in the crate, not in the apps | `BlockKind::continues_on_enter` |
 | `pub` | everywhere, apps included | `Page::split` |
 

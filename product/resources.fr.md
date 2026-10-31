@@ -13,6 +13,17 @@ Comment fonctionnent les blocs et les bases de données dans Notion et Craft :
 - [Craft : cards](https://support.craft.do/en/write-and-edit/styling/cards)
 - [Craft : tâches (Plan and do)](https://support.craft.do/en/plan-and-do)
 
+## GPUI et Zed
+
+- [GPUI](https://github.com/zed-industries/zed/tree/main/crates/gpui) : la
+  bibliothèque d'interface de notre app de bureau. Ses `examples/` montrent
+  chaque élément (listes, animations, dessin) ; à lire avant d'utiliser une
+  fonction peu documentée.
+- [Zed](https://github.com/zed-industries/zed) : l'éditeur de code construit
+  avec GPUI, la référence pour les performances (listes virtualisées, rendu
+  du texte, raccourcis par clavier, Linux et Windows). Quand on bloque sur
+  GPUI, regarder comment Zed fait.
+
 ## Applications natives en Rust à étudier
 
 - [FigCraft](https://github.com/storytold/figcraft) : design d'interfaces

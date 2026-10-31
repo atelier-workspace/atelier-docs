@@ -55,5 +55,9 @@ change several documents.
   everything gives back the latest one.
 - Once blocks are a tree (ADR 0004, section 4), steps can copy only the
   blocks they change, which removes the cost on big pages.
+- Deleting a page (and its sub-pages, as in Notion) relies on undo for now:
+  `Workspace::delete_page` joins the open step like any change. A trash
+  comes with storage on disk, when deleted pages must survive quitting the
+  app (decided with Alexandre on 2026-10-30).
 - Sync (CRDT) will bring its own undo, based on its operations; this history
   may then be replaced by it (`architecture/sync.md`).
