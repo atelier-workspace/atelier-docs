@@ -11,6 +11,11 @@
 - ✅ **Créer une page** : depuis le menu `/` (« Page »), ce qui crée une
   sous-page à cet endroit et l'ouvre, comme Notion ; puis depuis la barre
   latérale.
+- **Une page vide reste là** (décidé le 31 octobre 2026) : si on crée une
+  page et qu'on la quitte sans rien écrire (titre vide, aucun contenu), elle
+  n'est pas supprimée. Elle reste dans la barre latérale et dans sa page
+  parente, affichée « Untitled », comme dans Notion. Seule l'action
+  « Delete » (ou ⌘Z juste après la création) la fait disparaître.
 - Barre latérale repliable, avec toutes les pages du workspace et la page
   courante mise en évidence
 - ➕ Pages favorites et pages récentes dans la barre latérale

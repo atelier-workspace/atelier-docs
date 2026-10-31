@@ -21,8 +21,8 @@
 | Usage | Police |
 |---|---|
 | Monospace (code) | Lilex |
-| Serif | ❓ à choisir |
-| Sans serif (interface et texte) | ❓ à choisir |
+| Serif | ❓ à choisir (candidates : Source Serif 4, Literata) |
+| Sans serif (interface et texte) | **Inter** (OFL), intégrée à l'app depuis le 31 octobre 2026 ; Geist et IBM Plex Sans restent candidates (page Figma « Polices libres (candidates) ») |
 
 ### Couleurs
 

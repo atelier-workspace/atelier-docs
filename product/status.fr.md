@@ -49,7 +49,7 @@ Retours d'Alexandre du 25 octobre 2026 :
 | `>` doit créer un toggle, comme Notion | ✅ Fait par Alexandre (`" ` pour la citation, `| ` pour le callout) |
 | Le toggle ne se déplie pas | Attendu : il faut d'abord l'imbrication des blocs. ✅ Décidé : un **arbre** (chaque bloc peut avoir des enfants, comme Notion), le curseur désigne un bloc par son identifiant. Ordre : **les pages d'abord, l'imbrication ensuite** ([ADR 0004](../adr/0004-pages-and-block-tree.md)) |
 | L'icône du callout doit être modifiable | ✅ Décidé : propriétés par bloc, à concevoir |
-| Rendu du texte moins net que Zed | À étudier plus tard (anticrénelage, police, rendu en debug) |
+| Rendu du texte moins net que Zed | ✅ Corrigé (31 octobre 2026) : bug de la police système dans GPUI 0.2.2. GPUI vient maintenant du code de Zed ([ADR 0006](../adr/0006-gpui-from-zed-repository.md)) et l'app utilise la police libre Inter |
 | Raccourcis et paramètres dans un fichier de config | ✅ Décidé ([§6.9](features/settings.fr.md)), à concevoir |
 | Pas de sélection au clavier sur plusieurs lignes (⇧↑, ⇧↓) | À faire : sélection sur plusieurs lignes et plusieurs blocs |
 | Les autres fonctions marchent | ✅ |
