@@ -11,7 +11,7 @@
 | Interface mobile | Swift et Kotlin natifs, branchés sur le cœur Rust | ✅ principe, v2 |
 | Fusion des modifications (CRDT) | **Loro** (ou Automerge) | 🔍 à tester |
 | Stockage local | SQLite chiffré (SQLCipher), une base par workspace ; enregistrement automatique 1 s après la dernière frappe | ✅ ADR 0003, ADR 0007 |
-| Chiffrement | Une clé par workspace (SQLCipher), rangée dans des enveloppes XChaCha20-Poly1305 : l'ordinateur (Touch ID / mot de passe), une phrase de récupération de 24 mots, des passkeys plus tard | ✅ ADR 0007 |
+| Chiffrement | Une clé par workspace (SQLCipher), calculée à partir de la phrase de récupération de 24 mots (Argon2id) ; une copie dans le Trousseau (Touch ID / mot de passe), des passkeys plus tard | ✅ ADR 0007 |
 | Recherche | Index plein texte SQLite (FTS5), Tantivy si besoin | ✅ ADR 0003 |
 | Pair-à-pair | iroh | 🔍 |
 

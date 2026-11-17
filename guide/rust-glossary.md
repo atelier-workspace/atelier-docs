@@ -207,6 +207,16 @@ inside `save_changes`: no copy of the pages is made. The name after the `'`
 is free; we name it after what it borrows from.
 → [Book ch. 10.3](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
 
+## `Drop`: code that runs when a value goes away
+When a value's owner ends (the end of a block, a replaced field), Rust
+*drops* it, and a type can run code at that moment by implementing `Drop`.
+`#[derive(ZeroizeOnDrop)]` (from `zeroize`) writes such code for
+`WorkspaceKey`: its 32 bytes are overwritten with zeros when it is dropped,
+so the key doesn't linger in memory. `Zeroizing<String>` does the same for
+the typed recovery phrase. Ownership tells exactly when this happens: no
+garbage collector, no "maybe later".
+→ [Book ch. 15.3](https://doc.rust-lang.org/book/ch15-03-drop.html)
+
 ## `std::mem::replace`
 Puts a new value in a variable and hands back the old one, in one move:
 `mem::replace(&mut self.root_documents, older_list)` restores the list kept

@@ -38,8 +38,14 @@ core/src/
 ├── storage/
 │   ├── mod.rs          # how pages are saved (ADR 0003, ADR 0007)
 │   ├── format.rs       # a page as bytes: format version + postcard
-│   └── sqlite.rs       # SqlitePageStore: the database of a workspace
+│   ├── sqlite.rs       # SqlitePageStore: the database of a workspace
+│   └── folder.rs       # a workspace on disk: lock, keys file, every state of the folder
+├── crypto/             # encryption (ADR 0007)
+│   ├── key.rs          # WorkspaceKey: 32 random bytes, wiped when dropped
+│   ├── phrase.rs       # RecoveryPhrase: 24 words, the key is derived from it
+│   ├── keys_file.rs    # KeysFile: workspace id and key check (never the key)
+│   └── vault.rs        # KeyVault: the OS keychain, or memory for tests
 └── test_support.rs     # helpers for unit tests
 
-next: autosave in the app, then key envelopes (ADR 0007 steps 3-4), api.rs (commands), sync/, ffi/
+next: "Show in Finder", api.rs (commands), sync/, ffi/
 ```

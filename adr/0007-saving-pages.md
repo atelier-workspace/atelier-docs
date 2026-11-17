@@ -2,8 +2,8 @@
 
 - **Status**: accepted (2026-11-17)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: steps 1 (format), 2 (database) and 3 (the app
-  opens and saves its workspace) done on 2026-11-17; step 4 to come. Builds on
+- **Implementation**: steps 1 to 4 done on 2026-11-17 (format, database,
+  autosave, encryption); "Show in Finder", Touch ID and passkeys to come. Builds on
   [ADR 0003](0003-encrypted-local-database.md) (one SQLCipher database per
   workspace).
 
@@ -39,34 +39,57 @@ backs up, moves and restores a workspace without losing access to it.
   rewriting the page for each letter would cost too much for no visible
   benefit.
 
-### Encryption: one key, several locks (envelope encryption)
+### Encryption: one key, opened several ways
 
-The design of Bitwarden, 1Password or disk encryption, decided with
-Alexandre on 2026-11-17.
+Decided with Alexandre on 2026-11-17, revised the same day after his tests
+(a deleted keys file made the workspace unrecoverable; a deleted database
+was silently recreated).
 
-- **One workspace key**, 256 random bits, created with the workspace and
-  never changed. SQLCipher uses it to encrypt the database file page by
-  page, when SQLite writes it to disk, and to decrypt it when reading. The
-  app works with plain pages in memory; nothing readable ever reaches the
-  file.
-- **The key is stored several times, each copy in its own "envelope"**,
-  each envelope opened a different way:
+- **One workspace key**, 256 bits, never changed. SQLCipher uses it to
+  encrypt the database file page by page, when SQLite writes it to disk,
+  and to decrypt it when reading. The app works with plain pages in memory;
+  nothing readable ever reaches the file.
+- **The key is computed from the recovery phrase**: Argon2id (64 MiB,
+  3 passes, a fixed salt) over the phrase's 256 random bits. The same phrase
+  always gives the same key, so **the phrase alone always opens the
+  workspace**, even when every other file next to the database is lost.
+  These settings never change; a stronger one would come as a new
+  derivation version.
+- The key can be opened several ways:
 
 | Lock | Opened with | Used for | When |
 |---|---|---|---|
-| This computer | **Touch ID or the Mac's password** (Keychain item protected by user presence); Secret Service on Linux, Windows Hello on Windows | Every day: open the app, Touch ID, done | Step 4 |
-| Recovery phrase | **24 words** (BIP-39), shown once when the workspace is created, hardened with Argon2id | Another computer, a reinstalled Mac, opening a backup. The user keeps it in one or several password managers (Apple Passwords, Bitwarden, 1Password…) or on paper | Step 4 |
-| Passkeys (optional) | A passkey with the **PRF extension**, which derives a secret without the key ever leaving the password manager. One envelope per passkey, so several managers can each open the workspace | Unlocking without typing the phrase | Later: needs a domain of ours, a signed app, and support in each manager (Apple Passwords and hardware keys today) |
+| This computer | **Touch ID or the Mac's password** (Keychain item protected by user presence); Secret Service on Linux, Windows Hello on Windows. The keychain keeps a copy of the key | Every day: open the app, Touch ID, done | Step 4 (Touch ID once the app is signed) |
+| Recovery phrase | **24 words** (BIP-39), shown once when the workspace is created | Another computer, a reinstalled Mac, a lost keys file, opening a backup. The user keeps it in one or several password managers (Apple Passwords, Bitwarden, 1Password…) or on paper | Step 4 |
+| Passkeys (optional) | A passkey with the **PRF extension**, which derives a secret without the key ever leaving the password manager. Each passkey gets an "envelope" (the key encrypted with its secret, XChaCha20-Poly1305) in the keys file | Unlocking without typing the phrase | Later: needs a domain of ours, a signed app, and support in each manager |
 
-- Envelopes are encrypted with **XChaCha20-Poly1305** and stored in a small
-  file next to the database (`keys`): useless without their secret.
-- **Adding or removing a lock** (a new passkey, a new password manager)
-  only adds or removes an envelope: the database is never re-encrypted.
+- **The keys file** (`keys`, next to the database) never holds the key. It
+  holds the workspace id and a **key check**: a 16-byte one-way fingerprint
+  of the key (Argon2id), so a wrong phrase is recognized at once, even when
+  the database is missing. If it is lost, the phrase writes it again.
+- **The workspace id is also stored inside the encrypted database** (`meta`
+  table), so the app recognizes a database that belongs to another
+  workspace, and can write the keys file again from the database alone.
 - **Touch ID needs a signed app** (Apple developer account). Until then,
   during development, the computer lock is a plain Keychain item.
-- **Losing every lock (the computer, the phrase and the passkeys) means
-  losing the data**: nobody can recover it, not even us. The screen that
-  shows the phrase says so clearly.
+- **Losing the phrase and the computer's copy (and later the passkeys)
+  means losing the data**: nobody can recover it, not even us. The screen
+  that shows the phrase says so clearly.
+
+### What the app does with each state of the folder
+
+The app never creates, replaces or deletes anything the user didn't ask
+for. Each state gets its own screen:
+
+| Folder holds | What the app does |
+|---|---|
+| Nothing (or a database saved before encryption) | Creates the workspace (or encrypts the old database in place), shows the phrase once |
+| Keys file + database, key in the keychain | Opens directly |
+| Keys file + database, no key here | "Enter your recovery phrase" (another computer) |
+| Database without keys file | "This workspace's keys file is missing": the phrase opens it, and the keys file is written again |
+| Keys file without database | "The pages of this workspace are missing": nothing changed. Show the folder in Finder, Quit, or start over with an empty workspace (asks to confirm; **keeps the same phrase**) |
+| A database of another workspace | "This folder holds another workspace's pages": Show the folder in Finder, Quit. Nothing changed |
+| Workspace open in another copy of the app | "Atelier is already open" |
 
 ### Backups and moving a workspace
 
@@ -77,7 +100,7 @@ Alexandre on 2026-11-17.
 <app data>/workspaces/<workspace-id>/
 ├── workspace.db       # SQLCipher: every page, encrypted
 ├── workspace.db-wal   # only while the app is open (latest changes)
-├── keys               # the envelopes of the workspace key
+├── keys               # workspace id and key check (never the key)
 └── media/             # encrypted images and files (later)
 ```
 
@@ -187,11 +210,35 @@ The database is ready for other kinds of documents:
      seconds**, so a long burst of typing is never at risk;
    - saving or loading errors are printed in the terminal for now; a
      message in the window comes with the app's notifications.
-4. SQLCipher, the workspace key and its envelopes: this computer (Keychain,
-   with Touch ID once the app is signed) and the recovery phrase, with the
-   screen that shows it; opening a copied workspace with the phrase; "Show
-   in Finder". Tests: the file on disk holds no readable text; a copy opens
-   with the phrase and not without it.
+4. SQLCipher, the workspace key and the recovery phrase: this computer
+   (Keychain, with Touch ID once the app is signed) and the phrase, with the
+   screen that shows it; opening a copied workspace with the phrase; a
+   screen for every state of the folder. Tests: the file on disk holds no
+   readable text; a copy opens with the phrase and not without it. ✅ Done,
+   except "Show in Finder" in the editor's menu (next) and Touch ID (needs
+   a signed app). As built:
+   - core `crypto` module: `WorkspaceKey` (32 bytes, wiped from memory when
+     dropped, never printed), `RecoveryPhrase` (24 BIP-39 words; typing is
+     lenient: case, commas, numbered lists; `workspace_key()` derives the
+     key), `KeysFile` (magic `ATELIER-KEYS`, a version, the workspace id
+     and the key check), `KeyVault` (`SystemKeyVault` for the keychain,
+     `MemoryKeyVault` and `InsecureFileKeyVault` for tests);
+   - a test pins the key of a known phrase: if the derivation ever changed,
+     every workspace would become unreadable;
+   - core `storage::folder::open_workspace_folder` returns one of
+     `Unlocked`, `Created` (with the phrase to show), `Locked` (the phrase
+     is needed: `LockedFolder::unlock`, which writes a missing keys file
+     again) or `DatabaseMissing` (`MissingDatabase::start_over`, same key
+     and id); another workspace's database is `StoreError::WrongDatabase`.
+     A keychain that refuses stops the creation of a workspace, but never
+     blocks opening one with its phrase;
+   - the app shows the phrase once (Copy, "I have stored it somewhere
+     safe", Continue), asks for it when needed (type or paste), and shows
+     the screens of the table above;
+   - `--insecure-dev-keys` keeps keys in a plain file of the workspace
+     folder, **for scripts and automated tests only**: development builds
+     are not signed, so the keychain asks for the Mac's password after
+     every rebuild.
 
 Later: passkeys (PRF), "Export a backup", other export formats.
 
@@ -203,7 +250,9 @@ Later: passkeys (PRF), "Export a backup", other export formats.
 | `postcard` | Compact binary format | MIT / Apache-2.0 |
 | `rusqlite` (bundled SQLCipher) | SQLite with encryption, compiled into the app | MIT; SQLCipher BSD; crypto from Apple or OpenSSL (Apache-2.0) |
 | `keyring` (or `security-framework` for Touch ID) | OS keychain | MIT / Apache-2.0 |
-| `argon2`, `chacha20poly1305` (RustCrypto) | Hardening the phrase, encrypting the envelopes | MIT / Apache-2.0 |
+| `argon2` (RustCrypto) | Deriving the key from the phrase, the key check | MIT / Apache-2.0 |
+| `chacha20poly1305` (RustCrypto, later) | Passkey envelopes; not used until passkeys | MIT / Apache-2.0 |
+| `zeroize`, `getrandom` | Wiping keys from memory, random bytes from the OS | MIT / Apache-2.0 |
 | `bip39` | The 24-word recovery phrase | MIT / CC0 |
 | `tempfile` (tests only) | Temporary databases in tests | MIT / Apache-2.0 |
 

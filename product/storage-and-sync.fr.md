@@ -19,22 +19,41 @@
   fichiers chiffrés rangés à côté.
 - **La recherche** utilise un index plein texte rangé dans la même base, donc
   chiffré lui aussi.
-- **Une clé, plusieurs serrures** (décidé le 17 novembre 2026, [ADR 0007](../adr/0007-saving-pages.md)) :
-  le workspace est chiffré avec une seule clé, rangée plusieurs fois dans des
-  « enveloppes » qui s'ouvrent chacune d'une façon différente :
-  - **🔒 l'ordinateur**, tous les jours : **Touch ID ou le mot de passe du
-    Mac**, comme pour Bitwarden (Secret Service sous Linux, Windows Hello
-    sous Windows) ;
-  - **📝 la phrase de récupération** de 24 mots, affichée une fois à la
+- **Une clé, plusieurs façons de l'ouvrir** (décidé le 17 novembre 2026, [ADR 0007](../adr/0007-saving-pages.md)) :
+  le workspace est chiffré avec une seule clé, **calculée à partir de la
+  phrase de récupération** : la phrase seule ouvre toujours le workspace,
+  même si tout le reste du dossier est perdu. On l'ouvre :
+  - **🔒 avec l'ordinateur**, tous les jours : **Touch ID ou le mot de passe
+    du Mac**, qui gardent une copie de la clé dans le Trousseau (Secret
+    Service sous Linux, Windows Hello sous Windows) ;
+  - **📝 avec la phrase de récupération** de 24 mots, affichée une fois à la
     création : on la range dans un ou plusieurs gestionnaires de mots de
     passe (Apple Mots de passe, Bitwarden, 1Password…) ou sur papier. Elle
-    sert sur un autre ordinateur, après une réinstallation, ou pour ouvrir
-    une sauvegarde ;
-  - **🔑 des passkeys** (plus tard, en option) : une par gestionnaire, pour
-    déverrouiller sans taper la phrase.
+    sert sur un autre ordinateur, après une réinstallation, si le fichier
+    `keys` est perdu, ou pour ouvrir une sauvegarde ;
+  - **🔑 avec des passkeys** (plus tard, en option) : une par gestionnaire,
+    pour déverrouiller sans taper la phrase.
 
-  Ajouter ou retirer une serrure ne rechiffre rien. Touch ID demande une app
-  signée par Apple : en attendant, la clé est dans le Trousseau sans Touch ID.
+  Le fichier `keys` ne contient jamais la clé : seulement l'identifiant du
+  workspace et une « empreinte » de la clé, qui permet de reconnaître tout
+  de suite une mauvaise phrase. Touch ID demande une app signée par Apple :
+  en attendant, la clé est dans le Trousseau sans Touch ID.
+- **Chaque état du dossier a son écran clair**, et l'app ne crée, ne
+  remplace ni ne supprime jamais rien sans qu'on le demande :
+  - fichier `keys` manquant : la phrase rouvre le workspace et réécrit le
+    fichier ;
+  - pages (`workspace.db`) manquantes : rien n'est touché ; on peut ouvrir
+    le dossier dans le Finder, quitter, ou repartir d'un workspace vide
+    (avec confirmation, **la phrase reste la même**) ;
+  - pages d'un autre workspace dans le dossier : message, bouton Finder,
+    rien n'est touché.
+- ✅ **En place depuis le 17 novembre 2026** : le fichier du workspace est
+  illisible sans la clé. Au premier lancement, l'app affiche la phrase une
+  seule fois ; sur un autre ordinateur, elle la demande. Un workspace
+  enregistré avant le chiffrement est chiffré automatiquement, sans rien
+  perdre. Pendant le développement, macOS peut demander le mot de passe du
+  Mac pour le Trousseau après chaque recompilation (l'app n'est pas encore
+  signée).
 
 ### Une seule app par workspace
 

@@ -78,3 +78,24 @@ The database (`core/src/storage/sqlite.rs`, `core/tests/storage.rs`):
   error.
 
 Database tests use temporary files (`tempfile`), removed after each test.
+
+Encryption (`core/src/crypto/`, `core/tests/encryption.rs`):
+
+- keys and phrases: the same phrase always gives the same key, another
+  phrase another key, and the key of a known phrase never changes (if it
+  did, every workspace would become unreadable); the keys file never
+  contains the key; its key check accepts the right key only; damaged
+  keys files are refused (property: any bytes, never a panic);
+- whole workspaces, one test per state of the folder: a new one is
+  encrypted (no readable text, no SQLite header) and opens again on this
+  computer; a copy opens with the phrase only, and a wrong phrase can be
+  retried; a plain workspace is encrypted in place without losing
+  anything; a lost keys file is written again from the phrase; a missing
+  database is reported and nothing is created; starting over keeps the
+  same phrase, and needs the right phrase when the key isn't here;
+  another workspace's database is recognized; a kept key that no longer
+  opens falls back to the phrase; a refusing keychain stops creation but
+  not the phrase; a locked workspace still blocks a second app.
+
+Tests never touch the real keychain: they use `MemoryKeyVault` or plain
+key files in temporary folders.
