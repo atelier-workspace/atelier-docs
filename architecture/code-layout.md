@@ -32,13 +32,14 @@ core/src/
 │   └── invariants.rs   # page rules and their check (validate)
 ├── workspace/
 │   ├── mod.rs          # the Workspace: index of documents, loaded pages, edit_page
-│   ├── store.rs        # PageStore trait, MemoryPageStore
+│   ├── store.rs        # PageStore trait, StoreError, MemoryPageStore
 │   ├── history.rs      # undo and redo (page snapshots, ADR 0005)
 │   └── invariants.rs   # workspace rules and their check (validate)
 ├── storage/
 │   ├── mod.rs          # how pages are saved (ADR 0003, ADR 0007)
-│   └── format.rs       # a page as bytes: format version + postcard
+│   ├── format.rs       # a page as bytes: format version + postcard
+│   └── sqlite.rs       # SqlitePageStore: the database of a workspace
 └── test_support.rs     # helpers for unit tests
 
-next: storage/ SQLCipher PageStore and key envelopes (ADR 0007), api.rs (commands), sync/, ffi/
+next: autosave in the app, then key envelopes (ADR 0007 steps 3-4), api.rs (commands), sync/, ffi/
 ```

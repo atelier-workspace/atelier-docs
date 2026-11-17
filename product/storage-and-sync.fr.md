@@ -36,6 +36,38 @@
   Ajouter ou retirer une serrure ne rechiffre rien. Touch ID demande une app
   signée par Apple : en attendant, la clé est dans le Trousseau sans Touch ID.
 
+### Une seule app par workspace
+
+✅ **Décidé le 17 novembre 2026** ([ADR 0007](../adr/0007-saving-pages.md)).
+
+- Deux exemplaires de l'app ouverts sur le même workspace auraient chacun
+  leurs pages en mémoire : le dernier à enregistrer effacerait sans
+  prévenir les modifications de l'autre.
+- **Un verrou l'empêche** : l'app verrouille un petit fichier du dossier du
+  workspace en l'ouvrant. Un deuxième exemplaire voit le verrou et affiche
+  « Ce workspace est déjà ouvert dans une autre fenêtre ». Le système retire
+  le verrou si l'app plante : pas de verrou fantôme.
+- **La façon normale de voir plusieurs pages, ce sont les onglets** (et plus
+  tard plusieurs fenêtres), dans une seule app qui partage le même workspace
+  en mémoire : toujours à jour, rien à synchroniser.
+- **Plusieurs appareils** (Mac, iPhone…) : c'est la synchronisation, plus
+  bas, qui fusionne les modifications.
+
+### Les autres documents : tableaux blancs et bases de données
+
+- La base est prête pour eux : la liste des documents a une colonne « type »
+  (page aujourd'hui, tableau blanc et base de données demain), et tous les
+  documents partagent le même genre d'identifiant. Un tableau blanc est
+  rangé, imbriqué, supprimé et annulé comme une page.
+- Le contenu est enregistré **en octets** (pas en texte), dans un format
+  versionné propre à chaque type de document. Le texte en clair ne sert
+  qu'aux titres (barre latérale, tris) et, plus tard, à la recherche.
+- **Un tableau blanc est enregistré par tuiles** (des carrés du canevas) :
+  ajouter un trait ne réécrit que sa tuile, et l'app ne charge que les
+  tuiles visibles. Une page, elle, est enregistrée d'un bloc.
+- Les images et fichiers vont dans le dossier `media/`, chiffrés, pas dans
+  la base.
+
 ### Sauvegarder et déplacer un workspace
 
 - Un workspace est **un simple dossier**, qu'on peut copier, déplacer ou

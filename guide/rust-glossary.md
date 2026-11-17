@@ -197,6 +197,16 @@ and the closure `|_, _| 0` for Cmd+Backspace. One function, three keys. `Fn`
 `FnOnce` (runs once) accepts the most closures.
 → [Book ch. 20.4](https://doc.rust-lang.org/book/ch20-04-advanced-functions-and-closures.html)
 
+## Lifetimes: `<'workspace>`
+A reference (`&Page`) must never outlive what it points to. Usually the
+compiler checks it alone; a `struct` holding references must name how long
+they live. `StoreChanges<'workspace>` holds `&'workspace Page`: references
+to pages owned by the workspace, valid only while the workspace is not
+changed. The changes are built, handed to the store, and dropped, all
+inside `save_changes`: no copy of the pages is made. The name after the `'`
+is free; we name it after what it borrows from.
+→ [Book ch. 10.3](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
+
 ## `std::mem::replace`
 Puts a new value in a variable and hands back the old one, in one move:
 `mem::replace(&mut self.root_documents, older_list)` restores the list kept

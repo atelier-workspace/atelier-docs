@@ -61,3 +61,20 @@ shown as a broken page or a crash:
 - **readable but invalid pages**: each broken page rule is refused;
 - **the saved shape never changes by accident**: the exact bytes of a known
   page, and the saved number of each block type, are pinned by tests.
+
+The database (`core/src/storage/sqlite.rs`, `core/tests/storage.rs`):
+
+- **reopening**: a workspace written, saved, closed and opened again from
+  its file is identical (tree, order of pages, contents); hundreds of
+  nested pages too; the property `any_workspace_saved_and_reopened_is_identical`
+  checks it after random sequences of actions, saves included;
+- **what isn't saved is lost** (the reason for autosave), deleted pages
+  stay deleted, undo and redo after a save are saved too, a page that is
+  only on disk can be deleted and brought back by undo;
+- **a failed save writes nothing** (one transaction);
+- **damaged files**: a file that isn't a database, a database from a newer
+  Atelier, a damaged page (reported, the other pages still open), a damaged
+  list of pages, pages that don't form a tree: always refused with a clear
+  error.
+
+Database tests use temporary files (`tempfile`), removed after each test.

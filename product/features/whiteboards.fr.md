@@ -69,3 +69,10 @@ le confirme avec GPUI : dessin, déplacement et pincement fluides avec 2 000
 traits. Reste à réduire la mémoire quand des milliers de traits sont
 affichés en même temps (traits simplifiés au dézoom, découpage en tuiles),
 voir l'[étude GPUI](../../research/gpui-evaluation.md).
+
+**Enregistrement (décidé le 17 novembre 2026) :** un whiteboard est
+enregistré dans la même base chiffrée que les pages, en octets, **découpé en
+tuiles** (des carrés du canevas). Ajouter un trait ne réécrit que la tuile
+touchée, et l'app ne charge que les tuiles visibles : un whiteboard de
+20 000 traits reste rapide à ouvrir et à enregistrer. Voir le
+[stockage](../storage-and-sync.fr.md) et l'[ADR 0007](../../adr/0007-saving-pages.md).

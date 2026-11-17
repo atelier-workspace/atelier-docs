@@ -20,7 +20,7 @@ Atelier/                    A plain folder (not a repository)
 │   │   ├── block/          Block (mod.rs) and BlockKind (kind.rs)
 │   │   ├── page/           Page (mod.rs), editing.rs, invariants.rs
 │   │   ├── workspace/      Workspace and its index (mod.rs), history.rs (undo), store.rs, invariants.rs
-│   │   └── storage/        Saving pages: format.rs (a page as versioned bytes)
+│   │   └── storage/        Saving pages: format.rs (a page as versioned bytes), sqlite.rs (the database)
 │   ├── tests/              Integration and property tests (see section 5)
 │   └── scripts/check.sh    All checks to run before a commit
 │

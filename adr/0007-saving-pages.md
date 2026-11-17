@@ -2,7 +2,8 @@
 
 - **Status**: accepted (2026-11-17)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: to come, in four steps (below). Builds on
+- **Implementation**: step 1 (format) and step 2 (database) done on
+  2026-11-17; steps 3 and 4 to come. Builds on
   [ADR 0003](0003-encrypted-local-database.md) (one SQLCipher database per
   workspace).
 
@@ -104,13 +105,74 @@ Alexandre on 2026-11-17.
 - `--stress` and `--bench` keep their generated workspaces in memory only,
   so they never mix with real notes.
 
+### One app per workspace (decided 2026-11-17)
+
+Two running copies of the app on the same workspace would each hold their
+own pages in memory: the last one to save would silently overwrite the
+other's changes. SQLite keeps the file safe, not the changes.
+
+- **One instance per workspace, enforced by a lock.** When it opens a
+  workspace, the app takes an exclusive lock on a small file of its folder
+  (`workspace.lock`, with `std::fs::File::try_lock`: no new dependency). A
+  second instance finds the lock and says "This workspace is already open
+  in another window" instead of opening it. The OS releases the lock when
+  the app quits or crashes: no stale lock to clean up.
+- On macOS, launching the app again from the Dock or the Finder already
+  brings the running one forward; the lock covers the other cases
+  (`cargo run` twice, Linux, Windows, two copies of the app).
+- **The normal way to see several pages is tabs** (and later several
+  windows), all inside one instance sharing the same workspace in memory:
+  always up to date, nothing to synchronize.
+- **Several devices** (a Mac and an iPhone) are the job of sync (phase 4),
+  which merges changes (CRDT). It could also let two instances share a
+  workspace, but nothing needs that.
+
+### Other documents: whiteboards and databases
+
+The database is ready for other kinds of documents:
+
+- The index (`pages` table) has a `kind` column (`"page"` today,
+  `"whiteboard"` and `"database"` later), and every document shares the same
+  kind of id (`DocumentId`, ADR 0004): a whiteboard is listed, nested,
+  ordered, deleted and undone like a page.
+- Content is stored as **bytes** (a `BLOB`), in a versioned format per kind
+  of document. Text in plain columns is only for the index (titles, for the
+  sidebar and sorting) and, later, the search index.
+- **A page is saved whole**: it is rewritten at each save. That is fine for
+  pages, not for a whiteboard of 20,000 strokes. **A whiteboard is saved in
+  tiles** (squares of the canvas): one row per tile (`whiteboard_tiles`:
+  whiteboard id, tile coordinates, the strokes of the tile as versioned
+  bytes). Adding a stroke rewrites only its tile, and the app loads only the
+  tiles on screen, like the editor draws only visible blocks.
+- Images and files on a whiteboard (or in a page) go to the encrypted
+  `media/` folder (ADR 0003), not into the database.
+- A database's rows are pages (phase 2): they reuse `pages` and
+  `page_content`, with their properties stored alongside, to design with
+  the database feature.
+
 ## Steps
 
 1. serde derives and the versioned page format (postcard), with a property
    test: any page saved then read back is identical.
-2. `SqlitePageStore` behind the `PageStore` trait; tables `pages` (index),
-   `page_content` (blocks) and `meta` (schema version); `Workspace::open`.
-3. Automatic saving (1 s after the last change, on page switch, on quit).
+2. `SqlitePageStore` behind the `PageStore` trait; tables `pages` (index:
+   id, kind, parent, position, title, icon) and `page_content` (blocks);
+   `Workspace::open`. ✅ Done. As built:
+   - the layout version is SQLite's own `user_version` instead of a `meta`
+     table (one number, read before anything else);
+   - the `PageStore` trait reads the index, reads a page, and saves a batch
+     of changes in **one transaction**; every call can fail and says why
+     (`StoreError`): a damaged file is reported, never half opened;
+   - the workspace tracks unsaved documents and never releases one from
+     memory before it is saved (`Workspace::save_changes`);
+   - the database uses SQLite's write-ahead log (`journal_mode = WAL`,
+     `synchronous = NORMAL`): a crash never damages the file;
+   - SQLCipher 4.19 is compiled in and uses Apple's CommonCrypto on macOS
+     (checked: without the key the file shows no text and no SQLite header,
+     a wrong key is refused). The key itself comes with step 4.
+3. The app opens the workspace from its folder (creating it with the
+   welcome pages on first launch), takes the workspace lock (one instance
+   per workspace), and saves automatically: 1 s after the last change, on
+   page switch, on quit.
 4. SQLCipher, the workspace key and its envelopes: this computer (Keychain,
    with Touch ID once the app is signed) and the recovery phrase, with the
    screen that shows it; opening a copied workspace with the phrase; "Show

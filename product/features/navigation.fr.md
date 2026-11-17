@@ -16,6 +16,11 @@
   n'est pas supprimée. Elle reste dans la barre latérale et dans sa page
   parente, affichée « Untitled », comme dans Notion. Seule l'action
   « Delete » (ou ⌘Z juste après la création) la fait disparaître.
+- **Onglets** : la façon normale de garder plusieurs pages ouvertes, dans
+  une seule fenêtre (plus tard, plusieurs fenêtres de la même app). Ouvrir le
+  même workspace dans une deuxième copie de l'app est refusé avec un message
+  clair (« déjà ouvert dans une autre fenêtre ») : voir le
+  [stockage](../storage-and-sync.fr.md) (17 novembre 2026).
 - Barre latérale repliable, avec toutes les pages du workspace et la page
   courante mise en évidence
 - ➕ Pages favorites et pages récentes dans la barre latérale
