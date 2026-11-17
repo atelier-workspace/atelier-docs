@@ -19,8 +19,56 @@
   fichiers chiffrés rangés à côté.
 - **La recherche** utilise un index plein texte rangé dans la même base, donc
   chiffré lui aussi.
-- **La clé** de déchiffrement vient de la phrase de récupération et reste dans
-  le trousseau du système (Trousseau macOS, Secret Service sous Linux).
+- **Une clé, plusieurs serrures** (décidé le 17 novembre 2026, [ADR 0007](../adr/0007-saving-pages.md)) :
+  le workspace est chiffré avec une seule clé, rangée plusieurs fois dans des
+  « enveloppes » qui s'ouvrent chacune d'une façon différente :
+  - **🔒 l'ordinateur**, tous les jours : **Touch ID ou le mot de passe du
+    Mac**, comme pour Bitwarden (Secret Service sous Linux, Windows Hello
+    sous Windows) ;
+  - **📝 la phrase de récupération** de 24 mots, affichée une fois à la
+    création : on la range dans un ou plusieurs gestionnaires de mots de
+    passe (Apple Mots de passe, Bitwarden, 1Password…) ou sur papier. Elle
+    sert sur un autre ordinateur, après une réinstallation, ou pour ouvrir
+    une sauvegarde ;
+  - **🔑 des passkeys** (plus tard, en option) : une par gestionnaire, pour
+    déverrouiller sans taper la phrase.
+
+  Ajouter ou retirer une serrure ne rechiffre rien. Touch ID demande une app
+  signée par Apple : en attendant, la clé est dans le Trousseau sans Touch ID.
+
+### Sauvegarder et déplacer un workspace
+
+- Un workspace est **un simple dossier**, qu'on peut copier, déplacer ou
+  sauvegarder à la main, sans l'app (sur Mac :
+  `~/Library/Application Support/Atelier/workspaces/`). Time Machine le
+  sauvegarde automatiquement. Le copier de préférence app fermée.
+- **Ouvrir une copie** sur un autre ordinateur : l'app demande la phrase de
+  récupération (ou une passkey).
+- Un menu **« Afficher dans le Finder »** ouvre ce dossier, caché par défaut.
+- Plus tard : **« Exporter une sauvegarde »** (un seul fichier chiffré,
+  ouvrable partout avec la phrase), puis les exports dans d'autres formats
+  (Markdown avec images, HTML, PDF, JSON).
+- Ne pas mettre ce dossier dans iCloud Drive ou Dropbox pendant que l'app
+  l'utilise : la synchronisation est faite pour ça.
+- ❓ Choisir l'emplacement du workspace (comme un coffre Obsidian) : à voir.
+
+### L'enregistrement automatique
+
+✅ **Décidé le 17 novembre 2026** : voir l'[ADR 0007](../adr/0007-saving-pages.md).
+
+- Il n'y a **pas de bouton « Enregistrer »** : l'app enregistre toute seule
+  les pages modifiées **1 seconde après la dernière frappe**, puis quand on
+  change de page et quand on quitte.
+- Chaque enregistrement est une **transaction** : soit tout est écrit, soit
+  rien. Le fichier n'est jamais à moitié écrit.
+- En cas de plantage, on perd **au plus la dernière seconde** de frappe.
+- Le **chiffrement** est fait par la base elle-même (SQLCipher), au moment
+  où elle écrit sur le disque : rien de lisible n'arrive jamais dans le
+  fichier. Dans l'app ouverte, les pages sont en clair en mémoire, comme
+  dans toutes les apps chiffrées.
+- **Au premier lancement**, l'app crée un workspace avec les pages de
+  bienvenue ; aux lancements suivants, elle rouvre ce même workspace, avec
+  tout ce qu'on y a écrit.
 
 ## La synchronisation
 

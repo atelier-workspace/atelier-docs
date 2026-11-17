@@ -119,6 +119,14 @@ the function) otherwise.
 `#[derive(Clone, Debug, PartialEq)]` asks the compiler to write standard
 behaviors for a type: copying, printing for debugging, comparing.
 
+Libraries can offer their own derives. `#[derive(Serialize, Deserialize)]`
+comes from **serde**: it writes the code that turns a value into data (to
+save it) and back. Two things are needed for it to work: `serde` in
+`Cargo.toml` with its `derive` feature, and `use serde::{Deserialize,
+Serialize};` at the top of each file that uses them. A type can only derive
+`Serialize` if every field can be serialized too: that is why `uuid` needs
+its `serde` feature before `BlockId` can derive it.
+
 ## Traits
 A trait is a set of methods a type promises to provide, like an interface.
 `Editor` implements GPUI's `Render` trait (so GPUI can draw it) and
