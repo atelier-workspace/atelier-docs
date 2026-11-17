@@ -35,7 +35,10 @@ core/src/
 │   ├── store.rs        # PageStore trait, MemoryPageStore
 │   ├── history.rs      # undo and redo (page snapshots, ADR 0005)
 │   └── invariants.rs   # workspace rules and their check (validate)
+├── storage/
+│   ├── mod.rs          # how pages are saved (ADR 0003, ADR 0007)
+│   └── format.rs       # a page as bytes: format version + postcard
 └── test_support.rs     # helpers for unit tests
 
-next: api.rs (commands), history.rs, storage/ (SQLCipher PageStore), sync/, crypto/, ffi/
+next: storage/ SQLCipher PageStore and key envelopes (ADR 0007), api.rs (commands), sync/, ffi/
 ```

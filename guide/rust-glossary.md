@@ -98,6 +98,15 @@ Like `Option`, for operations that can fail: `Ok(value)` or `Err(error)`.
 exceptions: errors are ordinary values the caller must handle.
 → [Book ch. 9](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
 
+An error is often an `enum` of our own, one variant per way to fail, so the
+caller can `match` on it: `decode_page` returns `Result<Page,
+PageFormatError>`, where `PageFormatError` is `TooShort`,
+`UnknownVersion(u16)`, `Damaged(String)` or `InvalidPage(…)`. Implementing
+`Display` (the message for people) and `std::error::Error` (so other code
+recognizes it as an error) makes it a proper Rust error.
+`.map_err(…)` turns one error type into another, then `?` returns it.
+→ [Book ch. 9.2](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html)
+
 ## Returning `Option` to refuse an operation
 `replace_text`, `turn_into` and `insert_block_after` return `Option<Caret>`:
 `None` means "refused, nothing changed". The caller cannot forget that case,
@@ -209,7 +218,9 @@ shared between the editor and its paint closures.
 
 ## Macros
 Names ending with `!` (`vec![…]`, `format!(…)`, `actions!(…)`) are macros:
-code that generates code at compile time.
+code that generates code at compile time. `concat!("01", "00")` glues
+pieces of text into one, at compile time: the saved bytes of a known page
+are written piece by piece with a comment on each (`storage/format.rs`).
 
 ## Tests
 Functions marked `#[test]` inside a `#[cfg(test)] mod tests` block, run by
