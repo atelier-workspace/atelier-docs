@@ -41,6 +41,23 @@ PROPTEST_CASES=10000 cargo test --release --test properties  # deeper search
 ## Invariants
 
 `Page::validate()` checks the rules a page must always respect (exactly one
-title, first; no line breaks; dividers without text). Tests call it after
-every single edit. `Page::is_valid_caret()` checks that a cursor position is
-usable.
+title, first; no line breaks; dividers without text; every block id used
+once). Tests call it after every single edit. `Page::is_valid_caret()`
+checks that a cursor position is usable.
+
+## Saved data
+
+Saved pages (`core/src/storage/format.rs`) are tested against everything
+that can go wrong on a disk, so a damaged file is always reported, never
+shown as a broken page or a crash:
+
+- **round trips**: any page, any Unicode text, every block type, pages
+  after random edits and whole random workspaces come back identical;
+  reading then saving again gives the same bytes;
+- **damaged bytes**: cut anywhere, extra bytes, random bytes (with and
+  without a valid version in front), one byte changed, text that isn't
+  UTF-8, huge lengths (refused without reserving memory), unknown block
+  types, invalid booleans: always an error, never a panic;
+- **readable but invalid pages**: each broken page rule is refused;
+- **the saved shape never changes by accident**: the exact bytes of a known
+  page, and the saved number of each block type, are pinned by tests.
