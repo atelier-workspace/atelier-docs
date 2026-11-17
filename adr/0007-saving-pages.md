@@ -2,8 +2,8 @@
 
 - **Status**: accepted (2026-11-17)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: step 1 (format) and step 2 (database) done on
-  2026-11-17; steps 3 and 4 to come. Builds on
+- **Implementation**: steps 1 (format), 2 (database) and 3 (the app
+  opens and saves its workspace) done on 2026-11-17; step 4 to come. Builds on
   [ADR 0003](0003-encrypted-local-database.md) (one SQLCipher database per
   workspace).
 
@@ -172,7 +172,21 @@ The database is ready for other kinds of documents:
 3. The app opens the workspace from its folder (creating it with the
    welcome pages on first launch), takes the workspace lock (one instance
    per workspace), and saves automatically: 1 s after the last change, on
-   page switch, on quit.
+   page switch, on quit. ✅ Done. As built:
+   - the workspace lives in `<app data>/workspaces/<id>/` (macOS:
+     `~/Library/Application Support/Atelier`, Linux: `$XDG_DATA_HOME/atelier`
+     or `~/.local/share/atelier`, Windows: `%APPDATA%\Atelier`);
+     `--workspace <folder>` opens another folder, to try things without
+     touching one's notes;
+   - the lock is `SqlitePageStore::open_folder`: a second app opening the
+     same folder gets `StoreError::AlreadyOpen` and shows a small window
+     ("Atelier is already open") with a Quit button;
+   - the app compares the workspace's `revision()` at every frame and
+     restarts its timer when it changed, so every change is caught whatever
+     the action; typing without a pause still saves **at least every 5
+     seconds**, so a long burst of typing is never at risk;
+   - saving or loading errors are printed in the terminal for now; a
+     message in the window comes with the app's notifications.
 4. SQLCipher, the workspace key and its envelopes: this computer (Keychain,
    with Touch ID once the app is signed) and the recovery phrase, with the
    screen that shows it; opening a copied workspace with the phrase; "Show

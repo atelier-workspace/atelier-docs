@@ -94,6 +94,11 @@
 - Chaque enregistrement est une **transaction** : soit tout est écrit, soit
   rien. Le fichier n'est jamais à moitié écrit.
 - En cas de plantage, on perd **au plus la dernière seconde** de frappe.
+  Si on tape sans aucune pause, l'app enregistre quand même **au moins
+  toutes les 5 secondes**.
+- ✅ **En place depuis le 17 novembre 2026.** Le workspace est rangé dans
+  `~/Library/Application Support/Atelier/workspaces/` sur Mac. Pour essayer
+  sans toucher à ses vraies notes : `cargo run -- --workspace <dossier>`.
 - Le **chiffrement** est fait par la base elle-même (SQLCipher), au moment
   où elle écrit sur le disque : rien de lisible n'arrive jamais dans le
   fichier. Dans l'app ouverte, les pages sont en clair en mémoire, comme

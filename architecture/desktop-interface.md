@@ -51,3 +51,18 @@ the frame intervals.
 
 Undo on a page of 50,000 blocks: 1.3 ms to start a step (a copy of the
 page), 0.03 ms per key typed inside a word. Idle CPU: 0%.
+
+**Typing, with saving to disk** (2026-11-17, `--typing-test`: 250 keys at
+16 keys per second, the way keys arrive from the keyboard):
+
+| Case | Handling a key | Key to screen | Saves while typing |
+|---|---|---|---|
+| Welcome workspace, saved to SQLite | 0.03 ms | 26 ms average, 33 ms worst | 0.4 ms each |
+| Page of 10,000 blocks | 0.1 ms median, 5 ms worst (undo copy at each new word) | 26 ms average, 36 ms worst | 3 ms each |
+| Same welcome workspace, autosave turned off | — | 26 ms average, 33 ms worst | — |
+
+Saving costs nothing visible: key to screen is the same with and without
+autosave. "Key to screen" is measured until the start of the frame after
+the one that shows the key, so it includes up to two frames of a 60 Hz
+screen (16.7 ms each): the key appears about one frame after it is typed.
+

@@ -20,6 +20,10 @@ Ce qui existe :
   dessinés. Une page de 50 000 blocs s'ouvre en 0,2 s (au lieu de 3,7 s) et
   occupe 164 Mo (au lieu de 2,6 Go) ; le défilement rapide ne saccade pas.
   Test de charge : `cargo run --release -- --stress` ;
+- **enregistrement sur le disque** (17 novembre 2026) : l'app rouvre ton
+  workspace au lancement et enregistre toute seule (1 s après la dernière
+  frappe, en changeant de page, en quittant). Une seule copie de l'app peut
+  ouvrir un workspace. Pas encore chiffré (étape suivante, avec Touch ID) ;
 - **supprimer une page** (30 octobre 2026) : « … » au survol d'une page dans
   la barre latérale, puis « Delete ». Les sous-pages partent avec elle, et ⌘Z
   ramène tout. La corbeille viendra avec l'enregistrement sur disque ;
