@@ -14,13 +14,20 @@
 - ✅ **Entrée au début d'un bloc** (19 novembre 2026) : le bloc entier
   (son type, ses enfants) descend d'une ligne, sous un nouveau paragraphe
   vide, et le curseur reste au début du bloc, comme dans Notion. Sur le titre,
-  Entrée ajoute toujours un paragraphe en dessous.
+  Entrée ajoute toujours un paragraphe en dessous. **Retour arrière** au
+  début du bloc fait l'inverse : si le bloc du dessus est vide (et sans
+  enfants), il disparaît et le bloc remonte en gardant son type.
 - ✅ **⇧Entrée** (30 octobre 2026) : revient à la ligne **dans** le bloc de
   texte, sans créer de nouveau bloc (Entrée seule crée toujours un nouveau
   bloc)
 - « Transformer en… » (Turn into)
 - Commandes `/` et `@`
-- Glisser-déposer pour réordonner les blocs
+- 🚧 **Sélection de blocs et glisser-déposer**
+  ([ADR 0010](../../adr/0010-block-selection.md)) : on sélectionne des blocs
+  entiers (avec leurs enfants), puis on les supprime, duplique (⌘D), indente,
+  transforme ou déplace, en les glissant par la poignée ⋮⋮. Les règles sont
+  dans le core (19 novembre 2026) ; la sélection dans l'éditeur et le
+  glisser-déposer arrivent ensuite.
 - Menu contextuel (clic droit sur le bloc, ou sur la poignée à sa gauche) :
   supprimer, déplacer, dupliquer, modifier les propriétés du bloc
 - Sélectionner un bloc et appuyer sur Retour arrière pour le supprimer

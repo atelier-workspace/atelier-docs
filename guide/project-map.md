@@ -18,7 +18,7 @@ Atelier/                    A plain folder (not a repository)
 │   │   ├── caret.rs        Caret (cursor position)
 │   │   ├── text.rs         Moving through text (graphemes, words)
 │   │   ├── block/          Block (mod.rs) and BlockKind (kind.rs)
-│   │   ├── page/           Page (mod.rs), editing.rs, tree.rs (nested blocks), invariants.rs
+│   │   ├── page/           Page (mod.rs), editing.rs, tree.rs (nested blocks), groups.rs (selected blocks), invariants.rs
 │   │   ├── database/       Database (mod.rs), property.rs, value.rs, page_properties_values.rs, editing.rs, input.rs, adoption.rs, conversion.rs, names.rs, invariants.rs
 │   │   ├── workspace/      Workspace and its index (mod.rs), history.rs (undo), store.rs, invariants.rs
 │   │   ├── storage/        Saving pages: format.rs (versioned bytes), sqlite.rs (the database), folder.rs (a workspace on disk)

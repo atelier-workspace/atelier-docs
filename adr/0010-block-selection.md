@@ -1,0 +1,61 @@
+# ADR 0010: Selecting, moving and dragging whole blocks
+
+- **Status**: accepted (2026-11-19)
+- **Deciders**: Alexandre, Claude
+- **Implementation**: step 1 (core rules, `core/src/page/groups.rs`) done on
+  2026-11-19; steps 2 (selection in the editor) and 3 (drag handle, drag and
+  drop) to come.
+
+## Context
+
+Until now a selection stays inside one block (`selection_anchor` in the
+editor). Alexandre wants to select several blocks with the mouse or the
+keyboard, then delete, indent, duplicate or reorder them, by drag and drop
+in particular. Blocks now form a tree (ADR 0004, option C: a flat list with
+depths), so moving a block must move its children with it.
+
+## Options
+
+1. **Text selection across blocks** (Google Docs, Craft): from the middle of
+   block 2 to the middle of block 5. Precise, but the cursor, the text input
+   (IME) and every deletion rule would have to handle several blocks: a
+   rewrite of the editor's core.
+2. **Block selection** (Notion): whole blocks are highlighted, and acted on
+   as a group. A text drag that leaves its block switches to it. The cursor
+   and text editing stay as they are.
+
+## Decision
+
+Option 2, in three steps:
+
+1. **Core rules** (`Page` in `core/src/page/groups.rs`). A selection is two
+   block indexes; `group_between` turns them into a **group**: a contiguous
+   range that covers whole branches (a selected block brings its children)
+   and never the title. On a group: `delete_blocks`, `duplicate_blocks`,
+   `move_blocks` (to a `BlockPlace`: before which block, at which depth),
+   `indent_blocks`, `outdent_blocks`, `turn_blocks_into`.
+   - A move keeps the group's shape; its shallowest block goes to the asked
+     depth, brought within what the tree allows there (no deeper than the
+     block above allows, never adopting the block below). Closed toggles
+     around the new place open.
+   - Page blocks (sub-pages) can be moved, but deleting or duplicating a
+     group leaves them: only the workspace creates and deletes pages (ADR
+     0004). Moving a page block reorders the sub-pages.
+2. **Selection in the editor**: Escape selects the cursor's block,
+   Shift+Up/Down extends, a text drag leaving its block switches to block
+   selection; Delete, Tab, Shift+Tab, Cmd+D, Cmd+Shift+Up/Down on it; Escape
+   or a click leaves it. Each action is one undo step (ADR 0005).
+3. **Drag and drop**: a ⋮⋮ handle on hover, a blue line where the blocks
+   will land, its indentation following the mouse, automatic scrolling near
+   the edges; with GPUI's own drag and drop (no new dependency).
+
+Later: a selection rectangle drawn from the margin, and copy and paste of
+blocks (Markdown and our own format).
+
+## Consequences
+
+- No change to the saved format: a selection is not saved.
+- Text selection across blocks stays possible later, on top of this.
+- Property tests run the group operations among random edits, and check
+  that a move never loses a block, a deletion removes exactly its blocks and
+  a duplicate copies exactly their text.

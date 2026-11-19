@@ -56,6 +56,16 @@ never loses a character. They found that Enter in a closed toggle moves
 text after its hidden children: right (as in Notion), so the property was
 corrected, not the code.
 
+Groups of selected blocks (`core/src/page/groups.rs`, ADR 0010): one test
+per rule (a group takes every selected block's children and never the
+title; deleting leaves page blocks; a duplicate gets new ids; a move keeps
+the children, never goes deeper than the tree allows nor adopts the block
+below, opens a closed toggle it lands in, refuses to go inside itself;
+Tab and Shift+Tab on a group). The random edits include every group
+operation, and three properties check that a move never loses or gains a
+block and keeps the group's order, that a deletion removes exactly the
+group's text blocks, and that a duplicate copies exactly their text.
+
 ## Saved data
 
 Saved pages (`core/src/storage/format.rs`) are tested against everything

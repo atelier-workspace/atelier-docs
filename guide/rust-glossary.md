@@ -325,3 +325,14 @@ types, written once and used everywhere. It was removed by ADR 0009 (no
 migrations before the first release); conversions of this kind come back
 after the first release.
 → [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html), [`From`](https://doc.rust-lang.org/std/convert/trait.From.html)
+
+## Ranges: `Range<usize>`
+`1..4` is a value of type `Range<usize>`: the numbers from 1 up to 4,
+**4 excluded** (`1..=4` includes it). The Book shows them in `for` loops; they
+are also ordinary values that functions take and return. A block selection
+is one (`Page::group_between` returns `1..4`: blocks 1, 2 and 3), with
+methods such as `contains(&index)`, `is_empty()` and `len()`, and
+`blocks[range]` gives those blocks as a slice. In Python terms it is
+`range(1, 4)`; in Blueprint, the "first index / last index" pair of a For
+Loop node, but packed in one value.
+→ [Book ch. 3.5](https://doc.rust-lang.org/book/ch03-05-control-flow.html#looping-through-a-collection-with-for), [`Range`](https://doc.rust-lang.org/std/ops/struct.Range.html)
