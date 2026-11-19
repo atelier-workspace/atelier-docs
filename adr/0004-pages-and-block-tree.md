@@ -155,8 +155,11 @@ Revised on 2026-11-19 (Alexandre and Claude): option C.
   `BlockId` waits for sync, which needs it.
 - Up and Down arrows move through the blocks in reading order, entering and
   leaving children, skipping the children of folded toggles.
-- Tab makes a block the last child of the block above; Shift+Tab moves it one
-  level up, and its siblings below become its children (as in Notion).
+- Tab makes a list item (bulleted, numbered) or a toggle the last child of
+  the block above; on other blocks it does nothing (decided on 2026-11-19:
+  paragraphs, headings and to-dos get children by Enter inside a toggle or
+  a list, or by drag and drop). Shift+Tab moves any nested block one level
+  up, and its siblings below become its children (as in Notion).
   Toggles can be folded and unfolded.
 - Enter at the end of a block with children shown (an open toggle always)
   creates its first child; on a closed toggle, a new toggle after its

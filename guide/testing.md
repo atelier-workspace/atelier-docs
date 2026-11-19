@@ -36,7 +36,10 @@ first ones (`editor/block_selection.rs`, ADR 0010) cover selecting blocks
 with Escape, Shift+arrows, a drag and Shift+click, and every key on
 selected blocks. They found that the first Shift+Down selected only the
 cursor's block, so two presses were needed for two blocks: it now takes
-the next block at once, as everywhere else. Nothing visual is checked
+the next block at once, as everywhere else. `editor/block_drag.rs` drives
+whole drags with the mouse (press the handle, move, release): moving a
+branch, nesting by moving right, the deepest level allowed, Escape,
+dropping on its own place, dragging a selection, dropping on the title. Nothing visual is checked
 (colors, spacing): that stays a look in the app.
 
 ## Property tests, in short
@@ -73,7 +76,7 @@ once; blocks forming a valid tree). Tests call it after every single
 edit. `Page::is_valid_caret()` checks that a cursor position is usable.
 
 Nested blocks (`core/src/page/tree.rs`, `core/src/page/editing.rs`): one
-test per rule (Tab, Shift+Tab adopting the siblings below, Enter inside an
+test per rule (Tab only on lists and toggles, Shift+Tab adopting the siblings below, Enter inside an
 open toggle or after a closed one, Backspace moving up before merging,
 children following a merged block, numbering per level, folding moving
 the cursor out). The property tests generate nested pages and add Tab,

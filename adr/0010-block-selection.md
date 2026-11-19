@@ -2,9 +2,10 @@
 
 - **Status**: accepted (2026-11-19)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: step 1 (core rules, `core/src/page/groups.rs`) and
-  step 2 (selection in the editor, `desktop/src/editor/block_selection.rs`)
-  done on 2026-11-19; step 3 (drag handle, drag and drop) to come.
+- **Implementation**: all three steps done on 2026-11-19: core rules
+  (`core/src/page/groups.rs`, `Page::depths_for_move` in `tree.rs`),
+  selection in the editor (`desktop/src/editor/block_selection.rs`), drag
+  and drop (`desktop/src/editor/block_drag.rs`).
 
 ## Context
 
@@ -49,12 +50,27 @@ Option 2, in three steps:
    text, one line per block, indented with tabs), Cmd+Shift+Up/Down (once
    written). Enter goes back to editing at its end; Escape or a click leaves
    it; typing does nothing. Each action is one undo step (ADR 0005).
-3. **Drag and drop**: a ⋮⋮ handle on hover, a blue line where the blocks
-   will land, its indentation following the mouse, automatic scrolling near
-   the edges; with GPUI's own drag and drop (no new dependency).
+3. **Drag and drop**: a ⋮⋮ handle on hover; pressing it selects the block
+   (or keeps the selection it belongs to), dragging moves the selection. A
+   blue line shows where the blocks will land (above or below the row under
+   the mouse) and how deep: moving the mouse right or left by one
+   indentation step asks for one level deeper or shallower, brought within
+   what the tree allows there (`Page::depths_for_move`, which `move_blocks`
+   follows, checked by a property test). The dragged blocks fade, the page
+   scrolls near its edges, Escape cancels, and a drop is one undo step.
+   - Revised while building it: plain mouse events (like the text
+     selection) rather than GPUI's drag and drop (`on_drag`/`on_drop`). The
+     drop place needs the rows' positions anyway (`ListState::bounds_for_item`),
+     GPUI's version needs a separate view for the dragged preview, and plain
+     events let the UI tests drive a whole drag.
 
-Later: a selection rectangle drawn from the margin, and copy and paste of
-blocks (Markdown and our own format).
+Added on 2026-11-19: a selection rectangle, drawn by pressing in the page
+margin (beside the text column) and dragging; the blocks whose rows it
+crosses are selected, and a click in the margin leaves the selection.
+Tab on selected blocks nests only their list items and toggles, like Tab on
+one block (ADR 0004).
+
+Later: copy and paste of blocks (Markdown and our own format).
 
 ## Consequences
 

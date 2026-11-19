@@ -6,8 +6,9 @@
 - Couper, copier, coller un bloc ou une page
 - ➕ Coller du contenu venu d'ailleurs (page web, Markdown, Notion) en le
   convertissant en blocs
-- ✅ **Indenter avec Tab et ⇧Tab** (19 novembre 2026) : Tab range le bloc
-  (avec ses enfants) sous celui du dessus ; ⇧Tab le remonte d'un niveau, et
+- ✅ **Indenter avec Tab et ⇧Tab** (19 novembre 2026) : Tab range une
+  puce, un élément de liste numérotée ou un toggle (avec ses enfants) sous
+  le bloc du dessus ; sur les autres blocs, Tab ne fait rien ; ⇧Tab le remonte d'un niveau, et
   ses frères en dessous deviennent ses enfants, comme dans Notion. Entrée
   sur une puce vide indentée la remonte d'abord ; Retour arrière au début
   d'un paragraphe indenté aussi, avant de le fusionner.
@@ -26,11 +27,15 @@
   ([ADR 0010](../../adr/0010-block-selection.md)) : on sélectionne des blocs
   entiers (avec leurs enfants), puis on les supprime, duplique (⌘D), indente,
   transforme ou déplace, en les glissant par la poignée ⋮⋮. Fait le 19
-  novembre 2026 : les règles (core) et la sélection dans l'éditeur. Échap
-  sélectionne le bloc, ⇧↑/⇧↓ le sélectionnent avec son voisin puis en ajoutent, glisser la souris d'un bloc à
+  novembre 2026 : les règles (core) et la sélection dans l'éditeur. Appuyer
+  dans la marge et glisser dessine un rectangle qui sélectionne les blocs
+  qu'il traverse. Échap sélectionne le bloc, ⇧↑/⇧↓ le sélectionnent avec son voisin puis en ajoutent, glisser la souris d'un bloc à
   l'autre ou ⇧clic aussi, et un second ⌘A sélectionne tous les blocs.
   Ensuite : Suppr, Tab/⇧Tab, ⌘D, ⌘⌥0…7, ⌘C/⌘X (le texte, une ligne par
-  bloc), Entrée pour revenir au texte. Reste : ⌘⇧↑/↓ et le glisser-déposer.
+  bloc), Entrée pour revenir au texte. **Glisser-déposer** : la poignée ⋮⋮
+  apparaît au survol ; on la glisse, une ligne bleue montre où les blocs
+  vont tomber, et à quelle profondeur (aller vers la droite les range comme
+  enfants) ; Échap annule. Reste : ⌘⇧↑/↓ (l'exercice d'Alexandre).
 - Menu contextuel (clic droit sur le bloc, ou sur la poignée à sa gauche) :
   supprimer, déplacer, dupliquer, modifier les propriétés du bloc
 - Sélectionner un bloc et appuyer sur Retour arrière pour le supprimer
