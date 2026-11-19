@@ -284,3 +284,33 @@ program that can only use the crate's public API. See section 5.
 ## Dev-dependencies
 Libraries listed under `[dev-dependencies]` in a `Cargo.toml` are only
 compiled for tests (like `proptest`). They never end up in the app.
+
+## Attributes on a field: `#[serde(skip)]`
+Lines starting with `#[…]` above an item are attributes: instructions for
+the compiler or for a `derive`. `#[serde(skip)]` on `Page::properties`
+tells serde to leave that field out when a page is turned into bytes: the
+values are saved in their own table, so a database can read them without
+reading the blocks. On reading, the field gets its `Default` (no values),
+and the store fills it from its table. It's the Rust version of marking a
+Blueprint variable "Transient".
+→ [serde: field attributes](https://serde.rs/field-attrs.html), [Book ch. 5.2 (derive)](https://doc.rust-lang.org/book/ch05-02-example-structs.html#adding-useful-functionality-with-derived-traits)
+
+## Borrowing `self` twice: `self.report(self.workspace.edit(…))`
+A method call `self.report(…)` borrows `self` (all of the editor) for the
+duration of the call, and the argument `self.workspace.edit_database(…)`
+needs `self.workspace` *mutably* at the same time: Rust refuses, because
+nobody may read something while someone else changes it (E0502). The fix
+in `property_menu.rs`: `report` doesn't need the editor, so it became a
+free function, `report(self.workspace.edit_database(…))`, and only the
+workspace is borrowed. In Blueprint terms: you can't hold a "read" pin and
+a "write" pin on the same variable in one node.
+→ [Book ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)
+
+## Closures as parameters: `edit_database(db, |database, rows| …)`
+`Workspace::edit_database` takes a closure (an anonymous function, like
+`(database, rows) => …` in JavaScript) of type
+`impl FnOnce(&mut Database, &mut [PagePropertiesValues]) -> Result<R, _>`:
+the workspace prepares the database and its rows, calls the closure once
+(`FnOnce`), then saves what changed. One function serves every change
+(rename, retype, duplicate…) instead of one wrapper each.
+→ [Book ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html)

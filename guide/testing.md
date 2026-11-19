@@ -95,6 +95,25 @@ Databases (`core/src/database/`, `core/tests/database.rs`):
   operations and moves keeps everything valid, a move never removes a
   value, and leaving then coming back shows the same values. They found a
   value copied twice on return (`a_value_already_copied_is_not_copied_again_on_return`).
+- in the workspace (`core/src/workspace/databases.rs`): rows added in
+  order, cells set and cleared, wrong values refused, a deleted row (and
+  undo bringing it back with its values), a deleted database taking its
+  rows, a saved database reopened with its values **without loading its
+  rows**, and a released row keeping its values;
+- typed values (`core/src/database/input.rs`): numbers typed the French
+  or English way, with currency signs or `%`, text that isn't a number
+  refused, blank text emptying the cell; a database created inside a page;
+  options added to select and status properties; `edit_database` (a
+  retyped property converts the values of rows that aren't loaded, rows
+  without a value are left alone, a refused change changes nothing, undo
+  brings back a removed property with its values); a duplicated property
+  and its values;
+- the desktop's text field (`desktop/src/editor/text_field.rs`): Option+Delete,
+  Shift+Option+arrows, Cmd+Delete, typing over a selection, UTF-16
+  offsets for the IME;
+- in storage: a database page and its values saved and read back, a
+  version 1 page read as an ordinary page (its bytes are pinned), a
+  version 1 workspace migrated to the new table.
 
 Encryption (`core/src/crypto/`, `core/tests/encryption.rs`):
 

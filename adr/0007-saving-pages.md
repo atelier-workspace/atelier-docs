@@ -179,6 +179,7 @@ The database is ready for other kinds of documents:
    test: any page saved then read back is identical.
 2. `SqlitePageStore` behind the `PageStore` trait; tables `pages` (index:
    id, kind, parent, position, title, icon) and `page_content` (blocks);
+   layout 2 adds `page_properties_values` (ADR 0008);
    `Workspace::open`. ✅ Done. As built:
    - the layout version is SQLite's own `user_version` instead of a `meta`
      table (one number, read before anything else);

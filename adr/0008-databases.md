@@ -36,6 +36,11 @@ What already exists:
 - Rows are ordered by their position among the database's children (manual
   order); views can sort them differently. Only direct children are rows:
   the sub-pages of a row are not rows, and move with their page.
+- Implementation (2026-11-19): a database document **is a page holding a
+  `Database`** (`Page::database`: its properties and the order of its
+  rows), with only its title block. Saving, the cache of loaded pages,
+  undo and deletion then work for databases exactly as for pages. A page's
+  values are `Page::properties`.
 
 ### Values belong to the page (revised 2026-11-19)
 
@@ -147,15 +152,20 @@ own visible properties, column order and widths, sorts and filters.
 ### Storage and performance
 
 - The database document (properties and views) is saved like a page
-  content, as versioned bytes.
+  content, as versioned bytes: the page format goes to version 2 (a
+  `database` field, last), and version 1 pages are read as ordinary pages.
 - **A page's values are stored apart from its content**, in a
   `page_properties_values` table (page id, values as versioned bytes). Opening a
   database reads the values of its pages at once: a few MB for 10,000
   rows, sorted and filtered in memory in milliseconds. A row's blocks are
-  loaded only when the row is opened.
+  loaded only when the row is opened. The layout goes to version 2 (the
+  new table); a version 1 workspace gets the table when opened. The values
+  of rows that are not loaded are kept in memory by the workspace while
+  their database is in use (`Workspace::open_database`).
 - The index gains the **last edited time** of every document, updated when
   its content or its values change.
-- The table draws only the visible rows (all rows have the same height).
+- The table draws only the visible rows: header, rows and "+ New page" are
+  items of the editor's scrolling list, after the title.
 
 ### Undo
 
@@ -194,4 +204,5 @@ content** (properties and views only).
     and sorting, to revisit if money calculations (rollups, formulas)
     arrive;
   - how a row's properties are shown and edited at the top of the row's
-    page.
+    page: settled on 2026-11-19, one line per property (icon, name, value)
+    under the title, edited like the table's cells.

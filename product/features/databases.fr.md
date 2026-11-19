@@ -77,6 +77,39 @@ trouvera si la page ressort puis revient.
 - Changer le type d'une propriété convertit ce qui peut l'être et vide le
   reste, après confirmation.
 
+## Modifier les valeurs
+
+- On modifie une cellule **directement dans le tableau** : un clic sur un
+  texte, un nombre, une URL, un email ou un téléphone en fait un petit champ
+  de saisie (Entrée, Échap ou un clic ailleurs enregistre) ; un clic sur une
+  sélection, une sélection multiple ou un statut ouvre la liste de ses
+  options, avec un filtre et « Create » pour en ajouter une ; une case se
+  coche d'un clic. Chaque modification s'annule avec ⌘Z.
+- Les nombres se tapent comme on veut : « 1 234,50 € », « $1,234.50 »,
+  « 25% » (seul le nombre est gardé, le format ne change que l'affichage).
+- Dans les cellules et les noms de propriétés, les raccourcis de macOS
+  marchent : ⌥⌫ (mot précédent), ⌘⌫ (tout avant le curseur), ⌥←/→ (par
+  mot), ⇧⌥←/→ (sélection par mot), ⌘A.
+- Le tableau défile de côté quand il est plus large que la fenêtre.
+- **Les propriétés s'affichent aussi en haut de chaque page de la base**,
+  sous son titre, et se modifient de la même façon.
+
+## Modifier les propriétés
+
+- Un clic sur l'en-tête d'une colonne ouvre son menu, comme dans Notion :
+  son **nom** (enregistré en fermant le menu), **Edit property** (couleur et
+  suppression des options, ou format d'un nombre : nombre, avec virgules,
+  pourcentage, €, $, £, ¥, CHF), **Change type** (les valeurs sont
+  converties, les options gardées), **Duplicate property** (avec ses
+  valeurs) et **Delete property**. Le titre peut seulement être renommé.
+- Le **+** au bout de l'en-tête ajoute une propriété : on choisit son type,
+  puis on tape son nom.
+- Chaque type a son icône (des emoji pour l'instant).
+- Filtrer, trier, grouper, masquer une colonne et « Wrap content » viendront
+  avec les **vues** : ce sont des réglages d'une vue, pas de la base. « AI
+  Autofill », « Calculate », « Freeze », « Insert left/right » et « Property
+  access » ne sont pas prévus pour l'instant.
+
 ## Dupliquer une base (plus tard)
 
 Deux actions, comme Notion : **Dupliquer** (propriétés, vues et pages) et
@@ -94,7 +127,9 @@ largeur), tris et filtres. Ordre de développement :
 
 ## Où apparaissent les bases
 
-1. **En pleine page** d'abord, avec leurs vues en onglets ;
+1. **En pleine page** d'abord, avec leurs vues en onglets : depuis « New
+   database » dans la barre latérale, ou `/database` dans une page (la base
+   devient une sous-page, comme `/page`) ;
 2. **dans une page** ensuite : un bloc qui affiche une vue d'une base, créée
    là ou déjà existante ailleurs (« vue liée »).
 

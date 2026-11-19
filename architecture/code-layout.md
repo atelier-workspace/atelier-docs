@@ -39,15 +39,17 @@ core/src/
 │   ├── adoption.rs     # a page entering a database: matching its values
 │   ├── conversion.rs   # turning a value into another type
 │   ├── names.rs        # comparing names without case or accents
+│   ├── input.rs        # typed text in a cell ↔ value (forgiving number reading)
 │   └── invariants.rs   # DatabaseError and validate
 ├── workspace/
 │   ├── mod.rs          # the Workspace: index of documents, loaded pages, edit_page
+│   ├── databases.rs    # databases in the workspace: rows, cells, open_database, edit_database
 │   ├── store.rs        # PageStore trait, StoreError, MemoryPageStore
 │   ├── history.rs      # undo and redo (page snapshots, ADR 0005)
 │   └── invariants.rs   # workspace rules and their check (validate)
 ├── storage/
 │   ├── mod.rs          # how pages are saved (ADR 0003, ADR 0007)
-│   ├── format.rs       # a page as bytes: format version + postcard
+│   ├── format.rs       # a page (and its property values) as bytes: format version + postcard
 │   ├── sqlite.rs       # SqlitePageStore: the database of a workspace
 │   └── folder.rs       # a workspace on disk: lock, keys file, every state of the folder
 ├── crypto/             # encryption (ADR 0007)
