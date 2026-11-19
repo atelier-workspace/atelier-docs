@@ -20,7 +20,7 @@ what comes next:
 ```
 core/src/
 ├── lib.rs              # entry point: declares modules, re-exports the public API
-├── ids.rs              # BlockId, DocumentId (later WorkspaceId)
+├── ids.rs              # BlockId, DocumentId, WorkspaceId, PropertyId, SelectOptionId
 ├── caret.rs            # Caret, a cursor position
 ├── text.rs             # moving through text (graphemes, words)
 ├── block/
@@ -30,6 +30,12 @@ core/src/
 │   ├── mod.rs          # the Page object
 │   ├── editing.rs      # interactions between blocks: split, merge, turn into
 │   └── invariants.rs   # page rules and their check (validate)
+├── database/           # databases (ADR 0008)
+│   ├── mod.rs          # Database (properties + values of every row), Row
+│   ├── property.rs     # Property, PropertyType, NumberFormat, options, status groups
+│   ├── value.rs        # PropertyValue, the value of one property in one page
+│   ├── editing.rs      # add, rename, move, remove properties and options; rows; values
+│   └── invariants.rs   # DatabaseError and validate
 ├── workspace/
 │   ├── mod.rs          # the Workspace: index of documents, loaded pages, edit_page
 │   ├── store.rs        # PageStore trait, StoreError, MemoryPageStore

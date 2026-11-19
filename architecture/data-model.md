@@ -3,7 +3,8 @@
 > [Home](../README.md) › [Architecture](README.md)
 
 Pages in a workspace, sub-pages as page blocks, and blocks as a tree:
-[ADR 0004](../adr/0004-pages-and-block-tree.md).
+[ADR 0004](../adr/0004-pages-and-block-tree.md). Databases, their
+properties, views and rows: [ADR 0008](../adr/0008-databases.md).
 
 ```mermaid
 erDiagram
@@ -21,10 +22,11 @@ erDiagram
   collisions).
 - **One CRDT document per page.** It holds the page's blocks (an ordered
   tree) and, if the page is a database row, its property values.
-- **Database = page + schema + views.** Each row is a real page, as in Notion:
-  you can open it and write in it.
-- **View**: type (table, grid, cards…), filters, sorts, grouping, visible
-  columns. Stored in the database's document.
+- **Database = a workspace document with properties and views.** Each row is
+  a real page whose parent is the database: you can open it and write in it.
+  Row values are stored apart from row contents (ADR 0008).
+- **View**: type (table, gallery, board…), visible properties, sorts,
+  filters. Stored in the database's document.
 - **The page tree** (parent, order) lives in a separate "workspace" document.
   Moving a page only touches that document.
 - **Attachments**: encrypted blobs addressed by their hash, outside the CRDT,

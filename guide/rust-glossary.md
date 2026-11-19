@@ -136,6 +136,28 @@ Serialize};` at the top of each file that uses them. A type can only derive
 `Serialize` if every field can be serialized too: that is why `uuid` needs
 its `serde` feature before `BlockId` can derive it.
 
+A derive is only possible when every field supports it. `PropertyValue`
+derives `PartialEq` but not `Eq`: it holds an `f64`, and a floating-point
+number can be `NaN`, which is not equal to itself, so `f64` only implements
+`PartialEq`. The Book lists which traits can be derived, and what each
+requires, in [Appendix C](https://doc.rust-lang.org/book/appendix-03-derivable-traits.html).
+
+## Private fields
+A struct's fields are private unless marked `pub` (Book ch. 7.3). `Database`
+keeps its fields private and offers methods instead (`add_property`,
+`set_value`…): each method checks the request, so nobody can put a database
+in a state that breaks its rules. Read access goes through small methods
+(`properties()`, `rows()`). `Page` still has public fields for now, from the
+prototype; it will move to the same approach. Like a Blueprint whose
+variables aren't "Instance Editable": you change them through its functions.
+
+## `BTreeMap`
+A map sorted by its keys. `Row` keeps its values in a `BTreeMap<PropertyId,
+PropertyValue>`: unlike a `HashMap`, the order is always the same, so a row
+saved twice gives exactly the same bytes. Its keys must implement `Ord`
+(they can be sorted), which is why `PropertyId` derives `PartialOrd` and
+`Ord`. → [std::collections](https://doc.rust-lang.org/std/collections/index.html)
+
 ## Traits
 A trait is a set of methods a type promises to provide, like an interface.
 `Editor` implements GPUI's `Render` trait (so GPUI can draw it) and

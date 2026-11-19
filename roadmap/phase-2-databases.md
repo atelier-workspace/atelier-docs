@@ -2,11 +2,26 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
+Decided in [ADR 0008](../adr/0008-databases.md) (2026-11-17).
+
 | Feature | Steps |
 |---|---|
-| Model | A database = a page with a schema; each row = a page. |
-| Properties | Text, number, select, multi-select, date, checkbox, URL, relation. Then rollups and formulas. |
-| Views (E2) | Table → grid → cards. Each view has its own filters, sorts, grouping and visible columns. |
-| Database block (E3) | Inline database in a page, and linked view of an existing database. |
-| Performance | Virtualization: 10,000 smooth rows. |
+| Model | A database is a workspace document; each row is a page whose parent is the database. |
+| Properties | Title, text, number (with display formats), select, multi-select, status, checkbox, URL, email, phone, created time, last edited time. Later: date, files, then relations, rollups and formulas. |
+| Views | Table → gallery → board. Each view has its own visible properties, sorts and filters. List, calendar and timeline later. |
+| Database in a page | After full-page databases: a block showing a view of a database (inline or linked). |
+| Performance | Row values loaded with the database, row contents on demand; only visible rows are drawn: 10,000 smooth rows. |
 | **Milestone** | **I replace my simple Notion databases.** |
+
+## Steps
+
+| # | Where | What | Who |
+|---|---|---|---|
+| D1 | core | Ids (`PropertyId`, `SelectOptionId`) and `PropertyValue` | ✅ Started by Alexandre, finished by Claude (2026-11-19) |
+| D2 | core | Properties and their settings, the database document, adding rows, setting values, `validate` | ✅ Claude (2026-11-19) |
+| D3 | core | Views: visible properties, sorts, filters; the pure "which rows, in which order" function | Claude, sorting as an exercise |
+| D4 | core | Storage (`row_values` table, last edited time, migration) and undo | Claude |
+| D5 | desktop | Full-page database, table view, editable cells, add rows and properties, open a row | Claude |
+| D6 | desktop | Sort and filter from the interface | Claude |
+| D7 | desktop | Gallery view, then board view | Claude |
+| D8 | core + desktop | Database views inside a page | Claude |

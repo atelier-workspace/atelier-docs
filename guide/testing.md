@@ -79,6 +79,16 @@ The database (`core/src/storage/sqlite.rs`, `core/tests/storage.rs`):
 
 Database tests use temporary files (`tempfile`), removed after each test.
 
+Databases (`core/src/database/`, `core/tests/database.rs`):
+
+- unit tests for each operation: adding, renaming, moving and removing
+  properties (the title always stays first and can't be removed), options
+  (removing one empties the cells that used it), rows, values (a value of
+  the wrong type, an unknown option or a non-finite number is refused);
+  number display formats (decimals, thousands, percent, currencies);
+- property: any sequence of up to 60 random operations keeps the database
+  valid, and a refused operation leaves it exactly as it was.
+
 Encryption (`core/src/crypto/`, `core/tests/encryption.rs`):
 
 - keys and phrases: the same phrase always gives the same key, another
