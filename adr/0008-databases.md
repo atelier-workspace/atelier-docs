@@ -153,13 +153,16 @@ own visible properties, column order and widths, sorts and filters.
 
 - The database document (properties and views) is saved like a page
   content, as versioned bytes: the page format goes to version 2 (a
-  `database` field, last), and version 1 pages are read as ordinary pages.
+  `database` field, last). Version 1 pages were read as ordinary pages
+  until [ADR 0009](0009-no-migrations-before-first-release.md) dropped
+  migrations before the first release.
 - **A page's values are stored apart from its content**, in a
   `page_properties_values` table (page id, values as versioned bytes). Opening a
   database reads the values of its pages at once: a few MB for 10,000
   rows, sorted and filtered in memory in milliseconds. A row's blocks are
   loaded only when the row is opened. The layout goes to version 2 (the
-  new table); a version 1 workspace gets the table when opened. The values
+  new table); a version 1 workspace got the table when opened, until ADR
+  0009. The values
   of rows that are not loaded are kept in memory by the workspace while
   their database is in use (`Workspace::open_database`).
 - The index gains the **last edited time** of every document, updated when

@@ -145,11 +145,12 @@ operation in the tests:
 
 ### 4. Blocks become a tree (step 2)
 
-Revised on 2026-11-20 (Alexandre and Claude): option C.
+Revised on 2026-11-19 (Alexandre and Claude): option C.
 
 - `Block` gains `depth` (page format 3); `BlockKind::Toggle` gains `open`,
   saved with the page (it settles the open point below: document data).
-  Pages saved before are read flat, toggles open.
+  Pages saved before are refused, as every older format before the first
+  release ([ADR 0009](0009-no-migrations-before-first-release.md)).
 - The cursor keeps designating a block by its position; switching to a
   `BlockId` waits for sync, which needs it.
 - Up and Down arrows move through the blocks in reading order, entering and

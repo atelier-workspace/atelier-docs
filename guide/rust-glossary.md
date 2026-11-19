@@ -315,11 +315,13 @@ the workspace prepares the database and its rows, calls the closure once
 (rename, retype, duplicate…) instead of one wrapper each.
 → [Book ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html)
 
-## Converting a type: `impl From<BlockVersion2> for Block`
-The `From` trait says how to build one type from another. `storage/format.rs`
-keeps a copy of the blocks as older versions saved them (`BlockVersion2`,
-`BlockKindVersion2`), and `impl From<BlockVersion2> for Block` turns an old
-block into today's (depth 0, toggles open). Implementing `From` also gives
-`.into()` for free: `old.kind.into()`. In Blueprint terms: a conversion node
-between two struct types, written once and used everywhere.
+## Converting a type: `impl From<A> for B`
+The `From` trait says how to build one type from another. Format 3 briefly
+kept a copy of the blocks as older versions saved them (`BlockVersion2`), with
+`impl From<BlockVersion2> for Block` turning an old block into today's (depth
+0, toggles open). Implementing `From` also gives `.into()` for free:
+`old.kind.into()`. In Blueprint terms: a conversion node between two struct
+types, written once and used everywhere. It was removed by ADR 0009 (no
+migrations before the first release); conversions of this kind come back
+after the first release.
 → [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html), [`From`](https://doc.rust-lang.org/std/convert/trait.From.html)

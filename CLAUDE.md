@@ -117,6 +117,11 @@ We test extensively, at every level, to build something solid.
 - The apps talk to the core **only through its public API**.
 - When a change touches the core and an app, commit the core first.
 - The UI never reads storage or the network directly.
+- **No data migrations before the first release**
+  ([ADR 0009](adr/0009-no-migrations-before-first-release.md)): when the
+  saved format or the database layout changes, raise its version and refuse
+  the older ones with a clear error. Migrations start with the first
+  release.
 - **New dependencies need approval.** Before adding one, explain what it does,
   why we need it, the alternatives, and its license.
 

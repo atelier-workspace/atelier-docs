@@ -124,9 +124,9 @@ Databases (`core/src/database/`, `core/tests/database.rs`):
 - the desktop's text field (`desktop/src/editor/text_field.rs`): Option+Delete,
   Shift+Option+arrows, Cmd+Delete, typing over a selection, UTF-16
   offsets for the IME;
-- in storage: a database page and its values saved and read back, a
-  version 1 page read as an ordinary page (its bytes are pinned), a
-  version 1 workspace migrated to the new table.
+- in storage: a database page and its values saved and read back; pages
+  and workspaces from older prototypes refused with a clear error (no
+  migrations before the first release, ADR 0009).
 
 Encryption (`core/src/crypto/`, `core/tests/encryption.rs`):
 
