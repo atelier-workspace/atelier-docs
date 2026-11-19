@@ -6,10 +6,10 @@
 |---|---|---|
 | Texte | 🔥 | ✅ Dans le prototype |
 | Titres 1 à 4 | 🔥 | ✅ Dans le prototype (`#` à `####`) |
-| Liste à puces | 🔥 | ✅ Dans le prototype |
+| Liste à puces | 🔥 | ✅ Dans le prototype ; la puce change de forme (•, ◦, ▪) seulement dans une autre puce, pas dans un toggle ou sous un paragraphe |
 | Liste numérotée | 🔥 | ✅ Dans le prototype |
 | Liste à cocher (to-do) | 🔥 | ✅ Dans le prototype |
-| Toggle (liste dépliable) | 🔥 | ✅ Le bloc existe ; il pourra se plier quand les blocs pourront s'imbriquer |
+| Toggle (liste dépliable) | 🔥 | ✅ Se plie et se déplie (flèche ou ⌘Entrée), son état est enregistré ; Entrée dans un toggle ouvert écrit dedans |
 | Callout | 🔥 | ✅ Dans le prototype, avec une icône fixe (💡) pour l'instant |
 | Citation | 🔥 | ✅ Dans le prototype |
 | Base de données (une vue d'une base existante, ou une nouvelle) | 🔥 | |

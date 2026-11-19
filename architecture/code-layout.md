@@ -29,6 +29,7 @@ core/src/
 ├── page/
 │   ├── mod.rs          # the Page object
 │   ├── editing.rs      # interactions between blocks: split, merge, turn into
+│   ├── tree.rs         # nested blocks: depths, toggles, Tab and Shift+Tab
 │   └── invariants.rs   # page rules and their check (validate)
 ├── database/           # databases (ADR 0008)
 │   ├── mod.rs          # Database (property definitions), is_visible

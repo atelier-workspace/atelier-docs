@@ -42,8 +42,19 @@ PROPTEST_CASES=10000 cargo test --release --test properties  # deeper search
 
 `Page::validate()` checks the rules a page must always respect (exactly one
 title, first; no line breaks; dividers without text; every block id used
-once). Tests call it after every single edit. `Page::is_valid_caret()`
-checks that a cursor position is usable.
+once; blocks forming a valid tree). Tests call it after every single
+edit. `Page::is_valid_caret()` checks that a cursor position is usable.
+
+Nested blocks (`core/src/page/tree.rs`, `core/src/page/editing.rs`): one
+test per rule (Tab, Shift+Tab adopting the siblings below, Enter inside an
+open toggle or after a closed one, Backspace moving up before merging,
+children following a merged block, numbering per level, folding moving
+the cursor out). The property tests generate nested pages and add Tab,
+Shift+Tab and folding to the random edits; they also check that the
+editor's actions never leave the cursor in a hidden block, and that Enter
+never loses a character. They found that Enter in a closed toggle moves
+text after its hidden children: right (as in Notion), so the property was
+corrected, not the code.
 
 ## Saved data
 
@@ -60,7 +71,9 @@ shown as a broken page or a crash:
   types, invalid booleans: always an error, never a panic;
 - **readable but invalid pages**: each broken page rule is refused;
 - **the saved shape never changes by accident**: the exact bytes of a known
-  page, and the saved number of each block type, are pinned by tests.
+  page, and the saved number of each block type, are pinned by tests; so
+  are the bytes of versions 1 and 2, which must stay readable forever (read
+  flat, toggles open).
 
 The database (`core/src/storage/sqlite.rs`, `core/tests/storage.rs`):
 

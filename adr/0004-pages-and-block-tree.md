@@ -7,7 +7,8 @@
 - **Deciders**: Alexandre, Claude
 - **Implementation**: sections 1 to 3 (pages) built on 2026-10-30, with
   `DocumentId` and `DocumentInfo`; `DocumentInfo::children` holds the
-  sub-pages. Section 4 (block tree) is next.
+  sub-pages. Section 4 (block tree) built on 2026-11-20, **revised**: the
+  tree is kept as a flat list with a depth per block (option C below).
 
 ## Context
 
@@ -42,6 +43,22 @@ nesting second.
 - ✅ Much simpler: the cursor, arrows and splitting work as today.
 - ❌ "Contains" is only implied by the order and the indentation, which
   breaks down for containers such as columns.
+
+### C. A tree kept as a flat list with a depth per block (chosen on 2026-11-20)
+
+The blocks stay in a list, in reading order, and each one has a `depth`:
+its children are the blocks right after it with a greater depth, the way
+an indented outline is written. It is **the same tree as A**, written
+differently, and B's weakness is fixed by an invariant: the title is at
+depth 0, a block is at most one level deeper than the block above it,
+and only blocks that can have children (text blocks other than the title)
+have some.
+
+- ✅ A block and its branch are a contiguous range: moving a branch (drag
+  and drop) moves a range.
+- ✅ Positions keep working: the cursor, the undo history and the editor's
+  scrolling list (one item per block) didn't need rewriting.
+- ⚠️ Sync (Loro's tree) will need a conversion to and from parent links.
 
 ## Decision
 
@@ -128,14 +145,24 @@ operation in the tests:
 
 ### 4. Blocks become a tree (step 2)
 
-- `Block` gains `children: Vec<Block>`.
-- The cursor designates a block by its **`BlockId`** instead of its position:
-  positions change whenever blocks move or nest, ids never do. This is also
-  what sync needs.
+Revised on 2026-11-20 (Alexandre and Claude): option C.
+
+- `Block` gains `depth` (page format 3); `BlockKind::Toggle` gains `open`,
+  saved with the page (it settles the open point below: document data).
+  Pages saved before are read flat, toggles open.
+- The cursor keeps designating a block by its position; switching to a
+  `BlockId` waits for sync, which needs it.
 - Up and Down arrows move through the blocks in reading order, entering and
   leaving children, skipping the children of folded toggles.
 - Tab makes a block the last child of the block above; Shift+Tab moves it one
-  level up. Toggles can be folded and unfolded.
+  level up, and its siblings below become its children (as in Notion).
+  Toggles can be folded and unfolded.
+- Enter at the end of a block with children shown (an open toggle always)
+  creates its first child; on a closed toggle, a new toggle after its
+  branch. Enter on an empty nested list item moves it up first.
+- Backspace at the start of a block: a typed block becomes text, then a
+  nested paragraph moves up, then it merges into the visible block above,
+  which takes its children.
 - The page title stays the first block of the page (`BlockKind::Title`), so
   moving from the title to the body with Enter and arrows keeps working; the
   workspace reads titles from it. Other page properties (icon, description,
@@ -166,6 +193,7 @@ operation in the tests:
   becomes `DocumentInfo`.
 - Open points, to settle while building:
   - is a toggle's folded state document data (synced) or a per-device view
-    setting?
+    setting? Settled: document data, saved in the block.
   - Shift+Tab on a block in the middle of a list: do the following siblings
-    follow it, as in some outliners, or stay in place?
+    follow it, as in some outliners, or stay in place? Settled: they become
+    its children, as in Notion.

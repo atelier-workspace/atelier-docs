@@ -6,7 +6,11 @@
 - Couper, copier, coller un bloc ou une page
 - ➕ Coller du contenu venu d'ailleurs (page web, Markdown, Notion) en le
   convertissant en blocs
-- Indenter avec Tab et ⇧Tab
+- ✅ **Indenter avec Tab et ⇧Tab** (20 novembre 2026) : Tab range le bloc
+  (avec ses enfants) sous celui du dessus ; ⇧Tab le remonte d'un niveau, et
+  ses frères en dessous deviennent ses enfants, comme dans Notion. Entrée
+  sur une puce vide indentée la remonte d'abord ; Retour arrière au début
+  d'un paragraphe indenté aussi, avant de le fusionner.
 - ✅ **⇧Entrée** (30 octobre 2026) : revient à la ligne **dans** le bloc de
   texte, sans créer de nouveau bloc (Entrée seule crée toujours un nouveau
   bloc)
