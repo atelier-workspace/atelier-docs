@@ -19,7 +19,7 @@ Atelier/                    A plain folder (not a repository)
 │   │   ├── text.rs         Moving through text (graphemes, words)
 │   │   ├── block/          Block (mod.rs) and BlockKind (kind.rs)
 │   │   ├── page/           Page (mod.rs), editing.rs, invariants.rs
-│   │   ├── database/       Database and rows (mod.rs), property.rs, value.rs, editing.rs, invariants.rs
+│   │   ├── database/       Database (mod.rs), property.rs, value.rs, page_properties_values.rs, editing.rs, adoption.rs, conversion.rs, names.rs, invariants.rs
 │   │   ├── workspace/      Workspace and its index (mod.rs), history.rs (undo), store.rs, invariants.rs
 │   │   ├── storage/        Saving pages: format.rs (versioned bytes), sqlite.rs (the database), folder.rs (a workspace on disk)
 │   │   └── crypto/         Encryption: the key, the recovery phrase, the keys file, the keychain

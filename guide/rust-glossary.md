@@ -151,12 +151,22 @@ in a state that breaks its rules. Read access goes through small methods
 prototype; it will move to the same approach. Like a Blueprint whose
 variables aren't "Instance Editable": you change them through its functions.
 
-## `BTreeMap`
-A map sorted by its keys. `Row` keeps its values in a `BTreeMap<PropertyId,
-PropertyValue>`: unlike a `HashMap`, the order is always the same, so a row
-saved twice gives exactly the same bytes. Its keys must implement `Ord`
-(they can be sorted), which is why `PropertyId` derives `PartialOrd` and
-`Ord`. → [std::collections](https://doc.rust-lang.org/std/collections/index.html)
+## Lifetimes in a signature: `visible_value<'page>`
+The Book (ch. 10.3) explains that when a function returns a reference, Rust
+must know which input it borrows from. By default it assumes `&self`.
+`Database::visible_value` returns a value that lives in the **page**, not
+in the database, so it says so: `fn visible_value<'page>(&self, page:
+&'page PagePropertiesValues, …) -> Option<&'page PropertyValue>`, "the result lives
+as long as the page". Same idea for `pages_in_database: impl
+IntoIterator<Item = &'page mut PagePropertiesValues>`: any collection of pages can be
+passed in (an array, a `Vec`, an iterator over the workspace).
+→ [Book ch. 10.3](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
+
+## Computed rather than stored
+Whether a page value is hidden is a method (`Database::is_visible`), not a
+field. A stored flag would have to be updated on every move, rename or type
+change, and one forgotten update is a bug; a computation is always right.
+Like a Blueprint *Pure* function instead of a variable kept in sync by hand.
 
 ## Traits
 A trait is a set of methods a type promises to provide, like an interface.

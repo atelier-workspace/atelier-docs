@@ -1,6 +1,7 @@
 # ADR 0008: Databases
 
-- **Status**: accepted (2026-11-17)
+- **Status**: accepted (2026-11-17), revised 2026-11-19: values belong to
+  the page, and a page entering a database is matched to its properties.
 - **Deciders**: Alexandre, Claude
 
 ## Context
@@ -33,7 +34,63 @@ What already exists:
 - The sidebar shows databases but not their rows (a database may have
   thousands).
 - Rows are ordered by their position among the database's children (manual
-  order); views can sort them differently.
+  order); views can sort them differently. Only direct children are rows:
+  the sub-pages of a row are not rows, and move with their page.
+
+### Values belong to the page (revised 2026-11-19)
+
+As in Notion, every page is the same object: a database only **defines**
+properties, and **shows** the values its pages hold for them.
+
+- A page keeps its values in its own `PagePropertiesValues`, by property id. Each
+  value (a `PageProperty`) carries a **snapshot of its property**: a copy of its property's name and type, and of
+  the chosen options (name, color, status group). So a page always knows
+  what its values are, even away from the database that defined them, or
+  after that database is deleted.
+- A page created in a database has no values yet: its cells are empty.
+- **Changes to a property** (rename, remove, options renamed, recolored or
+  removed) apply to the pages **in** the database: their values and property snapshots
+  follow. Pages that left keep what they had when they left.
+- **A page that leaves its database keeps its values, hidden**: nothing
+  defines them any more, so they are neither shown nor editable. Whether a
+  value is hidden is computed (`Database::is_visible`), never stored.
+  Hidden values stay forever: nothing proposes to delete them.
+- Exports, sharing and AI only see visible values.
+
+### A page entering a database is matched to its properties
+
+When a page enters a database (moved from another database, from a page,
+or anywhere), the core adapts **the page to the database**, never the
+opposite. For each property of the database, in column order, it looks at
+the page's values with the **same id** or the **same name** (ignoring
+case, surrounding spaces and accents: "État" = "etat"):
+
+1. first, values of the **same type**, the most recently edited one;
+2. otherwise, values of another type that can be **converted**, the most
+   recently edited one.
+
+A page value fills one property at most. The original values stay in the
+page (hidden if nothing shows them), so moving back restores them. Missing
+select, multi-select or status options are **created** in the database
+with their color; an existing option whose name matches (case and accents
+ignored) is reused as it is. The matching is part of the move: undo
+removes it, created options included.
+
+**Conversions**, used by the matching and later when a property's type is
+changed:
+
+| From → to | Result |
+|---|---|
+| Same type | Copied (options mapped by id, then by name, created if missing) |
+| Select, multi-select, status → one of the three | Options mapped by name; from several to one, the first is kept |
+| Text, URL, email, phone → one of the four | Copied as text |
+| Anything → text | The displayed text: "In progress, Done", "€1,234.50", "Yes" |
+| Text → number | Only if the text is a number ("42") |
+| Anything else | Nothing: the cell stays empty |
+
+Every value records **when it was last edited**, relative to the page's
+other values: a page going A → B → A with an edit in B comes back to A with
+the edit from B, not A's older value.
 
 ### Properties
 
@@ -91,11 +148,11 @@ own visible properties, column order and widths, sorts and filters.
 
 - The database document (properties and views) is saved like a page
   content, as versioned bytes.
-- **The property values of the rows are stored apart from the rows'
-  content**, in a `row_values` table (row id, database id, values as
-  versioned bytes). Opening a database reads them all at once: a few MB
-  for 10,000 rows, sorted and filtered in memory in milliseconds. A row's
-  blocks are loaded only when the row is opened.
+- **A page's values are stored apart from its content**, in a
+  `page_properties_values` table (page id, values as versioned bytes). Opening a
+  database reads the values of its pages at once: a few MB for 10,000
+  rows, sorted and filtered in memory in milliseconds. A row's blocks are
+  loaded only when the row is opened.
 - The index gains the **last edited time** of every document, updated when
   its content or its values change.
 - The table draws only the visible rows (all rows have the same height).
@@ -113,6 +170,12 @@ the database's properties and views), as in ADR 0005.
 2. **In a page** later: a block showing a view of a database, created
    there or already existing elsewhere (a "linked view").
 
+### Duplicating a database (later)
+
+Two actions, as in Notion: **Duplicate** (properties, views and pages; the
+copies' values are attached to the new properties) and **Duplicate without
+content** (properties and views only).
+
 ## Consequences
 
 - The core gets a `database` module: properties, values, views, and the
@@ -122,7 +185,11 @@ the database's properties and views), as in ADR 0005.
 - The desktop app gets a table view with editable cells, then gallery and
   board views.
 - Nested blocks (ADR 0004, step 2) stay independent and come after.
+- Matching names ignores accents through Unicode normalization: new
+  dependency `unicode-normalization` (MIT or Apache-2.0, from the
+  unicode-rs team, like `unicode-segmentation`).
 - Open points, to settle while building:
+  - "most recent wins" is the rule for now; we'll see how it feels in use;
   - numbers stored as `f64` can show rounding (0.1 + 0.2); fine for display
     and sorting, to revisit if money calculations (rollups, formulas)
     arrive;

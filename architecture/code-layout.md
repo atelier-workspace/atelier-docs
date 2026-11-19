@@ -31,10 +31,14 @@ core/src/
 │   ├── editing.rs      # interactions between blocks: split, merge, turn into
 │   └── invariants.rs   # page rules and their check (validate)
 ├── database/           # databases (ADR 0008)
-│   ├── mod.rs          # Database (properties + values of every row), Row
+│   ├── mod.rs          # Database (property definitions), is_visible
 │   ├── property.rs     # Property, PropertyType, NumberFormat, options, status groups
 │   ├── value.rs        # PropertyValue, the value of one property in one page
-│   ├── editing.rs      # add, rename, move, remove properties and options; rows; values
+│   ├── page_properties_values.rs  # PagePropertiesValues: a page's property values, with snapshots and edit order
+│   ├── editing.rs      # properties and options (applied to the pages inside), values
+│   ├── adoption.rs     # a page entering a database: matching its values
+│   ├── conversion.rs   # turning a value into another type
+│   ├── names.rs        # comparing names without case or accents
 │   └── invariants.rs   # DatabaseError and validate
 ├── workspace/
 │   ├── mod.rs          # the Workspace: index of documents, loaded pages, edit_page

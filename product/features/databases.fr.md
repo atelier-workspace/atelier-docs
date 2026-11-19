@@ -17,6 +17,40 @@
 - La barre latérale montre les bases, pas leurs lignes (il peut y en avoir
   des milliers).
 
+## Les valeurs appartiennent à la page
+
+Décidé le 19 novembre 2026, sur le modèle de Notion :
+
+- **Une page créée dans une base** a toutes les propriétés de la base, avec
+  des cellules vides.
+- **Supprimer ou modifier une propriété** (renommer, changer son type, ses
+  options) s'applique à toutes les pages **présentes** dans la base.
+- **Une page sortie de sa base** (elle n'est plus son enfant direct) garde ses
+  valeurs, mais **cachées** : on ne les voit plus et on ne peut plus les
+  modifier. Elles restent pour toujours, et l'app ne propose jamais de les
+  effacer. Les exports, le partage et l'IA ne voient que les valeurs visibles.
+- **Une page qui entre dans une base** (elle y revient, ou elle arrive d'une
+  autre base, ou d'ailleurs) est **adaptée à la base**, jamais l'inverse. Pour
+  chaque propriété de la base, on cherche dans les valeurs de la page :
+  1. une valeur **du même type**, avec le même identifiant ou le même nom
+     (sans tenir compte des majuscules ni des accents : « État » = « etat ») ;
+  2. sinon, une valeur d'un autre type **convertible** (un nombre devient du
+     texte, une sélection devient une sélection multiple…).
+
+  Parmi plusieurs valeurs possibles, **la plus récemment modifiée** gagne
+  (une page qui fait A → B → A avec une modification dans B revient avec
+  cette modification). Les options qui manquent sont **créées** avec leur
+  couleur ; une option du même nom est réutilisée telle quelle.
+- Chaque valeur garde une **copie de sa propriété** (son nom, son type, le
+  nom et la couleur des options choisies) : la correspondance marche même si la
+  base d'origine a été supprimée.
+- Tout ça fait partie du déplacement : ⌘Z l'annule en entier.
+
+**Bon à savoir** (trouvé par les tests de propriétés) : la correspondance se
+fait quand une page **entre** dans une base. Une propriété **ajoutée** à une
+base ne va pas chercher les valeurs cachées des pages déjà dedans ; elle les
+trouvera si la page ressort puis revient.
+
 ## Les types de propriétés
 
 | Type | Réglages dans la base | Quand |
@@ -42,6 +76,11 @@
   ramène tout).
 - Changer le type d'une propriété convertit ce qui peut l'être et vide le
   reste, après confirmation.
+
+## Dupliquer une base (plus tard)
+
+Deux actions, comme Notion : **Dupliquer** (propriétés, vues et pages) et
+**Dupliquer sans le contenu** (propriétés et vues seulement).
 
 ## Les vues
 

@@ -81,13 +81,20 @@ Database tests use temporary files (`tempfile`), removed after each test.
 
 Databases (`core/src/database/`, `core/tests/database.rs`):
 
-- unit tests for each operation: adding, renaming, moving and removing
-  properties (the title always stays first and can't be removed), options
-  (removing one empties the cells that used it), rows, values (a value of
+- unit tests for each operation: adding, renaming, moving, retyping and
+  removing properties (the title always stays first and can't be removed),
+  options (removing one empties the cells that used it), values (a value of
   the wrong type, an unknown option or a non-finite number is refused);
-  number display formats (decimals, thousands, percent, currencies);
-- property: any sequence of up to 60 random operations keeps the database
-  valid, and a refused operation leaves it exactly as it was.
+  number display formats; name comparison without case or accents; every
+  conversion between types;
+- one test per agreed scenario of pages moving between databases: values
+  hidden then found back, matching by name with options reused or created,
+  the same type preferred, a deleted origin database, a type changed while
+  away, the most recent value winning after A → B → A;
+- property tests on three databases and four pages: any sequence of
+  operations and moves keeps everything valid, a move never removes a
+  value, and leaving then coming back shows the same values. They found a
+  value copied twice on return (`a_value_already_copied_is_not_copied_again_on_return`).
 
 Encryption (`core/src/crypto/`, `core/tests/encryption.rs`):
 
