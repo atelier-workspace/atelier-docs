@@ -2,9 +2,9 @@
 
 - **Status**: accepted (2026-11-19)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: step 1 (core rules, `core/src/page/groups.rs`) done on
-  2026-11-19; steps 2 (selection in the editor) and 3 (drag handle, drag and
-  drop) to come.
+- **Implementation**: step 1 (core rules, `core/src/page/groups.rs`) and
+  step 2 (selection in the editor, `desktop/src/editor/block_selection.rs`)
+  done on 2026-11-19; step 3 (drag handle, drag and drop) to come.
 
 ## Context
 
@@ -42,9 +42,13 @@ Option 2, in three steps:
      group leaves them: only the workspace creates and deletes pages (ADR
      0004). Moving a page block reorders the sub-pages.
 2. **Selection in the editor**: Escape selects the cursor's block,
-   Shift+Up/Down extends, a text drag leaving its block switches to block
-   selection; Delete, Tab, Shift+Tab, Cmd+D, Cmd+Shift+Up/Down on it; Escape
-   or a click leaves it. Each action is one undo step (ADR 0005).
+   Shift+Up/Down selects it with the block above or below, then extends, a text drag leaving its block switches to block
+   selection, Shift+click selects up to a block, a second Cmd+A selects
+   every block. On it: Up/Down move it, Delete, Tab, Shift+Tab, Cmd+D
+   (which selects the copies), "Turn into" shortcuts, Cmd+C and Cmd+X (the
+   text, one line per block, indented with tabs), Cmd+Shift+Up/Down (once
+   written). Enter goes back to editing at its end; Escape or a click leaves
+   it; typing does nothing. Each action is one undo step (ADR 0005).
 3. **Drag and drop**: a ⋮⋮ handle on hover, a blue line where the blocks
    will land, its indentation following the mouse, automatic scrolling near
    the edges; with GPUI's own drag and drop (no new dependency).

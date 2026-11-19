@@ -25,9 +25,12 @@
 - 🚧 **Sélection de blocs et glisser-déposer**
   ([ADR 0010](../../adr/0010-block-selection.md)) : on sélectionne des blocs
   entiers (avec leurs enfants), puis on les supprime, duplique (⌘D), indente,
-  transforme ou déplace, en les glissant par la poignée ⋮⋮. Les règles sont
-  dans le core (19 novembre 2026) ; la sélection dans l'éditeur et le
-  glisser-déposer arrivent ensuite.
+  transforme ou déplace, en les glissant par la poignée ⋮⋮. Fait le 19
+  novembre 2026 : les règles (core) et la sélection dans l'éditeur. Échap
+  sélectionne le bloc, ⇧↑/⇧↓ le sélectionnent avec son voisin puis en ajoutent, glisser la souris d'un bloc à
+  l'autre ou ⇧clic aussi, et un second ⌘A sélectionne tous les blocs.
+  Ensuite : Suppr, Tab/⇧Tab, ⌘D, ⌘⌥0…7, ⌘C/⌘X (le texte, une ligne par
+  bloc), Entrée pour revenir au texte. Reste : ⌘⇧↑/↓ et le glisser-déposer.
 - Menu contextuel (clic droit sur le bloc, ou sur la poignée à sa gauche) :
   supprimer, déplacer, dupliquer, modifier les propriétés du bloc
 - Sélectionner un bloc et appuyer sur Retour arrière pour le supprimer

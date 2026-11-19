@@ -30,7 +30,7 @@ Atelier/                    A plain folder (not a repository)
 │   ├── Cargo.toml          Depends on GPUI and on ../core
 │   ├── src/
 │   │   ├── main.rs         Entry point: window, menu, shortcuts
-│   │   ├── editor/         The window: block editor (mod.rs), sidebar and top bar (sidebar.rs), database table and row properties (table.rs), cell editing (cell_editing.rs), property menu (property_menu.rs), single-line text field (text_field.rs)
+│   │   ├── editor/         The window: block editor (mod.rs), sidebar and top bar (sidebar.rs), database table and row properties (table.rs), cell editing (cell_editing.rs), property menu (property_menu.rs), single-line text field (text_field.rs), selecting whole blocks (block_selection.rs)
 │   │   ├── navigation.rs   Back and forward between pages
 │   │   ├── theme.rs        Colors and typography (design tokens)
 │   │   └── sample.rs       The demo pages shown at launch

@@ -11,6 +11,33 @@ Four levels of tests, from the smallest to the biggest. `cargo test`
 | **Doc tests** | Code blocks inside `///` comments | That the examples in the docs are true | The example on `Page::split` |
 | **Integration** | `core/tests/editing.rs` | Realistic sessions through the public API, typed character by character | `writing_a_todo_list_and_ending_it` |
 | **Property** | `core/tests/properties.rs` | Rules that must hold for *any* input, tried on hundreds of random pages and edit sequences | `any_edit_sequence_keeps_the_page_valid` |
+| **UI** | `#[gpui::test]` in the desktop's `src/editor/` modules | The editor driven like a user, with keys and mouse, in a window without a screen | `escape_selects_the_cursor_block_and_a_second_escape_leaves_it` |
+
+## UI tests (desktop)
+
+GPUI's test context (the `test-support` feature, only compiled for tests)
+opens the editor in a window that has no screen: the real code runs, the
+page is laid out, and the test sends keys and mouse events, then checks the
+page and the editor's state. `editor/test_support.rs` opens an editor on a
+given page with the app's shortcuts:
+
+```rust
+#[gpui::test]
+fn backspace_deletes_the_selected_blocks(cx: &mut TestAppContext) {
+    let (editor, cx) = open_editor(cx, PAGE, Caret::new(1, 0));
+    cx.simulate_keystrokes("escape backspace");
+    assert_eq!(texts(outline(&editor, cx)), ["T", "b", "c"]);
+}
+```
+
+They check what the core can't: which key does what, and that the editor
+calls the right rule. The rules themselves stay tested in the core. The
+first ones (`editor/block_selection.rs`, ADR 0010) cover selecting blocks
+with Escape, Shift+arrows, a drag and Shift+click, and every key on
+selected blocks. They found that the first Shift+Down selected only the
+cursor's block, so two presses were needed for two blocks: it now takes
+the next block at once, as everywhere else. Nothing visual is checked
+(colors, spacing): that stays a look in the app.
 
 ## Property tests, in short
 
