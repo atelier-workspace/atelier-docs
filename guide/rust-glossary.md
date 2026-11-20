@@ -355,3 +355,14 @@ the loop reading the Markdown goes on with the lines after the code fence
 `itertools.takewhile`, then continuing with it; in Blueprint, a loop that
 another loop resumes from the same index.
 → [Book ch. 13.2 (iterators)](https://doc.rust-lang.org/book/ch13-02-iterators.html), [`Iterator::by_ref`](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.by_ref)
+
+## Why a float has no `max` through `Ord`: `FontWeight(f32)`
+`f32` and `f64` are only *partially* ordered (`PartialOrd`): `NaN` ("not a
+number") is neither smaller nor bigger than anything. So they don't
+implement `Ord`, and the generic `Ord::max` doesn't work on a type wrapping
+one, such as GPUI's `FontWeight(pub f32)`. `f32` has its own `max` method,
+which ignores `NaN`: `FontWeight(weight.0.max(FontWeight::BOLD.0))` takes the
+heavier of two weights (a bold heading stays at least bold). In Python or
+JavaScript, `max()` just compares; Rust makes the `NaN` case visible in the
+types.
+→ [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html), [`f32::max`](https://doc.rust-lang.org/std/primitive.f32.html#method.max), [`Ord`](https://doc.rust-lang.org/std/cmp/trait.Ord.html)

@@ -58,7 +58,14 @@
 
 **Mise en forme du texte**
 
-- Gras, italique, souligné, barré
+- ✅ **Gras ⌘B, italique ⌘I, souligné ⌘U, barré ⌘⇧S, code en ligne ⌘E**
+  (20 novembre 2026, [ADR 0013](../../adr/0013-text-styles-mentions.md)),
+  Ctrl au lieu de ⌘ hors macOS. Sur une sélection, le raccourci met le
+  style ou l'enlève ; sans sélection, il s'applique à ce qu'on tape ensuite ;
+  sur des blocs sélectionnés, à tout leur texte. Le copier-coller et le
+  Markdown suivent (`**gras**`, `*italique*`, `~~barré~~`, `` `code` ``).
+  Pas de style dans un titre ni dans un bloc de code. Ensuite : raccourcis
+  Markdown à la frappe, liens ⌘K, mentions `@`, backlinks, équations
 - Couleur du texte
 - Surlignage du bloc
 - Liens

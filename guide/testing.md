@@ -119,6 +119,20 @@ the same parent. In the desktop, `editor/trash.rs` clicks through the
 sidebar menu, the trash panel, the bar of a trashed page and the
 confirmation (Escape cancels, Enter confirms).
 
+Text styles (ADR 0013): `core/src/block/marks.rs` tests how marks follow
+each change (typing after bold continues it, not after code; deleting
+shrinks marks; Enter cuts them; merging joins them; a style put on then
+off a range); `page/styles.rs` tests the page rules (selection, selected
+blocks, no style in a title or code, Enter, merge, Markdown shortcut,
+"Turn into", duplicate and paste keep styles, broken styles refused);
+`markdown.rs` tests the markers both ways (crossing styles nest, markers
+that pair with nothing stay text). Generated pages carry random styles and
+the random edits toggle styles, so every property also checks that marks
+stay valid after any edit. The first unit test found that typing right
+after inline code still extended it. In the desktop, `editor/text_styles.rs`
+types the shortcuts (selection, cursor then typing, selected blocks, the
+title, undo) and a unit test checks how runs are drawn.
+
 Block menu, clipboard and code blocks (ADR 0012): unit tests for the
 Markdown of every type (both ways, numbering, nesting, fences, text that
 only looks like Markdown), the clipboard encoding (other text and damaged
@@ -183,7 +197,10 @@ Databases (`atelier-core/src/database/`, `atelier-core/tests/database.rs`):
 - property tests on three databases and four pages: any sequence of
   operations and moves keeps everything valid, a move never removes a
   value, and leaving then coming back shows the same values. They found a
-  value copied twice on return (`a_value_already_copied_is_not_copied_again_on_return`).
+  value copied twice on return (`a_value_already_copied_is_not_copied_again_on_return`),
+  and later (2026-11-20) a renamed property giving its new type to a value
+  kept from an older type, which made the page invalid
+  (`a_value_kept_from_an_older_type_keeps_its_own_type_when_renamed`).
 - in the workspace (`atelier-core/src/workspace/databases.rs`): rows added in
   order, cells set and cleared, wrong values refused, a deleted row (and
   undo bringing it back with its values), a deleted database taking its

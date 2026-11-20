@@ -27,7 +27,8 @@ atelier-core/src/
 ├── text.rs             # moving through text (graphemes, words)
 ├── block/
 │   ├── mod.rs          # the Block object
-│   └── kind.rs         # block types, their labels and Markdown shortcuts
+│   ├── kind.rs         # block types, their labels and Markdown shortcuts
+│   └── marks.rs        # text styles (bold…) as marks, and how they follow edits
 ├── page/
 │   ├── mod.rs          # the Page object
 │   ├── editing.rs      # interactions between blocks: split, merge, turn into
