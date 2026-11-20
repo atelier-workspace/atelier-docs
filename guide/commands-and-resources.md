@@ -4,10 +4,10 @@
 
 ```bash
 scripts/check.sh                     # format, lint, test: run before committing
-cargo run                            # build and launch the app (in desktop/)
-scripts/run.sh                       # same, signed so the Keychain stops asking (in desktop/, macOS)
+cargo run                            # build and launch the app (in atelier-desktop/)
+scripts/run.sh                       # same, signed so the Keychain stops asking (in atelier-desktop/, macOS)
 cargo test                           # run every test of the repository
-cargo test split                     # only tests whose name contains "split" (in core/)
+cargo test split                     # only tests whose name contains "split" (in atelier-core/)
 cargo fmt                            # format the code
 cargo clippy --all-targets -- -D warnings               # lint (style and bugs)
 cargo doc --no-deps --open                              # browse our API docs

@@ -2,8 +2,8 @@
 
 - **Status**: accepted (2026-11-20)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: done on 2026-11-20: `core/src/workspace/trash.rs`,
-  `desktop/src/editor/trash.rs`. Revises ADR 0005 ("a trash comes with
+- **Implementation**: done on 2026-11-20: `atelier-core/src/workspace/trash.rs`,
+  `atelier-desktop/src/editor/trash.rs`. Revises ADR 0005 ("a trash comes with
   storage on disk").
 
 ## Context

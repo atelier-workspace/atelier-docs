@@ -2,7 +2,7 @@
 
 - **Status**: accepted (2026-10-31)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: `desktop/Cargo.toml` (2026-10-31). Study:
+- **Implementation**: `atelier-desktop/Cargo.toml` (2026-10-31). Study:
   [Is GPUI right for Atelier's interface?](../research/gpui-evaluation.md)
 
 ## Context
@@ -54,7 +54,7 @@ answers yes for an app that looks the same on every OS, like Zed or Notion.
 - `gpui_platform` needs its `font-kit` feature on macOS, or no text is
   drawn at all.
 - The interface uses **Inter** (OFL 1.1), shipped inside the app
-  (`desktop/assets/fonts/`), so text is sharp and identical on macOS,
+  (`atelier-desktop/assets/fonts/`), so text is sharp and identical on macOS,
   Windows and Linux. Apple's San Francisco may not be shipped in an app.
 - One design for every OS, drawn by GPUI. Native where GPUI uses the OS:
   menu bar, file dialogs, alerts, notifications, window blur.

@@ -50,10 +50,10 @@ the top that imports the shared rules:
 
 ```bash
 mkdir Atelier && cd Atelier
-git clone git@github.com:Atelier-BrainHelper/atelier-core.git core
-git clone git@github.com:Atelier-BrainHelper/atelier-desktop.git desktop
-git clone git@github.com:Atelier-BrainHelper/atelier-docs.git docs
-echo "@docs/CLAUDE.md" > CLAUDE.md
+git clone git@github.com:Atelier-BrainHelper/atelier-core.git
+git clone git@github.com:Atelier-BrainHelper/atelier-desktop.git
+git clone git@github.com:Atelier-BrainHelper/atelier-docs.git
+echo "@atelier-docs/CLAUDE.md" > CLAUDE.md
 ```
 
 See [ADR 0002](adr/0002-multiple-repositories.md) for the reasons behind this

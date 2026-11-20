@@ -3,9 +3,9 @@
 - **Status**: accepted (2026-11-19)
 - **Deciders**: Alexandre, Claude
 - **Implementation**: all three steps done on 2026-11-19: core rules
-  (`core/src/page/groups.rs`, `Page::depths_for_move` in `tree.rs`),
-  selection in the editor (`desktop/src/editor/block_selection.rs`), drag
-  and drop (`desktop/src/editor/block_drag.rs`).
+  (`atelier-core/src/page/groups.rs`, `Page::depths_for_move` in `tree.rs`),
+  selection in the editor (`atelier-desktop/src/editor/block_selection.rs`), drag
+  and drop (`atelier-desktop/src/editor/block_drag.rs`).
 
 ## Context
 
@@ -29,7 +29,7 @@ depths), so moving a block must move its children with it.
 
 Option 2, in three steps:
 
-1. **Core rules** (`Page` in `core/src/page/groups.rs`). A selection is two
+1. **Core rules** (`Page` in `atelier-core/src/page/groups.rs`). A selection is two
    block indexes; `group_between` turns them into a **group**: a contiguous
    range that covers whole branches (a selected block brings its children)
    and never the title. On a group: `delete_blocks`, `duplicate_blocks`,

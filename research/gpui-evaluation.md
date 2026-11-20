@@ -38,7 +38,7 @@ it in March 2026 (pull request 47001), after the last crates.io release.
 - **The trap:** the new `gpui_platform` crate draws no text at all unless its
   `font-kit` feature is on (it used to be on by default). Without it, every
   font falls back to an empty text system.
-- We ship **Inter** (Rasmus Andersson, OFL 1.1) in `desktop/assets/fonts/`,
+- We ship **Inter** (Rasmus Andersson, OFL 1.1) in `atelier-desktop/assets/fonts/`,
   loaded at startup (`src/fonts.rs`), and use it for the whole interface.
   IBM Plex Sans (Zed's interface font) is shipped too, to compare. A free
   font looks the same on macOS, Windows and Linux, and Apple's San Francisco

@@ -7,9 +7,9 @@ Several repositories, cloned side by side
 
 | Repository | Folder | Role |
 |---|---|---|
-| `atelier-core` | `core/` | The Rust library: all the logic, no UI |
-| `atelier-desktop` | `desktop/` | GPUI app for macOS, Linux, Windows |
-| `atelier-docs` | `docs/` | Specs, roadmap, architecture, ADRs, guide |
+| `atelier-core` | `atelier-core/` | The Rust library: all the logic, no UI |
+| `atelier-desktop` | `atelier-desktop/` | GPUI app for macOS, Linux, Windows |
+| `atelier-docs` | `atelier-docs/` | Specs, roadmap, architecture, ADRs, guide |
 | *later* `atelier-mailbox` | `mailbox/` | Self-hosted sync server ("mailbox") |
 | *later* `atelier-ios`, `atelier-android` | | Mobile apps, through UniFFI bindings of the core |
 
@@ -18,7 +18,7 @@ logic, interactions, the public API, storage and sync. Current layout, with
 what comes next:
 
 ```
-core/src/
+atelier-core/src/
 ├── lib.rs              # entry point: declares modules, re-exports the public API
 ├── ids.rs              # BlockId, DocumentId, WorkspaceId, PropertyId, SelectOptionId
 ├── caret.rs            # Caret, a cursor position

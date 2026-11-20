@@ -27,7 +27,7 @@ Atelier/                    A plain folder (not a repository)
 │   └── scripts/check.sh    All checks to run before a commit
 │
 ├── desktop/                Repository atelier-desktop: the app people run
-│   ├── Cargo.toml          Depends on GPUI and on ../core
+│   ├── Cargo.toml          Depends on GPUI and on ../atelier-core
 │   ├── src/
 │   │   ├── main.rs         Entry point: window, menu, shortcuts
 │   │   ├── editor/         The window: block editor (mod.rs), sidebar and top bar (sidebar.rs), database table and row properties (table.rs), cell editing (cell_editing.rs), property menu (property_menu.rs), single-line text field (text_field.rs), selecting whole blocks (block_selection.rs), dragging blocks (block_drag.rs), the notice bar for errors (notice.rs), the trash panel, bar and confirmation (trash.rs), UI test helpers (test_support.rs)

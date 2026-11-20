@@ -3,8 +3,8 @@
 > [Home](../README.md) › [Roadmap](README.md)
 
 > **In progress.** Split into repositories `atelier-core`, `atelier-desktop`
-> and `atelier-docs` (ADR 0002). First GPUI block editor in `desktop/`, model
-> in `core/`: basic blocks, `/` menu, Markdown shortcuts,
+> and `atelier-docs` (ADR 0002). First GPUI block editor in `atelier-desktop/`, model
+> in `atelier-core/`: basic blocks, `/` menu, Markdown shortcuts,
 > "Turn into…", IME, mouse, keyboard navigation. Code and docs in English,
 > working rules in `CLAUDE.md`, guide in `guide/`. Storage approach decided
 > (ADR 0003). Core split into one module per object (`block/`, `page/`,

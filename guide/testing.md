@@ -3,14 +3,14 @@
 > [Home](../README.md) › [Guide](README.md)
 
 Four levels of tests, from the smallest to the biggest. `cargo test`
-(or `scripts/check.sh`) in `core/` runs them all.
+(or `scripts/check.sh`) in `atelier-core/` runs them all.
 
 | Level | Where | What it checks | Example |
 |---|---|---|---|
 | **Unit** | `#[cfg(test)] mod tests` at the bottom of each file in `src/` | One operation, one hand-picked example | `split_paragraph_in_the_middle` |
 | **Doc tests** | Code blocks inside `///` comments | That the examples in the docs are true | The example on `Page::split` |
-| **Integration** | `core/tests/editing.rs` | Realistic sessions through the public API, typed character by character | `writing_a_todo_list_and_ending_it` |
-| **Property** | `core/tests/properties.rs` | Rules that must hold for *any* input, tried on hundreds of random pages and edit sequences | `any_edit_sequence_keeps_the_page_valid` |
+| **Integration** | `atelier-core/tests/editing.rs` | Realistic sessions through the public API, typed character by character | `writing_a_todo_list_and_ending_it` |
+| **Property** | `atelier-core/tests/properties.rs` | Rules that must hold for *any* input, tried on hundreds of random pages and edit sequences | `any_edit_sequence_keeps_the_page_valid` |
 | **UI** | `#[gpui::test]` in the desktop's `src/editor/` modules | The editor driven like a user, with keys and mouse, in a window without a screen | `escape_selects_the_cursor_block_and_a_second_escape_leaves_it` |
 
 ## UI tests (desktop)
@@ -69,7 +69,7 @@ Each bug found becomes a named unit test (`replace_text_refuses_dividers`),
 so it stays checked forever.
 
 ```bash
-cargo test                                              # all core tests (in core/)
+cargo test                                              # all core tests (in atelier-core/)
 cargo test --test properties                            # property tests only
 PROPTEST_CASES=10000 cargo test --release --test properties  # deeper search
 ```
@@ -81,7 +81,7 @@ title, first; no line breaks; dividers without text; every block id used
 once; blocks forming a valid tree). Tests call it after every single
 edit. `Page::is_valid_caret()` checks that a cursor position is usable.
 
-Nested blocks (`core/src/page/tree.rs`, `core/src/page/editing.rs`): one
+Nested blocks (`atelier-core/src/page/tree.rs`, `atelier-core/src/page/editing.rs`): one
 test per rule (Tab only on lists and toggles, Shift+Tab adopting the siblings below, Enter inside an
 open toggle or after a closed one, Backspace moving up before merging,
 children following a merged block, numbering per level, folding moving
@@ -92,7 +92,7 @@ never loses a character. They found that Enter in a closed toggle moves
 text after its hidden children: right (as in Notion), so the property was
 corrected, not the code.
 
-Groups of selected blocks (`core/src/page/groups.rs`, ADR 0010): one test
+Groups of selected blocks (`atelier-core/src/page/groups.rs`, ADR 0010): one test
 per rule (a group takes every selected block's children and never the
 title; deleting leaves page blocks; a duplicate gets new ids; a move keeps
 the children, never goes deeper than the tree allows nor adopts the block
@@ -107,7 +107,7 @@ operation, and three properties check that a move never loses or gains a
 block and keeps the group's order, that a deletion removes exactly the
 group's text blocks, and that a duplicate copies exactly their text.
 
-The trash (`core/src/workspace/trash.rs`, ADR 0011): one test per rule (a
+The trash (`atelier-core/src/workspace/trash.rs`, ADR 0011): one test per rule (a
 trashed page leaves the tree with its sub-pages and remembers its parent;
 restored at the end of its parent, or at the top level if the parent was
 deleted or is in the trash; a database row comes back into its database;
@@ -121,7 +121,7 @@ confirmation (Escape cancels, Enter confirms).
 
 ## Saved data
 
-Saved pages (`core/src/storage/format.rs`) are tested against everything
+Saved pages (`atelier-core/src/storage/format.rs`) are tested against everything
 that can go wrong on a disk, so a damaged file is always reported, never
 shown as a broken page or a crash:
 
@@ -138,7 +138,7 @@ shown as a broken page or a crash:
   are the bytes of versions 1 and 2, which must stay readable forever (read
   flat, toggles open).
 
-The database (`core/src/storage/sqlite.rs`, `core/tests/storage.rs`):
+The database (`atelier-core/src/storage/sqlite.rs`, `atelier-core/tests/storage.rs`):
 
 - **reopening**: a workspace written, saved, closed and opened again from
   its file is identical (tree, order of pages, contents); hundreds of
@@ -155,7 +155,7 @@ The database (`core/src/storage/sqlite.rs`, `core/tests/storage.rs`):
 
 Database tests use temporary files (`tempfile`), removed after each test.
 
-Databases (`core/src/database/`, `core/tests/database.rs`):
+Databases (`atelier-core/src/database/`, `atelier-core/tests/database.rs`):
 
 - unit tests for each operation: adding, renaming, moving, retyping and
   removing properties (the title always stays first and can't be removed),
@@ -171,12 +171,12 @@ Databases (`core/src/database/`, `core/tests/database.rs`):
   operations and moves keeps everything valid, a move never removes a
   value, and leaving then coming back shows the same values. They found a
   value copied twice on return (`a_value_already_copied_is_not_copied_again_on_return`).
-- in the workspace (`core/src/workspace/databases.rs`): rows added in
+- in the workspace (`atelier-core/src/workspace/databases.rs`): rows added in
   order, cells set and cleared, wrong values refused, a deleted row (and
   undo bringing it back with its values), a deleted database taking its
   rows, a saved database reopened with its values **without loading its
   rows**, and a released row keeping its values;
-- typed values (`core/src/database/input.rs`): numbers typed the French
+- typed values (`atelier-core/src/database/input.rs`): numbers typed the French
   or English way, with currency signs or `%`, text that isn't a number
   refused, blank text emptying the cell; a database created inside a page;
   options added to select and status properties; `edit_database` (a
@@ -184,14 +184,14 @@ Databases (`core/src/database/`, `core/tests/database.rs`):
   without a value are left alone, a refused change changes nothing, undo
   brings back a removed property with its values); a duplicated property
   and its values;
-- the desktop's text field (`desktop/src/editor/text_field.rs`): Option+Delete,
+- the desktop's text field (`atelier-desktop/src/editor/text_field.rs`): Option+Delete,
   Shift+Option+arrows, Cmd+Delete, typing over a selection, UTF-16
   offsets for the IME;
 - in storage: a database page and its values saved and read back; pages
   and workspaces from older prototypes refused with a clear error (no
   migrations before the first release, ADR 0009).
 
-Encryption (`core/src/crypto/`, `core/tests/encryption.rs`):
+Encryption (`atelier-core/src/crypto/`, `atelier-core/tests/encryption.rs`):
 
 - keys and phrases: the same phrase always gives the same key, another
   phrase another key, and the key of a known phrase never changes (if it

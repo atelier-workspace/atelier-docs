@@ -2,7 +2,7 @@
 
 This file lives in the `atelier-docs` repository and is shared by every
 repository: each one imports it from its own `CLAUDE.md`
-(`@../docs/CLAUDE.md`). Claude reads it at the start of every session.
+(`@../atelier-docs/CLAUDE.md`). Claude reads it at the start of every session.
 It defines how Alexandre and Claude build Atelier (formerly "Brain2") together. Update it whenever
 we agree on a new rule.
 
@@ -110,8 +110,8 @@ We test extensively, at every level, to build something solid.
 ## Architecture boundaries
 
 - Several repositories in one organization: `atelier-core`,
-  `atelier-desktop`, `atelier-docs`, cloned side by side in `core/`,
-  `desktop/`, `docs/`. See [ADR 0002](adr/0002-multiple-repositories.md).
+  `atelier-desktop`, `atelier-docs`, cloned side by side under their own
+  names (a plain `git clone`). See [ADR 0002](adr/0002-multiple-repositories.md).
 - The core **never** depends on a UI library. It must build, run and be
   tested on its own. Its `scripts/check.sh` enforces it.
 - The apps talk to the core **only through its public API**.
@@ -144,11 +144,11 @@ We test extensively, at every level, to build something solid.
 # in any repository
 scripts/check.sh                          # everything, before a commit
 
-# in core/
+# in atelier-core/
 cargo test                                # all core tests
 cargo doc --no-deps --open                # browse the API docs
 
-# in desktop/
+# in atelier-desktop/
 cargo run                                 # run the app
 scripts/run.sh                            # run it signed (macOS Keychain, see guide)
 cargo run --release -- --bench 10000      # big page, release build

@@ -11,7 +11,7 @@
   OS, drawn by GPUI, with the **Inter** font shipped in the app. Native: menu
   bar, file dialogs, alerts, notifications, window blur.
 - **Design tokens** from the start (colors, spacing, type, radii, animation
-  durations), in light and dark variants. Today: `desktop/src/theme.rs`.
+  durations), in light and dark variants. Today: `atelier-desktop/src/theme.rs`.
 - **Performance budget**, measured continuously:
 
 | Measure | Target |

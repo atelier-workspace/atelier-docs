@@ -2,7 +2,7 @@
 
 - **Status**: accepted (2026-10-30)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: `core/src/workspace/history.rs`, wired to Cmd+Z and
+- **Implementation**: `atelier-core/src/workspace/history.rs`, wired to Cmd+Z and
   Cmd+Shift+Z in the desktop editor (2026-10-30).
 
 ## Context
