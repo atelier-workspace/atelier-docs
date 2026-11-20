@@ -3,10 +3,10 @@
 - **Status**: accepted (2026-11-20)
 - **Deciders**: Alexandre, Claude
 - **Implementation**: step 1a (bold, italic, underline, strikethrough,
-  inline code) done on 2026-11-20. To come, in this order: 1b (Markdown
-  shortcuts while typing, web links), 2 (a serif font per block), 3 (page
-  mentions and backlinks), 4 (inline equations), 5 (dates and reminders,
-  then notifications).
+  inline code) and step 1b (Markdown shortcuts while typing, web links)
+  done on 2026-11-20. To come, in this order: 2 (a serif font per block),
+  3 (page mentions and backlinks), 4 (inline equations), 5 (dates and
+  reminders, then notifications).
 
 ## Context
 
@@ -49,6 +49,17 @@ Option 1.
   outside Atelier (copying inside Atelier keeps it, through the blocks on
   the clipboard). A marker only opens before text and closes after text,
   so `2 * 3 * 4` stays as typed.
+- Step 1b: typing a closing marker (`**bold**`, `*italic*`, `_italic_`,
+  `~~struck~~`, `` `code` ``) removes both markers and styles the text
+  between (`Page::apply_inline_shortcut`), with the Markdown rules (no
+  space just inside the markers, except in code; `_` not inside a word).
+  Web links are a `Link { url }` style, added last: Cmd+K opens a field
+  for the address (`https://` added to a bare `example.org`; empty removes
+  the link), pasting an address over selected text links it, Cmd+click
+  opens it, and only `http`, `https` and `mailto` addresses ever open
+  (`is_openable_address`). In Markdown, `[text](address)`. Styles that
+  cross without nesting are written nested but may not be read back
+  exactly from Markdown (Atelier's own clipboard keeps them).
 - Mentions (step 3) will be a special character in the text (U+FFFC) with
   a mention mark, drawn as the page's current title, so a renamed page
   shows its new name everywhere; backlinks will come from an index of

@@ -131,7 +131,13 @@ the random edits toggle styles, so every property also checks that marks
 stay valid after any edit. The first unit test found that typing right
 after inline code still extended it. In the desktop, `editor/text_styles.rs`
 types the shortcuts (selection, cursor then typing, selected blocks, the
-title, undo) and a unit test checks how runs are drawn.
+title, undo) and a unit test checks how runs are drawn. Step 1b adds tests for
+the shortcuts while typing (each marker, markers that stay text, `**` not
+read as two italics, none in a title or code), links (put, replaced,
+removed, typing after a link, which addresses open, Markdown links both
+ways) and, in `editor/link_editor.rs`, Cmd+K, pasting an address, and
+Cmd+click (checked with the test platform's `opened_url`, so no browser
+opens).
 
 Block menu, clipboard and code blocks (ADR 0012): unit tests for the
 Markdown of every type (both ways, numbering, nesting, fences, text that

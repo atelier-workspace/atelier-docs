@@ -64,8 +64,13 @@
   style ou l'enlève ; sans sélection, il s'applique à ce qu'on tape ensuite ;
   sur des blocs sélectionnés, à tout leur texte. Le copier-coller et le
   Markdown suivent (`**gras**`, `*italique*`, `~~barré~~`, `` `code` ``).
-  Pas de style dans un titre ni dans un bloc de code. Ensuite : raccourcis
-  Markdown à la frappe, liens ⌘K, mentions `@`, backlinks, équations
+  Pas de style dans un titre ni dans un bloc de code. Taper `**gras**`,
+  `*italique*`, `~~barré~~` ou `` `code` `` met le style dès le marqueur
+  fermant. Ensuite : mentions `@`, backlinks, équations
 - Couleur du texte
 - Surlignage du bloc
-- Liens
+- ✅ **Liens web** (20 novembre 2026) : ⌘K sur du texte sélectionné ouvre
+  un champ pour coller l'adresse (⌘K dans un lien la modifie, un champ vide
+  l'enlève) ; coller une adresse sur du texte sélectionné en fait un lien ;
+  ⌘+clic l'ouvre dans le navigateur (seulement `http`, `https` et
+  `mailto`, jamais un fichier)
