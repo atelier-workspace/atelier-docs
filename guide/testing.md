@@ -140,7 +140,19 @@ Cmd+click (checked with the test platform's `opened_url`, so no browser
 opens). Step 2 (fonts): Enter continues the font, a merge keeps the
 block's own, `set_font` on a range, the font saved with the page, the
 block menu's "Font" page by mouse and keyboard, and code always in its
-fixed-width font.
+fixed-width font. Step 3 (mentions): `core/src/page/mentions.rs` tests a
+mention as one character with its mark (Backspace deletes it whole,
+typing after it is plain text, two side by side stay two, typed U+FFFC is
+removed, Enter and merges carry it, merged into the title or turned into
+code it goes); the workspace tests the backlinks (sorted by title, without
+the page itself or pages in the trash, gone with the mention) and
+`documents_matching`; `tests/storage.rs` reads the backlinks back from the
+index without loading a page; the random edits insert mentions. The
+random edits found that a mention merged into the title, or turned into
+code, left its character without its mark. In the desktop,
+`editor/mentions.rs` tests the drawn text and its offsets, and types `@`
+(the menu, Enter, Escape, no match, an `@` inside a word), steps over a
+mention, renames the page, clicks a mention, and copies one as `@Title`.
 
 Block menu, clipboard and code blocks (ADR 0012): unit tests for the
 Markdown of every type (both ways, numbering, nesting, fences, text that

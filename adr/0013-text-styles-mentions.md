@@ -3,10 +3,10 @@
 - **Status**: accepted (2026-11-20)
 - **Deciders**: Alexandre, Claude
 - **Implementation**: step 1a (bold, italic, underline, strikethrough,
-  inline code), step 1b (Markdown shortcuts while typing, web links) and
-  step 2 (a serif font per block) done on 2026-11-20. To come, in this
-  order: 3 (page mentions and backlinks), 4 (inline equations), 5 (dates
-  and reminders, then notifications).
+  inline code), step 1b (Markdown shortcuts while typing, web links),
+  step 2 (a serif font per block) and step 3 (page mentions and
+  backlinks) done on 2026-11-20. To come, in this order: 4 (inline
+  equations), 5 (dates and reminders, then notifications).
 
 ## Context
 
@@ -67,16 +67,40 @@ Option 1.
   Source Serif 4 (Adobe, OFL 1.1), shipped in
   `atelier-desktop/assets/fonts/source-serif-4/`, a placeholder until the
   visual rework chooses for good. Markdown has no fonts.
-- Mentions (step 3) will be a special character in the text (U+FFFC) with
-  a mention mark, drawn as the page's current title, so a renamed page
-  shows its new name everywhere; backlinks will come from an index of
-  mentions kept beside the pages' index.
+- Step 3, mentions: a mention is one `MENTION_CHARACTER` (U+FFFC, the
+  Unicode "object replacement character") in the text with a
+  `Mention { page }` mark on exactly that character, added last to
+  `TextStyle`. Only `Page::insert_mention` (the `@` menu) creates one:
+  typed or pasted U+FFFC is removed, and `Page::validate` refuses the
+  character without its mark or a mark on anything else. The cursor,
+  Backspace, Enter and merges treat it as one character, so a mention is
+  never cut; two mentions side by side are never joined. Text becoming
+  code or merged into the title loses its mentions (`Block::clear_styles`),
+  since the page's title can't be known there.
+- The editor draws a mention as `@` and the page's current title ("@Deleted
+  page" once the page is deleted for good), so a renamed page shows its new
+  name everywhere. The drawn text is longer than the stored one: the
+  editor maps offsets between the two (`DisplayedText`), and a point inside
+  a label goes to the nearer end of the mention. Typing `@` at the start of
+  a word opens a menu of pages (`Workspace::documents_matching`: titles
+  starting with the query first, no pages in the trash); a click on a
+  mention opens its page. Copied text writes a mention as `@Title`
+  (`blocks_to_markdown_with_titles`); Atelier's own clipboard keeps it.
+- Backlinks: the index entry of each page (`DocumentInfo::mentions`, saved
+  in the `pages.mentions` column, SQLite layout 4) lists the pages it
+  mentions, kept up to date by `edit_page`. `Workspace::backlinks` scans
+  the index, so the backlinks can never drift out of sync with the pages,
+  and works without loading any page. Pages in the trash and the page
+  itself are left out. The editor lists them under the last block.
 - Dates (step 5) will be designed with reminders from the start (a date,
   maybe a time, maybe a reminder), even if notifications come later.
 
 ## Consequences
 
-- Workspaces made before are refused (ADR 0009).
+- Workspaces made before are refused (ADR 0009), again with step 3 (SQLite
+  layout 4).
+- Finding the backlinks reads the whole index: fine for thousands of
+  pages; a reverse index can come later if a benchmark asks for it.
 - Styles are drawn by cutting the text into runs at each mark's start and
   end (`text_runs` in the desktop).
 - Inline code uses the same fixed-width font as code blocks; a font of our

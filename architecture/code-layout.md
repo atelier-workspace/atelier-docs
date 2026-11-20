@@ -34,6 +34,8 @@ atelier-core/src/
 │   ├── editing.rs      # interactions between blocks: split, merge, turn into
 │   ├── tree.rs         # nested blocks: depths, toggles, Tab and Shift+Tab
 │   ├── groups.rs       # selected blocks: delete, duplicate, move, indent, paste
+│   ├── styles.rs       # text styles on a selection, shortcuts while typing, links, fonts
+│   ├── mentions.rs     # page mentions (@Page): insert_mention, mentioned_pages
 │   └── invariants.rs   # page rules and their check (validate)
 ├── database/           # databases (ADR 0008)
 │   ├── mod.rs          # Database (property definitions), is_visible

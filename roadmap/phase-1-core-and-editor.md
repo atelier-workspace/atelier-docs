@@ -8,7 +8,7 @@
 | Local encryption (E9) | Workspace key derived from the recovery phrase, stored in the keychain. Everything encrypted at rest. |
 | Nested pages (E1) | Tree in the sidebar, create, move, delete with a trash. |
 | Basic blocks (E3) | Text, headings, lists, to-do, quote, callout, code, divider, toggle. |
-| Block functions (E4) | `/` menu, `@` mentions (pages, dates), drag & drop, "Turn into…". |
+| Block functions (E4) | `/` menu, `@` mentions (pages ✅ 2026-11-20; dates to come), drag & drop, "Turn into…". |
 | Shortcuts (E6) | Central command registry (shortcut + label), automatic tooltips, command palette. |
 | Media (E3) | Images, files, simple embeds. Encrypted storage of attachments. |
 | **Milestone** | **I can write my daily notes in the app.** |

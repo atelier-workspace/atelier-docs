@@ -66,7 +66,15 @@
   Markdown suivent (`**gras**`, `*italique*`, `~~barré~~`, `` `code` ``).
   Pas de style dans un titre ni dans un bloc de code. Taper `**gras**`,
   `*italique*`, `~~barré~~` ou `` `code` `` met le style dès le marqueur
-  fermant. Ensuite : mentions `@`, backlinks, équations
+  fermant. Ensuite : équations, puis dates et rappels
+- ✅ **Mentions `@` et backlinks** (20 novembre 2026) : taper `@` en début
+  de mot ouvre la liste des pages (filtrée par ce qu'on tape après) ;
+  Entrée ou un clic insère la mention, affichée `@Titre`. Renommer la page
+  renomme toutes ses mentions ; une page supprimée pour de bon s'affiche
+  « @Deleted page ». Un clic sur une mention ouvre la page. Le curseur et
+  Retour arrière passent une mention d'un coup. En bas de chaque page, la
+  liste des pages qui la mentionnent (sans celles de la corbeille). Pas de
+  mention dans un titre ni dans un bloc de code
 - ✅ **Police par bloc** (20 novembre 2026) : menu du bloc › Font › Sans
   serif (Inter) ou Serif (Source Serif 4, provisoire en attendant la
   refonte visuelle), sur le bloc ou la sélection. Entrée garde la police ;

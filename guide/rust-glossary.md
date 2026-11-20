@@ -366,3 +366,25 @@ heavier of two weights (a bold heading stays at least bold). In Python or
 JavaScript, `max()` just compares; Rust makes the `NaN` case visible in the
 types.
 → [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html), [`f32::max`](https://doc.rust-lang.org/std/primitive.f32.html#method.max), [`Ord`](https://doc.rust-lang.org/std/cmp/trait.Ord.html)
+
+## Testing an `Option` in one call: `is_none_or`
+`Option::is_none_or(test)` is `true` when there is no value, or when the
+value passes the test; `is_some_and(test)` is its opposite twin (a value,
+and it passes). The `@` menu uses it on the character before the `@`:
+`text[..at].chars().next_back().is_none_or(char::is_whitespace)` reads
+"nothing before it, or a space". Passing `char::is_whitespace` itself (a
+function name, no `|c| …`) works because a function is a value too. In
+Python, `prev is None or prev.isspace()`; in JavaScript,
+`prev === undefined || /\s/.test(prev)`.
+→ [Book ch. 6.1 (`Option`)](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html#the-option-enum-and-its-advantages-over-null-values), [`Option::is_none_or`](https://doc.rust-lang.org/std/option/enum.Option.html#method.is_none_or)
+
+## Returning an iterator that borrows `self`: `impl Iterator<Item = T> + '_`
+A method can hand back an iterator instead of building a `Vec`:
+`fn mention_ranges(&self) -> impl Iterator<Item = (Range<usize>, DocumentId)> + '_`.
+`impl Iterator` says "some iterator type, the compiler knows which"
+(iterator types are long to write). The `'_` is a *lifetime*: the iterator
+reads `self`'s list as it goes, so it must not outlive `self`; `'_` tells
+the compiler to tie the two together, and it then refuses code that would
+keep the iterator after `self` is gone. Like a Python generator
+(`yield`) walking a list it doesn't own.
+→ [Book ch. 10.3 (lifetimes)](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html), [Book ch. 13.2 (iterators)](https://doc.rust-lang.org/book/ch13-02-iterators.html)
