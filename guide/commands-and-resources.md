@@ -5,6 +5,7 @@
 ```bash
 scripts/check.sh                     # format, lint, test: run before committing
 cargo run                            # build and launch the app (in desktop/)
+scripts/run.sh                       # same, signed so the Keychain stops asking (in desktop/, macOS)
 cargo test                           # run every test of the repository
 cargo test split                     # only tests whose name contains "split" (in core/)
 cargo fmt                            # format the code
@@ -14,6 +15,26 @@ cargo doc --no-deps --open                              # browse our API docs
 
 `cargo doc` turns every `///` comment into a website: it's the best way to
 explore the code.
+
+## The Keychain asks for the password at every rebuild (macOS)
+
+The app keeps each workspace's key in the macOS Keychain. `cargo build` gives
+the app a new signature at every rebuild, and the Keychain remembers
+"Always Allow" for one signature only: after each rebuild, it asks for the
+Mac's password again (twice). `scripts/run.sh` builds the app, signs it with
+the same local certificate every time, then runs it, so one "Always Allow"
+is enough. Once per Mac:
+
+1. Keychain Access › Certificate Assistant › Create a Certificate, type
+   "Code Signing" (any name).
+2. In `~/.zshrc`: `export ATELIER_SIGNING_IDENTITY="<the certificate's name>"`,
+   then open a new terminal.
+3. `scripts/run.sh` (it takes the app's arguments, and `--release` first
+   for a release build). The first launch asks one last time: choose
+   "Always Allow". Signing may also ask once for `codesign` to use the
+   certificate's key: "Always Allow" too.
+
+Test workspaces can avoid the Keychain entirely with `--insecure-dev-keys`.
 
 ## Learning resources
 

@@ -150,5 +150,6 @@ cargo doc --no-deps --open                # browse the API docs
 
 # in desktop/
 cargo run                                 # run the app
+scripts/run.sh                            # run it signed (macOS Keychain, see guide)
 cargo run --release -- --bench 10000      # big page, release build
 ```
