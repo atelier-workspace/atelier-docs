@@ -38,8 +38,14 @@ selected blocks. They found that the first Shift+Down selected only the
 cursor's block, so two presses were needed for two blocks: it now takes
 the next block at once, as everywhere else. `editor/block_drag.rs` drives
 whole drags with the mouse (press the handle, move, release): moving a
-branch, nesting by moving right, the deepest level allowed, Escape,
-dropping on its own place, dragging a selection, dropping on the title. Nothing visual is checked
+branch, nesting by moving right, a paragraph never nested under the block
+above while a bullet can be, Escape, dropping on its own place, dragging a
+selection, dropping on the title. `editor/notice.rs` checks the notice bar:
+a page from an older prototype says why it can't be opened and the window
+stays on its page, the ✕ closes it, and opening another page clears it;
+`startup.rs` checks that the app starts on the first page it can read.
+These use a store whose chosen pages fail to load
+(`workspace_with_old_pages` in `editor/test_support.rs`). Nothing visual is checked
 (colors, spacing): that stays a look in the app.
 
 ## Property tests, in short

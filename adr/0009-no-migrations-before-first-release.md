@@ -54,7 +54,10 @@ Option 2.
 - The v1 and v2 page decoders and the layout 1 migration are removed; layout
   2 creates all its tables at once.
 - Test workspaces made before a format change no longer open: create a new
-  one (the app shows why).
+  one. The app shows why (added on 2026-11-20): opening such a page shows
+  a notice bar at the top of the window, the app starts on the first page
+  it can read, and a workspace with no readable top-level page says so
+  instead of opening.
 - Changing the format during prototyping (views will need format 4) only
   changes the current types and the pinned bytes.
 - Before the first release, we must decide which version becomes the first

@@ -56,7 +56,10 @@ Option 2, in three steps:
    the mouse) and how deep: moving the mouse right or left by one
    indentation step asks for one level deeper or shallower, brought within
    what the tree allows there (`Page::depths_for_move`, which `move_blocks`
-   follows, checked by a property test). The dragged blocks fade, the page
+   follows, checked by a property test). Like Tab, only list items and
+   toggles can become the child of the block above by dragging; other
+   blocks go at most beside it, unless dropped between a block and its
+   first child (`Page::depths_for_drag`, decided on 2026-11-20). The dragged blocks fade, the page
    scrolls near its edges, Escape cancels, and a drop is one undo step.
    - Revised while building it: plain mouse events (like the text
      selection) rather than GPUI's drag and drop (`on_drag`/`on_drop`). The

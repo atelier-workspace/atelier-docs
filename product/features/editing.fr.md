@@ -34,8 +34,9 @@
   Ensuite : Suppr, Tab/⇧Tab, ⌘D, ⌘⌥0…7, ⌘C/⌘X (le texte, une ligne par
   bloc), Entrée pour revenir au texte. **Glisser-déposer** : la poignée ⋮⋮
   apparaît au survol ; on la glisse, une ligne bleue montre où les blocs
-  vont tomber, et à quelle profondeur (aller vers la droite les range comme
-  enfants) ; Échap annule. Reste : ⌘⇧↑/↓ (l'exercice d'Alexandre).
+  vont tomber, et à quelle profondeur (aller vers la droite range une puce,
+  une liste numérotée ou un toggle comme enfant du bloc du dessus, comme
+  Tab ; les autres blocs restent au plus à côté de lui) ; Échap annule. Reste : ⌘⇧↑/↓ (l'exercice d'Alexandre).
 - Menu contextuel (clic droit sur le bloc, ou sur la poignée à sa gauche) :
   supprimer, déplacer, dupliquer, modifier les propriétés du bloc
 - Sélectionner un bloc et appuyer sur Retour arrière pour le supprimer
