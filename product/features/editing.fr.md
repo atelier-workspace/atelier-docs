@@ -67,6 +67,10 @@
   Pas de style dans un titre ni dans un bloc de code. Taper `**gras**`,
   `*italique*`, `~~barré~~` ou `` `code` `` met le style dès le marqueur
   fermant. Ensuite : mentions `@`, backlinks, équations
+- ✅ **Police par bloc** (20 novembre 2026) : menu du bloc › Font › Sans
+  serif (Inter) ou Serif (Source Serif 4, provisoire en attendant la
+  refonte visuelle), sur le bloc ou la sélection. Entrée garde la police ;
+  le code reste toujours en police fixe
 - Couleur du texte
 - Surlignage du bloc
 - ✅ **Liens web** (20 novembre 2026) : ⌘K sur du texte sélectionné ouvre

@@ -53,7 +53,8 @@ answers yes for an app that looks the same on every OS, like Zed or Notion.
 
 - `gpui_platform` needs its `font-kit` feature on macOS, or no text is
   drawn at all.
-- The interface uses **Inter** (OFL 1.1), shipped inside the app
+- The interface uses **Inter** (OFL 1.1), and serif blocks **Source Serif
+  4** (OFL 1.1, added 2026-11-20), shipped inside the app
   (`atelier-desktop/assets/fonts/`), so text is sharp and identical on macOS,
   Windows and Linux. Apple's San Francisco may not be shipped in an app.
 - One design for every OS, drawn by GPUI. Native where GPUI uses the OS:

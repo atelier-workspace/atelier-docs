@@ -137,7 +137,10 @@ read as two italics, none in a title or code), links (put, replaced,
 removed, typing after a link, which addresses open, Markdown links both
 ways) and, in `editor/link_editor.rs`, Cmd+K, pasting an address, and
 Cmd+click (checked with the test platform's `opened_url`, so no browser
-opens).
+opens). Step 2 (fonts): Enter continues the font, a merge keeps the
+block's own, `set_font` on a range, the font saved with the page, the
+block menu's "Font" page by mouse and keyboard, and code always in its
+fixed-width font.
 
 Block menu, clipboard and code blocks (ADR 0012): unit tests for the
 Markdown of every type (both ways, numbering, nesting, fences, text that

@@ -3,10 +3,10 @@
 - **Status**: accepted (2026-11-20)
 - **Deciders**: Alexandre, Claude
 - **Implementation**: step 1a (bold, italic, underline, strikethrough,
-  inline code) and step 1b (Markdown shortcuts while typing, web links)
-  done on 2026-11-20. To come, in this order: 2 (a serif font per block),
-  3 (page mentions and backlinks), 4 (inline equations), 5 (dates and
-  reminders, then notifications).
+  inline code), step 1b (Markdown shortcuts while typing, web links) and
+  step 2 (a serif font per block) done on 2026-11-20. To come, in this
+  order: 3 (page mentions and backlinks), 4 (inline equations), 5 (dates
+  and reminders, then notifications).
 
 ## Context
 
@@ -60,6 +60,13 @@ Option 1.
   (`is_openable_address`). In Markdown, `[text](address)`. Styles that
   cross without nesting are written nested but may not be read back
   exactly from Markdown (Atelier's own clipboard keeps them).
+- Step 2: `Block::font` (`BlockFont::Sans` or `Serif`), page format 6,
+  chosen from the block menu's "Font" page for the block or the selection.
+  Enter continues the font; a merge keeps the font of the block merged
+  into; code is always drawn in a fixed-width font. The serif font is
+  Source Serif 4 (Adobe, OFL 1.1), shipped in
+  `atelier-desktop/assets/fonts/source-serif-4/`, a placeholder until the
+  visual rework chooses for good. Markdown has no fonts.
 - Mentions (step 3) will be a special character in the text (U+FFFC) with
   a mention mark, drawn as the page's current title, so a renamed page
   shows its new name everywhere; backlinks will come from an index of
