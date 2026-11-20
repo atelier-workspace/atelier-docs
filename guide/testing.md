@@ -144,15 +144,19 @@ fixed-width font. Step 3 (mentions): `core/src/page/mentions.rs` tests a
 mention as one character with its mark (Backspace deletes it whole,
 typing after it is plain text, two side by side stay two, typed U+FFFC is
 removed, Enter and merges carry it, merged into the title or turned into
-code it goes); the workspace tests the backlinks (sorted by title, without
-the page itself or pages in the trash, gone with the mention) and
-`documents_matching`; `tests/storage.rs` reads the backlinks back from the
+code it goes, mentions of deleted pages removed); the workspace tests the
+backlinks (sorted by title, without the page itself or pages in the trash,
+gone with the mention), that deleting a page for good removes its mentions
+everywhere and undo brings them back, and `documents_matching`; the random
+workspace operations mention pages, and `validate` refuses a mention of a
+page that is gone; `tests/storage.rs` reads the backlinks back from the
 index without loading a page; the random edits insert mentions. The
 random edits found that a mention merged into the title, or turned into
 code, left its character without its mark. In the desktop,
 `editor/mentions.rs` tests the drawn text and its offsets, and types `@`
 (the menu, Enter, Escape, no match, an `@` inside a word), steps over a
-mention, renames the page, clicks a mention, and copies one as `@Title`.
+mention, renames the page, trashes and restores it ("@Deleted page"),
+deletes it for good, clicks a mention, and copies one as `@Title`.
 
 Block menu, clipboard and code blocks (ADR 0012): unit tests for the
 Markdown of every type (both ways, numbering, nesting, fences, text that

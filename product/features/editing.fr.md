@@ -70,8 +70,9 @@
 - ✅ **Mentions `@` et backlinks** (20 novembre 2026) : taper `@` en début
   de mot ouvre la liste des pages (filtrée par ce qu'on tape après) ;
   Entrée ou un clic insère la mention, affichée `@Titre`. Renommer la page
-  renomme toutes ses mentions ; une page supprimée pour de bon s'affiche
-  « @Deleted page ». Un clic sur une mention ouvre la page. Le curseur et
+  renomme toutes ses mentions ; une page dans la corbeille s'affiche
+  « @Deleted page » (la restaurer remet son nom), et la supprimer pour de
+  bon retire ses mentions de toutes les pages (⌘Z les remet). Un clic sur une mention ouvre la page. Le curseur et
   Retour arrière passent une mention d'un coup. En bas de chaque page, la
   liste des pages qui la mentionnent (sans celles de la corbeille). Pas de
   mention dans un titre ni dans un bloc de code

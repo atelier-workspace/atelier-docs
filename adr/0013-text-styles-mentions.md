@@ -77,9 +77,14 @@ Option 1.
   never cut; two mentions side by side are never joined. Text becoming
   code or merged into the title loses its mentions (`Block::clear_styles`),
   since the page's title can't be known there.
-- The editor draws a mention as `@` and the page's current title ("@Deleted
-  page" once the page is deleted for good), so a renamed page shows its new
-  name everywhere. The drawn text is longer than the stored one: the
+- The editor draws a mention as `@` and the page's current title, so a
+  renamed page shows its new name everywhere. While the page is in the
+  trash, its mentions read "@Deleted page" (restoring it brings the name
+  back). Deleting a page for good removes its mentions from every page
+  that has some, in the trash too (`Page::remove_mentions_of`, from
+  `Workspace::delete_page`), inside the deletion's undo step: undo brings
+  both back. `Workspace::validate` refuses a mention of a page that isn't
+  in the index. The drawn text is longer than the stored one: the
   editor maps offsets between the two (`DisplayedText`), and a point inside
   a label goes to the nearer end of the mention. Typing `@` at the start of
   a word opens a menu of pages (`Workspace::documents_matching`: titles
