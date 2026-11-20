@@ -153,10 +153,24 @@ page that is gone; `tests/storage.rs` reads the backlinks back from the
 index without loading a page; the random edits insert mentions. The
 random edits found that a mention merged into the title, or turned into
 code, left its character without its mark. In the desktop,
-`editor/mentions.rs` tests the drawn text and its offsets, and types `@`
+`editor/inline_objects.rs` tests the drawn text and its offsets, and
+`editor/mentions.rs` types `@`
 (the menu, Enter, Escape, no match, an `@` inside a word), steps over a
 mention, renames the page, trashes and restores it ("@Deleted page"),
 deletes it for good, clicks a mention, and copies one as `@Title`.
+Step 4 (equations): `core/src/page/equations.rs` tests an equation as
+one character with its source, no blank equation, selected text turned
+into one, its source changed or removed, the `$$` shortcut (and `$$$$`,
+`$$ $$` left as text), none in a title or code, the source kept when the
+text becomes code or joins the title, styles that never make one, and a
+blank or multi-line source refused; `markdown.rs` writes and reads `$…$`
+(with `_` and `*` inside, inside bold) and leaves other dollars as text.
+The random edits insert equations, turn selections into equations,
+change sources, and type `$`. In the desktop, `editor/inline_objects.rs`
+tests the drawn source and its offsets, and `editor/equation_editor.rs`
+types Cmd+Shift+E on a selection (and undoes it) or a cursor (the field),
+Escape and an empty field, clicks an equation to change and then remove
+it, types `$$a_1$$`, and finds no equation in the title.
 
 Block menu, clipboard and code blocks (ADR 0012): unit tests for the
 Markdown of every type (both ways, numbering, nesting, fences, text that

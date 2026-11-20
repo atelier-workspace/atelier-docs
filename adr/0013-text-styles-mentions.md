@@ -4,9 +4,10 @@
 - **Deciders**: Alexandre, Claude
 - **Implementation**: step 1a (bold, italic, underline, strikethrough,
   inline code), step 1b (Markdown shortcuts while typing, web links),
-  step 2 (a serif font per block) and step 3 (page mentions and
-  backlinks) done on 2026-11-20. To come, in this order: 4 (inline
-  equations), 5 (dates and reminders, then notifications).
+  step 2 (a serif font per block), step 3 (page mentions and backlinks)
+  and step 4 (inline equations, drawn as their source) done on
+  2026-11-20. To come: rendering equations (a dependency to choose), then
+  step 5 (dates and reminders, then notifications).
 
 ## Context
 
@@ -67,7 +68,7 @@ Option 1.
   Source Serif 4 (Adobe, OFL 1.1), shipped in
   `atelier-desktop/assets/fonts/source-serif-4/`, a placeholder until the
   visual rework chooses for good. Markdown has no fonts.
-- Step 3, mentions: a mention is one `MENTION_CHARACTER` (U+FFFC, the
+- Step 3, mentions: a mention is one `INLINE_OBJECT_CHARACTER` (U+FFFC, the
   Unicode "object replacement character") in the text with a
   `Mention { page }` mark on exactly that character, added last to
   `TextStyle`. Only `Page::insert_mention` (the `@` menu) creates one:
@@ -97,6 +98,30 @@ Option 1.
   the index, so the backlinks can never drift out of sync with the pages,
   and works without loading any page. Pages in the trash and the page
   itself are left out. The editor lists them under the last block.
+- Step 4, equations: mentions and equations are both **inline objects**
+  (`TextStyle::is_inline_object`): one `INLINE_OBJECT_CHARACTER` (renamed
+  from `MENTION_CHARACTER`) with a mark saying what it is, here
+  `Equation { latex }`, added last to `TextStyle` (pages saved before read
+  the same, so the page format stays 6). Rejected: equations as a style
+  over their source text, like inline code. It was simpler today, but
+  once equations are drawn as formulas, the drawn text no longer matches
+  the stored one, which objects already handle. The source is one line,
+  never blank (`validate` checks it).
+  - Cmd+Shift+E on selected text turns it into an equation
+    (`Page::turn_into_equation`); with only a cursor, the editor opens a
+    field for a new one (`insert_equation`). A click on an equation opens
+    the field on its source (`equation_at`, `set_equation`; an empty
+    source removes it). Typing `$$x^2$$` makes one, as in Notion
+    (`apply_equation_shortcut`).
+  - Text that loses its styles (turned into code, merged into the title)
+    keeps an equation as its source (`Block::clear_styles`).
+  - Markdown: `$x^2$`, both ways. Equations are read before the other
+    markers, so `x_1` in a source isn't italic; as in Pandoc, the opening
+    `$` is followed by a non-space and the closing one preceded by a
+    non-space and not followed by a digit (`costs $5 and $6` stays text);
+    `\$` and code spans stay text.
+  - Until a renderer is chosen, the editor draws the source in the
+    fixed-width font, in the accent color.
 - Dates (step 5) will be designed with reminders from the start (a date,
   maybe a time, maybe a reminder), even if notifications come later.
 

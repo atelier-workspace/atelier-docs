@@ -66,7 +66,7 @@
   Markdown suivent (`**gras**`, `*italique*`, `~~barré~~`, `` `code` ``).
   Pas de style dans un titre ni dans un bloc de code. Taper `**gras**`,
   `*italique*`, `~~barré~~` ou `` `code` `` met le style dès le marqueur
-  fermant. Ensuite : équations, puis dates et rappels
+  fermant. Ensuite : dates et rappels
 - ✅ **Mentions `@` et backlinks** (20 novembre 2026) : taper `@` en début
   de mot ouvre la liste des pages (filtrée par ce qu'on tape après) ;
   Entrée ou un clic insère la mention, affichée `@Titre`. Renommer la page
@@ -76,6 +76,13 @@
   Retour arrière passent une mention d'un coup. En bas de chaque page, la
   liste des pages qui la mentionnent (sans celles de la corbeille). Pas de
   mention dans un titre ni dans un bloc de code
+- ✅ **Équations en ligne ⌘⇧E** (20 novembre 2026) : sur une sélection, le
+  texte devient une équation ; avec seulement un curseur, un petit champ
+  s'ouvre pour taper le LaTeX. Taper `$$x^2$$` en crée une aussi, comme
+  dans Notion. Un clic sur une équation rouvre son source pour le modifier
+  (vide = supprimer). En Markdown : `$x^2$`. Pour l'instant l'équation
+  s'affiche en source LaTeX (police fixe) ; le vrai rendu mathématique
+  viendra avec le choix d'une bibliothèque
 - ✅ **Police par bloc** (20 novembre 2026) : menu du bloc › Font › Sans
   serif (Inter) ou Serif (Source Serif 4, provisoire en attendant la
   refonte visuelle), sur le bloc ou la sélection. Entrée garde la police ;

@@ -388,3 +388,16 @@ the compiler to tie the two together, and it then refuses code that would
 keep the iterator after `self` is gone. Like a Python generator
 (`yield`) walking a list it doesn't own.
 → [Book ch. 10.3 (lifetimes)](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html), [Book ch. 13.2 (iterators)](https://doc.rust-lang.org/book/ch13-02-iterators.html)
+
+## A check only in development builds: `debug_assert!`
+`assert!(condition)` stops the program (a *panic*) when the condition is
+false, in every build. `debug_assert!(condition)` does the same, but only
+in debug builds (`cargo run`, `cargo test`); a release build leaves it out,
+so it costs nothing there. Use it for a promise between our own functions
+that the tests should catch if it is ever broken:
+`insert_inline_object` starts with `debug_assert!(style.is_inline_object())`,
+since only `insert_mention` and the equation functions call it. A rule that
+depends on the user's data is checked with an `if` or a `Result` instead.
+Python's `assert` is close (skipped with `python -O`); in Blueprints, a
+"Print String" that only shows in development builds.
+→ [Book ch. 9.3 (to panic or not)](https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html), [`debug_assert!`](https://doc.rust-lang.org/std/macro.debug_assert.html)
