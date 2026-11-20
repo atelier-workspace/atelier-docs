@@ -58,6 +58,7 @@ change several documents.
 - Deleting a page (and its sub-pages, as in Notion) relies on undo for now:
   `Workspace::delete_page` joins the open step like any change. A trash
   comes with storage on disk, when deleted pages must survive quitting the
-  app (decided with Alexandre on 2026-10-30).
+  app (decided with Alexandre on 2026-10-30). Done in ADR 0011: the app
+  moves pages to the trash, and deletes for good only from there.
 - Sync (CRDT) will bring its own undo, based on its operations; this history
   may then be replaced by it (`architecture/sync.md`).

@@ -48,6 +48,7 @@ core/src/
 │   ├── databases.rs    # databases in the workspace: rows, cells, open_database, edit_database
 │   ├── store.rs        # PageStore trait, StoreError, MemoryPageStore
 │   ├── history.rs      # undo and redo (page snapshots, ADR 0005)
+│   ├── trash.rs        # the trash: move_to_trash, restore, empty_trash (ADR 0011)
 │   └── invariants.rs   # workspace rules and their check (validate)
 ├── storage/
 │   ├── mod.rs          # how pages are saved (ADR 0003, ADR 0007)

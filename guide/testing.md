@@ -107,6 +107,18 @@ operation, and three properties check that a move never loses or gains a
 block and keeps the group's order, that a deletion removes exactly the
 group's text blocks, and that a duplicate copies exactly their text.
 
+The trash (`core/src/workspace/trash.rs`, ADR 0011): one test per rule (a
+trashed page leaves the tree with its sub-pages and remembers its parent;
+restored at the end of its parent, or at the top level if the parent was
+deleted or is in the trash; a database row comes back into its database;
+the breadcrumb stops at a trashed page; Cmd+Z; emptying; the trash survives
+saving and reopening). The random workspace operations include moving to
+the trash, restoring and emptying, and a property checks that a page moved
+to the trash then restored keeps every document and comes back last under
+the same parent. In the desktop, `editor/trash.rs` clicks through the
+sidebar menu, the trash panel, the bar of a trashed page and the
+confirmation (Escape cancels, Enter confirms).
+
 ## Saved data
 
 Saved pages (`core/src/storage/format.rs`) are tested against everything

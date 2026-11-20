@@ -9,8 +9,14 @@
 - ✅ **Historique des versions d'une page** : on peut revenir à une version
   précédente, comme l'historique de Google Docs. Il vient « gratuitement » du
   journal des modifications (technique CRDT, voir [§9](../storage-and-sync.fr.md))
-- ➕ **Corbeille** : une page supprimée y reste 30 jours avant d'être effacée
-  pour de bon, et peut être restaurée
+- ✅ **Corbeille** (20 novembre 2026, [ADR 0011](../../adr/0011-trash.md)) :
+  « Move to trash » dans le menu « … » d'une page (ou supprimer une ligne de
+  base de données) l'y envoie avec ses sous-pages. L'entrée « Trash » en bas
+  de la barre latérale ouvre la liste : ouvrir, restaurer (la page revient à
+  la fin de son parent, ou au niveau principal s'il n'existe plus),
+  supprimer pour de bon ou vider la corbeille, après confirmation. Une page
+  de la corbeille s'ouvre avec un bandeau jaune pour la restaurer. Plus tard :
+  effacement automatique après 30 jours
 - ➕ **Sauvegarde complète** : exporter tout un workspace dans un fichier
   (chiffré), et le réimporter
 - Export Markdown et HTML d'une page ou d'un workspace

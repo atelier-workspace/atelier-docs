@@ -20,7 +20,7 @@ Atelier/                    A plain folder (not a repository)
 │   │   ├── block/          Block (mod.rs) and BlockKind (kind.rs)
 │   │   ├── page/           Page (mod.rs), editing.rs, tree.rs (nested blocks), groups.rs (selected blocks), invariants.rs
 │   │   ├── database/       Database (mod.rs), property.rs, value.rs, page_properties_values.rs, editing.rs, input.rs, adoption.rs, conversion.rs, names.rs, invariants.rs
-│   │   ├── workspace/      Workspace and its index (mod.rs), history.rs (undo), store.rs, invariants.rs
+│   │   ├── workspace/      Workspace and its index (mod.rs), history.rs (undo), trash.rs (the trash), store.rs, invariants.rs
 │   │   ├── storage/        Saving pages: format.rs (versioned bytes), sqlite.rs (the database), folder.rs (a workspace on disk)
 │   │   └── crypto/         Encryption: the key, the recovery phrase, the keys file, the keychain
 │   ├── tests/              Integration and property tests (see section 5)
@@ -30,7 +30,7 @@ Atelier/                    A plain folder (not a repository)
 │   ├── Cargo.toml          Depends on GPUI and on ../core
 │   ├── src/
 │   │   ├── main.rs         Entry point: window, menu, shortcuts
-│   │   ├── editor/         The window: block editor (mod.rs), sidebar and top bar (sidebar.rs), database table and row properties (table.rs), cell editing (cell_editing.rs), property menu (property_menu.rs), single-line text field (text_field.rs), selecting whole blocks (block_selection.rs), dragging blocks (block_drag.rs), the notice bar for errors (notice.rs), UI test helpers (test_support.rs)
+│   │   ├── editor/         The window: block editor (mod.rs), sidebar and top bar (sidebar.rs), database table and row properties (table.rs), cell editing (cell_editing.rs), property menu (property_menu.rs), single-line text field (text_field.rs), selecting whole blocks (block_selection.rs), dragging blocks (block_drag.rs), the notice bar for errors (notice.rs), the trash panel, bar and confirmation (trash.rs), UI test helpers (test_support.rs)
 │   │   ├── navigation.rs   Back and forward between pages
 │   │   ├── theme.rs        Colors and typography (design tokens)
 │   │   └── sample.rs       The demo pages shown at launch
