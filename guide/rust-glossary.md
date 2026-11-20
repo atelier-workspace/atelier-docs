@@ -346,3 +346,12 @@ In Python or JavaScript, numbers just go negative; the closest is
 `max(0, a - b)`. Its cousins: `checked_sub` (gives `None` instead) and
 `wrapping_sub` (wraps around, rarely wanted).
 → [Book ch. 3.2 (integer overflow)](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow), [`usize::saturating_sub`](https://doc.rust-lang.org/std/primitive.usize.html#method.saturating_sub)
+
+## Using part of an iterator, then the rest: `by_ref()`
+An iterator is consumed as it is read: `lines.take_while(…)` would take
+`lines` for itself. `lines.by_ref().take_while(…)` borrows it instead, so
+the loop reading the Markdown goes on with the lines after the code fence
+(`markdown.rs`). In Python, it is like passing the same iterator object to
+`itertools.takewhile`, then continuing with it; in Blueprint, a loop that
+another loop resumes from the same index.
+→ [Book ch. 13.2 (iterators)](https://doc.rust-lang.org/book/ch13-02-iterators.html), [`Iterator::by_ref`](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.by_ref)

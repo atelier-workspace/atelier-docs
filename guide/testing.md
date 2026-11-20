@@ -119,6 +119,19 @@ the same parent. In the desktop, `editor/trash.rs` clicks through the
 sidebar menu, the trash panel, the bar of a trashed page and the
 confirmation (Escape cancels, Enter confirms).
 
+Block menu, clipboard and code blocks (ADR 0012): unit tests for the
+Markdown of every type (both ways, numbering, nesting, fences, text that
+only looks like Markdown), the clipboard encoding (other text and damaged
+data refused), `Page::paste_blocks` (place, new ids, empty paragraph
+replaced, nothing for titles and page blocks) and every code rule. The
+properties check that copied blocks come back identical, that blocks
+written as Markdown are read back the same, and copy-paste joins the
+random edits. They found the cursor left hidden in a pasted closed toggle,
+and on a pasted divider (now named tests). The desktop clicks and types
+through the block menu, copies and pastes (blocks, Markdown, one line,
+over a selection, cut), and writes code (backticks, Enter, Tab, `/`,
+pasted lines, Down through its lines).
+
 ## Saved data
 
 Saved pages (`atelier-core/src/storage/format.rs`) are tested against everything

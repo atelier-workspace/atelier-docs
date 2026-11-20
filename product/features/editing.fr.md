@@ -3,9 +3,16 @@
 > [Accueil](../../README.md) › [Produit](../README.fr.md) › [Fonctionnalités](README.fr.md)
 
 - Annuler / rétablir (⌘Z et ⌘⇧Z)
-- Couper, copier, coller un bloc ou une page
-- ➕ Coller du contenu venu d'ailleurs (page web, Markdown, Notion) en le
-  convertissant en blocs
+- ✅ **Couper, copier, coller des blocs** (20 novembre 2026,
+  [ADR 0012](../../adr/0012-block-menu-clipboard-code.md)) : les blocs
+  copiés reviennent identiques dans Atelier (types, imbrication, to-dos
+  cochés), et partent en Markdown vers les autres apps. Copier une page :
+  plus tard
+- ✅ **Coller du Markdown venu d'ailleurs** (20 novembre 2026) : un texte de
+  plusieurs lignes devient un bloc par ligne (titres, listes, to-dos,
+  citations, séparateurs, code entre ```` ``` ````, imbrication par
+  l'indentation). Une seule ligne se colle dans le bloc du curseur.
+  Plus tard : pages web et Notion
 - ✅ **Indenter avec Tab et ⇧Tab** (19 novembre 2026) : Tab range une
   puce, un élément de liste numérotée ou un toggle (avec ses enfants) sous
   le bloc du dessus ; sur les autres blocs, Tab ne fait rien ; ⇧Tab le remonte d'un niveau, et
@@ -21,7 +28,8 @@
 - ✅ **⇧Entrée** (30 octobre 2026) : revient à la ligne **dans** le bloc de
   texte, sans créer de nouveau bloc (Entrée seule crée toujours un nouveau
   bloc)
-- « Transformer en… » (Turn into)
+- ✅ « Transformer en… » (Turn into) : raccourcis ⌘⌥0…7, menu `/`, et le
+  menu du bloc
 - Commandes `/` et `@`
 - 🚧 **Sélection de blocs et glisser-déposer**
   ([ADR 0010](../../adr/0010-block-selection.md)) : on sélectionne des blocs
@@ -41,9 +49,11 @@
   sélectionnés, passent au-dessus de leur frère précédent ou sous le
   suivant, en sautant toute sa branche ; un premier ou dernier enfant sort
   de son parent.
-- Menu contextuel (clic droit sur le bloc, ou sur la poignée à sa gauche) :
-  supprimer, déplacer, dupliquer, modifier les propriétés du bloc
-- Sélectionner un bloc et appuyer sur Retour arrière pour le supprimer
+- ✅ **Menu du bloc** (20 novembre 2026) : un clic sur la poignée ⋮⋮ ou un
+  clic droit sur le bloc : Transformer en, Dupliquer, Copier, Supprimer,
+  au clavier aussi (↑↓, Entrée, →/← pour la liste des types, Échap). Plus
+  tard : déplacer vers une autre page, couleurs
+- ✅ Sélectionner un bloc et appuyer sur Retour arrière pour le supprimer
 - Placeholders pour guider l'utilisateur (« Tapez / pour les commandes »)
 
 **Mise en forme du texte**

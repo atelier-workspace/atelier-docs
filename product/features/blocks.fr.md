@@ -15,7 +15,7 @@
 | Base de données (une vue d'une base existante, ou une nouvelle) | 🔥 | |
 | Lien vers une page (`@page`) | | Plus tard, configurable comme les [cards de Craft](https://support.craft.do/en/write-and-edit/styling/cards) |
 | Date | | |
-| Code, avec coloration syntaxique | | |
+| Code, avec coloration syntaxique | | ✅ Bloc de code (20 novembre 2026, ```` ``` ```` ou `/code`) : plusieurs lignes, Entrée ajoute une ligne, Entrée sur une dernière ligne vide sort du bloc, Tab met quatre espaces. Plus tard : coloration et langage |
 | LaTeX (équations) | | |
 | Diagramme écrit en texte (syntaxe Mermaid : diagrammes entité-relation, flux, séquences…) | | ✅ Ajouté le 30 octobre 2026, comme ceux de [l'architecture](../../architecture/data-model.md). 🔍 Mermaid est écrit en JavaScript : il faudra trouver ou écrire un moteur de rendu natif |
 | Image | | |

@@ -22,6 +22,8 @@ atelier-core/src/
 ├── lib.rs              # entry point: declares modules, re-exports the public API
 ├── ids.rs              # BlockId, DocumentId, WorkspaceId, PropertyId, SelectOptionId
 ├── caret.rs            # Caret, a cursor position
+├── markdown.rs         # blocks as Markdown, and Markdown read as blocks
+├── clipboard.rs        # copied blocks as clipboard text (encode_blocks, decode_blocks)
 ├── text.rs             # moving through text (graphemes, words)
 ├── block/
 │   ├── mod.rs          # the Block object
@@ -30,7 +32,7 @@ atelier-core/src/
 │   ├── mod.rs          # the Page object
 │   ├── editing.rs      # interactions between blocks: split, merge, turn into
 │   ├── tree.rs         # nested blocks: depths, toggles, Tab and Shift+Tab
-│   ├── groups.rs       # selected blocks: delete, duplicate, move, indent
+│   ├── groups.rs       # selected blocks: delete, duplicate, move, indent, paste
 │   └── invariants.rs   # page rules and their check (validate)
 ├── database/           # databases (ADR 0008)
 │   ├── mod.rs          # Database (property definitions), is_visible
