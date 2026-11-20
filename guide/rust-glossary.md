@@ -336,3 +336,13 @@ methods such as `contains(&index)`, `is_empty()` and `len()`, and
 `range(1, 4)`; in Blueprint, the "first index / last index" pair of a For
 Loop node, but packed in one value.
 → [Book ch. 3.5](https://doc.rust-lang.org/book/ch03-05-control-flow.html#looping-through-a-collection-with-for), [`Range`](https://doc.rust-lang.org/std/ops/struct.Range.html)
+
+## Subtracting without going below zero: `saturating_sub`
+A `usize` (an index, a depth) can't be negative: `2 - 3` on `usize` panics in
+debug builds. `a.saturating_sub(b)` gives `a - b`, or 0 when `b` is bigger:
+it "saturates" at the type's limit instead of overflowing. `groups.rs` uses it
+to shift a moved group's depths (`(shallowest + new_depth).saturating_sub(old_depth)`).
+In Python or JavaScript, numbers just go negative; the closest is
+`max(0, a - b)`. Its cousins: `checked_sub` (gives `None` instead) and
+`wrapping_sub` (wraps around, rarely wanted).
+→ [Book ch. 3.2 (integer overflow)](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow), [`usize::saturating_sub`](https://doc.rust-lang.org/std/primitive.usize.html#method.saturating_sub)

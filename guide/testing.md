@@ -97,7 +97,12 @@ per rule (a group takes every selected block's children and never the
 title; deleting leaves page blocks; a duplicate gets new ids; a move keeps
 the children, never goes deeper than the tree allows nor adopts the block
 below, opens a closed toggle it lands in, refuses to go inside itself;
-Tab and Shift+Tab on a group). The random edits include every group
+Tab and Shift+Tab on a group; Cmd+Shift+Up/Down jumping over a whole
+branch, a first or last child leaving its parent). A property checks that
+moving up over a sibling then down gives the page back; it found that a
+group starting deeper than it ends can't keep its shape above a deep
+sibling (now a named test), and it skips hidden groups, which a move
+reveals. The random edits include every group
 operation, and three properties check that a move never loses or gains a
 block and keeps the group's order, that a deletion removes exactly the
 group's text blocks, and that a duplicate copies exactly their text.

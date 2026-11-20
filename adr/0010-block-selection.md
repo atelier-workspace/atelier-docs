@@ -47,8 +47,10 @@ Option 2, in three steps:
    selection, Shift+click selects up to a block, a second Cmd+A selects
    every block. On it: Up/Down move it, Delete, Tab, Shift+Tab, Cmd+D
    (which selects the copies), "Turn into" shortcuts, Cmd+C and Cmd+X (the
-   text, one line per block, indented with tabs), Cmd+Shift+Up/Down (once
-   written). Enter goes back to editing at its end; Escape or a click leaves
+   text, one line per block, indented with tabs), Cmd+Shift+Up/Down (also
+   on the cursor's block without a selection: the blocks jump over the
+   whole branch of their previous or next sibling; a first or last child
+   leaves its parent, going right above or after it; added on 2026-11-20). Enter goes back to editing at its end; Escape or a click leaves
    it; typing does nothing. Each action is one undo step (ADR 0005).
 3. **Drag and drop**: a ⋮⋮ handle on hover; pressing it selects the block
    (or keeps the selection it belongs to), dragging moves the selection. A

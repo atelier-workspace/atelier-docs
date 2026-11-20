@@ -36,7 +36,11 @@
   apparaît au survol ; on la glisse, une ligne bleue montre où les blocs
   vont tomber, et à quelle profondeur (aller vers la droite range une puce,
   une liste numérotée ou un toggle comme enfant du bloc du dessus, comme
-  Tab ; les autres blocs restent au plus à côté de lui) ; Échap annule. Reste : ⌘⇧↑/↓ (l'exercice d'Alexandre).
+  Tab ; les autres blocs restent au plus à côté de lui) ; Échap annule.
+  **⌘⇧↑ / ⌘⇧↓** (20 novembre 2026) : le bloc du curseur, ou les blocs
+  sélectionnés, passent au-dessus de leur frère précédent ou sous le
+  suivant, en sautant toute sa branche ; un premier ou dernier enfant sort
+  de son parent.
 - Menu contextuel (clic droit sur le bloc, ou sur la poignée à sa gauche) :
   supprimer, déplacer, dupliquer, modifier les propriétés du bloc
 - Sélectionner un bloc et appuyer sur Retour arrière pour le supprimer
