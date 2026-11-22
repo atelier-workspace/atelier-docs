@@ -60,6 +60,6 @@ Retours d'Alexandre du 25 octobre 2026 :
 | Le toggle ne se déplie pas | Attendu : il faut d'abord l'imbrication des blocs. ✅ Décidé : un **arbre** (chaque bloc peut avoir des enfants, comme Notion), le curseur désigne un bloc par son identifiant. Ordre : **les pages d'abord, l'imbrication ensuite** ([ADR 0004](../adr/0004-pages-and-block-tree.md)) |
 | L'icône du callout doit être modifiable | ✅ Décidé : propriétés par bloc, à concevoir |
 | Rendu du texte moins net que Zed | ✅ Corrigé (31 octobre 2026) : bug de la police système dans GPUI 0.2.2. GPUI vient maintenant du code de Zed ([ADR 0006](../adr/0006-gpui-from-zed-repository.md)) et l'app utilise la police libre Inter |
-| Raccourcis et paramètres dans un fichier de config | ✅ Décidé ([§6.9](features/settings.fr.md)), à concevoir |
+| Raccourcis et paramètres dans un fichier de config | Revu le 22 novembre 2026 : un écran Settings (✅ commencé), et un import/export des paramètres en JSON ou TOML à la place d'un fichier édité à la main ([§6.9](features/settings.fr.md)) |
 | Pas de sélection au clavier sur plusieurs lignes (⇧↑, ⇧↓) | À faire : sélection sur plusieurs lignes et plusieurs blocs |
 | Les autres fonctions marchent | ✅ |

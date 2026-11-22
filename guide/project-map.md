@@ -20,7 +20,7 @@ Atelier/                    A plain folder (not a repository)
 │   │   ├── block/          Block (mod.rs) and BlockKind (kind.rs)
 │   │   ├── page/           Page (mod.rs), editing.rs, tree.rs (nested blocks), groups.rs (selected blocks, paste), styles.rs (text styles, links, fonts), inline_objects.rs, mentions.rs (@Page), equations.rs, dates.rs (@tomorrow), invariants.rs; dates.rs (CalendarDate, reading typed dates); markdown.rs and clipboard.rs (copying blocks)
 │   │   ├── database/       Database (mod.rs), property.rs, value.rs, page_properties_values.rs, editing.rs, input.rs, adoption.rs, conversion.rs, names.rs, invariants.rs
-│   │   ├── workspace/      Workspace and its index (mod.rs), history.rs (undo), trash.rs (the trash), store.rs, invariants.rs
+│   │   ├── workspace/      Workspace and its index (mod.rs), history.rs (undo), trash.rs (the trash), settings.rs (WorkspaceSettings), store.rs, invariants.rs
 │   │   ├── storage/        Saving pages: format.rs (versioned bytes), sqlite.rs (the database), folder.rs (a workspace on disk)
 │   │   └── crypto/         Encryption: the key, the recovery phrase, the keys file, the keychain
 │   ├── tests/              Integration and property tests (see section 5)
@@ -30,7 +30,7 @@ Atelier/                    A plain folder (not a repository)
 │   ├── Cargo.toml          Depends on GPUI and on ../atelier-core
 │   ├── src/
 │   │   ├── main.rs         Entry point: window, menu, shortcuts
-│   │   ├── editor/         The window: block editor (mod.rs), sidebar and top bar (sidebar.rs), database table and row properties (table.rs), cell editing (cell_editing.rs), property menu (property_menu.rs), single-line text field (text_field.rs), selecting whole blocks (block_selection.rs), the block menu (block_menu.rs), dragging blocks (block_drag.rs), the notice bar for errors (notice.rs), the trash panel, bar and confirmation (trash.rs), text styles (text_styles.rs), web links (link_editor.rs), how mentions, equations and dates are drawn and clicked (inline_objects.rs), the `@` menu (pages and dates) and backlinks (mentions.rs), the equation field (equation_editor.rs), the date panel (date_editor.rs), UI test helpers (test_support.rs)
+│   │   ├── editor/         The window: block editor (mod.rs), sidebar and top bar (sidebar.rs), database table and row properties (table.rs), cell editing (cell_editing.rs), property menu (property_menu.rs), single-line text field (text_field.rs), selecting whole blocks (block_selection.rs), the block menu (block_menu.rs), dragging blocks (block_drag.rs), the notice bar for errors (notice.rs), the trash panel, bar and confirmation (trash.rs), text styles (text_styles.rs), web links (link_editor.rs), how mentions, equations and dates are drawn and clicked (inline_objects.rs), the `@` menu (pages and dates) and backlinks (mentions.rs), the equation field (equation_editor.rs), the date panel (date_editor.rs), the Settings panel (settings.rs), UI test helpers (test_support.rs)
 │   │   ├── navigation.rs   Back and forward between pages
 │   │   ├── theme.rs        Colors and typography (design tokens)
 │   │   └── sample.rs       The demo pages shown at launch

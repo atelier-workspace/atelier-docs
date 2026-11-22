@@ -431,3 +431,24 @@ fields named are new, `..self` copies all the others.
 time. JavaScript's `{ ...date, time }`; Python's
 `dataclasses.replace(date, time=time)`.
 → [Book ch. 5.1 (struct update syntax)](https://doc.rust-lang.org/book/ch05-01-defining-structs.html#creating-instances-from-other-instances-with-struct-update-syntax)
+
+## A starting value: `impl Default`
+The `Default` trait gives a type its starting value, through
+`Type::default()`. `WorkspaceSettings` implements it by hand (reminders at
+8:00 AM), so a new workspace, or one whose settings were never saved,
+gets `store.load_settings()?.unwrap_or_default()`: `unwrap_or_default`
+takes the value inside an `Option`, or the default when there is none.
+`derive(Default)` writes it automatically when every field's own default
+(0, empty, `None`) is the right one; here it isn't. Like a constructor
+without arguments in JavaScript or Python, or a Blueprint variable's
+default value.
+→ [`std::default::Default`](https://doc.rust-lang.org/std/default/trait.Default.html), [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html)
+
+## Swapping `Option` and `Result`: `transpose`
+Reading the settings gives "maybe saved bytes" (`Option<Vec<u8>>`), and
+decoding them can fail (`Result`). Mapping the decoding over the option
+gives `Option<Result<Settings, Error>>`; `.transpose()` turns it into
+`Result<Option<Settings>, Error>`, so `?` can pass the error on and keep
+"nothing saved" (`Ok(None)`) apart from "damaged" (`Err`). In Python you
+would write the `if bytes is None: … try: …` by hand.
+→ [`Option::transpose`](https://doc.rust-lang.org/std/option/enum.Option.html#method.transpose), [Book ch. 9.2 (`?`)](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html)

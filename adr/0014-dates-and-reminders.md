@@ -2,9 +2,9 @@
 
 - **Status**: accepted (2026-11-22)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: step 5a (dates in the text) done on 2026-11-22.
-  To come: step 5b (reminders, whose experience we design together
-  first), then step 5c (system notifications and an "Upcoming" view).
+- **Implementation**: step 5a (dates in the text) and step 5b-1 (the
+  Settings panel) done on 2026-11-22. To come: step 5b-2 (reminders), then
+  step 5c (system notifications and an "Upcoming" view).
 
 ## Context
 
@@ -106,13 +106,28 @@ Three questions:
   mentions for backlinks), so the app finds the coming ones without
   opening every page (`Workspace::upcoming_reminders`).
 
-Order: **5b-1** the settings page, with the default reminder time; **5b-2**
-the reminders. Both change the database layout, so workspaces are
-recreated once ([ADR 0009](0009-no-migrations-before-first-release.md)).
+Order: **5b-1** the settings page, with the default reminder time (done);
+**5b-2** the reminders, whose index changes the database layout, so
+workspaces are recreated then
+([ADR 0009](0009-no-migrations-before-first-release.md)).
 
-**Settings live in the workspace** (its encrypted database), not in a file
-of the app: they follow the pages when sync comes, and each workspace has
-its own.
+**Settings (step 5b-1, done 2026-11-22)**: a Settings panel (Cmd+, or the
+"Settings" entry above the trash), with the default reminder time.
+Settings come at two levels, as in VS Code:
+
+- **workspace settings** (`WorkspaceSettings`, starting with the default
+  reminder time) live in the workspace's encrypted database, as a `meta`
+  row in their own versioned format: a new setting changes that format,
+  not the tables, so no workspace is recreated for it. They follow the
+  pages when sync comes, and each workspace has its own. Changing one is
+  saved like an edit but is not a step of undo;
+- **app settings** (theme, language, shortcuts) don't need encryption: a
+  plain file of the app will hold them when the first one comes.
+
+This revises the decision of 2026-10-25 (every setting in a file edited by
+hand, as in VS Code and Zed): Alexandre doesn't need hand editing; settings
+will instead be **imported and exported** as a file (JSON or TOML, designed
+later with its dependency).
 
 ### Step 5c, notifications and "Upcoming"
 

@@ -2,6 +2,11 @@
 
 > [Accueil](../../README.md) › [Produit](../README.fr.md) › [Fonctionnalités](README.fr.md)
 
+- ✅ **Écran Settings** (22 novembre 2026,
+  [ADR 0014](../../adr/0014-dates-and-reminders.md)) : ⌘, ou l'entrée
+  « Settings » au-dessus de la corbeille. Premier réglage : **l'heure par
+  défaut des rappels** (8 h), pour les rappels sur une date sans heure. On
+  tape une heure (`8am`, `7:30 pm`, `17:45`), Entrée applique, Échap ferme
 - Version de l'app, notes de version et mise à jour
   (❓ mise à jour intégrée, ou via un gestionnaire de paquets ?)
 - Langue de l'interface
@@ -13,14 +18,22 @@
 - Liste des raccourcis clavier
 - Notifications (son, mode silencieux…)
 
-## Paramètres et raccourcis dans un fichier de configuration
+## Où vivent les paramètres
 
-✅ Décidé le 25 octobre 2026, sur le modèle de VS Code et Zed :
+Décidé le 25 octobre 2026 : tous les paramètres et raccourcis dans un
+fichier de configuration modifiable à la main, comme VS Code et Zed.
 
-- tous les paramètres et **tous les raccourcis clavier** sont dans un fichier
-  de configuration lisible et modifiable à la main ;
-- l'écran **Paramètres** de l'app reflète ce fichier : modifier un paramètre
-  dans l'app modifie le fichier, et modifier le fichier met l'app à jour ;
-- on peut **ajouter et modifier des raccourcis** dans ce fichier.
+✅ **Revu le 22 novembre 2026** : un fichier à éditer à la main n'est pas
+nécessaire. À la place :
 
-Format, emplacement et rechargement à chaud : à concevoir (ADR à venir).
+- les paramètres se règlent dans l'écran **Settings** ;
+- ils pourront être **importés et exportés** dans un fichier (JSON ou
+  TOML, le plus pratique ; à concevoir, avec sa dépendance) ;
+- deux niveaux, comme VS Code :
+  - **les paramètres du workspace** (l'heure par défaut des rappels, et ce
+    qui dépend des pages) vivent dans le workspace, avec ses pages, et le
+    suivront quand la synchronisation arrivera ;
+  - **les paramètres de l'app** (thème, langue, raccourcis…) n'ont pas
+    besoin d'être chiffrés : un simple fichier de l'app suffira, quand le
+    premier arrivera ;
+- les raccourcis restent modifiables, depuis l'écran Settings.
