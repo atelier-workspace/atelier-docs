@@ -140,7 +140,12 @@ Cmd+click (checked with the test platform's `opened_url`, so no browser
 opens). Step 2 (fonts): Enter continues the font, a merge keeps the
 block's own, `set_font` on a range, the font saved with the page, the
 block menu's "Font" page by mouse and keyboard, and code always in its
-fixed-width font. Step 3 (mentions): `core/src/page/mentions.rs` tests a
+fixed-width font. Italic text was drawn upright in the real app: Inter
+shipped without its italic files, and GPUI then draws italic text upright,
+which tests in GPUI's test window can't see (it has no real fonts). An
+input trace in the real app (with a French keyboard, `^` a dead key)
+showed the shortcuts worked; `fonts.rs` now reads every bundled font file
+and checks that each weight of a page font has its italic. Step 3 (mentions): `core/src/page/mentions.rs` tests a
 mention as one character with its mark (Backspace deletes it whole,
 typing after it is plain text, two side by side stay two, typed U+FFFC is
 removed, Enter and merges carry it, merged into the title or turned into

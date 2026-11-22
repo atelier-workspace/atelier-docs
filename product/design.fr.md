@@ -22,7 +22,7 @@
 |---|---|
 | Monospace (code) | Lilex |
 | Serif | ❓ à choisir (candidates : Source Serif 4, Literata) |
-| Sans serif (interface et texte) | **Inter** (OFL), intégrée à l'app depuis le 31 octobre 2026 ; Geist et IBM Plex Sans restent candidates (page Figma « Polices libres (candidates) ») |
+| Sans serif (interface et texte) | **Inter** (OFL), intégrée à l'app depuis le 31 octobre 2026, avec ses italiques depuis le 22 novembre 2026 (sans fichier italique, GPUI dessine l'italique droit) ; Geist et IBM Plex Sans restent candidates (page Figma « Polices libres (candidates) ») |
 
 ### Couleurs
 
