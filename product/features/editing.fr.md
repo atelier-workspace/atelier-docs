@@ -66,7 +66,7 @@
   Markdown suivent (`**gras**`, `*italique*`, `~~barré~~`, `` `code` ``).
   Pas de style dans un titre ni dans un bloc de code. Taper `**gras**`,
   `*italique*`, `~~barré~~` ou `` `code` `` met le style dès le marqueur
-  fermant. Ensuite : dates et rappels
+  fermant
 - ✅ **Mentions `@` et backlinks** (20 novembre 2026) : taper `@` en début
   de mot ouvre la liste des pages (filtrée par ce qu'on tape après) ;
   Entrée ou un clic insère la mention, affichée `@Titre`. Renommer la page
@@ -76,6 +76,19 @@
   Retour arrière passent une mention d'un coup. En bas de chaque page, la
   liste des pages qui la mentionnent (sans celles de la corbeille). Pas de
   mention dans un titre ni dans un bloc de code
+- ✅ **Dates dans le texte `@`** (22 novembre 2026,
+  [ADR 0014](../../adr/0014-dates-and-reminders.md)) : le menu `@` propose,
+  après les pages, Today, Tomorrow et Yesterday, et la date que l'on tape
+  (`@dec 25`, `@friday at 9am`, `@in 2 weeks`, `@2026-12-25 17:00`) ; dans ce
+  cas les dates passent en premier. Le menu reste ouvert tant que ce qu'on
+  tape peut encore devenir une date. La date s'affiche `@Tomorrow`,
+  `@Dec 25 at 5:00 PM`… vue depuis aujourd'hui, et le libellé suit les jours.
+  Un clic ouvre un petit panneau pour la retaper (vide = supprimer). Heure
+  « flottante », sans fuseau horaire. En Markdown : `2026-12-25`. Le
+  calendrier en grille viendra avec la refonte visuelle
+- **Rappels** (à concevoir ensemble) : `@remind me next thursday`,
+  `@remind me at 5pm`, et un interrupteur « rappel » dans le panneau de la
+  date ; puis les notifications système et une vue « Upcoming »
 - ✅ **Équations en ligne ⌘⇧E** (20 novembre 2026) : sur une sélection, le
   texte devient une équation ; avec seulement un curseur, un petit champ
   s'ouvre pour taper le LaTeX. Taper `$$x^2$$` en crée une aussi, comme

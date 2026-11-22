@@ -6,8 +6,9 @@
   inline code), step 1b (Markdown shortcuts while typing, web links),
   step 2 (a serif font per block), step 3 (page mentions and backlinks)
   and step 4 (inline equations, drawn as their source) done on
-  2026-11-20. To come: rendering equations (a dependency to choose), then
-  step 5 (dates and reminders, then notifications).
+  2026-11-20. To come: rendering equations (a dependency to choose).
+  Step 5 (dates and reminders, then notifications) has its own
+  [ADR 0014](0014-dates-and-reminders.md).
 
 ## Context
 

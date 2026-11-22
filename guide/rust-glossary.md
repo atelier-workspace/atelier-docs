@@ -401,3 +401,33 @@ depends on the user's data is checked with an `if` or a `Result` instead.
 Python's `assert` is close (skipped with `python -O`); in Blueprints, a
 "Print String" that only shows in development builds.
 → [Book ch. 9.3 (to panic or not)](https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html), [`debug_assert!`](https://doc.rust-lang.org/std/macro.debug_assert.html)
+
+## Writing a value as text: `impl fmt::Display`
+A type that implements the `Display` trait can be written with `{}` in
+`format!` and gets `.to_string()` for free. `CalendarDate` implements it to
+write itself `2026-12-25` (or `2026-12-25 17:00`): one `fmt` function that
+writes into a `Formatter`, here with `write!(formatter, "{:04}-{:02}-{:02}", …)`
+(`{:02}` pads with zeros to two digits). `Debug` (`{:?}`, from `derive`) is
+for developers; `Display` is the form meant for people or files, and Rust
+never derives it, since only we know what it should look like. Python's
+`__str__`; JavaScript's `toString()`.
+→ [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html), [`std::fmt::Display`](https://doc.rust-lang.org/std/fmt/trait.Display.html)
+
+## Matching the shape of a list: slice patterns `[first, second, rest @ ..]`
+`match` can look inside a slice: `["tomorrow"]` matches a list of exactly
+that one word, `["next", weekday]` two words the first being `"next"` (and
+names the second `weekday`), `[first, second, year @ ..]` two words or
+more, the rest named `year`. `CalendarDate::parse` reads the typed words
+this way: each arm is one form of date, readable at a glance. A guard
+(`if year.len() <= 1`) narrows an arm further. Python 3.10's `match` does
+the same (`case ["next", weekday]:`); in JavaScript, array destructuring
+(`const [first, second, ...rest] = words`) without the matching.
+→ [Book ch. 19.3 (pattern syntax)](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html), [Reference: slice patterns](https://doc.rust-lang.org/reference/patterns.html#slice-patterns)
+
+## A copy with one field changed: `Self { time, ..self }`
+The *struct update syntax* builds a new value from an existing one: the
+fields named are new, `..self` copies all the others.
+`CalendarDate::with_time` is `Self { time, ..self }`: the same day, another
+time. JavaScript's `{ ...date, time }`; Python's
+`dataclasses.replace(date, time=time)`.
+→ [Book ch. 5.1 (struct update syntax)](https://doc.rust-lang.org/book/ch05-01-defining-structs.html#creating-instances-from-other-instances-with-struct-update-syntax)

@@ -25,6 +25,7 @@ atelier-core/src/
 ├── markdown.rs         # blocks as Markdown, and Markdown read as blocks
 ├── clipboard.rs        # copied blocks as clipboard text (encode_blocks, decode_blocks)
 ├── text.rs             # moving through text (graphemes, words)
+├── dates.rs            # CalendarDate, TimeOfDay: dates in the text, what typed text means, labels
 ├── block/
 │   ├── mod.rs          # the Block object
 │   ├── kind.rs         # block types, their labels and Markdown shortcuts
@@ -35,9 +36,10 @@ atelier-core/src/
 │   ├── tree.rs         # nested blocks: depths, toggles, Tab and Shift+Tab
 │   ├── groups.rs       # selected blocks: delete, duplicate, move, indent, paste
 │   ├── styles.rs       # text styles on a selection, shortcuts while typing, links, fonts
-│   ├── inline_objects.rs # inline objects (a mention, an equation): one character and its mark
+│   ├── inline_objects.rs # inline objects (a mention, an equation, a date): one character and its mark
 │   ├── mentions.rs     # page mentions (@Page): insert_mention, mentioned_pages
 │   ├── equations.rs    # inline equations: insert, turn into, change, the $$ shortcut
+│   ├── dates.rs        # dates in the text: insert_date, date_at, set_date
 │   └── invariants.rs   # page rules and their check (validate)
 ├── database/           # databases (ADR 0008)
 │   ├── mod.rs          # Database (property definitions), is_visible
