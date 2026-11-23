@@ -452,3 +452,12 @@ gives `Option<Result<Settings, Error>>`; `.transpose()` turns it into
 "nothing saved" (`Ok(None)`) apart from "damaged" (`Err`). In Python you
 would write the `if bytes is None: … try: …` by hand.
 → [`Option::transpose`](https://doc.rust-lang.org/std/option/enum.Option.html#method.transpose), [Book ch. 9.2 (`?`)](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html)
+
+## A value built once, on first use: `LazyLock`
+The sidebar's paper texture is one image shared by the whole app. A
+`static` value must normally be known when compiling; `LazyLock` holds the
+code that builds it, runs it the first time the value is read, and then
+always gives back the same value, safely across threads. Like a module-level
+variable filled by a memoized function in Python, or a Blueprint variable
+set once by a "Do Once" node.
+→ [`std::sync::LazyLock`](https://doc.rust-lang.org/std/sync/struct.LazyLock.html), [Book ch. 20.1 (static variables)](https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html#accessing-or-modifying-a-mutable-static-variable)

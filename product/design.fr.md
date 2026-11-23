@@ -9,7 +9,9 @@
 - de **Craft** : la belle typographie, les espacements généreux dans le texte,
   le beau rendu des médias ;
 - **pas** le côté « fluffy » de Craft : des animations uniquement
-  fonctionnelles (moins de 150 ms environ, sans rebond ni effet décoratif) ;
+  fonctionnelles, sans effet décoratif. Exception choisie le 23 novembre
+  2026 : la barre latérale flottante s'installe avec un très léger ressort
+  ([ADR 0015](../adr/0015-sidebar-hidden-floating-pinned.md)) ;
 - **le clavier d'abord** : chaque bouton affiche son raccourci au survol ;
 - références d'inspiration : Arc, Notion, Airbnb, Craft.
 

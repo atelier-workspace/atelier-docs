@@ -23,6 +23,16 @@
   [stockage](../storage-and-sync.fr.md) (17 novembre 2026).
 - Barre latérale repliable, avec toutes les pages du workspace et la page
   courante mise en évidence
+- ✅ **Comportement de la barre latérale** (fait le 23 novembre 2026,
+  [ADR 0015](../../adr/0015-sidebar-hidden-floating-pinned.md)) : cachée, elle
+  apparaît **en flottant** au survol du bord gauche, avec un rendu givré et
+  un léger grain, sans déplacer le contenu. **⌘S** (ou ⌘\\) l'ancre vraiment
+  et le contenu lui fait alors de la place. Elle fonctionnera de la même façon
+  sur les whiteboards.
+- À prévoir : repli automatique (option) quand la fenêtre devient trop
+  étroite, barre d'onglets cachée par défaut et visible au survol du haut
+  (option pour désactiver), passage rapide d'un workspace à l'autre comme
+  dans Arc et Zen.
 - ➕ Pages favorites et pages récentes dans la barre latérale
 - Recherche globale (⌘K, comme Notion), en local
 - Recherche dans la page (⌘F)
