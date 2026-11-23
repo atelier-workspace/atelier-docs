@@ -76,3 +76,33 @@ tuiles** (des carrés du canevas). Ajouter un trait ne réécrit que la tuile
 touchée, et l'app ne charge que les tuiles visibles : un whiteboard de
 20 000 traits reste rapide à ouvrir et à enregistrer. Voir le
 [stockage](../storage-and-sync.fr.md) et l'[ADR 0007](../../adr/0007-saving-pages.md).
+
+**Whiteboard et fond de l'app** (✅ décidé le 22 novembre 2026, animations à
+tester) :
+
+- **Règle** : quand un container de page ou de base de données est affiché,
+  le fond de l'app reste neutre (petits points ou papier millimétré), sans
+  aucun dessin. Le contenu d'un whiteboard n'apparaît que lorsque ce
+  whiteboard est ouvert.
+- **Nouvel onglet** : « New whiteboard » fait tomber les cartes et les
+  récents vers le bas, et le fond devient le whiteboard.
+- **Dans une page** : `/whiteboard` crée une vue vers un nouveau whiteboard.
+  `/whiteboard fullpage` envoie le container vers le bas et ouvre le
+  whiteboard sur le fond de l'app, en laissant un lien dans la page.
+- **Depuis la barre latérale** : le container disparaît, puis les éléments du
+  whiteboard apparaissent en fondu.
+- **Retour arrière** : le container remonte du bas et le whiteboard retrouve
+  son cadrage exact quand on y revient.
+- **D'un whiteboard à un autre** : le fond ne bouge pas, seuls les éléments
+  font un fondu.
+- **Ouvrir une page depuis un whiteboard** : dans un panneau latéral, pour
+  garder le contexte. C'est la seule exception à la règle du fond neutre.
+- **Vue intégrée vers plein écran** : la vue s'agrandit jusqu'à devenir le
+  fond.
+- **Motif et caméra** : le motif est fixe sur une page et suit le zoom sur un
+  whiteboard. Le passage de l'un à l'autre ne doit pas faire de saut.
+- **Whiteboard vide** : il affiche ses outils et un titre, et n'est pas gardé
+  si on repart sans rien y mettre.
+- **Clics rapides** : toute transition peut s'inverser en cours de route.
+- **Barre latérale** : sur un whiteboard, elle reste flottante et disponible
+  au survol, comme sur les pages.
