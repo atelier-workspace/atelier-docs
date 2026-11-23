@@ -37,6 +37,7 @@ atelier-core/src/
 │   ├── groups.rs       # selected blocks: delete, duplicate, move, indent, paste
 │   ├── styles.rs       # text styles on a selection, shortcuts while typing, links, fonts
 │   ├── inline_objects.rs # inline objects (a mention, an equation, a date): one character and its mark
+│   ├── appearance.rs   # PageIcon (emoji or symbol) and PageCover
 │   ├── mentions.rs     # page mentions (@Page): insert_mention, mentioned_pages
 │   ├── equations.rs    # inline equations: insert, turn into, change, the $$ shortcut
 │   ├── dates.rs        # dates in the text: insert_date, date_at, set_date

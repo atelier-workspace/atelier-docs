@@ -12,7 +12,14 @@ Chaque page a des propriétés :
 
 - un titre 🔥
 - une description 🔥
-- un emoji 🔥
+- ✅ une **icône** 🔥 (23 novembre 2026,
+  [ADR 0017](../../adr/0017-page-icons-and-covers.md)) : un emoji ou l'un des
+  81 symboles Ionicons, les mêmes que dans les dossiers de Zen, choisi dans
+  un panneau classé par catégories, avec une recherche tolérante : anglais ou
+  français, fautes de frappe, idées associées (🐧 répond à `bird`, `ice`,
+  `pinguin`, `oiseau`, `manchot`). Il s'ouvre depuis l'icône de la page, « Add
+  icon » au-dessus du titre, le menu « … » de la barre latérale, ou le clic
+  droit sur une sous-page dans une page
 - une image de couverture 🔥
 - des tags, comme dans Craft. Ils servent à retrouver les pages, et sont
   propres au workspace, pas à toute l'app 🔥

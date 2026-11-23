@@ -461,3 +461,31 @@ always gives back the same value, safely across threads. Like a module-level
 variable filled by a memoized function in Python, or a Blueprint variable
 set once by a "Do Once" node.
 → [`std::sync::LazyLock`](https://doc.rust-lang.org/std/sync/struct.LazyLock.html), [Book ch. 20.1 (static variables)](https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html#accessing-or-modifying-a-mutable-static-variable)
+
+## A small reusable UI component: `RenderOnce` and `#[derive(IntoElement)]`
+GPUI draws anything that is an *element*. A plain type becomes one by
+implementing the `RenderOnce` trait (a `render` that takes the value and
+returns elements) and deriving `IntoElement`. `DisplayedIcon` does this: it
+is an emoji or a symbol, and every list can write `.child(displayed_icon(info))`
+without caring which. "Once" because `render` consumes the value: it is
+rebuilt at each frame and keeps no state. A stateless React component, or a
+small Blueprint widget with only input pins.
+→ [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html), [Book ch. 20.5 (macros, for `derive`)](https://doc.rust-lang.org/book/ch20-05-macros.html)
+
+## Writing repetitive code once: `macro_rules!`
+A declarative macro takes a pattern and writes code at compile time.
+`page_symbols!("airplane", "book", …)` repeats one template for each name
+(`$( … ),*`), building its asset path and `include_bytes!` from the name with
+`concat!`. A plain function can't do this: `include_bytes!` needs its path
+when compiling. A macro is justified here because a mistyped icon name then
+fails the build instead of showing nothing in the app.
+→ [Book ch. 20.5 (macros)](https://doc.rust-lang.org/book/ch20-05-macros.html)
+
+## Computing something once: `OnceLock`
+A `static OnceLock<T>` is a global that starts empty and is filled by the
+first call to `get_or_init`; every later call gets the same value. The icon
+search reads its keyword files this way: parsing about 1,900 lines once,
+not at each key press. It stays safe if two threads ask at the same time.
+Python's `@functools.cache` on a function without arguments, or a lazily
+created singleton in JavaScript.
+→ [`std::sync::OnceLock`](https://doc.rust-lang.org/std/sync/struct.OnceLock.html), [Book ch. 16 (shared state)](https://doc.rust-lang.org/book/ch16-03-shared-state.html)
