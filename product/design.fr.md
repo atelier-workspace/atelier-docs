@@ -20,9 +20,9 @@
 
 | Usage | Police |
 |---|---|
-| Monospace (code) | Lilex |
-| Serif | ❓ à choisir (candidates : Source Serif 4, Literata) |
-| Sans serif (interface et texte) | **Inter** (OFL), intégrée à l'app depuis le 31 octobre 2026, avec ses italiques depuis le 22 novembre 2026 (sans fichier italique, GPUI dessine l'italique droit) ; Geist et IBM Plex Sans restent candidates (page Figma « Polices libres (candidates) ») |
+| Monospace (code) | **Lilex Nerd Font Mono** (OFL), intégrée à l'app depuis le 23 novembre 2026 |
+| Serif | **Lora** (OFL), à l'essai dans l'app depuis le 23 novembre 2026 (Source Serif 4 reste embarquée tant que le choix n'est pas définitif) |
+| Sans serif (interface et texte) | **San Francisco** sur macOS (la police du système, comme Notion ; Apple interdit de l'embarquer) et **Inter** (OFL, embarquée) sur Windows et Linux, décidé le 23 novembre 2026 après essais d'Instrument Sans et Hanken Grotesk, trop marquées pour de longs textes |
 
 ### Couleurs
 
