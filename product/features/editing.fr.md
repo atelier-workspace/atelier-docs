@@ -36,7 +36,8 @@
   entiers (avec leurs enfants), puis on les supprime, duplique (⌘D), indente,
   transforme ou déplace, en les glissant par la poignée ⋮⋮. Fait le 19
   novembre 2026 : les règles (core) et la sélection dans l'éditeur. Appuyer
-  dans la marge et glisser dessine un rectangle qui sélectionne les blocs
+  dans la marge, ou n'importe où hors du texte (à côté d'une ligne, entre
+  deux blocs, sous la page), et glisser dessine un rectangle qui sélectionne les blocs
   qu'il traverse. Échap sélectionne le bloc, ⇧↑/⇧↓ le sélectionnent avec son voisin puis en ajoutent, glisser la souris d'un bloc à
   l'autre ou ⇧clic aussi, et un second ⌘A sélectionne tous les blocs.
   Ensuite : Suppr, Tab/⇧Tab, ⌘D, ⌘⌥0…7, ⌘C/⌘X (le texte, une ligne par
