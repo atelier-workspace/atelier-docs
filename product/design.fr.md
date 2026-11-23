@@ -30,3 +30,15 @@
 
 ❓ À définir (la palette actuelle du prototype est proche de Notion :
 texte gris foncé chaud sur blanc, un accent bleu).
+
+### Papier
+
+✅ Réglages du matériau « Paper » repris du prototype le 23 novembre 2026 :
+papier `#f1f4f5` teinté à 16 %, opacité de la barre flottante 70 %, flou 20,
+grain 5 % (finesse 115, fibres 6 %), points du fond espacés de 18 px, texture
+du fond 6 %.
+
+La couleur du papier se choisit dans les Settings : Natural, **Ice** (par
+défaut, `#dfe8ec` une fois teinté), Mist, Sage, Lilac, Blush, Sand, Slate.
+Ce choix est une préférence **de l'appareil**, valable pour tous les espaces
+([ADR 0016](../adr/0016-device-preferences.md)).
