@@ -58,6 +58,7 @@ atelier-core/src/
 │   ├── databases.rs    # databases in the workspace: rows, cells, open_database, edit_database
 │   ├── store.rs        # PageStore trait, StoreError, MemoryPageStore
 │   ├── history.rs      # undo and redo (page snapshots, ADR 0005)
+│   ├── moving.rs       # moving a page in the tree: PagePlace, can_move_page, move_page
 │   ├── trash.rs        # the trash: move_to_trash, restore, empty_trash (ADR 0011)
 │   ├── settings.rs     # WorkspaceSettings: the workspace's settings (default reminder time)
 │   └── invariants.rs   # workspace rules and their check (validate)

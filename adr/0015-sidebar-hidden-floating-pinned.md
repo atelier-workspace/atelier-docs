@@ -71,6 +71,15 @@ the whole window when the sidebar isn't needed. Two questions:
   grain. The grain is one seamless PNG shipped with the app, so no new
   dependency.
 
+- **Reorganizing the tree** (added 2026-11-23): a row is dragged with plain
+  mouse events, like blocks. The top quarter of a row means before it, the
+  middle inside it (a folded page unfolds after 600 ms), the bottom quarter
+  after it, or first inside it when it is unfolded. The core decides what is
+  allowed (`Workspace::can_move_page`): never into itself or its sub-pages,
+  never in or out of a database's rows, never in the trash. A sub-page's
+  place is its page block's place in its parent, so the block moves with its
+  id, as one undo step.
+
 This revises the rule of `product/design.fr.md` about animations without any
 bounce: the sidebar's light settle was chosen by testing it.
 

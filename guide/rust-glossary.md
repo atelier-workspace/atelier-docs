@@ -489,3 +489,12 @@ not at each key press. It stays safe if two threads ask at the same time.
 Python's `@functools.cache` on a function without arguments, or a lazily
 created singleton in JavaScript.
 → [`std::sync::OnceLock`](https://doc.rust-lang.org/std/sync/struct.OnceLock.html), [Book ch. 16 (shared state)](https://doc.rust-lang.org/book/ch16-03-shared-state.html)
+
+## Cancelling by letting go: a GPUI `Task`
+`cx.spawn(async move |editor, cx| { … })` starts work that continues later
+and returns a `Task`. As long as someone keeps the `Task`, it runs; when it is
+dropped, it is cancelled. The sidebar's drag keeps one in `unfold_timer`:
+moving to another row replaces it, so the old timer simply stops, with no
+"cancel" call to forget. In JavaScript you would keep a `setTimeout` id and
+call `clearTimeout`; in Blueprints, clear a timer handle.
+→ [Book ch. 17 (async)](https://doc.rust-lang.org/book/ch17-00-async-await.html), [Book ch. 15.3 (`Drop`)](https://doc.rust-lang.org/book/ch15-03-drop.html)
