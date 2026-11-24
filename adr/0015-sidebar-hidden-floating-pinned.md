@@ -59,10 +59,10 @@ the whole window when the sidebar isn't needed. Two questions:
 - **Not built yet, drawn for the design**: search (Cmd+K still edits links),
   notifications, the workspace's name. The three favorites are the first
   three top-level pages until favorites exist in the core.
-- **Scrolling edges**: the sidebar's list fades at its top and bottom, and
-  the page fades under the top bar, so content seems to pass under them.
-  GPUI has no real blur here: it is a soft gradient of the surface's color,
-  shown only when something is hidden past that edge.
+- **Scrolling edges**: the sidebar's list fades at its top and bottom, so
+  content seems to pass under them. GPUI has no real blur here: it is a soft
+  gradient of the surface's color, shown only when something is hidden past
+  that edge.
 - **The macOS window buttons** are a single native set. They move with the
   sidebar, and when unpinning the growing page pushes them out of the window.
 - **Material, option 2** (revised the same day, the flat panel lacked
@@ -83,11 +83,22 @@ the whole window when the sidebar isn't needed. Two questions:
 - **The keyboard in the tree** (added 2026-11-23): a click on a row makes it
   active, with a thin outline. The arrows then walk the tree, Enter goes to
   the page, and Cmd+C, Cmd+V and Cmd+D copy, paste and duplicate the page
-  with its sub-pages. Hovering never takes the keyboard: with the pointer
-  resting on the sidebar, Cmd+C must keep copying the page's text. Any move
+  with its sub-pages. Revised 2026-11-24: those three shortcuts act on the
+  tree only while the mouse is over the sidebar and no block of the page is
+  selected; selected blocks always come first. Hovering alone never makes a
+  row active. Any move
   of the page's cursor (typing, a click) gives the keyboard back, and Cmd+V
   goes to the page unless the clipboard holds a page copied here. A copy has
   new ids, is titled "… (copy)", and its internal mentions follow it.
+
+- **The top bar** (revised 2026-11-24) sits above the page, opaque, and the
+  page scrolls under its edge without any fade. Two other versions were
+  tried the same day and dropped: a top bar turning to paper as the page
+  scrolls under it, then a top bar floating over the page. Floating it made
+  a cover reach the page container's rounded corners, which GPUI clips
+  square, and corner patches painted over them did not look right. Every
+  setting of the paper (tint, opacity, blur, grain, smudges, emoji glow,
+  sheen) lives in one section of `theme.rs`, "The paper material".
 
 This revises the rule of `product/design.fr.md` about animations without any
 bounce: the sidebar's light settle was chosen by testing it.
@@ -96,8 +107,24 @@ bounce: the sidebar's light settle was chosen by testing it.
 
 - Text, links to sub-pages and emoji show through the floating sidebar as
   soft patches. GPUI doesn't give an emoji's pixels, so its color comes from
-  a table of common emoji and a color per Unicode family. Tables and future
-  covers don't show yet; covers will need a blurred copy of their image.
+  a table of common emoji and a color per Unicode family. Tables don't show
+  yet.
+- Covers show through the floating sidebar (2026-11-24): macOS's `sips`
+  makes a copy of the image 80 px wide, and the paper stretches it over where
+  the cover is; GPUI's smooth scaling turns it into a blur close to the
+  text's. Its top and bottom edges melt into the paper instead of stopping
+  sharply, across the edge (half inside, half outside), so the cover keeps
+  its true size under the paper. Elsewhere than macOS, the cover doesn't
+  show through yet. It is only drawn where the cover really shows: its
+  frame, inside the page.
+- GPUI clips children to rectangles: inside a rounded panel, what the paper
+  paints (image, grain) rounds its own corners (`PaperCorners`). The page's
+  container starts with the top bar, so nothing of the page reaches its top
+  corners.
+- Absolute layers need `top: 0` and `left: 0`: without them, Taffy (GPUI's
+  layout) places them after the content in the flow, not over it. A test
+  checks that the cover's image and frame are where the paper expects
+  them.
 - Moving the page's edge re-lays out the page during the pin animation. It
   has not been measured on very long pages yet.
 - Final paddings and radii will come from the Figma material cards.

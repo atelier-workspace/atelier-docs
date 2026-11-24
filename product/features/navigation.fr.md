@@ -37,8 +37,20 @@
 - ✅ **Clavier dans l'arbre** (23 novembre 2026) : un clic sur une page rend sa
   ligne active. Les flèches parcourent l'arbre (← replie, → déplie), Entrée
   revient au texte, **⌘C / ⌘V / ⌘D** copient, collent et dupliquent la page
-  avec ses sous-pages. Taper du texte ou cliquer dans la page rend aussitôt
+  avec ses sous-pages, tant que la souris est sur la barre latérale et
+  qu'aucun bloc de la page n'est sélectionné (les blocs sélectionnés passent
+  toujours en premier). Taper du texte ou cliquer dans la page rend aussitôt
   le clavier à la page ; le simple survol ne le prend jamais.
+- ✅ **Traînée au survol** (24 novembre 2026) : le survol d'une page de la
+  barre latérale s'allume tout de suite et s'éteint en 160 ms quand la souris
+  part. Balayer vite une liste laisse une petite traînée de deux ou trois
+  lignes qui s'effacent. Réglage : `HOVER_TRAIL_FADE_MS` dans `theme.rs`.
+  Les liens vers des sous-pages, dans les pages, ont le même survol (mêmes
+  coins arrondis, même traînée)
+- ✅ **Barre du haut** (24 novembre 2026) : opaque, au-dessus de la page, sans
+  fondu ; la page défile sous son bord. L'effet paper et la barre flottante
+  ont été essayés puis mis de côté (ils cassaient les coins arrondis avec
+  une cover)
 - À prévoir : repli automatique (option) quand la fenêtre devient trop
   étroite, barre d'onglets cachée par défaut et visible au survol du haut
   (option pour désactiver), passage rapide d'un workspace à l'autre comme

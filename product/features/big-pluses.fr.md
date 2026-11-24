@@ -19,6 +19,19 @@
     ou transformer le texte d'un bloc manuscrit ou d'un whiteboard en texte
     tapé. Comment (reconnaissance d'écriture locale, fournie par le système ou
     embarquée) : à voir plus tard
+13. **Compresser les images dans l'app** (noté le 24 novembre 2026) : un
+    petit menu sur une cover ou une image propose de la réduire (taille,
+    qualité, format), en s'appuyant sur les outils du système (`sips` sur
+    macOS, comme pour le HEIC) plutôt que sur une bibliothèque embarquée.
+    Aujourd'hui une image est gardée telle quelle, sans limite de résolution,
+    jusqu'à 20 Mo
+14. **Lire les photos HEIC partout** (noté le 24 novembre 2026) : sur macOS,
+    une photo HEIC (iPhone) est convertie en JPEG par `sips`, l'outil fourni
+    avec le système. Sous Linux et Windows, elle est refusée avec un message.
+    Piste : appeler `heif-convert` (paquet `libheif-examples`) quand il est
+    installé, et sinon dire quoi installer. Une bibliothèque embarquée
+    (`libheif-rs`) marcherait partout, mais c'est une dépendance native en
+    LGPL, avec un codec soumis à brevets : trop lourd pour l'instant
 
 > Déplacés dans les essentielles car tu les avais déjà prévus ailleurs :
 > l'historique des pages ([§6.7](history-and-safety.fr.md)), le mode sombre (thème, [§6.8](settings.fr.md)) et les tags
