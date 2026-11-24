@@ -34,6 +34,11 @@
   place avant, le milieu place dedans (une page repliée se déplie si on y
   reste un instant), le bas place après. Une ligne bleue montre l'endroit,
   Échap annule et ⌘Z remet la page à sa place.
+- ✅ **Clavier dans l'arbre** (23 novembre 2026) : un clic sur une page rend sa
+  ligne active. Les flèches parcourent l'arbre (← replie, → déplie), Entrée
+  revient au texte, **⌘C / ⌘V / ⌘D** copient, collent et dupliquent la page
+  avec ses sous-pages. Taper du texte ou cliquer dans la page rend aussitôt
+  le clavier à la page ; le simple survol ne le prend jamais.
 - À prévoir : repli automatique (option) quand la fenêtre devient trop
   étroite, barre d'onglets cachée par défaut et visible au survol du haut
   (option pour désactiver), passage rapide d'un workspace à l'autre comme

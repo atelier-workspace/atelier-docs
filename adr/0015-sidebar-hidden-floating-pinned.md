@@ -80,6 +80,15 @@ the whole window when the sidebar isn't needed. Two questions:
   place is its page block's place in its parent, so the block moves with its
   id, as one undo step.
 
+- **The keyboard in the tree** (added 2026-11-23): a click on a row makes it
+  active, with a thin outline. The arrows then walk the tree, Enter goes to
+  the page, and Cmd+C, Cmd+V and Cmd+D copy, paste and duplicate the page
+  with its sub-pages. Hovering never takes the keyboard: with the pointer
+  resting on the sidebar, Cmd+C must keep copying the page's text. Any move
+  of the page's cursor (typing, a click) gives the keyboard back, and Cmd+V
+  goes to the page unless the clipboard holds a page copied here. A copy has
+  new ids, is titled "… (copy)", and its internal mentions follow it.
+
 This revises the rule of `product/design.fr.md` about animations without any
 bounce: the sidebar's light settle was chosen by testing it.
 
