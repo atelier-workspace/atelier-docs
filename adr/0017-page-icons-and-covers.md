@@ -85,8 +85,15 @@ migrations before the first release
 - Later, a menu with tabs will choose where the image comes from (a file,
   a link, a gallery) and say which format and size suit a cover best.
 - An image never changes once added; undo only changes which image a page
-  points to. Images no page uses any more stay in the database for now: a
-  cleanup will come.
+  points to, so undo steps hold an id, never the image.
+- **Memory** (2026-11-24): the workspace keeps only images not saved yet;
+  saved ones are read from the database when asked for. The editor keeps
+  decoded only the open page's cover (and its tiny blurred copy).
+- **Cleanup** (2026-11-24): the page index holds each page's cover image
+  (database layout 6, so workspaces are recreated once), and
+  `Workspace::remove_unused_images` deletes the images no page uses, in the
+  tree or the trash. The app calls it when opening a workspace, before
+  anything can be undone.
 
 ## Consequences
 
