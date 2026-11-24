@@ -52,6 +52,12 @@ Option 1.
   asks for a confirmation first (Enter confirms, Escape cancels).
 - No automatic emptying after 30 days yet: it comes when the trash is used
   for real.
+- **Deleting a link to a sub-page** (2026-11-24): selecting it and pressing
+  Backspace or Delete, or "Delete" in its block menu, sends the sub-page to
+  the trash with its own sub-pages, as in Notion. `Workspace::delete_blocks`
+  does it for any selection mixing text and links, in one undo step;
+  `Page::delete_blocks` alone still leaves page blocks, which only the
+  workspace may remove.
 
 ## Consequences
 

@@ -17,6 +17,10 @@
   supprimer pour de bon ou vider la corbeille, après confirmation. Une page
   de la corbeille s'ouvre avec un bandeau jaune pour la restaurer. Plus tard :
   effacement automatique après 30 jours
+- ✅ **Supprimer un lien de sous-page** (24 novembre 2026) : sélectionner le
+  lien d'une sous-page puis Retour arrière ou Suppr, ou « Delete » dans son
+  menu (poignée ⋮⋮ ou clic droit), envoie la sous-page à la corbeille avec
+  ses propres sous-pages, comme dans Notion. ⌘Z la remet
 - ➕ **Sauvegarde complète** : exporter tout un workspace dans un fichier
   (chiffré), et le réimporter
 - Export Markdown et HTML d'une page ou d'un workspace
