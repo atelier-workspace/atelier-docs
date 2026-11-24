@@ -76,6 +76,18 @@
   Pas de style dans un titre ni dans un bloc de code. Taper `**gras**`,
   `*italique*`, `~~barré~~` ou `` `code` `` met le style dès le marqueur
   fermant
+- ✅ **Menu texte** (24 novembre 2026, maquette Figma « Text Edit Menu ») :
+  dès qu'un bout de texte est sélectionné (souris relâchée, ou Maj+flèches),
+  un menu flotte au-dessus, ou dessous s'il manque de place, toujours dans
+  la fenêtre. En haut, le type du bloc : un clic liste les types pour
+  transformer tout le bloc. Dessous, une grille qui agit sur le texte
+  sélectionné seulement : couleur (grisée en attendant les couleurs), gras,
+  italique, souligné, **Clear formatting** (retire tous les styles et les
+  liens, garde mentions, équations et dates), lien, barré, code, équation,
+  et « ··· » qui propose **Date** : le panneau de date s'ouvre sur
+  « today », et Entrée remplace le texte sélectionné par la date tapée. Un
+  bouton allumé (bleu) indique que tout le texte sélectionné a ce style. Le
+  menu disparaît avec la sélection
 - ✅ **Mentions `@` et backlinks** (20 novembre 2026) : taper `@` en début
   de mot ouvre la liste des pages (filtrée par ce qu'on tape après) ;
   Entrée ou un clic insère la mention, affichée `@Titre`. Renommer la page

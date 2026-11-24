@@ -42,7 +42,9 @@ un blanc à 80 % sur un flou, mais GPUI ne sait pas flouter le contenu de la
 fenêtre. Une action pas encore disponible est affichée à 40 % (proposition
 à valider). Un menu reste toujours dans la fenêtre, à 8 px de ses bords ;
 un sous-menu (Turn into, Font) se colle à droite du menu, ou à gauche s'il
-n'y a pas la place, et remonte pour ne jamais dépasser le bas.
+n'y a pas la place, et remonte pour ne jamais dépasser le bas. Le menu
+texte (261 px, une grille de 2 × 5 boutons) suit le même style ; un style
+actif s'y montre en bleu.
 
 ### Papier
 
