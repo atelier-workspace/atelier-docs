@@ -2,8 +2,9 @@
 
 - **Status**: accepted (2026-11-23)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: the icon picker is done. The saved shape of covers and
-  their table are in place; the cover feature itself comes next.
+- **Implementation**: the icon picker (2026-11-23) and covers (2026-11-24)
+  are done, with repositioning and dropped files. Dropping a web link
+  comes later (it needs an HTTP library, a dependency to choose).
 
 ## Context
 
@@ -61,8 +62,37 @@ migrations before the first release
   from 0 to 100. Images live in `assets`, outside pages, so a page stays
   small to load, and inside the encrypted database.
 
+### Covers (2026-11-24)
+
+- "Add cover" (next to "Add icon", on hover above the title) opens the
+  system's file dialog; an image file can also be dropped on the title area
+  or on the cover. Over the cover, "Change cover", "Reposition" and
+  "Remove". Each change is one undo step. The cover spans the page's whole
+  width, 220 px high.
+- **Never cropped**: the image keeps its proportions and fills the frame,
+  which shows a band of it. "Reposition" lets the user drag it up or down,
+  then "Save position" (Escape cancels); `PageCover::vertical_position`
+  keeps the choice from 0 (top) to 100 (bottom). To place it, the core reads
+  the image's size from its header (`image_size`), without decoding it.
+- **HEIC** (iPhone photos): GPUI can't draw them, so on macOS the app turns
+  them into JPEG with the system's own `sips` tool before keeping them; no
+  new dependency. Other systems refuse them with a notice for now.
+- GPUI only receives dropped **files**: a link dragged from a web page
+  isn't delivered yet.
+- The core checks the file (PNG, JPEG, GIF or WebP, read from its first
+  bytes; at most 20 MB) and keeps it **as given**, in the `assets` table of
+  the encrypted database. No resizing, so no image library in the core.
+- Later, a menu with tabs will choose where the image comes from (a file,
+  a link, a gallery) and say which format and size suit a cover best.
+- An image never changes once added; undo only changes which image a page
+  points to. Images no page uses any more stay in the database for now: a
+  cleanup will come.
+
 ## Consequences
 
 - Workspaces from earlier versions are refused and must be recreated, once.
 - Symbol names are part of the saved format: a file is never renamed.
 - Symbols are one color (the muted text), and follow the theme.
+- A large photo makes the database larger by its full size.
+- The frosted floating sidebar doesn't show covers through it yet (ADR
+  0015 notes it would need a blurred copy of the image).

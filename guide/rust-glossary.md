@@ -498,3 +498,22 @@ moving to another row replaces it, so the old timer simply stops, with no
 "cancel" call to forget. In JavaScript you would keep a `setTimeout` id and
 call `clearTimeout`; in Blueprints, clear a timer handle.
 → [Book ch. 17 (async)](https://doc.rust-lang.org/book/ch17-00-async-await.html), [Book ch. 15.3 (`Drop`)](https://doc.rust-lang.org/book/ch15-03-drop.html)
+
+## Sharing read-only data cheaply: `Arc<[u8]>`
+`Arc` ("atomically reference counted") holds a value on the heap and counts
+who uses it; `.clone()` only adds one to the count, it doesn't copy the
+value, and the value is freed when the last user lets go. A cover image is
+kept as `Arc<[u8]>`: the workspace, the save and the editor all hold the
+same bytes, which never change. `Rc` (see `Rc<RefCell<T>>`) does the same on
+one thread; `Arc` also works across threads, which GPUI's images need.
+Like a shared, immutable object in JavaScript, minus the garbage collector.
+→ [Book ch. 15.4 (`Rc`)](https://doc.rust-lang.org/book/ch15-04-rc.html), [Book ch. 16.3 (`Arc`)](https://doc.rust-lang.org/book/ch16-03-shared-state.html#atomic-reference-counting-with-arct)
+
+## Code for one system only: `#[cfg(target_os = "macos")]`
+`#[cfg(…)]` keeps or drops an item when compiling, depending on a
+condition. The cover's HEIC conversion has two versions of
+`convert_heic_to_jpeg`: one with `#[cfg(target_os = "macos")]` calls macOS's
+`sips` tool, the other with `#[cfg(not(target_os = "macos"))]` says it isn't
+possible yet. Each build contains only one, so the Linux build never refers
+to a macOS tool. Like `#if` in C, or a platform switch in Blueprints.
+→ [Book appendix (`cfg`)](https://doc.rust-lang.org/reference/conditional-compilation.html)

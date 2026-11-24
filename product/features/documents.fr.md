@@ -20,7 +20,14 @@ Chaque page a des propriétés :
   `pinguin`, `oiseau`, `manchot`). Il s'ouvre depuis l'icône de la page, « Add
   icon » au-dessus du titre, le menu « … » de la barre latérale, ou le clic
   droit sur une sous-page dans une page
-- une image de couverture 🔥
+- ✅ une **image de couverture** 🔥 (24 novembre 2026) : « Add cover » au
+  survol du titre choisit une image sur l'ordinateur (PNG, JPEG, GIF ou WebP,
+  20 Mo au plus), gardée chiffrée dans le workspace ; « Change cover » et
+  « Reposition » et « Remove » au survol de la cover. On peut aussi déposer
+  un fichier image (PNG, JPEG, GIF, WebP, ou HEIC converti par macOS) sur le
+  titre ou la cover. L'image n'est jamais recadrée : « Reposition » permet de
+  la faire glisser dans son cadre. À venir : déposer un lien web, et un menu
+  à onglets pour choisir la source, avec le format conseillé
 - des tags, comme dans Craft. Ils servent à retrouver les pages, et sont
   propres au workspace, pas à toute l'app 🔥
 - une date et heure de création 🔥
