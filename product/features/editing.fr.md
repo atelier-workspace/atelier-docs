@@ -40,6 +40,9 @@
   deux blocs, sous la page), et glisser dessine un rectangle qui sélectionne les blocs
   qu'il traverse. Échap sélectionne le bloc, ⇧↑/⇧↓ le sélectionnent avec son voisin puis en ajoutent, glisser la souris d'un bloc à
   l'autre ou ⇧clic aussi, et un second ⌘A sélectionne tous les blocs.
+  Glisser depuis le titre reste dans le texte du titre, jusqu'à sa fin si
+  la souris descend dessous : le titre n'est jamais un bloc sélectionné
+  (24 novembre 2026).
   Ensuite : Suppr, Tab/⇧Tab, ⌘D, ⌘⌥0…7, ⌘C/⌘X (le texte, une ligne par
   bloc), Entrée pour revenir au texte. **Glisser-déposer** : la poignée ⋮⋮
   apparaît au survol ; on la glisse, une ligne bleue montre où les blocs
