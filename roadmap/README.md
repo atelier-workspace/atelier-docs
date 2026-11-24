@@ -5,6 +5,9 @@
 What we build, in which order. The product itself (vision, features) is
 described in [the product spec](../product/README.fr.md) (French).
 
+**[Where we are](status.md)**: what was done lately, the next projects,
+and how to pick the work up again.
+
 ## Schedule
 
 Assumption: **solo development, part-time, deliberately slow pace.** Durations
@@ -23,8 +26,10 @@ Phase 6  v2 (mobile, AI, whiteboard…) ░░░░░░░░░░░░░�
 
 ## Phases
 
-- [Phase 0: Technical prototypes](phase-0-prototypes.md) ← **in progress**
-- [Phase 1: Local core and block editor](phase-1-core-and-editor.md)
+- [Phase 0: Technical prototypes](phase-0-prototypes.md)
+- [Phase 1: Local core and block editor](phase-1-core-and-editor.md) ←
+  **in progress**, with parts of phases 2 and 3 done early (see
+  [where we are](status.md))
 - [Phase 2: Databases](phase-2-databases.md)
 - [Phase 3: Complete MVP](phase-3-mvp.md)
 - [Phase 4: Sync](phase-4-sync.md)
