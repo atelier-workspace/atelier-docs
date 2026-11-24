@@ -50,6 +50,11 @@
   sélectionnés, passent au-dessus de leur frère précédent ou sous le
   suivant, en sautant toute sa branche ; un premier ou dernier enfant sort
   de son parent.
+- ✅ **Poignée ⋮⋮** : dessinée d'après la maquette Figma (24 novembre 2026),
+  un petit cadre blanc à 80 % avec six points gris, visible au survol de la
+  ligne, à 8 px du texte, avec une légère ombre quand la souris est dessus,
+  qui disparaît quand on appuie ou qu'on glisse des blocs. Le surlignage
+  d'un bloc sélectionné déborde de 6 px à gauche du texte
 - ✅ **Menu du bloc** (20 novembre 2026, redessiné le 24 novembre d'après
   la maquette Figma « Block Edit Menu ») : un clic sur la poignée ⋮⋮ ou un
   clic droit sur le bloc. En haut, **Search actions** : taper filtre toutes
