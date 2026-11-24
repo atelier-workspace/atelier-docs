@@ -40,7 +40,16 @@
   avec ses sous-pages, tant que la souris est sur la barre latérale et
   qu'aucun bloc de la page n'est sélectionné (les blocs sélectionnés passent
   toujours en premier). Taper du texte ou cliquer dans la page rend aussitôt
-  le clavier à la page ; le simple survol ne le prend jamais.
+  le clavier à la page ; le simple survol ne le prend jamais. **Retour
+  arrière** (ou Suppr) met la page active à la corbeille (24 novembre 2026).
+- ✅ **Menu de page** (24 novembre 2026, maquette Figma « Page Menu ») : clic
+  droit sur une page de la barre latérale, ou son bouton « … ». Il montre le
+  type du document, puis **Copy** (toute la page : Atelier la recolle comme
+  une copie avec ses sous-pages, les autres apps reçoivent son texte en
+  Markdown), **Duplicate**, **Move to Bin**. Add to favourites, Rename,
+  Move to, Open in new tab et Open in new window sont affichés grisés en
+  attendant d'exister. « Change icon » quitte ce menu : l'icône se change
+  depuis la page elle-même.
 - ✅ **Traînée au survol** (24 novembre 2026) : le survol d'une page de la
   barre latérale s'allume tout de suite et s'éteint en 160 ms quand la souris
   part. Balayer vite une liste laisse une petite traînée de deux ou trois

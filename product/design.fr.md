@@ -31,6 +31,17 @@
 ❓ À définir (la palette actuelle du prototype est proche de Notion :
 texte gris foncé chaud sur blanc, un accent bleu).
 
+### Menus
+
+✅ Un seul style pour tous les menus (maquette Figma « Menu », 24 novembre
+2026) : 240 px de large, coins de 8 px, ombre douce, texte de 12 px en
+Medium, lignes de 32 px avec une icône [Lucide](https://lucide.dev) de 16 px,
+le raccourci à droite (⌘ sur macOS, Ctrl ailleurs), des séparateurs gris
+clair entre les groupes. Le fond est **blanc opaque** : la maquette prévoit
+un blanc à 80 % sur un flou, mais GPUI ne sait pas flouter le contenu de la
+fenêtre. Une action pas encore disponible est affichée à 40 % (proposition
+à valider). Un menu reste toujours dans la fenêtre, à 8 px de ses bords.
+
 ### Papier
 
 ✅ Réglages du matériau « Paper » repris du prototype le 23 novembre 2026 :
