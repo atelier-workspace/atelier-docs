@@ -61,7 +61,9 @@
   en premier. **Color** et **Mono** sont grisés : ils demandent de changer
   le format enregistré. Ouvert depuis la poignée, le menu se place à gauche
   du bloc, ou sous le bloc s'il manque de place. Au clavier : ↑↓, →/← pour
-  les sous-menus, Entrée, Échap. Plus tard : déplacer vers une autre page
+  les sous-menus, Entrée, Échap. Tant que la recherche est vide, les
+  raccourcis (Suppr, ⌘C, ⌘D, ⌘V…) agissent sur les blocs sélectionnés et
+  ferment le menu ; taper du texte remplit la recherche. Plus tard : déplacer vers une autre page
 - ✅ Sélectionner un bloc et appuyer sur Retour arrière pour le supprimer
 - Placeholders pour guider l'utilisateur (« Tapez / pour les commandes »)
 

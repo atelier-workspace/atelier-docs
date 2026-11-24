@@ -46,7 +46,9 @@
   droit sur une page de la barre latérale, ou son bouton « … ». Il montre le
   type du document, puis **Copy** (toute la page : Atelier la recolle comme
   une copie avec ses sous-pages, les autres apps reçoivent son texte en
-  Markdown), **Duplicate**, **Move to Bin**. Add to favourites, Rename,
+  Markdown), **Duplicate**, **Move to Bin**. Menu ouvert, **Suppr** ou Retour arrière met sa page à la
+  corbeille, même si le curseur était dans le texte de la page. Add to
+  favourites, Rename,
   Move to, Open in new tab et Open in new window sont affichés grisés en
   attendant d'exister. « Change icon » quitte ce menu : l'icône se change
   depuis la page elle-même.
