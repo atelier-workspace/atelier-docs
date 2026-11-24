@@ -516,4 +516,20 @@ condition. The cover's HEIC conversion has two versions of
 `sips` tool, the other with `#[cfg(not(target_os = "macos"))]` says it isn't
 possible yet. Each build contains only one, so the Linux build never refers
 to a macOS tool. Like `#if` in C, or a platform switch in Blueprints.
-→ [Book appendix (`cfg`)](https://doc.rust-lang.org/reference/conditional-compilation.html)
+
+`#[cfg]` also works on a single statement or a struct field. GPUI only
+offers `window.set_traffic_light_position(…)` on macOS, so the editor's call
+and its `window_buttons_position` field both carry
+`#[cfg(target_os = "macos")]`: on Linux they don't exist at all.
+
+Don't confuse it with the `cfg!(…)` macro, which only gives `true` or
+`false`: `if cfg!(target_os = "macos") { … } else { … }` (the keyboard
+shortcut names) compiles **both** branches on every system, so it can't call
+something that exists on one system only.
+
+`#[cfg_attr(condition, attribute)]` adds an attribute only when the
+condition holds. `theme::COVER_BLUR_SOURCE_SIZE` is only used by macOS code
+for now, so it carries
+`#[cfg_attr(not(target_os = "macos"), allow(dead_code))]`: no "never used"
+warning on Linux, while macOS still warns if it ever goes unused.
+→ [Reference: conditional compilation](https://doc.rust-lang.org/reference/conditional-compilation.html)
