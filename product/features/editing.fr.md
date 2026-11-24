@@ -50,10 +50,18 @@
   sélectionnés, passent au-dessus de leur frère précédent ou sous le
   suivant, en sautant toute sa branche ; un premier ou dernier enfant sort
   de son parent.
-- ✅ **Menu du bloc** (20 novembre 2026) : un clic sur la poignée ⋮⋮ ou un
-  clic droit sur le bloc : Transformer en, Dupliquer, Copier, Supprimer,
-  au clavier aussi (↑↓, Entrée, →/← pour la liste des types, Échap). Plus
-  tard : déplacer vers une autre page, couleurs
+- ✅ **Menu du bloc** (20 novembre 2026, redessiné le 24 novembre d'après
+  la maquette Figma « Block Edit Menu ») : un clic sur la poignée ⋮⋮ ou un
+  clic droit sur le bloc. En haut, **Search actions** : taper filtre toutes
+  les actions, types de blocs et polices compris (« heading » trouve les
+  titres). Puis le type du bloc, **Turn into** et **Font**, qui ouvrent au
+  survol (ou avec →) un sous-menu collé à droite, ou à gauche s'il n'y a
+  pas la place (Font : Sans serif, Serif, Mono), puis **Copy**, **Paste**,
+  **Duplicate**, **Delete**. Sur une seule sous-page, « Change icon » vient
+  en premier. **Color** et **Mono** sont grisés : ils demandent de changer
+  le format enregistré. Ouvert depuis la poignée, le menu se place à gauche
+  du bloc, ou sous le bloc s'il manque de place. Au clavier : ↑↓, →/← pour
+  les sous-menus, Entrée, Échap. Plus tard : déplacer vers une autre page
 - ✅ Sélectionner un bloc et appuyer sur Retour arrière pour le supprimer
 - Placeholders pour guider l'utilisateur (« Tapez / pour les commandes »)
 

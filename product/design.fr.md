@@ -40,7 +40,9 @@ le raccourci à droite (⌘ sur macOS, Ctrl ailleurs), des séparateurs gris
 clair entre les groupes. Le fond est **blanc opaque** : la maquette prévoit
 un blanc à 80 % sur un flou, mais GPUI ne sait pas flouter le contenu de la
 fenêtre. Une action pas encore disponible est affichée à 40 % (proposition
-à valider). Un menu reste toujours dans la fenêtre, à 8 px de ses bords.
+à valider). Un menu reste toujours dans la fenêtre, à 8 px de ses bords ;
+un sous-menu (Turn into, Font) se colle à droite du menu, ou à gauche s'il
+n'y a pas la place, et remonte pour ne jamais dépasser le bas.
 
 ### Papier
 
