@@ -58,7 +58,9 @@ the whole window when the sidebar isn't needed. Two questions:
   and a click midway reverses it from where it is.
 - **Not built yet, drawn for the design**: search (Cmd+K still edits links),
   notifications, the workspace's name. The three favorites are the first
-  three top-level pages until favorites exist in the core.
+  three top-level pages until favorites exist in the core. *Update
+  2026-11-25 ([ADR 0018](0018-search-palette-and-workspace-name.md)): search
+  and the workspace's name work; favorites and notifications are hidden.*
 - **Scrolling edges**: the sidebar's list fades at its top and bottom, so
   content seems to pass under them. GPUI has no real blur here: it is a soft
   gradient of the surface's color, shown only when something is hidden past

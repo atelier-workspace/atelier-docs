@@ -533,3 +533,22 @@ for now, so it carries
 `#[cfg_attr(not(target_os = "macos"), allow(dead_code))]`: no "never used"
 warning on Linux, while macOS still warns if it ever goes unused.
 → [Reference: conditional compilation](https://doc.rust-lang.org/reference/conditional-compilation.html)
+
+## A value only when a condition holds: `condition.then_some(value)`
+`bool::then_some` turns a `bool` into an `Option`: `Some(value)` when it is
+`true`, `None` otherwise. `self.name_changed.then_some(self.name.as_str())`
+hands the store the workspace's name only when it changed. Python's
+`value if condition else None`, in one call. Its sibling `then(|| …)` takes
+a closure, for a value that costs something to build.
+→ [`bool::then_some`](https://doc.rust-lang.org/std/primitive.bool.html#method.then_some),
+[Book ch. 6.1](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html#the-option-enum-and-its-advantages-over-null-values)
+(`Option`)
+
+## Testing one variant of an enum: `matches!`
+`matches!(value, Pattern)` is `true` when `value` fits the pattern, the
+`match` of the Book reduced to a yes or no:
+`matches!(palette.purpose, PalettePurpose::MovePage(_))` asks "is the
+palette moving a page?" whatever the page. Like `isinstance` in Python, but
+for an enum's variant. It is a macro from the standard library.
+→ [`matches!`](https://doc.rust-lang.org/std/macro.matches.html),
+[Book ch. 6.2](https://doc.rust-lang.org/book/ch06-02-match.html)

@@ -46,11 +46,13 @@
   droit sur une page de la barre latérale, ou son bouton « … ». Il montre le
   type du document, puis **Copy** (toute la page : Atelier la recolle comme
   une copie avec ses sous-pages, les autres apps reçoivent son texte en
-  Markdown), **Duplicate**, **Move to Bin**. Menu ouvert, **Suppr** ou Retour arrière met sa page à la
-  corbeille, même si le curseur était dans le texte de la page. Add to
-  favourites, Rename,
-  Move to, Open in new tab et Open in new window sont affichés grisés en
-  attendant d'exister. « Change icon » quitte ce menu : l'icône se change
+  Markdown), **Duplicate**, **Rename** (ouvre la page, son titre entier sélectionné),
+  **Move to** (une recherche de la page de destination, ou « Private » pour
+  le premier niveau), **Move to Bin** (en rouge au survol). Menu ouvert,
+  **Suppr** ou Retour arrière met sa page à la corbeille, même si le curseur
+  était dans le texte de la page. Les favoris et l'ouverture dans un nouvel
+  onglet ou une nouvelle fenêtre sont cachés en attendant d'exister
+  (25 novembre 2026, [ADR 0018](../../adr/0018-search-palette-and-workspace-name.md)). « Change icon » quitte ce menu : l'icône se change
   depuis la page elle-même.
 - ✅ **Traînée au survol** (24 novembre 2026) : le survol d'une page de la
   barre latérale s'allume tout de suite et s'éteint en 160 ms quand la souris
@@ -67,7 +69,13 @@
   (option pour désactiver), passage rapide d'un workspace à l'autre comme
   dans Arc et Zen.
 - ➕ Pages favorites et pages récentes dans la barre latérale
-- Recherche globale (⌘K, comme Notion), en local
+- ✅ **Recherche ⌘K** (25 novembre 2026) : ⌘K, ou un clic sur « Search »
+  dans la barre latérale, ouvre une recherche par titre ; ↑/↓, Entrée pour
+  ouvrir, Échap pour fermer. Sur du texte sélectionné ou un lien, ⌘K édite
+  toujours le lien, comme dans Notion. À venir : chercher aussi dans le
+  contenu des pages (phase 3).
+- ✅ **Nom du workspace** (25 novembre 2026) : un clic sur le nom, en bas de
+  la barre latérale, permet de le renommer ; Entrée enregistre.
 - Recherche dans la page (⌘F)
 - Rétroliens (« quelles pages parlent de celle-ci ? »)
 - Raccourcis clavier, affichés au survol de chaque bouton

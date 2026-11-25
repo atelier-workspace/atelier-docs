@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-11-24**. Read this first to pick the work up again, in a
+Last updated **2026-11-25**. Read this first to pick the work up again, in a
 new conversation or on another computer.
 
 ## Resuming
@@ -35,6 +35,10 @@ new conversation or on another computer.
 | 2026-11-24 | Covers: file dialog or dropped file (HEIC through `sips`), repositioning, never cropped, shown through the floating sidebar | ADR 0017 |
 | 2026-11-24 | Image memory: only unsaved images in memory, one decoded cover, unused images removed at startup | ADR 0017 |
 | 2026-11-24 | Hover trail on sidebar rows and links to sub-pages; top bar back above the page, without the fade | ADR 0015 |
+| 2026-11-25 | Shift+Enter: a line break inside a block (every text block but the title may hold line breaks; pasting and code turned into text work as before); pages reordered in the floating sidebar too (it passes the mouse moves on) | `Page::insert_line_break` (core), `sidebar.rs` |
+| 2026-11-25 | "Mono" block font, drawn in Lilex (already shipped for code); `BlockFont::Mono` added last, so saved pages still read | `BlockFont` (core), `theme::block_font_family` |
+| 2026-11-25 | Polish: the cursor blinks with fades and glides to another block; inline code has an inside and an outside at its edges (Left/Right cross them, the cursor takes the code's color inside); the equation field keeps what was typed when left and reopens when the arrows reach an equation; the ⋮⋮ handle covers its block, dots centered; "Delete" and "Move to Bin" turn red; macOS window buttons on whole points | `caret_motion.rs`, `code_edges.rs`, `equation_editor.rs` |
+| 2026-11-25 | Toward V0.1: Cmd+K search of page titles (Cmd+K still edits links on selected text), "Move to" and "Rename" in the page menu, the workspace's name renamed in place; favorites, notifications and the unbuilt menu entries hidden; "Move to Bin" red under the mouse | [ADR 0018](../adr/0018-search-palette-and-workspace-name.md) |
 | 2026-11-24 | Links to sub-pages: Duplicate copies the sub-page, Delete or Backspace sends it to the trash; selected blocks come before the sidebar for Cmd+C/V/D | [ADR 0011](../adr/0011-trash.md) |
 
 ## Next projects
@@ -53,8 +57,9 @@ In the order proposed; Alexandre picks.
    ([big plus 13](../product/features/big-pluses.fr.md)).
 5. **Rendering equations** as formulas (a renderer to choose); they show as
    LaTeX source today.
-6. **Search and Cmd+K** (phase 3); then favorites in the core (the sidebar
-   shows the first three top-level pages for now) and the workspace's name.
+6. **Searching the pages' content** (FTS5, phase 3) in the Cmd+K palette,
+   which only searches titles for now; then favorites in the core (their
+   row is hidden until then).
 7. **Importing and exporting settings** as JSON or TOML.
 8. The remaining steps of [phase 2](phase-2-databases.md) (database views)
    and [phase 1](phase-1-core-and-editor.md) (media blocks, command
@@ -68,6 +73,9 @@ In the order proposed; Alexandre picks.
 - Tables showing through the floating sidebar.
 
 ## To watch
+
+- Line breaks of Shift+Enter are written to Markdown as plain line
+  breaks: read back, each line becomes its own block.
 
 - A jump of the page on Enter was seen once a cover was added; it is fixed,
   but no test reproduces it: watch for it.
