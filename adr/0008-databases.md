@@ -159,6 +159,11 @@ own visible properties, column order and widths, sorts and filters.
   saved and undone with the database. The page format goes to version 9.
   Sorts, filters, column widths and conditional colors come next, as more
   settings of a view.
+- Icons (2026-11-27): a property and a view can each have an icon, the
+  same kind as a page's (an emoji or a symbol), shown before its name;
+  without one, the type's or the layout's icon is shown. A value's
+  property snapshot keeps the icon. The page format goes to version 10
+  and the property values to version 2.
 
 ### Storage and performance
 

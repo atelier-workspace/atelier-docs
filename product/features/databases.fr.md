@@ -100,13 +100,30 @@ trouvera si la page ressort puis revient.
   son **nom** (enregistré en fermant le menu), **Edit property** (couleur et
   suppression des options, ou format d'un nombre : nombre, avec virgules,
   pourcentage, €, $, £, ¥, CHF), **Change type** (les valeurs sont
-  converties, les options gardées), **Duplicate property** (avec ses
-  valeurs) et **Delete property**. Le titre peut seulement être renommé.
+  converties, les options gardées), **Filter** (pas encore), **Hide**
+  (masque la colonne dans la vue affichée), **Duplicate** (avec ses
+  valeurs), **Copy** (copie son nom) et **Delete property**. Le titre peut
+  seulement être renommé et copié.
 - Le **+** au bout de l'en-tête ajoute une propriété : on choisit son type,
   puis on tape son nom.
-- Chaque type a son icône (des emoji pour l'instant).
-- Filtrer, trier, grouper, masquer une colonne et « Wrap content » viendront
-  avec les **vues** : ce sont des réglages d'une vue, pas de la base. « AI
+- Chaque type a son icône (Lucide, comme le reste de l'app).
+- Au-dessus du tableau, les **onglets des vues**, un **+** pour ajouter une
+  vue, le bouton **réglages** et le bouton **New** (ajoute une ligne).
+- Le bouton réglages ouvre le **menu de la vue** : son nom, puis « View
+  settings » (**Layout type** : tableau seulement pour l'instant ;
+  **Property visibility** : afficher ou masquer chaque propriété ; Filter,
+  Sort et Conditional Colour pas encore), puis « Data source » (**Edit
+  properties** : ouvre le menu d'une propriété ; Data Source et Lock
+  Database pas encore), et **Delete view** en bas (grisé pour la dernière
+  vue de la base, qui ne peut pas être supprimée).
+- Un **clic droit sur un onglet** de vue ouvre un petit menu avec
+  **Delete view** (même règle).
+- Une propriété et une vue peuvent avoir leur **icône** (emoji ou symbole,
+  comme une page) : un clic sur l'icône à gauche du nom, dans leur menu,
+  ouvre le sélecteur d'icônes. Sans icône choisie, on voit celle du type
+  (propriété) ou de la mise en page (vue).
+- Filtrer, trier, grouper et « Wrap content » viendront avec les réglages
+  des **vues** : ce sont des réglages d'une vue, pas de la base. « AI
   Autofill », « Calculate », « Freeze », « Insert left/right » et « Property
   access » ne sont pas prévus pour l'instant.
 
