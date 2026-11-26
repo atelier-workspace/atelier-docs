@@ -108,7 +108,18 @@ trouvera si la page ressort puis revient.
   puis on tape son nom.
 - Chaque type a son icône (Lucide, comme le reste de l'app).
 - Au-dessus du tableau, les **onglets des vues**, un **+** pour ajouter une
-  vue, le bouton **réglages** et le bouton **New** (ajoute une ligne).
+  vue, le bouton **réglages** et le bouton **New** (ajoute une ligne et
+  l'ouvre).
+- **+ New page**, sous les lignes, ajoute une ligne sans l'ouvrir : on tape
+  son nom directement dans le tableau (Entrée valide).
+- À gauche de chaque ligne (au survol) : une **poignée ⋮⋮** pour la
+  déplacer dans l'ordre manuel, et une **case** pour la sélectionner. La
+  case de l'en-tête sélectionne tout (ou rien). Avec des lignes
+  sélectionnées, les onglets laissent place à « N selected » et
+  **Delete** (les pages vont à la corbeille ; Cmd+Z les ramène) ; tirer la
+  poignée d'une ligne sélectionnée déplace toute la sélection. Échap vide la
+  sélection.
+- Une page sans icône montre l'icône « page » de Lucide.
 - Le bouton réglages ouvre le **menu de la vue** : son nom, puis « View
   settings » (**Layout type** : tableau seulement pour l'instant ;
   **Property visibility** : afficher ou masquer chaque propriété ; Filter,
