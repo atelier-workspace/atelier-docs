@@ -125,6 +125,13 @@ largeur), tris et filtres. Ordre de développement :
 3. **Board** : des colonnes par sélection ou statut (kanban) ;
 4. les autres (liste, calendrier, chronologie) ensuite.
 
+Première étape (26 novembre 2026) : une base a une ou plusieurs vues en
+onglets, toujours au moins une (« Table » pour une base neuve). Chaque vue
+a un nom, un type (le tableau pour l'instant) et peut **masquer** des
+propriétés, jamais le titre. Masquer une propriété ne change que la vue,
+pas les valeurs. Les tris, les filtres, les largeurs et les couleurs
+conditionnelles viendront ensuite.
+
 ## Où apparaissent les bases
 
 1. **En pleine page** d'abord, avec leurs vues en onglets : depuis « New

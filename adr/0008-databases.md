@@ -1,7 +1,8 @@
 # ADR 0008: Databases
 
 - **Status**: accepted (2026-11-17), revised 2026-11-19: values belong to
-  the page, and a page entering a database is matched to its properties.
+  the page, and a page entering a database is matched to its properties;
+  first views 2026-11-26.
 - **Deciders**: Alexandre, Claude
 
 ## Context
@@ -148,6 +149,16 @@ own visible properties, column order and widths, sorts and filters.
 - Choosing which rows a view shows, and in which order, is a pure function
   in the core: rows and their values in, ordered row ids out. It is tested
   on its own.
+- Implementation, first step (2026-11-26): `Database::views` holds the
+  views in tab order, always at least one (a new database has a "Table"
+  view). A `View` has a stable `ViewId`, a name, a `ViewLayout` (only
+  `Table` for now) and the properties it hides. The title is never hidden;
+  removing a property removes it from the views; the last view can't be
+  removed. Hiding a property only changes what a view shows, never the
+  values. Views change through `Workspace::edit_database`, so they are
+  saved and undone with the database. The page format goes to version 9.
+  Sorts, filters, column widths and conditional colors come next, as more
+  settings of a view.
 
 ### Storage and performance
 
