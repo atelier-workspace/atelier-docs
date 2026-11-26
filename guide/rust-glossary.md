@@ -552,3 +552,26 @@ palette moving a page?" whatever the page. Like `isinstance` in Python, but
 for an enum's variant. It is a macro from the standard library.
 → [`matches!`](https://doc.rust-lang.org/std/macro.matches.html),
 [Book ch. 6.2](https://doc.rust-lang.org/book/ch06-02-match.html)
+
+## Changing the data inside a variant: `if let … = &mut value`
+To change a field carried by one variant, borrow the value mutably and
+match the variant: `if let Some(PageCover::Image { vertical_position, .. })
+= &mut page.cover { *vertical_position = 40; }`. Inside the arm,
+`vertical_position` is a `&mut u8` pointing into the page, so `*` writes
+through it; `..` skips the other fields. Any other variant (a pattern
+cover) is simply left alone. Like Python's `if isinstance(cover, Image):
+cover.vertical_position = 40`, but checked by the compiler.
+→ [Book ch. 6.3 (`if let`)](https://doc.rust-lang.org/book/ch06-03-if-let.html),
+[Book ch. 18.3 (pattern syntax)](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html)
+
+## Why a function returns `AnyElement` instead of `impl IntoElement`
+`-> impl IntoElement` hides the exact type returned (Book ch. 10.2,
+"Returning Types That Implement Traits"). Since Rust 2024, that hidden type
+is assumed to keep **every borrow passed to the function**, such as
+`cx: &mut Context`. Built once, that is fine; built in a loop
+(`.map(|tab| self.render_tab(tab, cx))`), each element would keep `cx`
+borrowed while the next one needs it, and the compiler refuses. Returning
+`AnyElement`, a type that holds no borrow, ends each borrow at once. In JS
+terms: the element is "detached" from the context that built it.
+→ [Book ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html#returning-types-that-implement-traits),
+[Edition Guide: `impl Trait` capture rules](https://doc.rust-lang.org/edition-guide/rust-2024/rpit-lifetime-capture.html)

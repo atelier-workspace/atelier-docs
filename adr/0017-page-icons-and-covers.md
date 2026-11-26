@@ -4,7 +4,8 @@
 - **Deciders**: Alexandre, Claude
 - **Implementation**: the icon picker (2026-11-23) and covers (2026-11-24)
   are done, with repositioning and dropped files. Dropping a web link
-  comes later (it needs an HTTP library, a dependency to choose).
+  comes later (it needs an HTTP library, a dependency to choose). The
+  cover picker and pattern covers (2026-11-26) are done.
 
 ## Context
 
@@ -83,7 +84,8 @@ migrations before the first release
   bytes; at most 20 MB) and keeps it **as given**, in the `assets` table of
   the encrypted database. No resizing, so no image library in the core.
 - Later, a menu with tabs will choose where the image comes from (a file,
-  a link, a gallery) and say which format and size suit a cover best.
+  a link, a gallery) and say which format and size suit a cover best (done on 2026-11-26 for
+  patterns and files, see below).
 - An image never changes once added; undo only changes which image a page
   points to, so undo steps hold an id, never the image.
 - **Memory** (2026-11-24): the workspace keeps only images not saved yet;
@@ -95,9 +97,51 @@ migrations before the first release
   tree or the trash. The app calls it when opening a workspace, before
   anything can be undone.
 
+### The cover picker and pattern covers (2026-11-26)
+
+Alexandre wants a cover that is a plain pattern, a dot grid or graph
+paper, sharp whatever the window's size, and a menu with tabs instead of
+the file dialog.
+
+**How to draw a pattern**
+
+1. **Generate an image** (PNG) and keep it as an asset: blurred on a Retina
+   display or when the window grows, and an image to store per page.
+2. **An SVG file** drawn by GPUI's `svg()`: GPUI turns it into pixels at one
+   size, in one color, and repeating it as tiles is awkward.
+3. **Paint it at each frame** with GPUI's rectangles (`canvas` and
+   `paint_quad`), like the app's dotted background.
+
+**Decision**: option 3. The pattern is drawn at the screen's resolution, on
+whole pixels (a 1-pixel line is never spread over two), with the theme's
+colors. Its pitch is fixed in pixels (18): a wider window shows more of it,
+never a stretched one. About a thousand rectangles for a wide cover, which
+costs the GPU nothing.
+
+- **`PageCover` becomes an enum**: `Image { image, vertical_position }` or
+  `Pattern(CoverPattern)`, with `CoverPattern::DotGrid` and `GraphPaper`. A
+  pattern is saved **by its name**, like a symbol icon: a page stays tiny
+  and each app draws it its own way. New patterns are new variants, last.
+- **Page format 8**: older workspaces are refused (ADR 0009). The database
+  layout doesn't change: `pages.cover` holds the image's id, empty for a
+  pattern, so an image replaced by a pattern is removed at the next
+  cleanup.
+- **The cover picker** (`cover_picker.rs`), one for the whole app
+  (`Editor::open_cover_picker`), opens from "Add cover" and "Change cover".
+  Tabs: **Pattern** (a card per pattern, with a preview drawn by the same
+  code and a check mark on the page's pattern), **Local** (a dashed area:
+  drop an image, or click for the file dialog) and **Link** (shown, says it
+  comes later). It opens on Local when the page has an image, on Pattern
+  otherwise. Choosing a pattern is one undo step and closes it; Escape or a
+  click outside closes it. Dropping a file on the title or the cover still
+  works without it.
+- "Reposition" is offered for images only; the frosted floating sidebar has
+  no blurred copy to show for a pattern.
+
 ## Consequences
 
-- Workspaces from earlier versions are refused and must be recreated, once.
+- Workspaces from earlier versions are refused and must be recreated, once
+  (again with page format 8, for pattern covers).
 - Symbol names are part of the saved format: a file is never renamed.
 - Symbols are one color (the muted text), and follow the theme.
 - A large photo makes the database larger by its full size.

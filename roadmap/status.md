@@ -33,6 +33,7 @@ new conversation or on another computer.
 | 2026-11-23 | Page icons: emoji or Ionicons symbol, picker with categories and a forgiving English and French search, one picker for the whole app | [ADR 0017](../adr/0017-page-icons-and-covers.md) |
 | 2026-11-23 | Sidebar tree: drag and drop (before, inside, after); keyboard (arrows, Enter, Cmd+C, Cmd+V, Cmd+D); copying a page with its sub-pages | ADR 0015 |
 | 2026-11-24 | Covers: file dialog or dropped file (HEIC through `sips`), repositioning, never cropped, shown through the floating sidebar | ADR 0017 |
+| 2026-11-26 | Cover picker with tabs (Pattern, Local, Link to come); dot grid and graph paper covers drawn by the app; page format 8 | ADR 0017 |
 | 2026-11-24 | Image memory: only unsaved images in memory, one decoded cover, unused images removed at startup | ADR 0017 |
 | 2026-11-24 | Hover trail on sidebar rows and links to sub-pages; top bar back above the page, without the fade | ADR 0015 |
 | 2026-11-25 | Shift+Enter: a line break inside a block (every text block but the title may hold line breaks; pasting and code turned into text work as before); pages reordered in the floating sidebar too (it passes the mouse moves on) | `Page::insert_line_break` (core), `sidebar.rs` |
@@ -50,9 +51,8 @@ In the order proposed; Alexandre picks.
 2. **Reminders** (step 5b-2, designed, paused on 2026-11-23): `@remind me…`,
    a "Remind me" toggle in the date panel, colors, the reminders index. Then
    notifications and an "Upcoming" view (5c). See ADR 0014.
-3. **A menu to choose a cover's source**, with tabs: a file, a web link
-   (needs an HTTP library: a dependency to choose), later a gallery; it
-   says which format and size suit a cover.
+3. **The cover picker's "Link" tab** (needs an HTTP library: a dependency
+   to choose), later a gallery; say which format and size suit a cover.
 4. **Compressing images in the app** with the system's tools
    ([big plus 13](../product/features/big-pluses.fr.md)).
 5. **Rendering equations** as formulas (a renderer to choose); they show as

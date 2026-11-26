@@ -26,8 +26,13 @@ Chaque page a des propriétés :
   « Reposition » et « Remove » au survol de la cover. On peut aussi déposer
   un fichier image (PNG, JPEG, GIF, WebP, ou HEIC converti par macOS) sur le
   titre ou la cover. L'image n'est jamais recadrée : « Reposition » permet de
-  la faire glisser dans son cadre. À venir : déposer un lien web, et un menu
-  à onglets pour choisir la source, avec le format conseillé
+  la faire glisser dans son cadre. À venir : déposer un lien web
+- ✅ des **covers à motif** (26 novembre 2026) : « Add cover » et « Change
+  cover » ouvrent un menu à onglets. **Pattern** propose une *Dot grid* ou
+  du *Graph Paper*, dessinés par l'app (toujours nets, quelle que soit la
+  taille de la fenêtre ou de l'écran) ; **Local** est une zone où déposer
+  une image, ou cliquer pour en choisir une ; **Link** viendra avec la
+  lecture d'images sur le web. « Reposition » n'existe que pour une image
 - des tags, comme dans Craft. Ils servent à retrouver les pages, et sont
   propres au workspace, pas à toute l'app 🔥
 - une date et heure de création 🔥
