@@ -183,7 +183,7 @@ la propriété) ouvre cette page. Tant qu'une vue est triée, la poignée
 ⋮⋮ des lignes disparaît : l'ordre manuel ne se verrait pas. Chaque
 changement s'annule avec ⌘Z.
 
-**Filtres** (27 novembre 2026, le cœur ; l'interface vient ensuite) : une
+**Filtres** (27 novembre 2026) : une
 vue n'affiche que les lignes qui passent **tous** ses filtres (les « ou »
 et les groupes viendront plus tard). Une même propriété peut avoir
 plusieurs filtres, par exemple « Prix > 10 » et « Prix < 50 ». Conditions :
@@ -203,7 +203,19 @@ ne cache rien. Supprimer une option la retire des filtres ; changer le
 type d'une propriété retire les filtres qui ne vont plus. Une ligne créée
 dans une vue filtrée reçoit les valeurs demandées par les filtres quand
 c'est simple (« est », « = », « est l'une des options », case à cocher),
-pour ne pas disparaître aussitôt. Les filtres et les couleurs conditionnelles
+pour ne pas disparaître aussitôt.
+
+Dans l'interface : « Filter » dans le menu d'une propriété ajoute un
+filtre sur elle et ouvre sa page. La page « Filter » du menu de vue liste
+les filtres (un clic en ouvre un, « × » le retire) et propose d'en
+ajouter. La page d'un filtre montre les conditions possibles pour son
+type (une coche sur la condition choisie), puis ce qu'il cherche : un
+champ de texte ou de nombre (« 2,5 » se lit 2,5), ou les options à
+cocher ; « Delete filter » en bas. Pendant la frappe, le tableau se
+filtre en direct ; le texte n'est enregistré qu'en quittant la page (une
+seule étape d'annulation). Sous les onglets, une pastille par filtre le
+résume (« Status: Done, In progress ») et ouvre sa page, à côté des
+pastilles des tris. Les filtres et les couleurs conditionnelles
 viendront ensuite.
 
 ## Où apparaissent les bases

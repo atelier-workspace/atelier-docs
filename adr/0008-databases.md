@@ -191,7 +191,12 @@ own visible properties, column order and widths, sorts and filters.
   the filters; changing a type removes the filters that no longer fit.
   `Database::values_for_new_row` gives a new row the values its view's
   filters ask for, so it doesn't vanish. The times can't be filtered
-  until pages keep their dates. Page format version 13.
+  until pages keep their dates. Page format version 13. In the desktop
+  app (`view_filters.rs`): "Filter" in the property menu, a "Filter" page
+  and a page per filter in the view menu, and one chip per filter under
+  the tabs. While a filter's text is typed, the table shows a draft of
+  the view (`Workspace::rows_shown_by`); the text is saved once, as one
+  undo step, when its page is left.
 
 ### Storage and performance
 

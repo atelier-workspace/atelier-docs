@@ -22,6 +22,6 @@ Decided in [ADR 0008](../adr/0008-databases.md) (2026-11-17).
 | D3 | core | Views: visible properties, sorts, filters; the pure "which rows, in which order" function | 🚧 Claude: views with hidden properties (2026-11-26), column widths, sorts and filters (2026-11-27) |
 | D4 | core | Storage (`row_values` table, last edited time, migration) and undo | Claude |
 | D5 | desktop | Full-page database, table view, editable cells, add rows and properties, open a row | Claude |
-| D6 | desktop | Sort and filter from the interface | 🚧 Claude: sorts (2026-11-27); filters next |
+| D6 | desktop | Sort and filter from the interface | ✅ Claude: sorts and filters (2026-11-27) |
 | D7 | desktop | Gallery view, then board view | Claude |
 | D8 | core + desktop | Database views inside a page | Claude |
