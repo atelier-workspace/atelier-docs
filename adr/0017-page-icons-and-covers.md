@@ -159,4 +159,9 @@ costs the GPU nothing.
   `Workspace::remove_unused_images` keeps them without loading any page.
   The database layout goes to version 7: a version 6 workspace is refused
   (ADR 0009) and must be created again.
+- In the desktop app: `/image` (a file dialog) and image files dropped on
+  a block (they go below it; the title's area keeps making covers). An
+  image is drawn at its own width, at most the text's, never cropped.
+  Images are decoded when their block is drawn, and the editor keeps at
+  most 24 decoded, forgetting the ones drawn longest ago.
 

@@ -18,7 +18,7 @@
 | Code, avec coloration syntaxique | | ✅ Bloc de code (20 novembre 2026, ```` ``` ```` ou `/code`) : plusieurs lignes, Entrée ajoute une ligne, Entrée sur une dernière ligne vide sort du bloc, Tab met quatre espaces. Plus tard : coloration et langage |
 | LaTeX (équations) | | |
 | Diagramme écrit en texte (syntaxe Mermaid : diagrammes entité-relation, flux, séquences…) | | ✅ Ajouté le 30 octobre 2026, comme ceux de [l'architecture](../../architecture/data-model.md). 🔍 Mermaid est écrit en JavaScript : il faudra trouver ou écrire un moteur de rendu natif |
-| Image | | 🚧 27 novembre 2026, le cœur : un bloc image, gardé chiffré dans le workspace comme les couvertures ; l'app suit |
+| Image | | ✅ 27 novembre 2026 : `/image` choisit un fichier, ou on glisse des images depuis le Finder sur un bloc (elles vont dessous). Gardées chiffrées dans le workspace comme les couvertures (photo HEIC convertie). Affichées à leur largeur, au plus celle du texte, jamais recadrées. Plus tard : redimensionner, légende, coller depuis le presse-papiers |
 | Vidéo | | |
 | Audio | | |
 | Tableau simple | | |
