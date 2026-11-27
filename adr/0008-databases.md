@@ -230,6 +230,17 @@ own visible properties, column order and widths, sorts and filters.
   rest. The table code takes the database it draws; the sideways scroll is
   kept per database. The `/` menu offers "Database – Inline" and
   "Database – Full page".
+- Gallery and board (2026-11-27, core): `ViewLayout::Gallery` and
+  `ViewLayout::Board { group_by }`, added last (no new format version).
+  The grouping property lives in the board's layout: switching to a table
+  and back forgets it, and a new board groups by the first status, or else
+  the first select (`default_group_by`). Only select and status group a
+  board (a multi-select would put a card in several columns).
+  `board_columns` puts the rows the view shows (filtered and sorted) into a
+  "no value" column, then one column per option in menu order (a status's
+  by group). `Workspace::move_card` sets or clears a card's value and,
+  when the board isn't sorted, places it in the manual order. Removing or
+  changing the grouping property leaves the board grouping by nothing.
 
 ### Storage and performance
 

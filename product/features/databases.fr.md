@@ -154,6 +154,15 @@ largeur), tris et filtres. Ordre de développement :
 1. **Tableau** (comme la capture de Notion du 17 novembre 2026) ;
 2. **Galerie** : des cartes en grille ;
 3. **Board** : des colonnes par sélection ou statut (kanban) ;
+
+   Commencés le 27 novembre 2026 (le cœur) : une vue peut être une galerie
+   ou un board. Le board range les lignes de la vue (filtrées et triées)
+   en colonnes : d'abord « sans valeur », puis une par option, dans l'ordre
+   du menu (pour un statut, par groupe). Il regroupe par un Select ou un
+   Status (le premier Status de la base, sinon le premier Select, au
+   départ). Déplacer une carte change sa valeur, et sa place si la vue
+   n'est pas triée. Supprimer la propriété de regroupement, ou changer son
+   type, laisse le board sans regroupement ;
 4. les autres (liste, calendrier, chronologie) ensuite.
 
 Première étape (26 novembre 2026) : une base a une ou plusieurs vues en
