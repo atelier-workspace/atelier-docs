@@ -241,6 +241,10 @@ own visible properties, column order and widths, sorts and filters.
   by group). `Workspace::move_card` sets or clears a card's value and,
   when the board isn't sorted, places it in the manual order. Removing or
   changing the grouping property leaves the board grouping by nothing.
+- Gallery in the desktop app (2026-11-27): cards of 240 pixels in a grid,
+  drawn in one item of the page's list (`ListItem::Gallery`, with its card
+  count so the list measures it again); inside a page, at most 50 cards.
+  No cover images on cards yet: the app keeps one decoded cover at a time.
 
 ### Storage and performance
 

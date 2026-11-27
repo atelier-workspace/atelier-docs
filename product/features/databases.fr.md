@@ -163,6 +163,13 @@ largeur), tris et filtres. Ordre de développement :
    départ). Déplacer une carte change sa valeur, et sa place si la vue
    n'est pas triée. Supprimer la propriété de regroupement, ou changer son
    type, laisse le board sans regroupement ;
+
+   La **galerie** est dans l'app depuis le 27 novembre 2026 : « Layout
+   type » › « Gallery ». Chaque carte montre le titre de la page, puis les
+   valeurs non vides des propriétés affichées (en lecture seule) ; un clic
+   ouvre la page, et une dernière carte « + New page » en ajoute une. Les
+   filtres, les tris et les propriétés masquées de la vue s'appliquent. Pas
+   encore d'image de couverture sur les cartes ;
 4. les autres (liste, calendrier, chronologie) ensuite.
 
 Première étape (26 novembre 2026) : une base a une ou plusieurs vues en
