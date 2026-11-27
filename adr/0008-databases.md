@@ -251,6 +251,11 @@ own visible properties, column order and widths, sorts and filters.
   card changes column); inside a page, at most 50 cards per column. Cards
   are the gallery's. "Group by" in the view menu; switching to the layout
   a view already has keeps its settings (a board keeps its grouping).
+- Dragging cards (2026-11-27): plain mouse events, like the table's rows;
+  the columns' and cards' bounds are recorded while drawn. A press that
+  doesn't move opens the card's page (board cards have no click handler,
+  so a drop never opens one). The drop calls `Workspace::move_card`, one
+  undo step.
 
 ### Storage and performance
 

@@ -177,8 +177,11 @@ largeur), tris et filtres. Ordre de développement :
    galerie), puis « + New page », qui crée une page déjà dans cette colonne
    et l'ouvre. « Group by » dans le menu de vue choisit la propriété des
    colonnes ; sans Select ni Status, le board dit ce qu'il lui faut. Le
-   board défile de côté quand il est plus large que la fenêtre. Glisser
-   une carte d'une colonne à l'autre vient ensuite ;
+   board défile de côté quand il est plus large que la fenêtre. On glisse
+   une carte vers une autre colonne (elle prend son option) ou à une
+   autre place (si la vue n'est pas triée) : elle s'estompe, une ligne
+   bleue montre où elle tombe et son titre suit le pointeur ; Échap
+   annule, ⌘Z revient en arrière. Un clic sans glisser ouvre la page ;
 4. les autres (liste, calendrier, chronologie) ensuite.
 
 Première étape (26 novembre 2026) : une base a une ou plusieurs vues en
