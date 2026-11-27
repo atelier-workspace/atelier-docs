@@ -147,3 +147,16 @@ costs the GPU nothing.
 - A large photo makes the database larger by its full size.
 - The frosted floating sidebar doesn't show covers through it yet (ADR
   0015 notes it would need a blurred copy of the image).
+
+## Update 2026-11-27: images inside a page
+
+- `BlockKind::Image { image }`, added last (pages keep their format
+  version), shows an image of the workspace's assets inside a page. It
+  holds no text; it is placed like a page block (an empty paragraph is
+  replaced, otherwise it goes below).
+- The index of each page lists the images its blocks show
+  (`DocumentInfo::images`, a new `pages.images` column), so
+  `Workspace::remove_unused_images` keeps them without loading any page.
+  The database layout goes to version 7: a version 6 workspace is refused
+  (ADR 0009) and must be created again.
+

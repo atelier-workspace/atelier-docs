@@ -18,8 +18,8 @@ new conversation or on another computer.
 - **Running the app** on a throwaway workspace:
   `cargo run -- --workspace /tmp/atelier-test --insecure-dev-keys` in
   `atelier-desktop`.
-- **Saved formats**: page format **11**, property values **2**, database
-  layout **6**. Workspaces
+- **Saved formats**: page format **13**, property values **2**, database
+  layout **7**. Workspaces
   made by earlier versions are refused (ADR 0009, no migrations before the
   first release): create a new one.
 
