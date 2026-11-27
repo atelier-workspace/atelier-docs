@@ -205,6 +205,14 @@ own visible properties, column order and widths, sorts and filters.
   (`2026-12-24 → 2026-12-28`); shown with `PropertyValue::date_label`.
   A text property converted to a date reads its text from the day of the
   change; a date converted to text keeps its written-out dates.
+- Date sorts and filters (2026-11-27): dates sort by start, then end.
+  Filters `DateIs`, `DateBefore`, `DateAfter`, `DateOnOrBefore`,
+  `DateOnOrAfter` compare days (times ignored; a period covers its days)
+  with a `DateTarget`: `Today`, `Tomorrow` and `Yesterday` stay relative,
+  `Day` is fixed. Filtering is therefore seen from a `today` passed in:
+  `rows_in_view`, `rows_shown_by` and `values_for_new_row` take it, which
+  keeps the core pure and its tests fixed. In the desktop app, date cells
+  are a plain text field for now (a proper date picker later).
 
 ### Storage and performance
 

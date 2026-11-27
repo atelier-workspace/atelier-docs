@@ -67,7 +67,7 @@ trouvera si la page ressort puis revient.
 | Phone | — | ✅ Dès le départ |
 | Created time | Format de date. Lecture seule : c'est la date de création de la page | ✅ Dès le départ |
 | Last edited time | Format de date. Lecture seule : mise à jour à chaque modification | ✅ Dès le départ |
-| Date | Un jour ou une période (début et fin), avec une heure ou non | ✅ 27 novembre 2026 (le cœur) : on tape comme après `@` (`dec 25 at 5pm`), une période avec `to` ou `→` (`dec 24 to dec 28`) ; la cellule affiche « Dec 24 → Dec 28 ». Le choix du format d'affichage viendra avec la traduction |
+| Date | Un jour ou une période (début et fin), avec une heure ou non | ✅ 27 novembre 2026 : on tape comme après `@` (`dec 25 at 5pm`), une période avec `to` ou `→` (`dec 24 to dec 28`) ; la cellule affiche « Dec 24 → Dec 28 ». Le choix du format d'affichage viendra avec la traduction |
 | Files | — | Plus tard, avec les médias chiffrés |
 | Relation, rollup, formule | — | Plus tard : ils relient les bases entre elles |
 
@@ -196,7 +196,16 @@ plusieurs filtres, par exemple « Prix > 10 » et « Prix < 50 ». Conditions :
 - **select, statut, multi-select** : est l'une des options, n'est aucune
   des options (un multi-select passe s'il a l'une des options) ;
 - **case à cocher** : cochée, non cochée (une case jamais cochée compte
-  comme non cochée).
+  comme non cochée) ;
+- **date** : est, avant, après, au plus tard le, au plus tôt le, est
+  vide, n'est pas vide. Le jour se tape comme après `@` ; « today »,
+  « tomorrow » et « yesterday » restent **relatifs** (« avant today »
+  montre toujours ce qui est en retard). Les heures ne comptent pas ; une
+  période passe « est X » si X est dedans, « avant X » si elle est finie
+  avant X.
+
+Le tri par date range par jour de début, puis de fin ; le même jour, une
+date sans heure passe avant une date avec heure.
 
 Un filtre pas encore rempli (texte vide, pas de nombre, aucune option)
 ne cache rien. Supprimer une option la retire des filtres ; changer le
