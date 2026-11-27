@@ -160,8 +160,20 @@ Première étape (26 novembre 2026) : une base a une ou plusieurs vues en
 onglets, toujours au moins une (« Table » pour une base neuve). Chaque vue
 a un nom, un type (le tableau pour l'instant) et peut **masquer** des
 propriétés, jamais le titre. Masquer une propriété ne change que la vue,
-pas les valeurs. Les tris, les filtres, les largeurs et les couleurs
-conditionnelles viendront ensuite.
+pas les valeurs. Chaque vue garde aussi la largeur de ses colonnes (27
+novembre 2026).
+
+**Tris** (27 novembre 2026, le cœur ; l'interface vient ensuite) : une
+vue peut trier ses lignes par une ou plusieurs propriétés, chacune dans
+l'ordre croissant ou décroissant. Le premier tri compte le plus ; le
+suivant départage les égalités ; à égalité complète, l'ordre manuel reste.
+Le texte se compare sans majuscules ni accents, les options dans l'ordre de
+leur menu, les statuts par groupe (To-do, In progress, Complete) puis dans
+l'ordre du menu, les cases décochées avant les cochées. Les cellules vides
+vont toujours à la fin, dans un sens comme dans l'autre, comme dans Notion.
+Les dates de création et de modification ne se trient pas encore (les
+pages ne les gardent pas). Les filtres et les couleurs conditionnelles
+viendront ensuite.
 
 ## Où apparaissent les bases
 

@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-11-25**. Read this first to pick the work up again, in a
+Last updated **2026-11-27**. Read this first to pick the work up again, in a
 new conversation or on another computer.
 
 ## Resuming
@@ -10,15 +10,16 @@ new conversation or on another computer.
 - **Repositories**: `atelier-core`, `atelier-desktop` and `atelier-docs`,
   cloned side by side, all on branch **`proto`**. The working rules are in
   [`CLAUDE.md`](../CLAUDE.md).
-- **Not pushed yet** on 2026-11-24: the commits made since 2026-11-23 (icons,
-  tree drag and drop and keyboard, covers, hover trail, deleting sub-pages).
-  Check with `git status -sb` in each repository, and push before working on
-  another computer.
+- **Not pushed yet** on 2026-11-27: the commits made since 2026-11-26
+  (cover picker, database views, row selection, column resize). Check with
+  `git status -sb` in each repository, and push before working on another
+  computer.
 - **Checks**: `scripts/check.sh` in each repository, before every commit.
 - **Running the app** on a throwaway workspace:
   `cargo run -- --workspace /tmp/atelier-test --insecure-dev-keys` in
   `atelier-desktop`.
-- **Saved formats**: page format **7**, database layout **6**. Workspaces
+- **Saved formats**: page format **11**, property values **2**, database
+  layout **6**. Workspaces
   made by earlier versions are refused (ADR 0009, no migrations before the
   first release): create a new one.
 
@@ -40,30 +41,49 @@ new conversation or on another computer.
 | 2026-11-25 | "Mono" block font, drawn in Lilex (already shipped for code); `BlockFont::Mono` added last, so saved pages still read | `BlockFont` (core), `theme::block_font_family` |
 | 2026-11-25 | Polish: the cursor blinks with fades and glides to another block; inline code has an inside and an outside at its edges (Left/Right cross them, the cursor takes the code's color inside); the equation field keeps what was typed when left and reopens when the arrows reach an equation; the ⋮⋮ handle covers its block, dots centered; "Delete" and "Move to Bin" turn red; macOS window buttons on whole points | `caret_motion.rs`, `code_edges.rs`, `equation_editor.rs` |
 | 2026-11-25 | Toward V0.1: Cmd+K search of page titles (Cmd+K still edits links on selected text), "Move to" and "Rename" in the page menu, the workspace's name renamed in place; favorites, notifications and the unbuilt menu entries hidden; "Move to Bin" red under the mouse | [ADR 0018](../adr/0018-search-palette-and-workspace-name.md) |
+| 2026-11-26 | Database views as tabs (add, rename, delete, reorder), hidden properties, view and property menus, icons for properties and views | [ADR 0008](../adr/0008-databases.md) |
+| 2026-11-27 | Table rows: selection boxes, drag and drop of the selection, inline title for "New page"; resizable columns (80 to 800 px, per view); Lucide "file" icon for pages; "Add cover" lights up while files are dragged in | ADR 0008, ADR 0017 |
 | 2026-11-24 | Links to sub-pages: Duplicate copies the sub-page, Delete or Backspace sends it to the trash; selected blocks come before the sidebar for Cmd+C/V/D | [ADR 0011](../adr/0011-trash.md) |
 
-## Next projects
+## Toward a usable v0
 
-In the order proposed; Alexandre picks.
+The v0 is the [phase 3](phase-3-mvp.md) milestone: a local, single-device
+alpha used every day, with every "essential" feature. Sync
+([phase 4](phase-4-sync.md)) comes after it. The big projects left, as
+reviewed on 2026-11-27; Alexandre picks the order.
 
-1. **Check on screen** what the tests can't: the hover trail, the cover's
-   blur under the floating sidebar, the top bar's rounded corners.
-2. **Reminders** (step 5b-2, designed, paused on 2026-11-23): `@remind me…`,
-   a "Remind me" toggle in the date panel, colors, the reminders index. Then
-   notifications and an "Upcoming" view (5c). See ADR 0014.
-3. **The cover picker's "Link" tab** (needs an HTTP library: a dependency
-   to choose), later a gallery; say which format and size suit a cover.
-4. **Compressing images in the app** with the system's tools
-   ([big plus 13](../product/features/big-pluses.fr.md)).
-5. **Rendering equations** as formulas (a renderer to choose); they show as
-   LaTeX source today.
-6. **Searching the pages' content** (FTS5, phase 3) in the Cmd+K palette,
-   which only searches titles for now; then favorites in the core (their
-   row is hidden until then).
-7. **Importing and exporting settings** as JSON or TOML.
-8. The remaining steps of [phase 2](phase-2-databases.md) (database views)
-   and [phase 1](phase-1-core-and-editor.md) (media blocks, command
-   registry).
+1. **Databases: finish the views** ([phase 2](phase-2-databases.md)):
+   sorts and filters (D3, D6; the "Filter" entry is there, disabled), the
+   Date property, a database view inside a page (D8, 🔥), gallery then
+   board (D7), conditional colours.
+2. **Media blocks**: images in a page (the encrypted image storage of
+   covers is ready), attached files (local link or encrypted copy: to
+   decide), equations rendered as formulas (a renderer to choose).
+3. **Page metadata** (🔥 in the spec): description, created and last
+   edited time, author.
+4. **Searching the pages' content** (FTS5) in the Cmd+K palette, which only
+   searches titles; then favorites in the core (their row is hidden until
+   then).
+5. **Reminders and tasks**: `@remind me…`, system notifications, the
+   "Upcoming" view (ADR 0014, paused since 2026-11-23). First decide whether
+   a task is a page or an object of its own
+   ([open questions](../product/open-questions.fr.md)).
+6. **Never lose anything**: export to Markdown (databases as CSV) and HTML,
+   automatic backups, crash recovery.
+7. **Comfort**: dark mode (colors are already tokens in `theme.rs`), the
+   command registry (shortcuts with labels, tooltips, commands in Cmd+K),
+   multi-line text selection with Shift+Up and Shift+Down.
+8. **Shipping the v0**: a signed, packaged macOS app (which opens the way to
+   Touch ID), a check of the Linux build, version numbers and a changelog.
+   Data migrations start with this first release (ADR 0009), so the saved
+   formats must be settled before.
+
+Proposed outside the v0: whiteboards (a large project that makes sense with
+the iPad), the cover picker's "Link" tab, compressing images in the app,
+importing and exporting settings.
+
+Proposed order: sorts and filters, then the Date property, then image
+blocks, then export.
 
 ## Set aside
 

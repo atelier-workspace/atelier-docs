@@ -168,6 +168,16 @@ own visible properties, column order and widths, sorts and filters.
   columns, between 80 and 800 pixels (`MIN_COLUMN_WIDTH`,
   `MAX_COLUMN_WIDTH`); setting a width brings it back within them. Page
   format version 11.
+- Sorts (2026-11-27): a view lists sorts (`Sort { property, direction }`),
+  most important first; a property is sorted by at most once. The pure
+  `Database::rows_in_view` orders the rows; `Workspace::rows_in_view`
+  gathers each row's title and values for it. Texts compare without case
+  or accents (`comparable_text`, no new dependency), options by their place
+  in the menu, statuses by group then place, unticked boxes first. Empty
+  cells go last in both directions; rows the sorts find equal keep the
+  manual order (a stable sort). Each cell is turned into a sort key once,
+  before sorting. Created and last edited times sort as empty until pages
+  keep their dates. Page format version 12.
 
 ### Storage and performance
 
