@@ -59,6 +59,8 @@ reviewed on 2026-11-27; Alexandre picks the order.
 2. **Media blocks**: images in a page (the encrypted image storage of
    covers is ready), attached files (local link or encrypted copy: to
    decide), equations rendered as formulas (a renderer to choose).
+   ✅ Done on 2026-11-27: image and file blocks (ADR 0017), equations
+   rendered with latex-rust as SVG (ADR 0019).
 3. **Page metadata** (🔥 in the spec): description, created and last
    edited time, author.
 4. **Searching the pages' content** (FTS5) in the Cmd+K palette, which only

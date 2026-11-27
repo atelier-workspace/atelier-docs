@@ -127,9 +127,11 @@
   texte devient une équation ; avec seulement un curseur, un petit champ
   s'ouvre pour taper le LaTeX. Taper `$$x^2$$` en crée une aussi, comme
   dans Notion. Un clic sur une équation rouvre son source pour le modifier
-  (vide = supprimer). En Markdown : `$x^2$`. Pour l'instant l'équation
-  s'affiche en source LaTeX (police fixe) ; le vrai rendu mathématique
-  viendra avec le choix d'une bibliothèque
+  (vide = supprimer). En Markdown : `$x^2$`. Depuis le 27 novembre 2026,
+  l'équation s'affiche comme une formule (fractions, racines, sommes,
+  matrices…), nette à toutes les tailles et de la couleur du texte
+  ([ADR 0019](../../adr/0019-rendering-equations.md)) ; un LaTeX invalide
+  reste affiché en source pour pouvoir le corriger
 - ✅ **Police par bloc** (20 novembre 2026) : menu du bloc › Font › Sans
   serif (Inter) ou Serif (Source Serif 4, provisoire en attendant la
   refonte visuelle), sur le bloc ou la sélection. Entrée garde la police ;
