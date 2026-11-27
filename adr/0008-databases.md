@@ -177,7 +177,10 @@ own visible properties, column order and widths, sorts and filters.
   cells go last in both directions; rows the sorts find equal keep the
   manual order (a stable sort). Each cell is turned into a sort key once,
   before sorting. Created and last edited times sort as empty until pages
-  keep their dates. Page format version 12.
+  keep their dates. Page format version 12. In the desktop app
+  (`view_sorts.rs`): "Sort ascending" and "Sort descending" in the
+  property menu, a "Sort" page in the view menu, one chip per sort under
+  the tabs, and no drag handles while a view is sorted.
 
 ### Storage and performance
 

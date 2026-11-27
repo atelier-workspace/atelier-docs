@@ -163,7 +163,7 @@ propriétés, jamais le titre. Masquer une propriété ne change que la vue,
 pas les valeurs. Chaque vue garde aussi la largeur de ses colonnes (27
 novembre 2026).
 
-**Tris** (27 novembre 2026, le cœur ; l'interface vient ensuite) : une
+**Tris** (27 novembre 2026) : une
 vue peut trier ses lignes par une ou plusieurs propriétés, chacune dans
 l'ordre croissant ou décroissant. Le premier tri compte le plus ; le
 suivant départage les égalités ; à égalité complète, l'ordre manuel reste.
@@ -172,7 +172,16 @@ leur menu, les statuts par groupe (To-do, In progress, Complete) puis dans
 l'ordre du menu, les cases décochées avant les cochées. Les cellules vides
 vont toujours à la fin, dans un sens comme dans l'autre, comme dans Notion.
 Les dates de création et de modification ne se trient pas encore (les
-pages ne les gardent pas). Les filtres et les couleurs conditionnelles
+pages ne les gardent pas) : les menus ne les proposent pas.
+
+Dans l'interface : le menu d'une propriété propose « Sort ascending » et
+« Sort descending » (une coche montre le sens actuel ; le choisir à
+nouveau retire le tri). La page « Sort » du menu de vue liste les tris :
+un clic inverse le sens, « × » retire le tri, et « Add a sort » ajoute
+une propriété. Sous les onglets, une pastille par tri (flèche et nom de
+la propriété) ouvre cette page. Tant qu'une vue est triée, la poignée
+⋮⋮ des lignes disparaît : l'ordre manuel ne se verrait pas. Chaque
+changement s'annule avec ⌘Z. Les filtres et les couleurs conditionnelles
 viendront ensuite.
 
 ## Où apparaissent les bases
