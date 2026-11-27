@@ -222,6 +222,14 @@ own visible properties, column order and widths, sorts and filters.
   `FullPage`). Its views are the database's own: per-block views come with
   linked views. A database restored from the trash comes back as a page
   link (the trash doesn't keep how its block looked); undo keeps it inline.
+- Databases inside a page, desktop (2026-11-27): the table is drawn inside
+  the block's own item of the page's list, so the list keeps one item per
+  block (block selection, block drag, toggles and the cursor rely on it).
+  Its rows are therefore not virtualized: a page shows at most 50 of them
+  (`INLINE_ROW_LIMIT`), and a line opens the database in full page for the
+  rest. The table code takes the database it draws; the sideways scroll is
+  kept per database. The `/` menu offers "Database – Inline" and
+  "Database – Full page".
 
 ### Storage and performance
 

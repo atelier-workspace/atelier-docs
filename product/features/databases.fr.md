@@ -241,6 +241,15 @@ viendront ensuite.
    base (un tri ajouté dans la page se voit aussi en pleine page). Les vues
    liées, avec leurs propres vues, viendront ensuite.
 
+   Dans l'app : le menu `/` propose « Database – Inline » (la base dans la
+   page, avec une colonne « Tags » ; le curseur reste dans la page, sur la
+   ligne suivante) et « Database – Full page » (le lien, qui ouvre la
+   base). Une base en ligne montre son titre (un clic l'ouvre en pleine
+   page), ses onglets, ses pastilles, son en-tête, ses lignes et « + New
+   page », dans la largeur de la page ; elle défile de côté si elle est plus
+   large. Elle montre au plus 50 lignes : au-delà, une ligne propose de
+   l'ouvrir en pleine page, où les longues bases défilent sans à-coups.
+
 ## Performances
 
 - Ouvrir une base charge les valeurs de propriétés de toutes ses lignes en
