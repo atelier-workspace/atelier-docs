@@ -170,6 +170,15 @@ largeur), tris et filtres. Ordre de développement :
    ouvre la page, et une dernière carte « + New page » en ajoute une. Les
    filtres, les tris et les propriétés masquées de la vue s'appliquent. Pas
    encore d'image de couverture sur les cartes ;
+
+   Le **board** est dans l'app depuis le 27 novembre 2026 : « Layout
+   type » › « Board ». Chaque colonne montre la pastille de son option (ou
+   « No Status »), le nombre de cartes, ses cartes (comme celles de la
+   galerie), puis « + New page », qui crée une page déjà dans cette colonne
+   et l'ouvre. « Group by » dans le menu de vue choisit la propriété des
+   colonnes ; sans Select ni Status, le board dit ce qu'il lui faut. Le
+   board défile de côté quand il est plus large que la fenêtre. Glisser
+   une carte d'une colonne à l'autre vient ensuite ;
 4. les autres (liste, calendrier, chronologie) ensuite.
 
 Première étape (26 novembre 2026) : une base a une ou plusieurs vues en

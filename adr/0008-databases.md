@@ -245,6 +245,12 @@ own visible properties, column order and widths, sorts and filters.
   drawn in one item of the page's list (`ListItem::Gallery`, with its card
   count so the list measures it again); inside a page, at most 50 cards.
   No cover images on cards yet: the app keeps one decoded cover at a time.
+- Board in the desktop app (2026-11-27): columns of 260 pixels side by
+  side, drawn in one item of the page's list (`ListItem::Board`, with a
+  fingerprint of its columns' sizes so the list measures it again when a
+  card changes column); inside a page, at most 50 cards per column. Cards
+  are the gallery's. "Group by" in the view menu; switching to the layout
+  a view already has keeps its settings (a board keeps its grouping).
 
 ### Storage and performance
 
