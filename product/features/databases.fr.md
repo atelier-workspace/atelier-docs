@@ -120,6 +120,9 @@ trouvera si la page ressort puis revient.
   poignée d'une ligne sélectionnée déplace toute la sélection. Échap vide la
   sélection.
 - Une page sans icône montre l'icône « page » de Lucide.
+- On **redimensionne une colonne** en tirant le bord droit de son en-tête,
+  entre 80 et 800 pixels. Chaque vue garde ses propres largeurs (Cmd+Z
+  annule, Échap pendant le geste aussi).
 - Le bouton réglages ouvre le **menu de la vue** : son nom, puis « View
   settings » (**Layout type** : tableau seulement pour l'instant ;
   **Property visibility** : afficher ou masquer chaque propriété ; Filter,

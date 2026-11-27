@@ -164,6 +164,10 @@ own visible properties, column order and widths, sorts and filters.
   without one, the type's or the layout's icon is shown. A value's
   property snapshot keeps the icon. The page format goes to version 10
   and the property values to version 2.
+- Column widths (2026-11-27): a view keeps the widths chosen for its
+  columns, between 80 and 800 pixels (`MIN_COLUMN_WIDTH`,
+  `MAX_COLUMN_WIDTH`); setting a width brings it back within them. Page
+  format version 11.
 
 ### Storage and performance
 

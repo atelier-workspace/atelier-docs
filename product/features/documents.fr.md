@@ -25,7 +25,9 @@ Chaque page a des propriétés :
   20 Mo au plus), gardée chiffrée dans le workspace ; « Change cover » et
   « Reposition » et « Remove » au survol de la cover. On peut aussi déposer
   un fichier image (PNG, JPEG, GIF, WebP, ou HEIC converti par macOS) sur le
-  titre ou la cover. L'image n'est jamais recadrée : « Reposition » permet de
+  titre ou la cover. Pendant qu'on glisse un fichier au-dessus de la
+  fenêtre, « Add cover » apparaît surligné en bleu avec un contour en
+  pointillés, pour montrer qu'on peut le déposer là. L'image n'est jamais recadrée : « Reposition » permet de
   la faire glisser dans son cadre. À venir : déposer un lien web
 - ✅ des **covers à motif** (26 novembre 2026) : « Add cover » et « Change
   cover » ouvrent un menu à onglets. **Pattern** propose une *Dot grid* ou
