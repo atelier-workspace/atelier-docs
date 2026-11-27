@@ -233,7 +233,13 @@ viendront ensuite.
    database » dans la barre latérale, ou `/database` dans une page (la base
    devient une sous-page, comme `/page`) ;
 2. **dans une page** ensuite : un bloc qui affiche une vue d'une base, créée
-   là ou déjà existante ailleurs (« vue liée »).
+   là ou déjà existante ailleurs (« vue liée »). Commencé le 27 novembre
+   2026 : le cœur sait placer une sous-base **en ligne** dans sa page (ses
+   vues et ses lignes y sont affichées) ou comme un simple lien. Une base
+   en ligne se comporte comme un lien de sous-page : la supprimer l'envoie
+   à la corbeille, dupliquer la page la copie. Ses vues sont celles de la
+   base (un tri ajouté dans la page se voit aussi en pleine page). Les vues
+   liées, avec leurs propres vues, viendront ensuite.
 
 ## Performances
 

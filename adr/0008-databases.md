@@ -213,6 +213,15 @@ own visible properties, column order and widths, sorts and filters.
   `rows_in_view`, `rows_shown_by` and `values_for_new_row` take it, which
   keeps the core pure and its tests fixed. In the desktop app, date cells
   are a plain text field for now (a proper date picker later).
+- Databases inside a page (2026-11-27, core): `BlockKind::Database {
+  database }`, added last (no new format version), shows a sub-database
+  in its page. `BlockKind::linked_page` returns its database, so it is the
+  sub-database's link like a page block: the trash, undo, moves and copies
+  treat it the same way, and Markdown leaves it out like page blocks.
+  `Workspace::create_sub_database` takes a `DatabaseDisplay` (`Inline` or
+  `FullPage`). Its views are the database's own: per-block views come with
+  linked views. A database restored from the trash comes back as a page
+  link (the trash doesn't keep how its block looked); undo keeps it inline.
 
 ### Storage and performance
 
