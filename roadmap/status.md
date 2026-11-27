@@ -19,7 +19,7 @@ new conversation or on another computer.
   `cargo run -- --workspace /tmp/atelier-test --insecure-dev-keys` in
   `atelier-desktop`.
 - **Saved formats**: page format **13**, property values **2**, database
-  layout **7**. Workspaces
+  layout **8**. Workspaces
   made by earlier versions are refused (ADR 0009, no migrations before the
   first release): create a new one.
 

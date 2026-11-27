@@ -165,3 +165,19 @@ costs the GPU nothing.
   Images are decoded when their block is drawn, and the editor keeps at
   most 24 decoded, forgetting the ones drawn longest ago.
 
+## Update 2026-11-27: files inside a page
+
+- `BlockKind::File { file, size }`, added last, attaches a file of any
+  kind, kept encrypted in the workspace (`Workspace::add_file`, at most 50
+  MB: the workspace grows by that much). A link to a local file was
+  rejected: it breaks when the file moves, and on another device once
+  sync comes. The block's text is the file's name, shown and never edited
+  (`BlockKind::holds_file_name`).
+- The index lists the assets of a page's blocks, images and files
+  (`DocumentInfo::block_assets`, column `pages.block_assets`): the
+  database layout goes to version 8.
+- In the desktop app, "Open" writes a decrypted copy in a folder of the
+  system's temporary folder, emptied when the app starts, and opens it
+  with the system's app; "Save a copy…" writes it where the user says.
+  Files dropped on a block become image blocks or file blocks.
+

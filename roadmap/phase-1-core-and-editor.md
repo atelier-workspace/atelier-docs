@@ -10,5 +10,5 @@
 | Basic blocks (E3) | Text, headings, lists, to-do, quote, callout, code, divider, toggle. |
 | Block functions (E4) | `/` menu, `@` mentions (pages ✅ 2026-11-20; dates ✅ 2026-11-22, [ADR 0014](../adr/0014-dates-and-reminders.md)), drag & drop, "Turn into…". |
 | Shortcuts (E6) | Central command registry (shortcut + label), automatic tooltips, command palette. |
-| Media (E3) | Images, files, simple embeds. Encrypted storage of attachments. Encrypted image storage ✅ (2026-11-24, page covers, ADR 0017); image blocks ✅ (2026-11-27); files and equations rendered next. |
+| Media (E3) | Images, files, simple embeds. Encrypted storage of attachments. Encrypted image storage ✅ (2026-11-24, page covers, ADR 0017); image blocks and file blocks ✅ (2026-11-27); equations rendered next. |
 | **Milestone** | **I can write my daily notes in the app.** |
