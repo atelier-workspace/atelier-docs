@@ -197,6 +197,14 @@ own visible properties, column order and widths, sorts and filters.
   the tabs. While a filter's text is typed, the table shows a draft of
   the view (`Workspace::rows_shown_by`); the text is saved once, as one
   undo step, when its page is left.
+- Date property (2026-11-27, core): `PropertyType::Date` and
+  `PropertyValue::Date { start, end }`, both added last, so the saved
+  formats keep their versions. A value is a floating `CalendarDate` (ADR
+  0014), or a period whose end is not before its start. Typed like a date
+  after `@`, a period with `to` or `→`; edited from its dates written out
+  (`2026-12-24 → 2026-12-28`); shown with `PropertyValue::date_label`.
+  A text property converted to a date reads its text from the day of the
+  change; a date converted to text keeps its written-out dates.
 
 ### Storage and performance
 

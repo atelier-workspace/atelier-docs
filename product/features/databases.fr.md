@@ -67,7 +67,7 @@ trouvera si la page ressort puis revient.
 | Phone | — | ✅ Dès le départ |
 | Created time | Format de date. Lecture seule : c'est la date de création de la page | ✅ Dès le départ |
 | Last edited time | Format de date. Lecture seule : mise à jour à chaque modification | ✅ Dès le départ |
-| Date | Format de date (avec heure et date de fin possibles) | Plus tard, avec l'objet Date |
+| Date | Un jour ou une période (début et fin), avec une heure ou non | ✅ 27 novembre 2026 (le cœur) : on tape comme après `@` (`dec 25 at 5pm`), une période avec `to` ou `→` (`dec 24 to dec 28`) ; la cellule affiche « Dec 24 → Dec 28 ». Le choix du format d'affichage viendra avec la traduction |
 | Files | — | Plus tard, avec les médias chiffrés |
 | Relation, rollup, formule | — | Plus tard : ils relient les bases entre elles |
 
