@@ -181,6 +181,17 @@ own visible properties, column order and widths, sorts and filters.
   (`view_sorts.rs`): "Sort ascending" and "Sort descending" in the
   property menu, a "Sort" page in the view menu, one chip per sort under
   the tabs, and no drag handles while a view is sorted.
+- Filters (2026-11-27, core): a view lists filters (`Filter { property,
+  condition }`); a row is shown if it passes all of them (AND; OR and
+  groups later). A property can be filtered more than once (a range), so
+  filters are found by position. Conditions: is empty / not empty; text
+  is, contains, does not contain (without case or accents); number =, >,
+  <; is any of / none of some options; checked or not. A condition not
+  filled in lets every row through. Removing an option takes it out of
+  the filters; changing a type removes the filters that no longer fit.
+  `Database::values_for_new_row` gives a new row the values its view's
+  filters ask for, so it doesn't vanish. The times can't be filtered
+  until pages keep their dates. Page format version 13.
 
 ### Storage and performance
 

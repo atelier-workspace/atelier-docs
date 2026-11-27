@@ -181,7 +181,29 @@ un clic inverse le sens, « × » retire le tri, et « Add a sort » ajoute
 une propriété. Sous les onglets, une pastille par tri (flèche et nom de
 la propriété) ouvre cette page. Tant qu'une vue est triée, la poignée
 ⋮⋮ des lignes disparaît : l'ordre manuel ne se verrait pas. Chaque
-changement s'annule avec ⌘Z. Les filtres et les couleurs conditionnelles
+changement s'annule avec ⌘Z.
+
+**Filtres** (27 novembre 2026, le cœur ; l'interface vient ensuite) : une
+vue n'affiche que les lignes qui passent **tous** ses filtres (les « ou »
+et les groupes viendront plus tard). Une même propriété peut avoir
+plusieurs filtres, par exemple « Prix > 10 » et « Prix < 50 ». Conditions :
+
+- **toutes les propriétés** (sauf la case à cocher et les dates) : est
+  vide, n'est pas vide ;
+- **texte** (et titre, URL, email, téléphone) : est, contient, ne
+  contient pas, sans tenir compte des majuscules ni des accents ;
+- **nombre** : =, >, < ;
+- **select, statut, multi-select** : est l'une des options, n'est aucune
+  des options (un multi-select passe s'il a l'une des options) ;
+- **case à cocher** : cochée, non cochée (une case jamais cochée compte
+  comme non cochée).
+
+Un filtre pas encore rempli (texte vide, pas de nombre, aucune option)
+ne cache rien. Supprimer une option la retire des filtres ; changer le
+type d'une propriété retire les filtres qui ne vont plus. Une ligne créée
+dans une vue filtrée reçoit les valeurs demandées par les filtres quand
+c'est simple (« est », « = », « est l'une des options », case à cocher),
+pour ne pas disparaître aussitôt. Les filtres et les couleurs conditionnelles
 viendront ensuite.
 
 ## Où apparaissent les bases

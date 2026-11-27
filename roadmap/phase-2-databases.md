@@ -19,7 +19,7 @@ Decided in [ADR 0008](../adr/0008-databases.md) (2026-11-17).
 |---|---|---|---|
 | D1 | core | Ids (`PropertyId`, `SelectOptionId`) and `PropertyValue` | ✅ Started by Alexandre, finished by Claude (2026-11-19) |
 | D2 | core | Properties and their settings, the database document, adding rows, setting values, `validate` | ✅ Claude (2026-11-19) |
-| D3 | core | Views: visible properties, sorts, filters; the pure "which rows, in which order" function | 🚧 Claude: views with hidden properties (2026-11-26), column widths and sorts (2026-11-27); filters next |
+| D3 | core | Views: visible properties, sorts, filters; the pure "which rows, in which order" function | 🚧 Claude: views with hidden properties (2026-11-26), column widths, sorts and filters (2026-11-27) |
 | D4 | core | Storage (`row_values` table, last edited time, migration) and undo | Claude |
 | D5 | desktop | Full-page database, table view, editable cells, add rows and properties, open a row | Claude |
 | D6 | desktop | Sort and filter from the interface | 🚧 Claude: sorts (2026-11-27); filters next |
