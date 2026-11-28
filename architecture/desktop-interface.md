@@ -164,5 +164,21 @@ in eight went wrong: one (after) had a single 18 s frame, another (before)
 never finished its scroll; the window was likely hidden, as with the
 8.4 s first frame.
 
-Left: keeping the stored photos out of memory (the workspace holds all
-their bytes, about 1 GB for 200 photos).
+**Reading images off the interface's thread** (same day, ADR 0021): the
+1 GB of photos above was the benchmark's own store, in memory; a real
+workspace reads its saved images from the encrypted database each time.
+That read took **21 ms per photo**, on the interface's thread, so each new
+image cost a frame. The benchmarks did not show it, so
+`--stress-databases --on-disk` now builds its workspace in an encrypted
+database in a temporary folder. Images are now read, then decoded, in the
+background.
+
+| Case (63 real photos, JPEG, 12 Mpx, on disk) | Fast scroll, before | Fast scroll, after |
+|---|---|---|
+| Gallery of 500 pages with those photos as covers | 29–31 late, worst 180–226 ms | 0 late, worst 18 ms |
+| Image blocks | 52–54 late, worst 98–102 ms | 0 late, worst 18 ms |
+
+(Two runs of each; "before" is the previous version with only `--on-disk`
+added.) An image block now takes its real height once its image is read,
+a moment after it first appears; the editor then remembers that size for
+the session.
