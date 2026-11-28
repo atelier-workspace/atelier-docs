@@ -42,9 +42,9 @@ live in any page.
    appears in others).
 3. **A view block with its own views, copied, never synced; data sources
    kept apart from the pages that show them** (chosen).
-4. **Notion's full model straight away**: a database holding several data
-   sources. Neither the import nor current uses need it; step 1 below
-   prepares for it without building it.
+4. **Notion's full model**: a database holding several data sources.
+   Rejected by Alexandre (2026-11-29): a database is one data source, and
+   always will be.
 
 ## Decision
 
@@ -52,10 +52,12 @@ live in any page.
 
 - A **data source** is the data: properties and rows. It is today's
   `Database` without its views.
-- A **database** is a document holding one data source and its views
-  (tabs). One data source per database for now; several later (option 4).
+- A **database** is a document holding **exactly one** data source and its
+  views (tabs). The database's document id is therefore the data source's
+  id: a view never needs another one.
 - A **view block** is a block in a page that shows a data source, with
-  **its own views**. It replaces the inline `BlockKind::Database`.
+  **its own views**. It points at the database by its document id. It
+  replaces the inline `BlockKind::Database`.
 
 ### Views are copies
 
@@ -124,22 +126,28 @@ the workspace.
 
 ### Saved format
 
-The database document and the view block change shape: both formats get a
+The view block changes shape (step 2): the page format gets a
 new version, and older workspaces are refused with a clear error, without
 migration ([ADR 0009](0009-no-migrations-before-first-release.md)).
 
 ## Steps
 
 1. **Split the data source out of `Database`** (core, refactoring): a
-   `DataSource` (properties, rows) and the views, each view knowing which
-   data source it shows. No visible change.
+   `DataSource` (properties, rows) held by `Database` beside its views.
+   No visible change, and the same saved bytes (postcard writes a nested
+   struct's fields in a row), so no new format version yet.
+   Done 2026-11-29: `DataSource` (`database/data_source.rs`) holds the
+   properties and rows; `Database::source()` and `source_mut()` lend it.
+   The three changes that also tidy the views (`remove_property`,
+   `change_property_type`, `remove_option`) stay on `Database`; their
+   `DataSource` versions are `pub(super)`. A test checks that a database is
+   still saved as its properties, rows and views in a row.
 2. **View blocks** (core, then app): the block keeps its own views (kept by
    the page, by block); creating from a new or an existing data source;
    databases stored at the root; the sidebar entry and the scroll to the
    block; the "in the trash" and "deleted" states.
 3. **Push to data source**, and duplicating pages (the copy of child
    databases, the question above 100 rows).
-4. Later: several data sources in one database.
 
 ## Consequences
 

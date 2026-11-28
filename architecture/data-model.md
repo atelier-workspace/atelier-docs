@@ -15,16 +15,18 @@ erDiagram
     PAGE ||--o{ BLOCK : contains
     BLOCK ||--o| PAGE : "page block / link"
     PAGE ||--o| DATABASE : "can be"
-    DATABASE ||--o{ PROPERTY : schema
+    DATABASE ||--|| DATA_SOURCE : "holds one"
+    DATA_SOURCE ||--o{ PROPERTY : schema
+    DATA_SOURCE ||--o{ PAGE : "rows"
     DATABASE ||--o{ VIEW : views
-    DATABASE ||--o{ PAGE : "rows"
 ```
 
 - **Identifiers**: UUIDv7 (time-sortable, generated offline without
   collisions).
 - **One CRDT document per page.** It holds the page's blocks (an ordered
   tree) and, if the page is a database row, its property values.
-- **Database = a workspace document with properties and views.** Each row is
+- **Database = a workspace document with a data source and views.** Its
+  data source holds its properties and the order of its rows (ADR 0023). Each row is
   a real page whose parent is the database: you can open it and write in it.
   Row values are stored apart from row contents (ADR 0008).
 - **View**: type (table, gallery, board…), visible properties, sorts,

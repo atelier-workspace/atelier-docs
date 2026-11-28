@@ -575,3 +575,18 @@ borrowed while the next one needs it, and the compiler refuses. Returning
 terms: the element is "detached" from the context that built it.
 → [Book ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html#returning-types-that-implement-traits),
 [Edition Guide: `impl Trait` capture rules](https://doc.rust-lang.org/edition-guide/rust-2024/rpit-lifetime-capture.html)
+
+## Composition instead of inheritance: `Database { source, views }`
+Rust has no inheritance: a struct reuses another by **containing** it and
+calling it (*delegation*). `Database` holds a `DataSource` (properties and
+rows) next to its views; `database.source()` lends the data read-only,
+`database.source_mut()` lends it to change it. The changes that would leave
+the views wrong (removing a property, changing its type, removing an
+option) are not offered by `DataSource` outside its module (`pub(super)`):
+they are methods of `Database`, which changes the source, then tidies its
+views. The type system keeps the rule, not a comment. In Blueprint terms:
+an actor (`Database`) owning a component (`DataSource`) and exposing only
+some of its functions. `Deref` is not used to hide the `.source()`: the
+[API Guidelines](https://rust-lang.github.io/api-guidelines/predictability.html#c-deref)
+keep it for smart pointers.
+→ [Book ch. 18.1](https://doc.rust-lang.org/book/ch18-01-what-is-oo.html)
