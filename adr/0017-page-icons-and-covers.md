@@ -95,7 +95,8 @@ migrations before the first release
   (database layout 6, so workspaces are recreated once), and
   `Workspace::remove_unused_images` deletes the images no page uses, in the
   tree or the trash. The app calls it when opening a workspace, before
-  anything can be undone.
+  anything can be undone. (Since ADR 0022, this happens when the app quits
+  instead, with `Workspace::close`, and the space goes back to the disk.)
 
 ### The cover picker and pattern covers (2026-11-26)
 
