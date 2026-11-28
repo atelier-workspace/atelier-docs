@@ -66,3 +66,41 @@ autosave. "Key to screen" is measured until the start of the frame after
 the one that shows the key, so it includes up to two frames of a 60 Hz
 screen (16.7 ms each): the key appears about one frame after it is typed.
 
+
+**Databases and images** (2026-11-28, Apple M4, release build, 60 Hz
+screen, `--stress-databases <rows> [--layout …] [--open …] --scroll-test`).
+The big database has a status, a select, a multi-select, a number, a
+date, a checkbox and a text; "filtered" keeps urgent and high tasks whose
+notes contain "plan", sorted by two properties. "Views per frame" is the
+time spent computing which rows and columns are shown, at each frame.
+
+| Case | One view computed | Fast scroll (600 frames) | Views per frame | Peak memory |
+|---|---|---|---|---|
+| 10,000 rows, table | 0.8 ms | 0 late | 0.8 ms | — |
+| 10,000 rows, filtered table (1,503 shown) | 4.6 ms | 0 late | 4.7 ms | 436 MB |
+| 10,000 rows, board | 1.2 ms (columns) | never finished: every card drawn | — | 1.7 GB |
+| 10,000 rows, gallery | 0.4 ms | never finished: every card drawn | — | 1.8 GB |
+| 50,000 rows, table | 7 ms | 0 late, worst 19 ms | 5.2 ms | 641 MB |
+| 50,000 rows, filtered table (7,429 shown) | 26 ms | under 600 frames in 28 s: about 2 frames out of 3 lost | — | 550 MB |
+| 24 pictures of 2000 × 1500 (generated PNG) | — | 0 late | — | 1.2 GB |
+
+What these numbers say (before any change):
+
+- **Tables hold up**: virtualized like pages, they scroll without a late
+  frame at 50,000 rows, as long as the view is cheap to compute.
+- **Full-page boards and galleries draw every card** at every frame (they
+  are one item of the block list, not virtualized): from a few thousand
+  cards they freeze and take gigabytes.
+- **Views are computed at every frame**, sometimes several times (see the
+  cleanup list): a filter and a sort over 50,000 rows cost 26 ms, more
+  than a frame.
+- **`Workspace::open_database` walks all the rows at every call**, even
+  when their values are in memory, and the editor calls it at every frame.
+- **Unsaved pages never leave memory**, and each page access walks the
+  list of recently used pages: creating many rows before a save is
+  quadratic (10,000 rows: 7.1 s without saving, 1.3 s saving every 500).
+- **A page with more than 15 inline databases crashes**: loading its
+  databases pushes the open page out of the 16 loaded pages.
+- **Images cost about 40 MB each** at this size (stored bytes, decoded
+  pixels and GPU texture). Every case above also holds the 24 pictures
+  (216 MB of stored bytes), so its memory includes them.
