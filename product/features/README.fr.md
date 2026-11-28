@@ -22,3 +22,5 @@ en premier.
 
 - [Les « gros plus »](big-pluses.fr.md)
 - [Version 2](v2.fr.md), dont l'IA cloisonnée par page
+- [Ce qu'Atelier n'a pas (encore)](not-planned.fr.md) : ce que les autres
+  apps proposent et qu'on n'a pas prévu, pour décider quoi ajouter
