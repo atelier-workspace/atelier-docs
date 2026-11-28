@@ -149,7 +149,20 @@ every image it had decoded).
 | Image blocks | 6 late, worst 88 ms (was: 32 late, worst 154 ms) | 1.7 GB (was 6.7 GB), of which 1 GB of stored photos |
 | Gallery of 500 pages with those photos as covers | 117 late, worst 193 ms (was: never finished) | 2.9 GB (was 4.3 GB) |
 
-Left for the gallery: when a fast scroll brings many new covers, they are
-all decoded at once on every core, and each one ready draws the window
-again. Decoding a few at a time, and keeping the stored photos out of
-memory (the workspace holds all their bytes), are the next steps.
+**A few images decoded at once** (same day): at most 4 images are decoded
+at the same time, the last asked for first (what the user now looks at),
+and an image no longer on screen by its turn is not decoded. Before, a fast
+scroll decoded every new cover at once, on every core.
+
+Measured again later with 200 distinct photos (copies of 63 real 12 Mpx
+JPEGs, 830 MB), the gallery's fast scroll showed 0 late frames both
+before and after this change (worst 18–23 ms): the 117 late frames above
+did not happen again, even with the version before the change. So this
+change shows no measurable gain on this computer; it bounds how many cores
+the decoding takes, which matters on a computer with fewer of them. Two runs
+in eight went wrong: one (after) had a single 18 s frame, another (before)
+never finished its scroll; the window was likely hidden, as with the
+8.4 s first frame.
+
+Left: keeping the stored photos out of memory (the workspace holds all
+their bytes, about 1 GB for 200 photos).
