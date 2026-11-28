@@ -4,7 +4,9 @@
 
 Pages in a workspace, sub-pages as page blocks, and blocks as a tree:
 [ADR 0004](../adr/0004-pages-and-block-tree.md). Databases, their
-properties, views and rows: [ADR 0008](../adr/0008-databases.md).
+properties, views and rows: [ADR 0008](../adr/0008-databases.md); data
+sources and databases shown in pages: [ADR 0023](../adr/0023-data-sources-and-view-blocks.md)
+(proposed).
 
 ```mermaid
 erDiagram
