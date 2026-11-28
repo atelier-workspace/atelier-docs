@@ -168,8 +168,12 @@ largeur), tris et filtres. Ordre de développement :
    type » › « Gallery ». Chaque carte montre le titre de la page, puis les
    valeurs non vides des propriétés affichées (en lecture seule) ; un clic
    ouvre la page, et une dernière carte « + New page » en ajoute une. Les
-   filtres, les tris et les propriétés masquées de la vue s'appliquent. Pas
-   encore d'image de couverture sur les cartes ;
+   filtres, les tris et les propriétés masquées de la vue s'appliquent.
+   Depuis le 28 novembre 2026, une carte montre en haut la couverture
+   (image) de sa page ; dès qu'une carte de la galerie en a une, les
+   autres ont une bande vide, pour rester alignées. En pleine page, la
+   galerie ne dessine que les lignes de cartes à l'écran et montre 100
+   cartes, puis « Load more » en ajoute 100 ;
 
    Le **board** est dans l'app depuis le 27 novembre 2026 : « Layout
    type » › « Board ». Chaque colonne montre la pastille de son option (ou
@@ -181,7 +185,9 @@ largeur), tris et filtres. Ordre de développement :
    une carte vers une autre colonne (elle prend son option) ou à une
    autre place (si la vue n'est pas triée) : elle s'estompe, une ligne
    bleue montre où elle tombe et son titre suit le pointeur ; Échap
-   annule, ⌘Z revient en arrière. Un clic sans glisser ouvre la page ;
+   annule, ⌘Z revient en arrière. Un clic sans glisser ouvre la page. Chaque
+   colonne montre 25 cartes, puis « Load more » en ajoute 25 (depuis le
+   28 novembre 2026) ;
 4. les autres (liste, calendrier, chronologie) ensuite.
 
 Première étape (26 novembre 2026) : une base a une ou plusieurs vues en

@@ -104,3 +104,35 @@ What these numbers say (before any change):
 - **Images cost about 40 MB each** at this size (stored bytes, decoded
   pixels and GPU texture). Every case above also holds the 24 pictures
   (216 MB of stored bytes), so its memory includes them.
+
+**After the first fixes** (same day, same machine): views are kept until
+the workspace, the view or the day changes (`view_cache`), full-page
+galleries draw only the lines of cards on screen and show 100 cards, then
+"Load more"; board columns show 25 cards, then "Load more";
+`open_database` returns at once when nothing changed; the pages on screen
+never leave memory (`Workspace::set_pages_in_view`, which fixed the crash).
+
+| Case | Fast scroll (600 frames) | Views per frame | Peak memory |
+|---|---|---|---|
+| 10,000 rows, board | 0 late (was: never finished) | 0 ms | 622 MB (was 1.7 GB) |
+| 10,000 rows, gallery | 0 late (was: never finished) | 0 ms | 621 MB (was 1.8 GB) |
+| 50,000 rows, table | 32 late, worst 36 ms | 0 ms (was 5.2 ms) | 870 MB |
+| 50,000 rows, filtered table | 0 late (was: 2 frames out of 3 lost) | 0 ms | 859 MB |
+| 50,000 rows, board | 215 late, average 33 ms | 0 ms | 973 MB |
+| 50,000 rows, gallery | 0 late | 0 ms | 856 MB |
+| 20 inline databases | 6 late, worst 38 ms (was: crash) | 0 ms | 597 MB |
+| 200 real photos (JPEG, 12 Mpx), image blocks | 32 late, worst 154 ms | — | 6.7 GB |
+| Gallery of 1,000 pages with those photos as covers | never finished | — | 4.3 GB |
+
+Generating 50,000 rows went from 29 s to 2.5 s (`open_database` no
+longer checks every row after each new row).
+
+What is left:
+
+- **Every frame walks every document** for the open page's backlinks
+  (`Workspace::backlinks`) and the trash count of the sidebar
+  (`Workspace::trash`): with 50,000 pages, that is what makes the table
+  and the board late.
+- **Images are decoded at full size**: a 12-megapixel photo takes about
+  48 MB once decoded, even shown 240 pixels wide on a card. Covers on
+  cards and image blocks need smaller copies (thumbnails).
