@@ -27,4 +27,4 @@
 | Titres dépliables 1 à 4 | | |
 | Colonnes multiples | | |
 | Contenu web intégré | | 🔍 À étudier : pertinence, performance, confidentialité |
-| Fichier | | ✅ 27 novembre 2026 : une copie chiffrée dans le workspace (50 Mo au plus). `/file` choisit un fichier, ou on le glisse depuis le Finder sur un bloc. Le bloc montre un trombone, le nom et la taille ; « Open » écrit une copie déchiffrée temporaire et l'ouvre avec l'app du système (ces copies sont effacées au lancement suivant) ; « Save a copy… » l'enregistre où l'on veut |
+| Fichier | | ✅ 27 novembre 2026 : une copie chiffrée dans le workspace (50 Mo au plus). `/file` choisit un fichier, ou on le glisse depuis le Finder sur un bloc. Le bloc montre un trombone, le nom et la taille ; « Open » écrit une copie déchiffrée temporaire et l'ouvre avec l'app du système (ces copies sont effacées quand on quitte l'app, et au lancement suivant après un plantage) ; « Save a copy… » l'enregistre où l'on veut |

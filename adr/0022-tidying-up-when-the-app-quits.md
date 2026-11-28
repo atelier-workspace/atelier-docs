@@ -57,6 +57,10 @@ Option 2 for the space, option 3 for the moment.
   instant), then closes the workspace with 1 second at most, short enough
   that opening the app again right after finds the workspace closed.
 - Opening a workspace tidies nothing up any more.
+- The decrypted copies written by "Open" on a file block are erased when
+  the app quits too, so they don't stay on the disk between sessions.
+  Launching still checks for copies a crash left behind: the folder is
+  normally gone, so it costs a single check.
 
 ## Consequences
 
