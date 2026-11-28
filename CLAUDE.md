@@ -68,6 +68,11 @@ we agree on a new rule.
   after what they mean in the app (`caret_block`, `selected_range`,
   `slash_menu_query`), never `x`, `tmp`, `b`, `s` or other short names, except
   for very conventional cases (`i` in a short index loop).
+- **No other product's name in the code.** Code, identifiers, comments and
+  doc comments never name Notion (or another app) as a reference: describe
+  Atelier's own behavior instead ("the default options are…", not "Notion's
+  default options"). Comparisons with other products belong in the docs
+  repository (`product/`, `research/`, ADRs).
 - **Document the app, not the language.** Comments explain what the code does
   for Atelier and why (behavior, rules, decisions). They don't explain Rust
   itself (what an enum, a trait or `Option` is): that belongs in
