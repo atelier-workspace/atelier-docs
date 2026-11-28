@@ -136,3 +136,20 @@ What is left:
 - **Images are decoded at full size**: a 12-megapixel photo takes about
   48 MB once decoded, even shown 240 pixels wide on a card. Covers on
   cards and image blocks need smaller copies (thumbnails).
+
+**Smaller copies of images** (same day): images are decoded off the
+interface's thread, with the `image` crate, into a copy of the size they
+are drawn at on a Retina screen (the page's width for an image block,
+480 × 264 pixels at least for a card's cover), turned the way the camera
+says. The window's textures of forgotten copies are released (GPUI kept
+every image it had decoded).
+
+| Case (200 real photos, JPEG, 12 Mpx) | Fast scroll (600 frames) | Peak memory |
+|---|---|---|
+| Image blocks | 6 late, worst 88 ms (was: 32 late, worst 154 ms) | 1.7 GB (was 6.7 GB), of which 1 GB of stored photos |
+| Gallery of 500 pages with those photos as covers | 117 late, worst 193 ms (was: never finished) | 2.9 GB (was 4.3 GB) |
+
+Left for the gallery: when a fast scroll brings many new covers, they are
+all decoded at once on every core, and each one ready draws the window
+again. Decoding a few at a time, and keeping the stored photos out of
+memory (the workspace holds all their bytes), are the next steps.
