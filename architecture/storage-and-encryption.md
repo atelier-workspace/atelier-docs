@@ -23,8 +23,10 @@ Root key ── never stored in plain text, rebuilt when needed
 
 - **At rest**: the whole database file is encrypted by SQLCipher; media are
   encrypted files named by the hash of their content.
-- **Search index**: SQLite FTS5 inside the same encrypted database (Tantivy
-  only if FTS5 proves too slow).
+- **Search index**: SQLite FTS5 inside the same encrypted database, written
+  in the same transaction as each save
+  ([ADR 0027](../adr/0027-searching-content.md); Tantivy only if FTS5
+  proves too slow).
 - **[Later]** Per-page keys will allow selective sharing without revealing the
   rest of the workspace.
 

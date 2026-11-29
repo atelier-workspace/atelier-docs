@@ -206,6 +206,22 @@ workspace again and checks the file (`check_integrity`), the workspace
 To be sure such a test can fail, break what it protects for a moment:
 with `journal_mode = OFF` in `storage/sqlite.rs`, three crash tests fail.
 
+After a crash, the search index must say what the last save wrote, no more
+and no less (`check_search_index`, ADR 0027).
+
+## Search
+
+The search (ADR 0027) has two stores to keep in step: the FTS5 index of
+the database and `MemoryPageStore`. The property test
+`both_stores_find_the_same_documents` (`tests/properties.rs`) saves random
+pages in both and checks that any query finds the same documents, and that
+every word of a page finds it. The benchmark `benches/search.rs` holds the
+search to its budget:
+
+```bash
+cargo bench --bench search        # in atelier-core
+```
+
 ## Saved data
 
 Saved pages (`atelier-core/src/storage/format.rs`) are tested against everything

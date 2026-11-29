@@ -45,6 +45,7 @@ new conversation or on another computer.
 | 2026-11-27 | Table rows: selection boxes, drag and drop of the selection, inline title for "New page"; resizable columns (80 to 800 px, per view); Lucide "file" icon for pages; "Add cover" lights up while files are dragged in | ADR 0008, ADR 0017 |
 | 2026-11-29 | Linux: the window buttons go left by default (close first), or right, or where the desktop puts them ("Window buttons" in Settings, followed live) | ADR 0016, `window_frame.rs` |
 | 2026-11-29 | Crash safety: the app killed while saving, writing files, closing or importing always reopens on its last save (crash tests); closing never drops unsaved changes (`CloseError`); quitting leaves only `workspace.db`, `keys` and `workspace.lock`; power cuts: `synchronous = NORMAL` kept | [ADR 0026](../adr/0026-crash-safety.md) |
+| 2026-11-29 | Omnisearch (Cmd+K): titles and content of pages, databases and whiteboards, through an FTS5 index inside the encrypted database, kept in each save's transaction; excerpts with the matched words; Enter goes to the matched word and flashes its block; filters typed then Tab (`db`, `page`, `wb`, `title`, `bin`, Tab on a result to search inside it, the result itself first); layout 10 (older workspaces refused) | [ADR 0027](../adr/0027-searching-content.md) |
 | 2026-11-24 | Links to sub-pages: Duplicate copies the sub-page, Delete or Backspace sends it to the trash; selected blocks come before the sidebar for Cmd+C/V/D | [ADR 0011](../adr/0011-trash.md) |
 
 ## Toward a usable v0
@@ -67,7 +68,8 @@ reviewed on 2026-11-27; Alexandre picks the order.
    edited time, author.
 4. **Searching the pages' content** (FTS5) in the Cmd+K palette, which only
    searches titles; then favorites in the core (their row is hidden until
-   then).
+   then). Search ✅ done on 2026-11-29 ([ADR 0027](../adr/0027-searching-content.md));
+   favorites remain.
 5. **Reminders and tasks**: `@remind me…`, system notifications, the
    "Upcoming" view (ADR 0014, paused since 2026-11-23). First decide whether
    a task is a page or an object of its own

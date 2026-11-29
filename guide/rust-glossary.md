@@ -678,3 +678,31 @@ nothing of it runs any more), `child.wait()` waits for its end.
 In Atelier: `tests/crash.rs` starts the test program itself again, kills
 it in the middle of a save, and checks what it left. Like
 `subprocess.Popen` in Python, or `child_process.spawn` in Node.
+
+## An iterator from a closure: `std::iter::from_fn` and `peekable()`
+
+The Book ([ch. 13.2](https://doc.rust-lang.org/book/ch13-02-iterators.html))
+shows that an iterator is anything with a `next` method returning
+`Option<Item>`: `Some` for each value, `None` at the end. Writing a whole
+`struct` and `impl Iterator` for a one-off sequence is long;
+[`std::iter::from_fn(closure)`](https://doc.rust-lang.org/std/iter/fn.from_fn.html)
+makes an iterator whose `next` is the closure. `peekable()` wraps an
+iterator so `peek()` can look at the next value without taking it.
+
+In Atelier: `words_in` (core, `search` module) walks the characters of a
+text, peeks to skip separators, and gives each word with where it is. Like
+a Python generator function (`yield` in a loop), written as a closure.
+
+## Benchmarks: `[[bench]]` and `harness = false`
+
+Not in the Book: see the
+[Cargo book](https://doc.rust-lang.org/cargo/reference/cargo-targets.html#benchmarks).
+Files in `benches/` are compiled in release mode by `cargo bench`. With
+`harness = false` in `Cargo.toml`, the file brings its own `main`: here
+criterion's `criterion_main!`, which runs each measured closure many times
+and reports the time with its spread.
+
+In Atelier: `atelier-core/benches/search.rs` searches a workspace of 5,000
+saved pages (2 to 6 ms) and measures a save with its re-indexing (0.1 ms).
+Like `timeit` in Python, with statistics.
+

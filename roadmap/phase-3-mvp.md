@@ -4,7 +4,7 @@
 
 | Feature | Steps |
 |---|---|
-| Omni search (E7) | Local, incremental Tantivy index, Cmd+K palette (pages, content, commands). |
+| Omni search (E7) | Local, incremental index, Cmd+K palette (pages, content, commands). ✅ Pages, databases, whiteboards and content done on 2026-11-29, with SQLite FTS5 instead of Tantivy ([ADR 0027](../adr/0027-searching-content.md)); commands come with the command registry. |
 | Backlinks (E10) | Link index, "Mentioned in" panel. ✅ Done early, with page mentions (2026-11-20, ADR 0013): a list under the last block. |
 | Reminders (E5) | Date mentions (✅ 2026-11-22), reminders (to design together), system notifications, "Upcoming" view ([ADR 0014](../adr/0014-dates-and-reminders.md)). |
 | Export (E8) | Markdown (with databases as CSV) and static HTML. |

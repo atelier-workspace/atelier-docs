@@ -58,6 +58,7 @@ ADR 0016).
 - No new dependency and no change of saved format: existing workspaces
   open as they are.
 - Searching the content (FTS5, phase 3) and favorites in the core remain to
-  do; the palette is the place where content results will show.
+  do; the palette is the place where content results will show. The
+  search was done in [ADR 0027](0027-searching-content.md).
 - Destructive menu entries ("Move to Bin") turn red under the mouse
   (`menu::destructive_button`), for every future "Delete".
