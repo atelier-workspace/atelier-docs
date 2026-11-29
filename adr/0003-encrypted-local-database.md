@@ -14,7 +14,7 @@ A user may have thousands of pages. We need to:
   nothing);
 - survive crashes without losing a keystroke;
 - feed the sync engine, which exchanges encrypted packets (see
-  ARCHITECTURE.md).
+  [architecture/sync.md](../architecture/sync.md)).
 
 ## Options
 

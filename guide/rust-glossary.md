@@ -1,0 +1,723 @@
+# Rust glossary
+
+> [Home](../README.md) › [Guide](README.md)
+
+Concepts in the order you will meet them in the code. Each links to the
+[Rust Book](https://doc.rust-lang.org/book/), the official free tutorial.
+
+## Variables and mutability
+`let x = 5;` cannot change. `let mut x = 5;` can. Immutability by default
+makes code easier to reason about.
+→ [Book ch. 3.1](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html)
+
+## `String` vs `&str`
+`String` owns its text (it can grow). `&str` is a read-only view into text
+owned by someone else. `Block::text` is a `String`; `Page::title()` returns a
+`&str` pointing into it.
+→ [Book ch. 8.2](https://doc.rust-lang.org/book/ch08-02-strings.html)
+
+## Ownership and borrowing
+Rust's central idea. Every value has exactly one owner; when the owner goes
+away, the value is freed. No garbage collector, no manual `free`.
+You can lend a value without giving it away:
+- `&value`: a shared, read-only borrow (many at once);
+- `&mut value`: an exclusive, writable borrow (only one at a time).
+
+That's why methods are written `fn title(&self)` (reads the page) or
+`fn split(&mut self, …)` (modifies it). The compiler checks these rules, which
+rules out a whole family of bugs (data races, use-after-free).
+→ [Book ch. 4](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
+
+## `struct`
+A type grouping named fields: `Block { id, kind, text }`.
+→ [Book ch. 5](https://doc.rust-lang.org/book/ch05-00-structs.html)
+
+## `impl` and methods
+`impl Page { … }` attaches functions to a type. `Page::new(…)` is called on
+the type; `page.split(…)` on a value (it takes `self`).
+
+## Several `impl` blocks for one type
+A type can have several `impl` blocks, even in different files of the same
+crate. `Page` is defined in `page/mod.rs`, its editing methods are in
+`page/editing.rs` and its checks in `page/invariants.rs`: one object, split by
+topic, like a Blueprint whose functions are grouped in categories.
+
+## `enum` and `match`
+The Book (ch. 6) presents an enum as a type whose value is exactly one of
+several *variants*, and each variant can carry its own data:
+`BlockKind::Todo { checked: true }`. `match` compares a value against
+patterns, and must be *exhaustive*: every variant has to be handled, or the
+code doesn't compile. Think of a Blueprint "Switch on Enum" node where every
+output pin must be connected. A `_ =>` arm handles "everything else"; we avoid
+it on `BlockKind` so the compiler flags new types (see section 4).
+→ [Book ch. 6](https://doc.rust-lang.org/book/ch06-00-enums.html)
+
+## Modules and files
+The Book (ch. 7) explains that a crate is a tree of modules, declared from
+the crate root (`lib.rs`) with `mod`. `mod page;` tells the compiler to read
+`page.rs` or `page/mod.rs`; a file that no `mod` declares is **not compiled
+at all**, even if it sits in `src/`. Unlike JavaScript, where any file can be
+imported directly, the tree must be declared top-down.
+→ [Book ch. 7.2](https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html)
+
+## Visibility: private, `pub(crate)`, `pub`
+Everything is private by default. The Book's rule (ch. 7.3): a private item
+is visible in its own module **and in that module's children**, never in its
+parents. So `lib.rs` (the parent) can't use a private function of
+`block/kind.rs` (a child).
+
+That rule is why the desktop's `editor/sidebar.rs` can call the private
+`Editor::delete_page` of `editor/mod.rs`: the sidebar is a child module.
+
+| Keyword | Visible from | Example in Atelier |
+|---|---|---|
+| *(none)* | the module and its children | `merge_into_previous`, used only in `page/editing.rs` |
+| `pub(super)` | the parent module and everything under it | `Workspace::take_document` (in `workspace/history.rs`, used by `workspace/mod.rs`) |
+| `pub(crate)` | anywhere in the crate, not in the apps | `BlockKind::continues_on_enter` |
+| `pub` | everywhere, apps included | `Page::split` |
+
+→ [Book ch. 7.3](https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html)
+
+## `pub use` (re-exports)
+`pub use block::BlockKind;` in `lib.rs` makes `BlockKind` available as
+`atelier_core::BlockKind`, wherever it is actually defined. Like
+`export { BlockKind } from "./block/kind.js"` in JavaScript: files can move
+inside the core without changing the address the apps use.
+→ [Book ch. 7.4](https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html)
+
+## `Option<T>`
+Rust has no `null`. A value that may be absent is an `Option`: either
+`Some(value)` or `None`. `backspace_at_start` returns `Option<Caret>`: `None`
+means "nothing happened". `if let Some(x) = …` and `let Some(x) = … else { … }`
+are short ways to handle it.
+
+## `Result<T, E>`
+Like `Option`, for operations that can fail: `Ok(value)` or `Err(error)`.
+`Page::validate()` returns `Result<(), InvariantError>`: `Ok(())` means
+"fine, nothing to return", `Err(e)` says which rule is broken. Rust has no
+exceptions: errors are ordinary values the caller must handle.
+→ [Book ch. 9](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
+
+An error is often an `enum` of our own, one variant per way to fail, so the
+caller can `match` on it: `decode_page` returns `Result<Page,
+PageFormatError>`, where `PageFormatError` is `TooShort`,
+`UnknownVersion(u16)`, `Damaged(String)` or `InvalidPage(…)`. Implementing
+`Display` (the message for people) and `std::error::Error` (so other code
+recognizes it as an error) makes it a proper Rust error.
+`.map_err(…)` turns one error type into another, then `?` returns it.
+→ [Book ch. 9.2](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html)
+
+## Returning `Option` to refuse an operation
+`replace_text`, `turn_into` and `insert_block_after` return `Option<Caret>`:
+`None` means "refused, nothing changed". The caller cannot forget that case,
+because it has to unwrap the `Option` to get the cursor. That's how the type
+system turns a rule ("never type on a divider") into something the compiler
+checks.
+
+## The `?` operator
+Inside a function that returns `Option` (or `Result`), `value?` means "if
+this is `None`, return `None` right now; otherwise give me the value". Used in
+`tests/properties.rs`: `page.replace_text(…)?`.
+
+## `let … else`
+`let Some(caret) = page.replace_text(…) else { return; };` keeps going with
+`caret` if the value is `Some`, and runs the `else` block (which must leave
+the function) otherwise.
+
+## `derive`
+`#[derive(Clone, Debug, PartialEq)]` asks the compiler to write standard
+behaviors for a type: copying, printing for debugging, comparing.
+
+Libraries can offer their own derives. `#[derive(Serialize, Deserialize)]`
+comes from **serde**: it writes the code that turns a value into data (to
+save it) and back. Two things are needed for it to work: `serde` in
+`Cargo.toml` with its `derive` feature, and `use serde::{Deserialize,
+Serialize};` at the top of each file that uses them. A type can only derive
+`Serialize` if every field can be serialized too: that is why `uuid` needs
+its `serde` feature before `BlockId` can derive it.
+
+A derive is only possible when every field supports it. `PropertyValue`
+derives `PartialEq` but not `Eq`: it holds an `f64`, and a floating-point
+number can be `NaN`, which is not equal to itself, so `f64` only implements
+`PartialEq`. The Book lists which traits can be derived, and what each
+requires, in [Appendix C](https://doc.rust-lang.org/book/appendix-03-derivable-traits.html).
+
+## Private fields
+A struct's fields are private unless marked `pub` (Book ch. 7.3). `Database`
+keeps its fields private and offers methods instead (`add_property`,
+`set_value`…): each method checks the request, so nobody can put a database
+in a state that breaks its rules. Read access goes through small methods
+(`properties()`, `rows()`). `Page` still has public fields for now, from the
+prototype; it will move to the same approach. Like a Blueprint whose
+variables aren't "Instance Editable": you change them through its functions.
+
+## Lifetimes in a signature: `visible_value<'page>`
+The Book (ch. 10.3) explains that when a function returns a reference, Rust
+must know which input it borrows from. By default it assumes `&self`.
+`Database::visible_value` returns a value that lives in the **page**, not
+in the database, so it says so: `fn visible_value<'page>(&self, page:
+&'page PagePropertiesValues, …) -> Option<&'page PropertyValue>`, "the result lives
+as long as the page". Same idea for `pages_in_database: impl
+IntoIterator<Item = &'page mut PagePropertiesValues>`: any collection of pages can be
+passed in (an array, a `Vec`, an iterator over the workspace).
+→ [Book ch. 10.3](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
+
+## Computed rather than stored
+Whether a page value is hidden is a method (`Database::is_visible`), not a
+field. A stored flag would have to be updated on every move, rename or type
+change, and one forgotten update is a bug; a computation is always right.
+Like a Blueprint *Pure* function instead of a variable kept in sync by hand.
+
+## Traits
+A trait is a set of methods a type promises to provide, like an interface.
+`Editor` implements GPUI's `Render` trait (so GPUI can draw it) and
+`EntityInputHandler` (so the OS can send it text).
+→ [Book ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html)
+
+## Newtype pattern
+A struct with a single field that wraps an existing type to give it a
+meaning of its own: `struct DocumentId(Uuid)` and `struct BlockId(Uuid)`. The
+Book (ch. 20.3) shows it with `Millimeters` and `Meters`: same data, but the
+compiler refuses to pass one where the other is expected, at no runtime
+cost. Like a Blueprint variable typed "BP_Door reference" rather than
+"Actor": the editor won't plug a chest into it.
+→ [Book ch. 20.3](https://doc.rust-lang.org/book/ch20-03-advanced-types.html)
+
+## Generics: `<R>`
+A placeholder for "any type, decided by the caller". `Workspace::edit_page<R>`
+returns whatever the closure returns: a `Caret` when splitting, nothing when
+renaming. One function, checked by the compiler for every use, as fast as if
+it had been written for each type.
+→ [Book ch. 10.1](https://doc.rust-lang.org/book/ch10-01-syntax.html)
+
+## Trait objects: `Box<dyn Trait>`
+`Box<dyn PageStore>` is "some value that implements `PageStore`, chosen at
+runtime". The workspace calls `load_page` and `save_page` without knowing
+whether pages live in memory or in the encrypted database. Like a Blueprint
+Interface: any actor implementing it can be plugged in.
+→ [Book ch. 18.2](https://doc.rust-lang.org/book/ch18-02-trait-objects.html)
+
+## Collections: `HashMap`, `HashSet`, `VecDeque`
+The Book (ch. 8) presents the standard collections. `HashMap<K, V>` finds a
+value by its key in constant time (the workspace index, by `DocumentId`),
+like a Blueprint Map or a Python `dict`. `HashSet` is a set of unique keys
+(the pages unfolded in the sidebar). `VecDeque` is a list that is cheap to
+grow at both ends (the most recently used pages).
+→ [Book ch. 8](https://doc.rust-lang.org/book/ch08-00-common-collections.html)
+
+## `impl Into<String>`
+"Any type that can turn into a `String`". `Block::new(kind, "text")` and
+`Block::new(kind, my_string)` both work.
+
+## Closures and `move`
+Anonymous functions: `|b| b.kind == BlockKind::Numbered`. A `move` closure
+takes ownership of the variables it uses, needed when it runs later (GPUI
+calls our paint closures after `render` has returned).
+
+A function can take a closure as a parameter: `edit: impl FnOnce(&mut Page)
+-> R` means "a closure that receives the page, runs once, and returns an
+`R`". `Workspace::edit_page` lends the page to the closure, then updates
+the index: the caller can't forget that second step. JavaScript callbacks
+work the same way (`array.map(x => …)`).
+→ [Book ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html)
+
+A named function can be passed the same way, as a value: the editor's
+`delete_backward(deletion_start: impl Fn(&str, usize) -> usize, …)` gets
+`previous_boundary` for Backspace, `previous_word_start` for Option+Backspace
+and the closure `|_, _| 0` for Cmd+Backspace. One function, three keys. `Fn`
+(may run many times) is the most flexible of the three closure traits;
+`FnOnce` (runs once) accepts the most closures.
+→ [Book ch. 20.4](https://doc.rust-lang.org/book/ch20-04-advanced-functions-and-closures.html)
+
+## Lifetimes: `<'workspace>`
+A reference (`&Page`) must never outlive what it points to. Usually the
+compiler checks it alone; a `struct` holding references must name how long
+they live. `StoreChanges<'workspace>` holds `&'workspace Page`: references
+to pages owned by the workspace, valid only while the workspace is not
+changed. The changes are built, handed to the store, and dropped, all
+inside `save_changes`: no copy of the pages is made. The name after the `'`
+is free; we name it after what it borrows from.
+→ [Book ch. 10.3](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
+
+## `Drop`: code that runs when a value goes away
+When a value's owner ends (the end of a block, a replaced field), Rust
+*drops* it, and a type can run code at that moment by implementing `Drop`.
+`#[derive(ZeroizeOnDrop)]` (from `zeroize`) writes such code for
+`WorkspaceKey`: its 32 bytes are overwritten with zeros when it is dropped,
+so the key doesn't linger in memory. `Zeroizing<String>` does the same for
+the typed recovery phrase. Ownership tells exactly when this happens: no
+garbage collector, no "maybe later".
+→ [Book ch. 15.3](https://doc.rust-lang.org/book/ch15-03-drop.html)
+
+**In which order.** The Book shows that variables are dropped in the
+reverse order they were created. The fields of a struct go the other way:
+in the order they are declared, *after* the struct's own `drop` (if it has
+one). [Reference: destructors](https://doc.rust-lang.org/reference/destructors.html).
+It mattered for crash safety (ADR 0026): `SqlitePageStore` declared its
+database connection before the image reader's, so the reader's connection
+closed last and left `workspace.db-wal` behind. Its `impl Drop` now closes
+the reader first. Like the order of "Event Destroyed" in Blueprints, but
+written down by the language.
+
+## `std::mem::replace`
+Puts a new value in a variable and hands back the old one, in one move:
+`mem::replace(&mut self.root_documents, older_list)` restores the list kept
+by undo *and* returns the current one for redo, with no copy. Rust doesn't
+allow leaving a field empty even for an instant; `replace` (and `take`, which
+leaves the default value) are the way to swap values out of a `&mut`.
+→ [std::mem::replace](https://doc.rust-lang.org/std/mem/fn.replace.html)
+
+## Iterators
+Chains like `blocks.iter().rev().take_while(…).count()` process sequences
+lazily and are as fast as hand-written loops.
+→ [Book ch. 13.2](https://doc.rust-lang.org/book/ch13-02-iterators.html)
+
+## `Rc<RefCell<T>>`
+`Rc` = several owners of one value. `RefCell` = permission to modify it
+through a shared reference, checked at runtime. Used once, for the layouts
+shared between the editor and its paint closures.
+→ [Book ch. 15](https://doc.rust-lang.org/book/ch15-00-smart-pointers.html)
+
+## Macros
+Names ending with `!` (`vec![…]`, `format!(…)`, `actions!(…)`) are macros:
+code that generates code at compile time. `concat!("01", "00")` glues
+pieces of text into one, at compile time: the saved bytes of a known page
+are written piece by piece with a comment on each (`storage/format.rs`).
+
+## Tests
+Functions marked `#[test]` inside a `#[cfg(test)] mod tests` block, run by
+`cargo test`. `assert_eq!(a, b)` fails the test if `a != b`. Files in a
+crate's `tests/` folder are integration tests: each is compiled as a separate
+program that can only use the crate's public API. See section 5.
+→ [Book ch. 11](https://doc.rust-lang.org/book/ch11-00-testing.html)
+
+## Dev-dependencies
+Libraries listed under `[dev-dependencies]` in a `Cargo.toml` are only
+compiled for tests (like `proptest`). They never end up in the app.
+
+## Attributes on a field: `#[serde(skip)]`
+Lines starting with `#[…]` above an item are attributes: instructions for
+the compiler or for a `derive`. `#[serde(skip)]` on `Page::properties`
+tells serde to leave that field out when a page is turned into bytes: the
+values are saved in their own table, so a database can read them without
+reading the blocks. On reading, the field gets its `Default` (no values),
+and the store fills it from its table. It's the Rust version of marking a
+Blueprint variable "Transient".
+→ [serde: field attributes](https://serde.rs/field-attrs.html), [Book ch. 5.2 (derive)](https://doc.rust-lang.org/book/ch05-02-example-structs.html#adding-useful-functionality-with-derived-traits)
+
+## Borrowing `self` twice: `self.report(self.workspace.edit(…))`
+A method call `self.report(…)` borrows `self` (all of the editor) for the
+duration of the call, and the argument `self.workspace.edit_database(…)`
+needs `self.workspace` *mutably* at the same time: Rust refuses, because
+nobody may read something while someone else changes it (E0502). The fix
+in `property_menu.rs`: `report` doesn't need the editor, so it became a
+free function, `report(self.workspace.edit_database(…))`, and only the
+workspace is borrowed. In Blueprint terms: you can't hold a "read" pin and
+a "write" pin on the same variable in one node.
+→ [Book ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)
+
+## Closures as parameters: `edit_database(db, |database, rows| …)`
+`Workspace::edit_database` takes a closure (an anonymous function, like
+`(database, rows) => …` in JavaScript) of type
+`impl FnOnce(&mut Database, &mut [PagePropertiesValues]) -> Result<R, _>`:
+the workspace prepares the database and its rows, calls the closure once
+(`FnOnce`), then saves what changed. One function serves every change
+(rename, retype, duplicate…) instead of one wrapper each.
+→ [Book ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html)
+
+## Converting a type: `impl From<A> for B`
+The `From` trait says how to build one type from another. Format 3 briefly
+kept a copy of the blocks as older versions saved them (`BlockVersion2`), with
+`impl From<BlockVersion2> for Block` turning an old block into today's (depth
+0, toggles open). Implementing `From` also gives `.into()` for free:
+`old.kind.into()`. In Blueprint terms: a conversion node between two struct
+types, written once and used everywhere. It was removed by ADR 0009 (no
+migrations before the first release); conversions of this kind come back
+after the first release.
+→ [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html), [`From`](https://doc.rust-lang.org/std/convert/trait.From.html)
+
+## Ranges: `Range<usize>`
+`1..4` is a value of type `Range<usize>`: the numbers from 1 up to 4,
+**4 excluded** (`1..=4` includes it). The Book shows them in `for` loops; they
+are also ordinary values that functions take and return. A block selection
+is one (`Page::group_between` returns `1..4`: blocks 1, 2 and 3), with
+methods such as `contains(&index)`, `is_empty()` and `len()`, and
+`blocks[range]` gives those blocks as a slice. In Python terms it is
+`range(1, 4)`; in Blueprint, the "first index / last index" pair of a For
+Loop node, but packed in one value.
+→ [Book ch. 3.5](https://doc.rust-lang.org/book/ch03-05-control-flow.html#looping-through-a-collection-with-for), [`Range`](https://doc.rust-lang.org/std/ops/struct.Range.html)
+
+## Subtracting without going below zero: `saturating_sub`
+A `usize` (an index, a depth) can't be negative: `2 - 3` on `usize` panics in
+debug builds. `a.saturating_sub(b)` gives `a - b`, or 0 when `b` is bigger:
+it "saturates" at the type's limit instead of overflowing. `groups.rs` uses it
+to shift a moved group's depths (`(shallowest + new_depth).saturating_sub(old_depth)`).
+In Python or JavaScript, numbers just go negative; the closest is
+`max(0, a - b)`. Its cousins: `checked_sub` (gives `None` instead) and
+`wrapping_sub` (wraps around, rarely wanted).
+→ [Book ch. 3.2 (integer overflow)](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow), [`usize::saturating_sub`](https://doc.rust-lang.org/std/primitive.usize.html#method.saturating_sub)
+
+## Using part of an iterator, then the rest: `by_ref()`
+An iterator is consumed as it is read: `lines.take_while(…)` would take
+`lines` for itself. `lines.by_ref().take_while(…)` borrows it instead, so
+the loop reading the Markdown goes on with the lines after the code fence
+(`markdown.rs`). In Python, it is like passing the same iterator object to
+`itertools.takewhile`, then continuing with it; in Blueprint, a loop that
+another loop resumes from the same index.
+→ [Book ch. 13.2 (iterators)](https://doc.rust-lang.org/book/ch13-02-iterators.html), [`Iterator::by_ref`](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.by_ref)
+
+## Why a float has no `max` through `Ord`: `FontWeight(f32)`
+`f32` and `f64` are only *partially* ordered (`PartialOrd`): `NaN` ("not a
+number") is neither smaller nor bigger than anything. So they don't
+implement `Ord`, and the generic `Ord::max` doesn't work on a type wrapping
+one, such as GPUI's `FontWeight(pub f32)`. `f32` has its own `max` method,
+which ignores `NaN`: `FontWeight(weight.0.max(FontWeight::BOLD.0))` takes the
+heavier of two weights (a bold heading stays at least bold). In Python or
+JavaScript, `max()` just compares; Rust makes the `NaN` case visible in the
+types.
+→ [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html), [`f32::max`](https://doc.rust-lang.org/std/primitive.f32.html#method.max), [`Ord`](https://doc.rust-lang.org/std/cmp/trait.Ord.html)
+
+## Testing an `Option` in one call: `is_none_or`
+`Option::is_none_or(test)` is `true` when there is no value, or when the
+value passes the test; `is_some_and(test)` is its opposite twin (a value,
+and it passes). The `@` menu uses it on the character before the `@`:
+`text[..at].chars().next_back().is_none_or(char::is_whitespace)` reads
+"nothing before it, or a space". Passing `char::is_whitespace` itself (a
+function name, no `|c| …`) works because a function is a value too. In
+Python, `prev is None or prev.isspace()`; in JavaScript,
+`prev === undefined || /\s/.test(prev)`.
+→ [Book ch. 6.1 (`Option`)](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html#the-option-enum-and-its-advantages-over-null-values), [`Option::is_none_or`](https://doc.rust-lang.org/std/option/enum.Option.html#method.is_none_or)
+
+## Returning an iterator that borrows `self`: `impl Iterator<Item = T> + '_`
+A method can hand back an iterator instead of building a `Vec`:
+`fn mention_ranges(&self) -> impl Iterator<Item = (Range<usize>, DocumentId)> + '_`.
+`impl Iterator` says "some iterator type, the compiler knows which"
+(iterator types are long to write). The `'_` is a *lifetime*: the iterator
+reads `self`'s list as it goes, so it must not outlive `self`; `'_` tells
+the compiler to tie the two together, and it then refuses code that would
+keep the iterator after `self` is gone. Like a Python generator
+(`yield`) walking a list it doesn't own.
+→ [Book ch. 10.3 (lifetimes)](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html), [Book ch. 13.2 (iterators)](https://doc.rust-lang.org/book/ch13-02-iterators.html)
+
+## A check only in development builds: `debug_assert!`
+`assert!(condition)` stops the program (a *panic*) when the condition is
+false, in every build. `debug_assert!(condition)` does the same, but only
+in debug builds (`cargo run`, `cargo test`); a release build leaves it out,
+so it costs nothing there. Use it for a promise between our own functions
+that the tests should catch if it is ever broken:
+`insert_inline_object` starts with `debug_assert!(style.is_inline_object())`,
+since only `insert_mention` and the equation functions call it. A rule that
+depends on the user's data is checked with an `if` or a `Result` instead.
+Python's `assert` is close (skipped with `python -O`); in Blueprints, a
+"Print String" that only shows in development builds.
+→ [Book ch. 9.3 (to panic or not)](https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html), [`debug_assert!`](https://doc.rust-lang.org/std/macro.debug_assert.html)
+
+## Writing a value as text: `impl fmt::Display`
+A type that implements the `Display` trait can be written with `{}` in
+`format!` and gets `.to_string()` for free. `CalendarDate` implements it to
+write itself `2026-12-25` (or `2026-12-25 17:00`): one `fmt` function that
+writes into a `Formatter`, here with `write!(formatter, "{:04}-{:02}-{:02}", …)`
+(`{:02}` pads with zeros to two digits). `Debug` (`{:?}`, from `derive`) is
+for developers; `Display` is the form meant for people or files, and Rust
+never derives it, since only we know what it should look like. Python's
+`__str__`; JavaScript's `toString()`.
+→ [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html), [`std::fmt::Display`](https://doc.rust-lang.org/std/fmt/trait.Display.html)
+
+## Matching the shape of a list: slice patterns `[first, second, rest @ ..]`
+`match` can look inside a slice: `["tomorrow"]` matches a list of exactly
+that one word, `["next", weekday]` two words the first being `"next"` (and
+names the second `weekday`), `[first, second, year @ ..]` two words or
+more, the rest named `year`. `CalendarDate::parse` reads the typed words
+this way: each arm is one form of date, readable at a glance. A guard
+(`if year.len() <= 1`) narrows an arm further. Python 3.10's `match` does
+the same (`case ["next", weekday]:`); in JavaScript, array destructuring
+(`const [first, second, ...rest] = words`) without the matching.
+→ [Book ch. 19.3 (pattern syntax)](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html), [Reference: slice patterns](https://doc.rust-lang.org/reference/patterns.html#slice-patterns)
+
+## A copy with one field changed: `Self { time, ..self }`
+The *struct update syntax* builds a new value from an existing one: the
+fields named are new, `..self` copies all the others.
+`CalendarDate::with_time` is `Self { time, ..self }`: the same day, another
+time. JavaScript's `{ ...date, time }`; Python's
+`dataclasses.replace(date, time=time)`.
+→ [Book ch. 5.1 (struct update syntax)](https://doc.rust-lang.org/book/ch05-01-defining-structs.html#creating-instances-from-other-instances-with-struct-update-syntax)
+
+## A starting value: `impl Default`
+The `Default` trait gives a type its starting value, through
+`Type::default()`. `WorkspaceSettings` implements it by hand (reminders at
+8:00 AM), so a new workspace, or one whose settings were never saved,
+gets `store.load_settings()?.unwrap_or_default()`: `unwrap_or_default`
+takes the value inside an `Option`, or the default when there is none.
+`derive(Default)` writes it automatically when every field's own default
+(0, empty, `None`) is the right one; here it isn't. Like a constructor
+without arguments in JavaScript or Python, or a Blueprint variable's
+default value.
+→ [`std::default::Default`](https://doc.rust-lang.org/std/default/trait.Default.html), [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html)
+
+## Swapping `Option` and `Result`: `transpose`
+Reading the settings gives "maybe saved bytes" (`Option<Vec<u8>>`), and
+decoding them can fail (`Result`). Mapping the decoding over the option
+gives `Option<Result<Settings, Error>>`; `.transpose()` turns it into
+`Result<Option<Settings>, Error>`, so `?` can pass the error on and keep
+"nothing saved" (`Ok(None)`) apart from "damaged" (`Err`). In Python you
+would write the `if bytes is None: … try: …` by hand.
+→ [`Option::transpose`](https://doc.rust-lang.org/std/option/enum.Option.html#method.transpose), [Book ch. 9.2 (`?`)](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html)
+
+## A value built once, on first use: `LazyLock`
+The sidebar's paper texture is one image shared by the whole app. A
+`static` value must normally be known when compiling; `LazyLock` holds the
+code that builds it, runs it the first time the value is read, and then
+always gives back the same value, safely across threads. Like a module-level
+variable filled by a memoized function in Python, or a Blueprint variable
+set once by a "Do Once" node.
+→ [`std::sync::LazyLock`](https://doc.rust-lang.org/std/sync/struct.LazyLock.html), [Book ch. 20.1 (static variables)](https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html#accessing-or-modifying-a-mutable-static-variable)
+
+## A small reusable UI component: `RenderOnce` and `#[derive(IntoElement)]`
+GPUI draws anything that is an *element*. A plain type becomes one by
+implementing the `RenderOnce` trait (a `render` that takes the value and
+returns elements) and deriving `IntoElement`. `DisplayedIcon` does this: it
+is an emoji or a symbol, and every list can write `.child(displayed_icon(info))`
+without caring which. "Once" because `render` consumes the value: it is
+rebuilt at each frame and keeps no state. A stateless React component, or a
+small Blueprint widget with only input pins.
+→ [Book ch. 10.2 (traits)](https://doc.rust-lang.org/book/ch10-02-traits.html), [Book ch. 20.5 (macros, for `derive`)](https://doc.rust-lang.org/book/ch20-05-macros.html)
+
+## Writing repetitive code once: `macro_rules!`
+A declarative macro takes a pattern and writes code at compile time.
+`page_symbols!("airplane", "book", …)` repeats one template for each name
+(`$( … ),*`), building its asset path and `include_bytes!` from the name with
+`concat!`. A plain function can't do this: `include_bytes!` needs its path
+when compiling. A macro is justified here because a mistyped icon name then
+fails the build instead of showing nothing in the app.
+→ [Book ch. 20.5 (macros)](https://doc.rust-lang.org/book/ch20-05-macros.html)
+
+## Computing something once: `OnceLock`
+A `static OnceLock<T>` is a global that starts empty and is filled by the
+first call to `get_or_init`; every later call gets the same value. The icon
+search reads its keyword files this way: parsing about 1,900 lines once,
+not at each key press. It stays safe if two threads ask at the same time.
+Python's `@functools.cache` on a function without arguments, or a lazily
+created singleton in JavaScript.
+→ [`std::sync::OnceLock`](https://doc.rust-lang.org/std/sync/struct.OnceLock.html), [Book ch. 16 (shared state)](https://doc.rust-lang.org/book/ch16-03-shared-state.html)
+
+## Cancelling by letting go: a GPUI `Task`
+`cx.spawn(async move |editor, cx| { … })` starts work that continues later
+and returns a `Task`. As long as someone keeps the `Task`, it runs; when it is
+dropped, it is cancelled. The sidebar's drag keeps one in `unfold_timer`:
+moving to another row replaces it, so the old timer simply stops, with no
+"cancel" call to forget. In JavaScript you would keep a `setTimeout` id and
+call `clearTimeout`; in Blueprints, clear a timer handle.
+→ [Book ch. 17 (async)](https://doc.rust-lang.org/book/ch17-00-async-await.html), [Book ch. 15.3 (`Drop`)](https://doc.rust-lang.org/book/ch15-03-drop.html)
+
+## Sharing read-only data cheaply: `Arc<[u8]>`
+`Arc` ("atomically reference counted") holds a value on the heap and counts
+who uses it; `.clone()` only adds one to the count, it doesn't copy the
+value, and the value is freed when the last user lets go. A cover image is
+kept as `Arc<[u8]>`: the workspace, the save and the editor all hold the
+same bytes, which never change. `Rc` (see `Rc<RefCell<T>>`) does the same on
+one thread; `Arc` also works across threads, which GPUI's images need.
+Like a shared, immutable object in JavaScript, minus the garbage collector.
+→ [Book ch. 15.4 (`Rc`)](https://doc.rust-lang.org/book/ch15-04-rc.html), [Book ch. 16.3 (`Arc`)](https://doc.rust-lang.org/book/ch16-03-shared-state.html#atomic-reference-counting-with-arct)
+
+## Code for one system only: `#[cfg(target_os = "macos")]`
+`#[cfg(…)]` keeps or drops an item when compiling, depending on a
+condition. The cover's HEIC conversion has two versions of
+`convert_heic_to_jpeg`: one with `#[cfg(target_os = "macos")]` calls macOS's
+`sips` tool, the other with `#[cfg(not(target_os = "macos"))]` says it isn't
+possible yet. Each build contains only one, so the Linux build never refers
+to a macOS tool. Like `#if` in C, or a platform switch in Blueprints.
+
+`#[cfg]` also works on a single statement or a struct field. GPUI only
+offers `window.set_traffic_light_position(…)` on macOS, so the editor's call
+and its `window_buttons_position` field both carry
+`#[cfg(target_os = "macos")]`: on Linux they don't exist at all.
+
+Don't confuse it with the `cfg!(…)` macro, which only gives `true` or
+`false`: `if cfg!(target_os = "macos") { … } else { … }` (the keyboard
+shortcut names) compiles **both** branches on every system, so it can't call
+something that exists on one system only.
+
+`#[cfg_attr(condition, attribute)]` adds an attribute only when the
+condition holds. `theme::COVER_BLUR_SOURCE_SIZE` is only used by macOS code
+for now, so it carries
+`#[cfg_attr(not(target_os = "macos"), allow(dead_code))]`: no "never used"
+warning on Linux, while macOS still warns if it ever goes unused.
+→ [Reference: conditional compilation](https://doc.rust-lang.org/reference/conditional-compilation.html)
+
+## A value only when a condition holds: `condition.then_some(value)`
+`bool::then_some` turns a `bool` into an `Option`: `Some(value)` when it is
+`true`, `None` otherwise. `self.name_changed.then_some(self.name.as_str())`
+hands the store the workspace's name only when it changed. Python's
+`value if condition else None`, in one call. Its sibling `then(|| …)` takes
+a closure, for a value that costs something to build.
+→ [`bool::then_some`](https://doc.rust-lang.org/std/primitive.bool.html#method.then_some),
+[Book ch. 6.1](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html#the-option-enum-and-its-advantages-over-null-values)
+(`Option`)
+
+## Testing one variant of an enum: `matches!`
+`matches!(value, Pattern)` is `true` when `value` fits the pattern, the
+`match` of the Book reduced to a yes or no:
+`matches!(palette.purpose, PalettePurpose::MovePage(_))` asks "is the
+palette moving a page?" whatever the page. Like `isinstance` in Python, but
+for an enum's variant. It is a macro from the standard library.
+→ [`matches!`](https://doc.rust-lang.org/std/macro.matches.html),
+[Book ch. 6.2](https://doc.rust-lang.org/book/ch06-02-match.html)
+
+## Changing the data inside a variant: `if let … = &mut value`
+To change a field carried by one variant, borrow the value mutably and
+match the variant: `if let Some(PageCover::Image { vertical_position, .. })
+= &mut page.cover { *vertical_position = 40; }`. Inside the arm,
+`vertical_position` is a `&mut u8` pointing into the page, so `*` writes
+through it; `..` skips the other fields. Any other variant (a pattern
+cover) is simply left alone. Like Python's `if isinstance(cover, Image):
+cover.vertical_position = 40`, but checked by the compiler.
+→ [Book ch. 6.3 (`if let`)](https://doc.rust-lang.org/book/ch06-03-if-let.html),
+[Book ch. 18.3 (pattern syntax)](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html)
+
+## Why a function returns `AnyElement` instead of `impl IntoElement`
+`-> impl IntoElement` hides the exact type returned (Book ch. 10.2,
+"Returning Types That Implement Traits"). Since Rust 2024, that hidden type
+is assumed to keep **every borrow passed to the function**, such as
+`cx: &mut Context`. Built once, that is fine; built in a loop
+(`.map(|tab| self.render_tab(tab, cx))`), each element would keep `cx`
+borrowed while the next one needs it, and the compiler refuses. Returning
+`AnyElement`, a type that holds no borrow, ends each borrow at once. In JS
+terms: the element is "detached" from the context that built it.
+→ [Book ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html#returning-types-that-implement-traits),
+[Edition Guide: `impl Trait` capture rules](https://doc.rust-lang.org/edition-guide/rust-2024/rpit-lifetime-capture.html)
+
+## Composition instead of inheritance: `Database { source, views }`
+Rust has no inheritance: a struct reuses another by **containing** it and
+calling it (*delegation*). `Database` holds a `DataSource` (properties and
+rows) next to its views; `database.source()` lends the data read-only,
+`database.source_mut()` lends it to change it. The changes that would leave
+the views wrong (removing a property, changing its type, removing an
+option) are not offered by `DataSource` outside its module (`pub(super)`):
+they are methods of `Database`, which changes the source, then tidies its
+views. The type system keeps the rule, not a comment. In Blueprint terms:
+an actor (`Database`) owning a component (`DataSource`) and exposing only
+some of its functions. `Deref` is not used to hide the `.source()`: the
+[API Guidelines](https://rust-lang.github.io/api-guidelines/predictability.html#c-deref)
+keep it for smart pointers.
+→ [Book ch. 18.1](https://doc.rust-lang.org/book/ch18-01-what-is-oo.html)
+
+## Lending two fields of one struct at once: `ViewsEditor { source, views }`
+`Database::views_mut` lends its `source` read-only **and** its `views`
+writable, at the same time: `ViewsEditor { source: &self.source, views:
+&mut self.views }`. Rust allows it because the borrows touch **different
+fields** (the Book calls the rule "one writer or many readers" per
+value; two fields are two values). Lending the whole `&mut self` and
+`&self` together would be refused. The editor then lives only as long as
+both borrows (`<'a>`), and the same editor works on a block's views with
+its database's source: `ViewsEditor::new(&source, &mut block.views)`. In
+Blueprint terms: a node that gets two references for one call, one it may
+change and one it may only read.
+→ [Book ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html),
+[ch. 10.3](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html#lifetime-annotations-in-struct-definitions)
+
+## One trait for several: `trait ArchiveSource: Read + Seek {}`
+An archive can be read from a file on disk or from bytes in memory: both
+can be read (`Read`) and jumped around in (`Seek`). `ExportFiles` keeps
+them in one list, as `Box<dyn ArchiveSource>`; but a trait object can only
+name **one** trait, so `ArchiveSource` gathers the two: it *requires*
+`Read` and `Seek` (a **supertrait**, Book ch. 20.2) and adds nothing.
+`impl<Source: Read + Seek> ArchiveSource for Source {}` then gives it to
+every type that already has both (a **blanket implementation**, Book
+ch. 10.2): `File` and `Cursor<Vec<u8>>` qualify without writing anything
+for them. In Blueprint terms: an interface that is only "has both of these
+interfaces", that every fitting actor gets automatically.
+→ [Book ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html#using-trait-bounds-to-conditionally-implement-methods),
+[ch. 20.2](https://doc.rust-lang.org/book/ch20-02-advanced-traits.html#using-supertraits-to-require-one-traits-functionality-within-another-trait)
+
+## Several conditions with patterns: `if let … && let …` (let chains)
+Since Rust 2024, one `if` can chain patterns and plain conditions with
+`&&`: `if value.name() == "time" && let Some(date) = value.attr("datetime").and_then(date_of) { … }`
+runs only when the element is a `time` **and** its `datetime` reads as a
+date, with `date` usable inside. Before, it took two nested `if`s. The
+import's HTML reader uses it to recognise an element and pull a value out
+of it in one test. In JS terms: `if (tag === "time" && (date = parse(attr)))`,
+but the compiler checks that `date` exists wherever it is used.
+→ [Book ch. 6.3](https://doc.rust-lang.org/book/ch06-03-if-let.html),
+[Reference: `if` expressions](https://doc.rust-lang.org/reference/expressions/if-expr.html)
+
+## Returning a closure: `impl Fn(&A, &mut Window, &mut App) + 'static`
+
+The Book, [ch. 13.1, "Closures"](https://doc.rust-lang.org/book/ch13-01-closures.html),
+and [ch. 10.2, "Returning Types That Implement Traits"](https://doc.rust-lang.org/book/ch10-02-traits.html#returning-types-that-implement-traits):
+every closure has its own type, which can't be written down, so a
+function returning one says only what it can do: `impl Fn(…)`. `'static`
+means it borrows nothing short-lived, so GPUI may keep it as long as it
+likes.
+
+In Atelier: `Editor::page_action` wraps a page key's handler in a closure
+that first checks `keys_go_to_page()`. Like a Blueprint macro that adds a
+"Branch" in front of an event, without touching the event itself.
+
+
+## Sharing a flag between threads: `Arc<AtomicBool>`
+
+The Book, [ch. 16.3, "Shared-State Concurrency"](https://doc.rust-lang.org/book/ch16-03-shared-state.html),
+shares data between threads with `Arc<Mutex<T>>` and mentions the atomic
+types for simple values: an `AtomicBool` is a `bool` several threads (or
+owners) can read and change without a lock, with `load` and `store`; the
+`Ordering::SeqCst` argument asks for the simplest, strictest behaviour.
+
+In Atelier: the crash tests' `FailingStore` holds an `Arc<AtomicBool>` the
+test also keeps, to make the store's saves fail ("disk full") and work
+again. A Python `threading.Event`, or a shared variable two Blueprints both
+point to.
+
+## Starting a process: `std::process::Command`
+
+Not in the Book: see [`std::process`](https://doc.rust-lang.org/std/process/index.html).
+`Command::new(program).args(…).env(…).stdout(Stdio::piped()).spawn()`
+starts another program and gives a `Child`, whose output can be read line
+by line; `child.kill()` stops it at once (SIGKILL on macOS and Linux:
+nothing of it runs any more), `child.wait()` waits for its end.
+
+In Atelier: `tests/crash.rs` starts the test program itself again, kills
+it in the middle of a save, and checks what it left. Like
+`subprocess.Popen` in Python, or `child_process.spawn` in Node.
+
+## An iterator from a closure: `std::iter::from_fn` and `peekable()`
+
+The Book ([ch. 13.2](https://doc.rust-lang.org/book/ch13-02-iterators.html))
+shows that an iterator is anything with a `next` method returning
+`Option<Item>`: `Some` for each value, `None` at the end. Writing a whole
+`struct` and `impl Iterator` for a one-off sequence is long;
+[`std::iter::from_fn(closure)`](https://doc.rust-lang.org/std/iter/fn.from_fn.html)
+makes an iterator whose `next` is the closure. `peekable()` wraps an
+iterator so `peek()` can look at the next value without taking it.
+
+In Atelier: `words_in` (core, `search` module) walks the characters of a
+text, peeks to skip separators, and gives each word with where it is. Like
+a Python generator function (`yield` in a loop), written as a closure.
+
+## Benchmarks: `[[bench]]` and `harness = false`
+
+Not in the Book: see the
+[Cargo book](https://doc.rust-lang.org/cargo/reference/cargo-targets.html#benchmarks).
+Files in `benches/` are compiled in release mode by `cargo bench`. With
+`harness = false` in `Cargo.toml`, the file brings its own `main`: here
+criterion's `criterion_main!`, which runs each measured closure many times
+and reports the time with its spread.
+
+In Atelier: `atelier-core/benches/search.rs` searches a workspace of 5,000
+saved pages (2 to 6 ms) and measures a save with its re-indexing (0.1 ms).
+Like `timeit` in Python, with statistics.
+
+
+## Replacing part of a list: `Vec::splice`
+`blocks.splice(range, new_items)` removes the items of `range`, puts
+`new_items` in their place (any number of them), and returns the removed
+items as an iterator. One call does "cut these blocks out and put one block
+in their place", like `Array.prototype.splice` in JavaScript, which also
+returns what it removed. The returned iterator must be used (here,
+`.collect()` into a `Vec`): the change finishes when it is dropped.
+
+In Atelier: `Page::take_group_into_page_block` ("Collapse to page") swaps
+the selected blocks for the new page's block and keeps them for the new
+page. `std::mem::take` (see `std::mem::replace` above) does the same for a
+whole field: `mem::take(&mut view.selected_cards)` hands over the selected
+cards and leaves an empty list behind.
+→ [`Vec::splice`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.splice), [Book ch. 8.1 (vectors)](https://doc.rust-lang.org/book/ch08-01-vectors.html)

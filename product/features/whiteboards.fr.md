@@ -1,0 +1,145 @@
+# Les whiteboards
+
+> [Accueil](../../README.md) › [Produit](../README.fr.md) › [Fonctionnalités](README.fr.md)
+
+✅ Idée validée le 30 octobre 2026 (conception à approfondir) :
+
+**Les objets d'un workspace :**
+
+```
+Workspace
+├── Bases de données   (contiennent des pages et des whiteboards)
+├── Whiteboards        (peuvent contenir des pages et des whiteboards)
+└── Pages              (contiennent des blocs, des pages, des whiteboards
+                        et des bases de données intégrées)
+
+Dans les blocs d'une page : un bloc peut afficher un whiteboard.
+```
+
+- Un **whiteboard** est un document à part entière, comme une page : il a un
+  titre, il a sa place dans l'arborescence, et il peut être une entrée d'une
+  base de données.
+- Une **page** peut avoir des enfants pages et whiteboards, et affiche des
+  blocs et des bases de données intégrées (« inline database »).
+- Un **whiteboard** peut avoir des enfants whiteboards et pages, et peut
+  afficher des blocs. ✅ Il peut aussi contenir des **bases de données**
+  (29 novembre 2026), sous forme de carte qui l'ouvre. (Afficher une vue de
+  base ou d'autres blocs sur le whiteboard : à voir à l'usage.)
+
+**Deux façons de travailler, sur les mêmes données :**
+
+- **Sur ordinateur, de façon « linéaire » à la Notion** : je travaille dans des
+  pages. Au besoin, j'ajoute des blocs **manuscrits** (comme Craft) pour un
+  schéma ou du texte écrit à l'iPad ou à la tablette graphique. J'ajoute des
+  pages enfants dans ma page.
+- **Sur iPad ou tablette graphique, en carte mentale** : je travaille dans des
+  whiteboards, avec des petits dessins, des flèches, etc. J'y ajoute des liens
+  vers des pages et des pages enfants.
+
+**Liens partout, recherche unique :**
+
+- Depuis une page ou un whiteboard, je peux créer un lien vers n'importe quelle
+  page ou whiteboard, même hors de sa propre arborescence.
+- ✅ **Une seule fonction de recherche par nom**, très rapide, sert à la fois
+  pour la recherche globale (⌘K), pour créer un lien (`@`), et pour toutes les
+  autres recherches de documents. Elle s'appuie sur l'index des pages, toujours
+  en mémoire (ADR 0004).
+
+**Ce que fait chaque app** (✅ décidé le 30 octobre 2026) :
+
+| | iPad, puis tablette Android | Ordinateur (app desktop) |
+|---|---|---|
+| Créer un whiteboard | ✅ | ✅ |
+| Dessiner, écrire à la main | ✅ (Apple Pencil, stylet) | ❌ pas pour l'instant : pas de tablette graphique sur ordinateur |
+| Voir un whiteboard et s'y déplacer (défiler, zoomer) | ✅ | ✅, y compris les dessins faits sur iPad |
+| Ajouter des blocs, du texte, des liens `@`, des pages | ✅ | ✅ par glisser-déposer |
+| Blocs manuscrits venus de l'iPad | ✅ modifiables | **Contenu non modifiable**, mais on peut les **sélectionner, déplacer, supprimer**, et les **convertir en page de texte** |
+
+- La conversion en texte s'appuie sur le texte reconnu **sur l'iPad** au
+  moment de l'écriture (reconnaissance d'écriture du système), enregistré avec
+  le bloc manuscrit : l'ordinateur n'a pas besoin de savoir lire l'écriture.
+- Les traits sont enregistrés dans **notre propre format** (points, pression,
+  inclinaison, couleur, épaisseur), défini dans le cœur et partagé par toutes
+  les apps, et pas dans le format interne d'Apple : l'app Android et l'app
+  desktop doivent pouvoir les afficher.
+
+**Conséquence technique :** l'app desktop n'a pas besoin du stylet, mais doit
+savoir afficher beaucoup de traits et zoomer de façon fluide. Le prototype
+de la phase 0 (31 octobre 2026, `cargo run --release --example whiteboard`)
+le confirme avec GPUI : dessin, déplacement et pincement fluides avec 2 000
+traits. Reste à réduire la mémoire quand des milliers de traits sont
+affichés en même temps (traits simplifiés au dézoom, découpage en tuiles),
+voir l'[étude GPUI](../../research/gpui-evaluation.md).
+
+**Enregistrement (décidé le 17 novembre 2026) :** un whiteboard est
+enregistré dans la même base chiffrée que les pages, en octets, **découpé en
+tuiles** (des carrés du canevas). Ajouter un trait ne réécrit que la tuile
+touchée, et l'app ne charge que les tuiles visibles : un whiteboard de
+20 000 traits reste rapide à ouvrir et à enregistrer. Voir le
+[stockage](../storage-and-sync.fr.md) et l'[ADR 0007](../../adr/0007-saving-pages.md).
+
+**Un squelette avant la V0** (✅ décidé le 29 novembre 2026,
+[ADR 0025](../../adr/0025-whiteboard-skeleton.md)) : un whiteboard minimal,
+pour que le cœur gère dès maintenant un 3ᵉ type de document et que les
+formats soient fixés avant la première version. On le crée depuis la barre
+latérale ou avec `/whiteboard` ; on le range, déplace, copie et met à la
+corbeille comme une page ; il s'ouvre sur le fond à points (déplacement,
+zoom) et affiche des **cartes** pour ses sous-pages, sous-bases et
+sous-whiteboards, qu'on glisse et qu'on ouvre. Pas encore de traits, de
+tuiles ni de cartes de texte.
+
+✅ **Fait le 29 novembre 2026** dans l'app desktop : bouton « nouveau
+whiteboard » en bas de la barre latérale (à côté de « nouvelle base ») et
+`/whiteboard` dans une page ; sur le board, le défilement déplace, le
+pincement ou ⌘ + molette zoome autour du pointeur ; un clic sur le titre le
+renomme ; une barre d'outils en bas (« Page », « Database »,
+« Whiteboard ») crée le document au centre de la vue et l'ouvre ; on glisse
+une carte pour la déplacer (⌘Z la remet), un double-clic l'ouvre, et ← (⌘[)
+ramène au board, cadré comme on l'avait laissé.
+
+Revu le 29 novembre 2026 après essai : le board est posé **directement sur
+le fond de l'app** (même couleur, même grain, mêmes points, qui suivent le
+zoom), pas dans le container blanc des pages. Il prend toute la fenêtre :
+la barre latérale épinglée reste à sa place mais devient transparente, et
+on voit le board à travers ; flottante, elle le recouvre.
+Le chemin reste visible en haut à gauche. Le board a une icône (emoji ou
+symbole) devant son titre, qu'on change d'un clic, comme une page.
+
+**Whiteboard et fond de l'app** (✅ décidé le 22 novembre 2026, animations à
+tester) :
+
+- **Règle** : quand un container de page ou de base de données est affiché,
+  le fond de l'app reste neutre (petits points ou papier millimétré), sans
+  aucun dessin. Le contenu d'un whiteboard n'apparaît que lorsque ce
+  whiteboard est ouvert.
+- **Nouvel onglet** : « New whiteboard » fait tomber les cartes et les
+  récents vers le bas, et le fond devient le whiteboard.
+- **Dans une page** : `/whiteboard` crée une vue vers un nouveau whiteboard.
+  `/whiteboard fullpage` envoie le container vers le bas et ouvre le
+  whiteboard sur le fond de l'app, en laissant un lien dans la page.
+- **Depuis la barre latérale** : le container disparaît, puis les éléments du
+  whiteboard apparaissent en fondu.
+- **Retour arrière** : le container remonte du bas et le whiteboard retrouve
+  son cadrage exact quand on y revient.
+- **D'un whiteboard à un autre** : le fond ne bouge pas, seuls les éléments
+  font un fondu.
+- **Ouvrir une page depuis un whiteboard** : dans un panneau latéral, pour
+  garder le contexte. C'est la seule exception à la règle du fond neutre.
+- **Vue intégrée vers plein écran** : la vue s'agrandit jusqu'à devenir le
+  fond.
+- **Motif et caméra** : le motif est fixe sur une page et suit le zoom sur un
+  whiteboard. Le passage de l'un à l'autre ne doit pas faire de saut.
+- **Whiteboard vide** : il affiche ses outils et un titre, et n'est pas gardé
+  si on repart sans rien y mettre.
+- **Clics rapides** : toute transition peut s'inverser en cours de route.
+- **Barre latérale** : sur un whiteboard, elle reste flottante et disponible
+  au survol, comme sur les pages.
+
+**Sélection au rectangle** (essentiel ajouté le 29 novembre 2026) : sur un
+whiteboard, glisser dans le vide trace un rectangle qui sélectionne des
+cartes ; on peut alors les regrouper dans une nouvelle page (« Collapse
+to », voir [Manipuler les blocs](editing.fr.md)), les déplacer (« Move
+to »), les supprimer, etc. En attendant le rectangle, Shift+clic
+sélectionne des cartes et un clic droit ouvre leur menu, qui propose déjà
+« Collapse to page » (29 novembre 2026,
+[ADR 0028](../../adr/0028-collapse-to-page.md)).

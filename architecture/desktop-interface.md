@@ -1,0 +1,184 @@
+# Desktop interface
+
+> [Home](../README.md) › [Architecture](README.md)
+
+- **"Commands" layer**: each action (create a page, convert a block…) is a
+  command registered with an id, a label, a shortcut and an icon. Menus, the
+  Cmd+K palette and shortcut tooltips are all generated from this single
+  registry.
+- **GPUI**, from Zed's repository at a pinned commit
+  ([ADR 0006](../adr/0006-gpui-from-zed-repository.md)): one design for every
+  OS, drawn by GPUI, with the **Inter** font shipped in the app. Native: menu
+  bar, file dialogs, alerts, notifications, window blur.
+- **Design tokens** from the start (colors, spacing, type, radii, animation
+  durations), in light and dark variants. Today: `atelier-desktop/src/theme.rs`.
+- **Performance budget**, measured continuously:
+
+| Measure | Target |
+|---|---|
+| Cold start → page displayed | < 300 ms |
+| Keystroke → display | < 16 ms (60 fps), ideally 8 ms (120 Hz) |
+| Opening a page | < 50 ms |
+| Memory at rest (average workspace) | < 150 MB |
+| Cmd+K search | < 30 ms |
+
+Measured on 2026-10-30 (Apple M4, release build, `--timings`):
+
+| Case | First frame | Memory at rest |
+|---|---|---|
+| `--stress`: 2,002 pages, 235,000 blocks (start page small) | 503 ms, of which 248 ms building the workspace | 139 MB |
+| `--bench 1000`: one page of 1,000 blocks | 188 ms | 143 MB |
+| `--bench 10000` | 798 ms | 563 MB |
+| `--bench 50000` | 3.7 s | 2.6 GB |
+
+The number of pages cost little; the size of the **open page** cost a lot
+(about 50 KB of memory per block), because the editor laid out every block
+of the page on every frame, even off screen.
+
+**After virtualization** (2026-10-31): the editor draws its blocks through
+GPUI's `list` element, which builds and lays out only the visible blocks
+(blocks within 800 px of the screen are measured, never drawn late).
+`--scroll-test` scrolls the page by itself at about 3,600 px/s and prints
+the frame intervals.
+
+| Case | First frame | Memory | Fast scroll (600 frames, 60 Hz screen) |
+|---|---|---|---|
+| `--bench 1000` | 149 ms | 125 MB | 0 late frames |
+| `--bench 10000` | 165 ms | 130 MB | 0 late frames |
+| `--bench 50000` | 194 ms (was 3.7 s) | 164 MB (was 2.6 GB) | 0 late, worst 18 ms |
+| `--bench 200000` | 319 ms | 227 MB | 0 late frames |
+| `--stress` (2,002 pages) | 373 ms | 182 MB | 0 late, worst 18 ms |
+
+Undo on a page of 50,000 blocks: 1.3 ms to start a step (a copy of the
+page), 0.03 ms per key typed inside a word. Idle CPU: 0%.
+
+**Typing, with saving to disk** (2026-11-17, `--typing-test`: 250 keys at
+16 keys per second, the way keys arrive from the keyboard):
+
+| Case | Handling a key | Key to screen | Saves while typing |
+|---|---|---|---|
+| Welcome workspace, saved to SQLite | 0.03 ms | 26 ms average, 33 ms worst | 0.4 ms each |
+| Page of 10,000 blocks | 0.1 ms median, 5 ms worst (undo copy at each new word) | 26 ms average, 36 ms worst | 3 ms each |
+| Same welcome workspace, autosave turned off | — | 26 ms average, 33 ms worst | — |
+
+Saving costs nothing visible: key to screen is the same with and without
+autosave. "Key to screen" is measured until the start of the frame after
+the one that shows the key, so it includes up to two frames of a 60 Hz
+screen (16.7 ms each): the key appears about one frame after it is typed.
+
+
+**Databases and images** (2026-11-28, Apple M4, release build, 60 Hz
+screen, `--stress-databases <rows> [--layout …] [--open …] --scroll-test`).
+The big database has a status, a select, a multi-select, a number, a
+date, a checkbox and a text; "filtered" keeps urgent and high tasks whose
+notes contain "plan", sorted by two properties. "Views per frame" is the
+time spent computing which rows and columns are shown, at each frame.
+
+| Case | One view computed | Fast scroll (600 frames) | Views per frame | Peak memory |
+|---|---|---|---|---|
+| 10,000 rows, table | 0.8 ms | 0 late | 0.8 ms | — |
+| 10,000 rows, filtered table (1,503 shown) | 4.6 ms | 0 late | 4.7 ms | 436 MB |
+| 10,000 rows, board | 1.2 ms (columns) | never finished: every card drawn | — | 1.7 GB |
+| 10,000 rows, gallery | 0.4 ms | never finished: every card drawn | — | 1.8 GB |
+| 50,000 rows, table | 7 ms | 0 late, worst 19 ms | 5.2 ms | 641 MB |
+| 50,000 rows, filtered table (7,429 shown) | 26 ms | under 600 frames in 28 s: about 2 frames out of 3 lost | — | 550 MB |
+| 24 pictures of 2000 × 1500 (generated PNG) | — | 0 late | — | 1.2 GB |
+
+What these numbers say (before any change):
+
+- **Tables hold up**: virtualized like pages, they scroll without a late
+  frame at 50,000 rows, as long as the view is cheap to compute.
+- **Full-page boards and galleries draw every card** at every frame (they
+  are one item of the block list, not virtualized): from a few thousand
+  cards they freeze and take gigabytes.
+- **Views are computed at every frame**, sometimes several times (see the
+  cleanup list): a filter and a sort over 50,000 rows cost 26 ms, more
+  than a frame.
+- **`Workspace::open_database` walks all the rows at every call**, even
+  when their values are in memory, and the editor calls it at every frame.
+- **Unsaved pages never leave memory**, and each page access walks the
+  list of recently used pages: creating many rows before a save is
+  quadratic (10,000 rows: 7.1 s without saving, 1.3 s saving every 500).
+- **A page with more than 15 inline databases crashes**: loading its
+  databases pushes the open page out of the 16 loaded pages.
+- **Images cost about 40 MB each** at this size (stored bytes, decoded
+  pixels and GPU texture). Every case above also holds the 24 pictures
+  (216 MB of stored bytes), so its memory includes them.
+
+**After the first fixes** (same day, same machine): views are kept until
+the workspace, the view or the day changes (`view_cache`), full-page
+galleries draw only the lines of cards on screen and show 100 cards, then
+"Load more"; board columns show 25 cards, then "Load more";
+`open_database` returns at once when nothing changed; the pages on screen
+never leave memory (`Workspace::set_pages_in_view`, which fixed the crash).
+
+| Case | Fast scroll (600 frames) | Views per frame | Peak memory |
+|---|---|---|---|
+| 10,000 rows, board | 0 late (was: never finished) | 0 ms | 622 MB (was 1.7 GB) |
+| 10,000 rows, gallery | 0 late (was: never finished) | 0 ms | 621 MB (was 1.8 GB) |
+| 50,000 rows, table | 32 late, worst 36 ms | 0 ms (was 5.2 ms) | 870 MB |
+| 50,000 rows, filtered table | 0 late (was: 2 frames out of 3 lost) | 0 ms | 859 MB |
+| 50,000 rows, board | 215 late, average 33 ms | 0 ms | 973 MB |
+| 50,000 rows, gallery | 0 late | 0 ms | 856 MB |
+| 20 inline databases | 6 late, worst 38 ms (was: crash) | 0 ms | 597 MB |
+| 200 real photos (JPEG, 12 Mpx), image blocks | 32 late, worst 154 ms | — | 6.7 GB |
+| Gallery of 1,000 pages with those photos as covers | never finished | — | 4.3 GB |
+
+Generating 50,000 rows went from 29 s to 2.5 s (`open_database` no
+longer checks every row after each new row).
+
+What is left:
+
+- **Every frame walks every document** for the open page's backlinks
+  (`Workspace::backlinks`) and the trash count of the sidebar
+  (`Workspace::trash`): with 50,000 pages, that is what makes the table
+  and the board late.
+- **Images are decoded at full size**: a 12-megapixel photo takes about
+  48 MB once decoded, even shown 240 pixels wide on a card. Covers on
+  cards and image blocks need smaller copies (thumbnails).
+
+**Smaller copies of images** (same day): images are decoded off the
+interface's thread, with the `image` crate, into a copy of the size they
+are drawn at on a Retina screen (the page's width for an image block,
+480 × 264 pixels at least for a card's cover), turned the way the camera
+says. The window's textures of forgotten copies are released (GPUI kept
+every image it had decoded).
+
+| Case (200 real photos, JPEG, 12 Mpx) | Fast scroll (600 frames) | Peak memory |
+|---|---|---|
+| Image blocks | 6 late, worst 88 ms (was: 32 late, worst 154 ms) | 1.7 GB (was 6.7 GB), of which 1 GB of stored photos |
+| Gallery of 500 pages with those photos as covers | 117 late, worst 193 ms (was: never finished) | 2.9 GB (was 4.3 GB) |
+
+**A few images decoded at once** (same day): at most 4 images are decoded
+at the same time, the last asked for first (what the user now looks at),
+and an image no longer on screen by its turn is not decoded. Before, a fast
+scroll decoded every new cover at once, on every core.
+
+Measured again later with 200 distinct photos (copies of 63 real 12 Mpx
+JPEGs, 830 MB), the gallery's fast scroll showed 0 late frames both
+before and after this change (worst 18–23 ms): the 117 late frames above
+did not happen again, even with the version before the change. So this
+change shows no measurable gain on this computer; it bounds how many cores
+the decoding takes, which matters on a computer with fewer of them. Two runs
+in eight went wrong: one (after) had a single 18 s frame, another (before)
+never finished its scroll; the window was likely hidden, as with the
+8.4 s first frame.
+
+**Reading images off the interface's thread** (same day, ADR 0021): the
+1 GB of photos above was the benchmark's own store, in memory; a real
+workspace reads its saved images from the encrypted database each time.
+That read took **21 ms per photo**, on the interface's thread, so each new
+image cost a frame. The benchmarks did not show it, so
+`--stress-databases --on-disk` now builds its workspace in an encrypted
+database in a temporary folder. Images are now read, then decoded, in the
+background.
+
+| Case (63 real photos, JPEG, 12 Mpx, on disk) | Fast scroll, before | Fast scroll, after |
+|---|---|---|
+| Gallery of 500 pages with those photos as covers | 29–31 late, worst 180–226 ms | 0 late, worst 18 ms |
+| Image blocks | 52–54 late, worst 98–102 ms | 0 late, worst 18 ms |
+
+(Two runs of each; "before" is the previous version with only `--on-disk`
+added.) An image block now takes its real height once its image is read,
+a moment after it first appears; the editor then remembers that size for
+the session.

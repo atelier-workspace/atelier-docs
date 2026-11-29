@@ -1,0 +1,313 @@
+# Bases de données
+
+> [Accueil](../../README.md) › [Produit](../README.fr.md) › [Fonctionnalités](README.fr.md)
+
+✅ Décidé le 17 novembre 2026 : voir l'[ADR 0008](../../adr/0008-databases.md).
+
+## Le principe, comme dans Notion
+
+- Une base de données est un **document** du workspace, comme une page : elle
+  apparaît dans la barre latérale et peut être rangée dans une page.
+- On définit des **propriétés** une seule fois, au niveau de la base. Elles
+  sont alors disponibles dans **chaque page** de la base.
+- **Chaque ligne est une vraie page** : on peut l'ouvrir et écrire dedans. Ses
+  propriétés s'affichent en haut, au-dessus de son contenu.
+- La propriété **Titre** (« Name ») est toujours là, en premier : c'est le
+  titre de chaque page. On peut la renommer, pas la supprimer.
+- La barre latérale montre les bases, pas leurs lignes (il peut y en avoir
+  des milliers).
+
+## Les valeurs appartiennent à la page
+
+Décidé le 19 novembre 2026, sur le modèle de Notion :
+
+- **Une page créée dans une base** a toutes les propriétés de la base, avec
+  des cellules vides.
+- **Supprimer ou modifier une propriété** (renommer, changer son type, ses
+  options) s'applique à toutes les pages **présentes** dans la base.
+- **Une page sortie de sa base** (elle n'est plus son enfant direct) garde ses
+  valeurs, mais **cachées** : on ne les voit plus et on ne peut plus les
+  modifier. Elles restent pour toujours, et l'app ne propose jamais de les
+  effacer. Les exports, le partage et l'IA ne voient que les valeurs visibles.
+- **Une page qui entre dans une base** (elle y revient, ou elle arrive d'une
+  autre base, ou d'ailleurs) est **adaptée à la base**, jamais l'inverse. Pour
+  chaque propriété de la base, on cherche dans les valeurs de la page :
+  1. une valeur **du même type**, avec le même identifiant ou le même nom
+     (sans tenir compte des majuscules ni des accents : « État » = « etat ») ;
+  2. sinon, une valeur d'un autre type **convertible** (un nombre devient du
+     texte, une sélection devient une sélection multiple…).
+
+  Parmi plusieurs valeurs possibles, **la plus récemment modifiée** gagne
+  (une page qui fait A → B → A avec une modification dans B revient avec
+  cette modification). Les options qui manquent sont **créées** avec leur
+  couleur ; une option du même nom est réutilisée telle quelle.
+- Chaque valeur garde une **copie de sa propriété** (son nom, son type, le
+  nom et la couleur des options choisies) : la correspondance marche même si la
+  base d'origine a été supprimée.
+- Tout ça fait partie du déplacement : ⌘Z l'annule en entier.
+
+**Bon à savoir** (trouvé par les tests de propriétés) : la correspondance se
+fait quand une page **entre** dans une base. Une propriété **ajoutée** à une
+base ne va pas chercher les valeurs cachées des pages déjà dedans ; elle les
+trouvera si la page ressort puis revient.
+
+## Les types de propriétés
+
+| Type | Réglages dans la base | Quand |
+|---|---|---|
+| Titre (« Name ») | — | ✅ Dès le départ |
+| Text | — | ✅ Dès le départ |
+| Number | Format d'affichage : entier, décimal (nombre de décimales), pourcentage, monnaie (€, $, £…). Le format ne change que l'affichage, jamais la valeur | ✅ Dès le départ |
+| Select | Options (nom, couleur) | ✅ Dès le départ |
+| Multi-select | Options (nom, couleur) | ✅ Dès le départ |
+| Status | Options rangées en trois groupes : *To-do*, *In progress*, *Complete* | ✅ Dès le départ |
+| Checkbox | — | ✅ Dès le départ |
+| URL | — | ✅ Dès le départ |
+| Email | — | ✅ Dès le départ |
+| Phone | — | ✅ Dès le départ |
+| Created time | Format de date. Lecture seule : c'est la date de création de la page | ✅ Dès le départ |
+| Last edited time | Format de date. Lecture seule : mise à jour à chaque modification | ✅ Dès le départ |
+| Date | Un jour ou une période (début et fin), avec une heure ou non | ✅ 27 novembre 2026 : on tape comme après `@` (`dec 25 at 5pm`), une période avec `to` ou `→` (`dec 24 to dec 28`) ; la cellule affiche « Dec 24 → Dec 28 ». Le choix du format d'affichage viendra avec la traduction |
+| Files | — | Plus tard, avec les médias chiffrés |
+| Relation, rollup, formule | — | Plus tard : ils relient les bases entre elles |
+
+- Renommer une propriété ou une option garde toutes les valeurs.
+- Supprimer une propriété supprime ses valeurs dans toutes les pages (⌘Z
+  ramène tout).
+- Changer le type d'une propriété convertit ce qui peut l'être et vide le
+  reste, après confirmation.
+
+## Modifier les valeurs
+
+- On modifie une cellule **directement dans le tableau** : un clic sur un
+  texte, un nombre, une URL, un email ou un téléphone en fait un petit champ
+  de saisie (Entrée, Échap ou un clic ailleurs enregistre) ; un clic sur une
+  sélection, une sélection multiple ou un statut ouvre la liste de ses
+  options, avec un filtre et « Create » pour en ajouter une ; une case se
+  coche d'un clic. Chaque modification s'annule avec ⌘Z.
+- Les nombres se tapent comme on veut : « 1 234,50 € », « $1,234.50 »,
+  « 25% » (seul le nombre est gardé, le format ne change que l'affichage).
+- Dans les cellules et les noms de propriétés, les raccourcis de macOS
+  marchent : ⌥⌫ (mot précédent), ⌘⌫ (tout avant le curseur), ⌥←/→ (par
+  mot), ⇧⌥←/→ (sélection par mot), ⌘A.
+- Le tableau défile de côté quand il est plus large que la fenêtre.
+- **Les propriétés s'affichent aussi en haut de chaque page de la base**,
+  sous son titre, et se modifient de la même façon.
+
+## Modifier les propriétés
+
+- Un clic sur l'en-tête d'une colonne ouvre son menu, comme dans Notion :
+  son **nom** (enregistré en fermant le menu), **Edit property** (couleur et
+  suppression des options, ou format d'un nombre : nombre, avec virgules,
+  pourcentage, €, $, £, ¥, CHF), **Change type** (les valeurs sont
+  converties, les options gardées), **Filter** (pas encore), **Hide**
+  (masque la colonne dans la vue affichée), **Duplicate** (avec ses
+  valeurs), **Copy** (copie son nom) et **Delete property**. Le titre peut
+  seulement être renommé et copié.
+- Le **+** au bout de l'en-tête ajoute une propriété : on choisit son type,
+  puis on tape son nom.
+- Chaque type a son icône (Lucide, comme le reste de l'app).
+- Au-dessus du tableau, les **onglets des vues**, un **+** pour ajouter une
+  vue, le bouton **réglages** et le bouton **New** (ajoute une ligne et
+  l'ouvre).
+- **+ New page**, sous les lignes, ajoute une ligne sans l'ouvrir : on tape
+  son nom directement dans le tableau (Entrée valide).
+- À gauche de chaque ligne (au survol) : une **poignée ⋮⋮** pour la
+  déplacer dans l'ordre manuel, et une **case** pour la sélectionner. La
+  case de l'en-tête sélectionne tout (ou rien). Avec des lignes
+  sélectionnées, les onglets laissent place à « N selected » et
+  **Delete** (les pages vont à la corbeille ; Cmd+Z les ramène) ; tirer la
+  poignée d'une ligne sélectionnée déplace toute la sélection. Échap vide la
+  sélection.
+- Une page sans icône montre l'icône « page » de Lucide.
+- On **redimensionne une colonne** en tirant le bord droit de son en-tête,
+  entre 80 et 800 pixels. Chaque vue garde ses propres largeurs (Cmd+Z
+  annule, Échap pendant le geste aussi).
+- Le bouton réglages ouvre le **menu de la vue** : son nom, puis « View
+  settings » (**Layout type** : tableau seulement pour l'instant ;
+  **Property visibility** : afficher ou masquer chaque propriété ; Filter,
+  Sort et Conditional Colour pas encore), puis « Data source » (**Edit
+  properties** : ouvre le menu d'une propriété ; Data Source et Lock
+  Database pas encore), et **Delete view** en bas (grisé pour la dernière
+  vue de la base, qui ne peut pas être supprimée).
+- Un **clic droit sur un onglet** de vue ouvre un petit menu avec
+  **Delete view** (même règle).
+- Une propriété et une vue peuvent avoir leur **icône** (emoji ou symbole,
+  comme une page) : un clic sur l'icône à gauche du nom, dans leur menu,
+  ouvre le sélecteur d'icônes. Sans icône choisie, on voit celle du type
+  (propriété) ou de la mise en page (vue).
+- Filtrer, trier, grouper et « Wrap content » viendront avec les réglages
+  des **vues** : ce sont des réglages d'une vue, pas de la base. « AI
+  Autofill », « Calculate », « Freeze », « Insert left/right » et « Property
+  access » ne sont pas prévus pour l'instant.
+
+## Dupliquer une base (plus tard)
+
+Deux actions, comme Notion : **Dupliquer** (propriétés, vues et pages) et
+**Dupliquer sans le contenu** (propriétés et vues seulement).
+
+## Les vues
+
+Chaque vue a un nom, un type, et ses propres colonnes visibles (ordre,
+largeur), tris et filtres. Ordre de développement :
+
+1. **Tableau** (comme la capture de Notion du 17 novembre 2026) ;
+2. **Galerie** : des cartes en grille ;
+3. **Board** : des colonnes par sélection ou statut (kanban) ;
+
+   Commencés le 27 novembre 2026 (le cœur) : une vue peut être une galerie
+   ou un board. Le board range les lignes de la vue (filtrées et triées)
+   en colonnes : d'abord « sans valeur », puis une par option, dans l'ordre
+   du menu (pour un statut, par groupe). Il regroupe par un Select ou un
+   Status (le premier Status de la base, sinon le premier Select, au
+   départ). Déplacer une carte change sa valeur, et sa place si la vue
+   n'est pas triée. Supprimer la propriété de regroupement, ou changer son
+   type, laisse le board sans regroupement ;
+
+   La **galerie** est dans l'app depuis le 27 novembre 2026 : « Layout
+   type » › « Gallery ». Chaque carte montre le titre de la page, puis les
+   valeurs non vides des propriétés affichées (en lecture seule) ; un clic
+   ouvre la page, et une dernière carte « + New page » en ajoute une. Les
+   filtres, les tris et les propriétés masquées de la vue s'appliquent.
+   Depuis le 28 novembre 2026, une carte montre en haut la couverture
+   (image) de sa page ; dès qu'une carte de la galerie en a une, les
+   autres ont une bande vide, pour rester alignées. En pleine page, la
+   galerie ne dessine que les lignes de cartes à l'écran et montre 100
+   cartes, puis « Load more » en ajoute 100 ;
+
+   Le **board** est dans l'app depuis le 27 novembre 2026 : « Layout
+   type » › « Board ». Chaque colonne montre la pastille de son option (ou
+   « No Status »), le nombre de cartes, ses cartes (comme celles de la
+   galerie), puis « + New page », qui crée une page déjà dans cette colonne
+   et l'ouvre. « Group by » dans le menu de vue choisit la propriété des
+   colonnes ; sans Select ni Status, le board dit ce qu'il lui faut. Le
+   board défile de côté quand il est plus large que la fenêtre. On glisse
+   une carte vers une autre colonne (elle prend son option) ou à une
+   autre place (si la vue n'est pas triée) : elle s'estompe, une ligne
+   bleue montre où elle tombe et son titre suit le pointeur ; Échap
+   annule, ⌘Z revient en arrière. Un clic sans glisser ouvre la page. Chaque
+   colonne montre 25 cartes, puis « Load more » en ajoute 25 (depuis le
+   28 novembre 2026) ;
+4. les autres (liste, calendrier, chronologie) ensuite.
+
+Première étape (26 novembre 2026) : une base a une ou plusieurs vues en
+onglets, toujours au moins une (« Table » pour une base neuve). Chaque vue
+a un nom, un type (le tableau pour l'instant) et peut **masquer** des
+propriétés, jamais le titre. Masquer une propriété ne change que la vue,
+pas les valeurs. Chaque vue garde aussi la largeur de ses colonnes (27
+novembre 2026).
+
+**Tris** (27 novembre 2026) : une
+vue peut trier ses lignes par une ou plusieurs propriétés, chacune dans
+l'ordre croissant ou décroissant. Le premier tri compte le plus ; le
+suivant départage les égalités ; à égalité complète, l'ordre manuel reste.
+Le texte se compare sans majuscules ni accents, les options dans l'ordre de
+leur menu, les statuts par groupe (To-do, In progress, Complete) puis dans
+l'ordre du menu, les cases décochées avant les cochées. Les cellules vides
+vont toujours à la fin, dans un sens comme dans l'autre, comme dans Notion.
+Les dates de création et de modification ne se trient pas encore (les
+pages ne les gardent pas) : les menus ne les proposent pas.
+
+Dans l'interface : le menu d'une propriété propose « Sort ascending » et
+« Sort descending » (une coche montre le sens actuel ; le choisir à
+nouveau retire le tri). La page « Sort » du menu de vue liste les tris :
+un clic inverse le sens, « × » retire le tri, et « Add a sort » ajoute
+une propriété. Sous les onglets, une pastille par tri (flèche et nom de
+la propriété) ouvre cette page. Tant qu'une vue est triée, la poignée
+⋮⋮ des lignes disparaît : l'ordre manuel ne se verrait pas. Chaque
+changement s'annule avec ⌘Z.
+
+**Filtres** (27 novembre 2026) : une
+vue n'affiche que les lignes qui passent **tous** ses filtres (les « ou »
+et les groupes viendront plus tard). Une même propriété peut avoir
+plusieurs filtres, par exemple « Prix > 10 » et « Prix < 50 ». Conditions :
+
+- **toutes les propriétés** (sauf la case à cocher et les dates) : est
+  vide, n'est pas vide ;
+- **texte** (et titre, URL, email, téléphone) : est, contient, ne
+  contient pas, sans tenir compte des majuscules ni des accents ;
+- **nombre** : =, >, < ;
+- **select, statut, multi-select** : est l'une des options, n'est aucune
+  des options (un multi-select passe s'il a l'une des options) ;
+- **case à cocher** : cochée, non cochée (une case jamais cochée compte
+  comme non cochée) ;
+- **date** : est, avant, après, au plus tard le, au plus tôt le, est
+  vide, n'est pas vide. Le jour se tape comme après `@` ; « today »,
+  « tomorrow » et « yesterday » restent **relatifs** (« avant today »
+  montre toujours ce qui est en retard). Les heures ne comptent pas ; une
+  période passe « est X » si X est dedans, « avant X » si elle est finie
+  avant X.
+
+Le tri par date range par jour de début, puis de fin ; le même jour, une
+date sans heure passe avant une date avec heure.
+
+Un filtre pas encore rempli (texte vide, pas de nombre, aucune option)
+ne cache rien. Supprimer une option la retire des filtres ; changer le
+type d'une propriété retire les filtres qui ne vont plus. Une ligne créée
+dans une vue filtrée reçoit les valeurs demandées par les filtres quand
+c'est simple (« est », « = », « est l'une des options », case à cocher),
+pour ne pas disparaître aussitôt.
+
+Dans l'interface : « Filter » dans le menu d'une propriété ajoute un
+filtre sur elle et ouvre sa page. La page « Filter » du menu de vue liste
+les filtres (un clic en ouvre un, « × » le retire) et propose d'en
+ajouter. La page d'un filtre montre les conditions possibles pour son
+type (une coche sur la condition choisie), puis ce qu'il cherche : un
+champ de texte ou de nombre (« 2,5 » se lit 2,5), ou les options à
+cocher ; « Delete filter » en bas. Pendant la frappe, le tableau se
+filtre en direct ; le texte n'est enregistré qu'en quittant la page (une
+seule étape d'annulation). Sous les onglets, une pastille par filtre le
+résume (« Status: Done, In progress ») et ouvre sa page, à côté des
+pastilles des tris. Les filtres et les couleurs conditionnelles
+viendront ensuite.
+
+## Où apparaissent les bases
+
+> ✅ Fait le 29 novembre 2026
+> ([ADR 0023](../../adr/0023-data-sources-and-view-blocks.md)) : une base
+> affichée dans une page est un **bloc de vue** avec ses propres vues,
+> copiées et jamais synchronisées. « Database – Inline » demande d'où
+> viennent les données : « New data source », ou une base existante, puis
+> une de ses vues (copiée) ou « New view ». Une base créée depuis une page
+> est rangée à la racine mais la barre latérale la montre sous la page, en
+> « Base – Vue » (un clic ouvre la page sur le bloc), tant qu'une page la
+> montre. Supprimer le bloc ne supprime jamais les données ; un bloc dont
+> la base est dans la corbeille propose « Restore ». Clic droit sur l'onglet
+> d'une vue de bloc : « Push to data source » ajoute une copie de la vue à
+> la base (« Table 2 » si le nom est pris). Dupliquer une page dont les
+> bases ont plus de 100 lignes demande « Duplicate everything » ou
+> « Properties and views only ».
+
+1. **En pleine page** d'abord, avec leurs vues en onglets : depuis « New
+   database » dans la barre latérale, ou `/database` dans une page (la base
+   devient une sous-page, comme `/page`) ;
+2. **dans une page** ensuite : un bloc qui affiche une vue d'une base, créée
+   là ou déjà existante ailleurs (« vue liée »). Commencé le 27 novembre
+   2026 : le cœur sait placer une sous-base **en ligne** dans sa page (ses
+   vues et ses lignes y sont affichées) ou comme un simple lien. Une base
+   en ligne se comporte comme un lien de sous-page : la supprimer l'envoie
+   à la corbeille, dupliquer la page la copie. Ses vues sont celles de la
+   base (un tri ajouté dans la page se voit aussi en pleine page). Les vues
+   liées, avec leurs propres vues, viendront ensuite.
+
+   Dans l'app : le menu `/` propose « Database – Inline » (la base dans la
+   page, avec une colonne « Tags » ; le curseur reste dans la page, sur la
+   ligne suivante) et « Database – Full page » (le lien, qui ouvre la
+   base). Une base en ligne montre son titre (un clic l'ouvre en pleine
+   page), ses onglets, ses pastilles, son en-tête, ses lignes et « + New
+   page », dans la largeur de la page ; elle défile de côté si elle est plus
+   large. Elle montre au plus 50 lignes : au-delà, une ligne propose de
+   l'ouvrir en pleine page, où les longues bases défilent sans à-coups.
+
+## Performances
+
+- Ouvrir une base charge les valeurs de propriétés de toutes ses lignes en
+  une fois (quelques Mo pour 10 000 lignes), triées et filtrées en
+  quelques millisecondes.
+- Le contenu d'une ligne (ses blocs) n'est chargé que si on l'ouvre.
+- Le tableau ne dessine que les lignes visibles.
+
+## Ressources
+
+Voir les [ressources](../resources.fr.md) : l'aide de Notion sur les bases et
+les vues.

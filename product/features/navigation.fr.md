@@ -1,0 +1,86 @@
+# Organisation et navigation
+
+> [Accueil](../../README.md) › [Produit](../README.fr.md) › [Fonctionnalités](README.fr.md)
+
+- ✅ **Navigation entre les pages** (25 octobre 2026) : chaque sous-page
+  apparaît comme un bloc cliquable dans sa page parente ; cliquer dessus
+  ouvre la page. Des petites flèches ← → en haut de la fenêtre permettent de
+  revenir à la page précédente et d'avancer, **comme l'historique d'un
+  navigateur** (décidé le 25 octobre 2026).
+  Le fil d'Ariane ([§6.1](documents.fr.md)) permet de remonter à n'importe quelle page parente.
+- ✅ **Créer une page** : depuis le menu `/` (« Page »), ce qui crée une
+  sous-page à cet endroit et l'ouvre, comme Notion ; puis depuis la barre
+  latérale.
+- **Une page vide reste là** (décidé le 31 octobre 2026) : si on crée une
+  page et qu'on la quitte sans rien écrire (titre vide, aucun contenu), elle
+  n'est pas supprimée. Elle reste dans la barre latérale et dans sa page
+  parente, affichée « Untitled », comme dans Notion. Seule l'action
+  « Delete » (ou ⌘Z juste après la création) la fait disparaître.
+- **Onglets** : la façon normale de garder plusieurs pages ouvertes, dans
+  une seule fenêtre (plus tard, plusieurs fenêtres de la même app). Ouvrir le
+  même workspace dans une deuxième copie de l'app est refusé avec un message
+  clair (« déjà ouvert dans une autre fenêtre ») : voir le
+  [stockage](../storage-and-sync.fr.md) (17 novembre 2026).
+- Barre latérale repliable, avec toutes les pages du workspace et la page
+  courante mise en évidence
+- ✅ **Comportement de la barre latérale** (fait le 23 novembre 2026,
+  [ADR 0015](../../adr/0015-sidebar-hidden-floating-pinned.md)) : cachée, elle
+  apparaît **en flottant** au survol du bord gauche, avec un rendu givré et
+  un léger grain, sans déplacer le contenu. **⌘S** (ou ⌘\\) l'ancre vraiment
+  et le contenu lui fait alors de la place. Elle fonctionnera de la même façon
+  sur les whiteboards.
+- ✅ **Réorganiser l'arbre au glisser-déposer** (23 novembre 2026) : on attrape
+  une page dans la barre latérale, avec ses sous-pages. Le haut d'une ligne
+  place avant, le milieu place dedans (une page repliée se déplie si on y
+  reste un instant), le bas place après. Une ligne bleue montre l'endroit,
+  Échap annule et ⌘Z remet la page à sa place.
+- ✅ **Clavier dans l'arbre** (23 novembre 2026) : un clic sur une page rend sa
+  ligne active. Les flèches parcourent l'arbre (← replie, → déplie), Entrée
+  revient au texte, **⌘C / ⌘V / ⌘D** copient, collent et dupliquent la page
+  avec ses sous-pages, tant que la souris est sur la barre latérale et
+  qu'aucun bloc de la page n'est sélectionné (les blocs sélectionnés passent
+  toujours en premier). Taper du texte ou cliquer dans la page rend aussitôt
+  le clavier à la page ; le simple survol ne le prend jamais. **Retour
+  arrière** (ou Suppr) met la page active à la corbeille (24 novembre 2026).
+- ✅ **Menu de page** (24 novembre 2026, maquette Figma « Page Menu ») : clic
+  droit sur une page de la barre latérale, ou son bouton « … ». Il montre le
+  type du document, puis **Copy** (toute la page : Atelier la recolle comme
+  une copie avec ses sous-pages, les autres apps reçoivent son texte en
+  Markdown), **Duplicate**, **Rename** (ouvre la page, son titre entier sélectionné),
+  **Move to** (une recherche de la page de destination, ou « Private » pour
+  le premier niveau), **Move to Bin** (en rouge au survol). Menu ouvert,
+  **Suppr** ou Retour arrière met sa page à la corbeille, même si le curseur
+  était dans le texte de la page. Les favoris et l'ouverture dans un nouvel
+  onglet ou une nouvelle fenêtre sont cachés en attendant d'exister
+  (25 novembre 2026, [ADR 0018](../../adr/0018-search-palette-and-workspace-name.md)). « Change icon » quitte ce menu : l'icône se change
+  depuis la page elle-même.
+- ✅ **Traînée au survol** (24 novembre 2026) : le survol d'une page de la
+  barre latérale s'allume tout de suite et s'éteint en 160 ms quand la souris
+  part. Balayer vite une liste laisse une petite traînée de deux ou trois
+  lignes qui s'effacent. Réglage : `HOVER_TRAIL_FADE_MS` dans `theme.rs`.
+  Les liens vers des sous-pages, dans les pages, ont le même survol (mêmes
+  coins arrondis, même traînée)
+- ✅ **Barre du haut** (24 novembre 2026) : opaque, au-dessus de la page, sans
+  fondu ; la page défile sous son bord. L'effet paper et la barre flottante
+  ont été essayés puis mis de côté (ils cassaient les coins arrondis avec
+  une cover)
+- À prévoir : repli automatique (option) quand la fenêtre devient trop
+  étroite, barre d'onglets cachée par défaut et visible au survol du haut
+  (option pour désactiver), passage rapide d'un workspace à l'autre comme
+  dans Arc et Zen.
+- ➕ Pages favorites et pages récentes dans la barre latérale
+- ✅ **Recherche ⌘K** (25 novembre 2026) : ⌘K, ou un clic sur « Search »
+  dans la barre latérale, ouvre une recherche par titre ; ↑/↓, Entrée pour
+  ouvrir, Échap pour fermer. Sur du texte sélectionné ou un lien, ⌘K édite
+  toujours le lien, comme dans Notion. À venir : chercher aussi dans le
+  contenu des pages (phase 3).
+- ✅ **Nom du workspace** (25 novembre 2026) : un clic sur le nom, en bas de
+  la barre latérale, permet de le renommer ; Entrée enregistre.
+- **Glisser un document vers la barre latérale** (essentiel ajouté le
+  29 novembre 2026) : une sous-page (son bloc-page) ou une carte de
+  whiteboard, glissée depuis la page ou le board vers l'arbre, pour l'y
+  ranger, que la barre latérale soit flottante ou épinglée
+- Recherche dans la page (⌘F)
+- Rétroliens (« quelles pages parlent de celle-ci ? »)
+- Raccourcis clavier, affichés au survol de chaque bouton
+- Utilisation de la barre de menus universelle de macOS

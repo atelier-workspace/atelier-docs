@@ -1,0 +1,165 @@
+# Stockage et synchronisation
+
+> [Accueil](../README.md) › [Produit](README.fr.md)
+
+## Stockage local et chiffrement
+
+✅ **Décidé le 25 octobre 2026** : voir l'[ADR 0003](../adr/0003-encrypted-local-database.md).
+
+- **Une base de données locale chiffrée par workspace** : un seul fichier
+  SQLite, entièrement chiffré (SQLCipher). Sans la clé, le fichier est
+  illisible ; avec la clé, l'app l'interroge normalement.
+- **Deux niveaux d'information** :
+  - les **métadonnées** de chaque page (titre, emoji, parent, tags, dates) :
+    légères, toujours disponibles, pour afficher la barre latérale, filtrer par
+    tag, trier par date ;
+  - le **contenu** de chaque page (ses blocs) : chargé seulement quand on ouvre
+    la page.
+- **Les médias** (images, vidéos, audio) ne vont pas dans la base : ce sont des
+  fichiers chiffrés rangés à côté.
+- **La recherche** utilise un index plein texte rangé dans la même base, donc
+  chiffré lui aussi.
+- **Une clé, plusieurs façons de l'ouvrir** (décidé le 17 novembre 2026, [ADR 0007](../adr/0007-saving-pages.md)) :
+  le workspace est chiffré avec une seule clé, **calculée à partir de la
+  phrase de récupération** : la phrase seule ouvre toujours le workspace,
+  même si tout le reste du dossier est perdu. On l'ouvre :
+  - **🔒 avec l'ordinateur**, tous les jours : **Touch ID ou le mot de passe
+    du Mac**, qui gardent une copie de la clé dans le Trousseau (Secret
+    Service sous Linux, Windows Hello sous Windows) ;
+  - **📝 avec la phrase de récupération** de 24 mots, affichée une fois à la
+    création : on la range dans un ou plusieurs gestionnaires de mots de
+    passe (Apple Mots de passe, Bitwarden, 1Password…) ou sur papier. Elle
+    sert sur un autre ordinateur, après une réinstallation, si le fichier
+    `keys` est perdu, ou pour ouvrir une sauvegarde ;
+  - **🔑 avec des passkeys** (plus tard, en option) : une par gestionnaire,
+    pour déverrouiller sans taper la phrase.
+
+  Le fichier `keys` ne contient jamais la clé : seulement l'identifiant du
+  workspace et une « empreinte » de la clé, qui permet de reconnaître tout
+  de suite une mauvaise phrase. Touch ID demande une app signée par Apple :
+  en attendant, la clé est dans le Trousseau sans Touch ID.
+- **Chaque état du dossier a son écran clair**, et l'app ne crée, ne
+  remplace ni ne supprime jamais rien sans qu'on le demande :
+  - fichier `keys` manquant : la phrase rouvre le workspace et réécrit le
+    fichier ;
+  - pages (`workspace.db`) manquantes : rien n'est touché ; on peut ouvrir
+    le dossier dans le Finder, quitter, ou repartir d'un workspace vide
+    (avec confirmation, **la phrase reste la même**) ;
+  - pages d'un autre workspace dans le dossier : message, bouton Finder,
+    rien n'est touché.
+- ✅ **En place depuis le 17 novembre 2026** : le fichier du workspace est
+  illisible sans la clé. Au premier lancement, l'app affiche la phrase une
+  seule fois ; sur un autre ordinateur, elle la demande. Un workspace
+  enregistré avant le chiffrement est chiffré automatiquement, sans rien
+  perdre. Pendant le développement, macOS peut demander le mot de passe du
+  Mac pour le Trousseau après chaque recompilation (l'app n'est pas encore
+  signée).
+
+### Une seule app par workspace
+
+✅ **Décidé le 17 novembre 2026** ([ADR 0007](../adr/0007-saving-pages.md)).
+
+- Deux exemplaires de l'app ouverts sur le même workspace auraient chacun
+  leurs pages en mémoire : le dernier à enregistrer effacerait sans
+  prévenir les modifications de l'autre.
+- **Un verrou l'empêche** : l'app verrouille un petit fichier du dossier du
+  workspace en l'ouvrant. Un deuxième exemplaire voit le verrou et affiche
+  « Ce workspace est déjà ouvert dans une autre fenêtre ». Le système retire
+  le verrou si l'app plante : pas de verrou fantôme.
+- **La façon normale de voir plusieurs pages, ce sont les onglets** (et plus
+  tard plusieurs fenêtres), dans une seule app qui partage le même workspace
+  en mémoire : toujours à jour, rien à synchroniser.
+- **Plusieurs appareils** (Mac, iPhone…) : c'est la synchronisation, plus
+  bas, qui fusionne les modifications.
+
+### Les autres documents : tableaux blancs et bases de données
+
+- La base est prête pour eux : la liste des documents a une colonne « type »
+  (page aujourd'hui, tableau blanc et base de données demain), et tous les
+  documents partagent le même genre d'identifiant. Un tableau blanc est
+  rangé, imbriqué, supprimé et annulé comme une page.
+- Le contenu est enregistré **en octets** (pas en texte), dans un format
+  versionné propre à chaque type de document. Le texte en clair ne sert
+  qu'aux titres (barre latérale, tris) et, plus tard, à la recherche.
+- **Un tableau blanc est enregistré par tuiles** (des carrés du canevas) :
+  ajouter un trait ne réécrit que sa tuile, et l'app ne charge que les
+  tuiles visibles. Une page, elle, est enregistrée d'un bloc.
+- Les images et fichiers vont dans le dossier `media/`, chiffrés, pas dans
+  la base.
+
+### Sauvegarder et déplacer un workspace
+
+- Un workspace est **un simple dossier**, qu'on peut copier, déplacer ou
+  sauvegarder à la main, sans l'app (sur Mac :
+  `~/Library/Application Support/Atelier/workspaces/`). Time Machine le
+  sauvegarde automatiquement. Le copier de préférence app fermée.
+- **Ouvrir une copie** sur un autre ordinateur : l'app demande la phrase de
+  récupération (ou une passkey).
+- Un menu **« Afficher dans le Finder »** ouvre ce dossier, caché par défaut.
+- Plus tard : **« Exporter une sauvegarde »** (un seul fichier chiffré,
+  ouvrable partout avec la phrase), puis les exports dans d'autres formats
+  (Markdown avec images, HTML, PDF, JSON).
+- Ne pas mettre ce dossier dans iCloud Drive ou Dropbox pendant que l'app
+  l'utilise : la synchronisation est faite pour ça.
+- ❓ Choisir l'emplacement du workspace (comme un coffre Obsidian) : à voir.
+
+### L'enregistrement automatique
+
+✅ **Décidé le 17 novembre 2026** : voir l'[ADR 0007](../adr/0007-saving-pages.md).
+
+- Il n'y a **pas de bouton « Enregistrer »** : l'app enregistre toute seule
+  les pages modifiées **1 seconde après la dernière frappe**, puis quand on
+  change de page et quand on quitte.
+- Chaque enregistrement est une **transaction** : soit tout est écrit, soit
+  rien. Le fichier n'est jamais à moitié écrit.
+- En cas de plantage, on perd **au plus la dernière seconde** de frappe.
+  Si on tape sans aucune pause, l'app enregistre quand même **au moins
+  toutes les 5 secondes**.
+- ✅ **En place depuis le 17 novembre 2026.** Le workspace est rangé dans
+  `~/Library/Application Support/Atelier/workspaces/` sur Mac. Pour essayer
+  sans toucher à ses vraies notes : `cargo run -- --workspace <dossier>`.
+- Le **chiffrement** est fait par la base elle-même (SQLCipher), au moment
+  où elle écrit sur le disque : rien de lisible n'arrive jamais dans le
+  fichier. Dans l'app ouverte, les pages sont en clair en mémoire, comme
+  dans toutes les apps chiffrées.
+- **Au premier lancement**, l'app crée un workspace avec les pages de
+  bienvenue ; aux lancements suivants, elle rouvre ce même workspace, avec
+  tout ce qu'on y a écrit.
+
+## La synchronisation
+
+### Le principe
+
+- ✅ L'app est complète **sans aucune synchro**.
+- ✅ Tout est chiffré **sur l'appareil** : les moyens de transport ne
+  transportent que des paquets illisibles.
+- ✅ Chaque appareil écrit **dans son propre journal** de modifications. Il n'y
+  a donc jamais de conflit de fichiers, et c'est l'app qui fusionne (technique
+  « CRDT »). C'est ce même journal qui donne l'historique des pages ([§6.7](features/history-and-safety.fr.md)).
+- ✅ Les moyens de transport sont **interchangeables et cumulables**.
+- ✅ Un nouvel appareil se connecte par **QR code** ou avec la **phrase de
+  récupération**.
+
+### Les moyens de transport prévus
+
+| Transport | Pour qui | Remarque |
+|---|---|---|
+| Dossier cloud (iCloud, Google Drive, Dropbox, Syncthing) | Tout le monde | Le plus simple, à faire en premier |
+| Stockage S3 / WebDAV (Nextcloud, NAS, B2…) | Utilisateurs à l'aise | Quelques centimes par mois |
+| « Boîte aux lettres » maison sur un Raspberry Pi | Ceux qui auto-hébergent | Un seul petit programme à lancer |
+| Pair-à-pair sur le réseau local | Tout le monde, automatique | Appareils allumés en même temps |
+| ⭐ **Pair-à-pair via Internet** (iroh) | Tout le monde | **Jugé très important par Alexandre** |
+| Échange manuel (fichier chiffré, AirDrop, clé USB) | Secours | — |
+| ❓ Boîte aux lettres hébergée par le projet, payante | Financement | À décider plus tard |
+
+**Ordre de développement :** local seul → dossier cloud → S3/WebDAV → boîte
+aux lettres → pair-à-pair (réseau local, puis Internet).
+
+### Les limites assumées
+
+- Sur mobile, il faut un transport toujours disponible : le pair-à-pair seul
+  ne suffit pas.
+- Le service de stockage voit le nombre et la taille des fichiers, pas leur
+  contenu.
+- **Perdre tous ses appareils et sa phrase de récupération, c'est perdre ses
+  données.** Le parcours de sauvegarde des clés devra être très soigné.
