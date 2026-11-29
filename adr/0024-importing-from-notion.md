@@ -266,7 +266,29 @@ Licences are checked again when each crate is added.
 4. **Icons** (core): Notion icons to Atelier's symbols. Downloads come
    with the HTTP client's own decision.
 5. **The app**: an "Import" entry (Settings, and the sidebar), choosing
-   files, progress, the report.
+   files, progress, the report. Done 2026-11-29, as Alexandre decided:
+   - a **whole workspace** from Settings ("Import a Notion workspace…"),
+     to the top level; **a page and its sub-pages** from any page's menu
+     ("Import from Notion…"), **under that page**. Several `.zip` can be
+     chosen at once;
+   - the core's `ImportJob` works **a few milliseconds per frame** (8 ms
+     every 16 ms) on the interface's thread: the workspace and its
+     database are only changed from that thread, so splitting the work
+     keeps the app responsive without sharing them. Nothing reaches the
+     tree before `finish`, which adds everything as **one undo step**;
+   - the progress sits **at the bottom of the sidebar** ("Importing… 120 /
+     400" and a bar), so the user keeps working; its "×" asks before
+     stopping ("Stop the import?"), and stopping adds nothing;
+   - while it runs, **the page receiving the import and its ancestors
+     can't be moved, binned or deleted** (`ImportJob::protects`): the app
+     says so in a notice. If that page is gone anyway, the import goes to
+     the top level and the report says so;
+   - at the end, "Import finished · View report" opens the report: what
+     was imported, then every conversion page by page (a click opens the
+     page), with "Copy report" and "Done".
+   A simple version with the existing components, for Alexandre to
+   refine with a mock-up. Later: reading the HTML on another thread (the
+   heaviest part), if big imports need it.
 
 ## Consequences
 
@@ -280,5 +302,5 @@ Licences are checked again when each crate is added.
 
 ## Open points
 
-- Whether the app offers "Import here" in a page's menu, to put an import
-  under that page instead of the top level.
+- ~~Whether the app offers "Import here" in a page's menu~~: yes, decided
+  2026-11-29 ("Import from Notion…" in a page's menu imports under it).

@@ -8,7 +8,10 @@
 4. Correcteur orthographique
 5. Onglets multiples
 6. Import depuis Notion, Obsidian et Craft. Notion avancé à la v0.0.1,
-   depuis l'export du workspace entier ou d'une ou plusieurs pages
+   depuis l'export du workspace entier (Settings, à la racine) ou d'une ou
+   plusieurs pages (menu « … » d'une page, sous cette page). ✅ Utilisable
+   dans l'app le 29 novembre 2026 : progression en bas de la barre
+   latérale, annulation avec confirmation, rapport des conversions
    (29 novembre 2026, [ADR 0024](../../adr/0024-importing-from-notion.md))
 7. Partage d'une page en lecture seule (d'abord par export HTML)
 8. Synchro avec un calendrier externe
