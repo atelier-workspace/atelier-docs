@@ -161,6 +161,23 @@ migration ([ADR 0009](0009-no-migrations-before-first-release.md)).
      (block, database), like its mentions. Creating from a new data source
      (stored at the root, marked as created from a block) or an existing
      one (a copy of one of its views, or a new view).
+     Core done 2026-11-29: `Block::views`, `BlockKind::DatabaseView`
+     (no longer a link: `linked_page` only knows page blocks;
+     `needs_a_document` keeps both out of "turn into" and inserts),
+     `View::copy_with_new_id` and `View::tidy_for`, a page invariant (a
+     view block has views, no other block has any),
+     `Workspace::create_database_view` (`ViewSource::New` /
+     `ViewSource::Existing` with `ViewStart::CopyOf` or `NewView`),
+     `Workspace::views` and `Workspace::edit_views` with a `ViewsOwner`
+     (a database, or a block), `Workspace::data_source_state` and
+     `Workspace::pages_showing`. The index keeps each page's view blocks
+     and whether a database was made in a page (`DocumentInfo` and SQLite
+     schema 9); the page format is version 14, the clipboard version 2.
+     `create_sub_database` only makes full-page databases now. The
+     desktop app creates inline databases as view blocks but still shows
+     and changes the database's own views: drawing the block's views
+     (every view function keyed by a `ViewsOwner` instead of a database
+     id) is left for the next part.
    - **2c** (app): the `/` menu's choice of data source, the sidebar
      entry and the scroll to the block, the "in the trash" and "deleted"
      states.
