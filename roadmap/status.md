@@ -43,6 +43,7 @@ new conversation or on another computer.
 | 2026-11-25 | Toward V0.1: Cmd+K search of page titles (Cmd+K still edits links on selected text), "Move to" and "Rename" in the page menu, the workspace's name renamed in place; favorites, notifications and the unbuilt menu entries hidden; "Move to Bin" red under the mouse | [ADR 0018](../adr/0018-search-palette-and-workspace-name.md) |
 | 2026-11-26 | Database views as tabs (add, rename, delete, reorder), hidden properties, view and property menus, icons for properties and views | [ADR 0008](../adr/0008-databases.md) |
 | 2026-11-27 | Table rows: selection boxes, drag and drop of the selection, inline title for "New page"; resizable columns (80 to 800 px, per view); Lucide "file" icon for pages; "Add cover" lights up while files are dragged in | ADR 0008, ADR 0017 |
+| 2026-11-29 | Linux: the window buttons go left by default (close first), or right, or where the desktop puts them ("Window buttons" in Settings, followed live) | ADR 0016, `window_frame.rs` |
 | 2026-11-24 | Links to sub-pages: Duplicate copies the sub-page, Delete or Backspace sends it to the trash; selected blocks come before the sidebar for Cmd+C/V/D | [ADR 0011](../adr/0011-trash.md) |
 
 ## Toward a usable v0

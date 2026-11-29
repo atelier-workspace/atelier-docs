@@ -34,3 +34,14 @@ which will be translated. No new dependency.
   never content from a workspace.
 - A missing or damaged file brings the default look back, without an error.
 - A per-workspace color would be a later, separate decision.
+
+## Later additions
+
+- **Window buttons side** (2026-11-29, `window_buttons_side`, Linux only):
+  where the app draws the minimize, maximize and close buttons, as Linux
+  leaves that to the app. `left` (the default: close first, then minimize
+  and maximize), `right` (minimize, maximize, then close), or `system`
+  (the desktop's own `button-layout` setting, in its order, followed live;
+  the buttons go right when the desktop gives none). Chosen in the Settings
+  panel; implemented in `window_frame.rs`. The row is hidden on macOS and
+  Windows, which draw their own buttons.
