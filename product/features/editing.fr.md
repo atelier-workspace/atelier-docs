@@ -50,6 +50,10 @@
   vont tomber, et à quelle profondeur (aller vers la droite range une puce,
   une liste numérotée ou un toggle comme enfant du bloc du dessus, comme
   Tab ; les autres blocs restent au plus à côté de lui) ; Échap annule.
+  Des blocs page (un ou plusieurs, sans texte avec eux) glissés jusqu'à
+  l'arbre y partent ensemble ; lâchés au milieu d'un autre bloc page, qui
+  s'allume, ils entrent dans son document (29 novembre 2026,
+  [ADR 0029](../../adr/0029-dragging-documents-to-and-from-the-tree.md)).
   **⌘⇧↑ / ⌘⇧↓** (20 novembre 2026) : le bloc du curseur, ou les blocs
   sélectionnés, passent au-dessus de leur frère précédent ou sous le
   suivant, en sautant toute sa branche ; un premier ou dernier enfant sort

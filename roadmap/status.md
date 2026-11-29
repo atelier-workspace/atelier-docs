@@ -103,15 +103,17 @@ Added by Alexandre on 2026-11-29:
     whiteboard, go into a new page, which takes the place of the
     selection's first block (or card). ✅ Done on 2026-11-29
     ([ADR 0028](../adr/0028-collapse-to-page.md)): "Collapse to page" in
-    the block menu; on a whiteboard, Shift+click selects cards and a
-    right-click opens their menu (the rectangle comes with item 14).
+    the block menu; on a whiteboard, Shift+click or a rectangle (item 14)
+    selects cards and a right-click opens their menu.
 11. **Dragging a document to the sidebar**: a sub-page (its page block)
     or a card dragged from a page or a board onto the sidebar's tree, to
     move it there, whether the sidebar is floating or pinned. ✅ Done on
     2026-11-29 ([ADR 0029](../adr/0029-dragging-documents-to-and-from-the-tree.md)),
     with the other way too: a row of the tree dropped on the open page (a
     page block where the line is), whiteboard (a card where it is dropped)
-    or database (the page becomes its last row).
+    or database (the page becomes its last row). Revised the same day:
+    several page blocks or cards go to the tree in one drag, and a page
+    block dropped on the middle of another page block goes inside it.
 12. **The block menu from the keyboard**: selecting the block being typed
     in and opening its menu with one shortcut. ✅ Done on 2026-11-29
     ([ADR 0030](../adr/0030-block-menu-from-the-keyboard.md)): Cmd+/ in
@@ -125,7 +127,12 @@ Added by Alexandre on 2026-11-29:
     drawing as SVG; see the README there); `bundle-macos.sh` turns it into
     an `.icns`, `bundle-linux.sh` puts it in the AppImage. Windows is no longer a target (a "big plus" for later).
 14. **Selecting on a whiteboard by dragging**: a rectangle selects cards,
-    then "Collapse to" (item 10), "Move to", delete…
+    then "Collapse to" (item 10), "Move to", delete… ✅ Done on 2026-11-29
+    ([ADR 0031](../adr/0031-selecting-cards-on-a-whiteboard.md)): dragging
+    on the empty canvas selects the cards the rectangle touches (Shift adds
+    them to the selection); a selected card drags every selected card, in
+    one undo step; Delete or Backspace moves them to the Bin; the cards'
+    menu has "Collapse to page", "Move to" and "Move to Bin".
 
 Proposed outside the v0: page metadata and dark mode (moved there on
 2026-11-29), full whiteboards (strokes, tiles; a large project

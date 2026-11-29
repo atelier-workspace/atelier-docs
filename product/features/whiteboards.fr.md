@@ -142,10 +142,34 @@ tester) :
 whiteboard, glisser dans le vide trace un rectangle qui sélectionne des
 cartes ; on peut alors les regrouper dans une nouvelle page (« Collapse
 to », voir [Manipuler les blocs](editing.fr.md)), les déplacer (« Move
-to »), les supprimer, etc. En attendant le rectangle, Shift+clic
-sélectionne des cartes et un clic droit ouvre leur menu, qui propose déjà
-« Collapse to page » (29 novembre 2026,
-[ADR 0028](../../adr/0028-collapse-to-page.md)). **⌘:** (⌘/ sur QWERTY)
-ouvre ce menu au clavier, sous la dernière carte sélectionnée : Entrée
-regroupe les cartes, Échap ferme le menu et garde la sélection
-([ADR 0030](../../adr/0030-block-menu-from-the-keyboard.md)).
+to »), les supprimer, etc.
+
+✅ **Fait le 29 novembre 2026**
+([ADR 0031](../../adr/0031-selecting-cards-on-a-whiteboard.md)) :
+
+- glisser dans le vide trace un rectangle qui sélectionne les cartes qu'il
+  **touche** ; avec **Shift**, elles s'ajoutent à la sélection. Faire
+  défiler pendant le tracé déplace le canevas sous le rectangle, qui reste
+  accroché au board ;
+- Shift+clic ajoute ou retire une carte ; un clic dans le vide désélectionne
+  tout ; **Échap** ferme le menu, puis arrête le rectangle (ses cartes
+  restent sélectionnées), puis désélectionne tout ;
+- glisser une carte sélectionnée **déplace toute la sélection** : une seule
+  étape d'annulation, et l'ordre de la barre latérale ne change pas.
+  Glissées jusqu'à l'arbre de la barre latérale, toutes les cartes
+  sélectionnées quittent le board ensemble, côte à côte, là où chacune peut
+  aller ;
+- **Suppr** ou **Retour arrière** met la sélection à la **Bin**, en une
+  étape d'annulation ;
+- le clic droit ouvre le menu des cartes : « Collapse to page »
+  ([ADR 0028](../../adr/0028-collapse-to-page.md)), « Move to » (la palette
+  qui déplace les documents, qui ne propose que les endroits où toutes les
+  cartes peuvent aller ; elles y arrivent côte à côte, dans l'ordre des
+  cartes) et « Move to Bin ». **⌘:** (⌘/ sur QWERTY) ouvre ce menu au
+  clavier, sous la dernière carte sélectionnée, sa première ligne
+  surlignée : ↑ et ↓ changent de ligne, Entrée choisit, Échap ferme le menu
+  et garde la sélection
+  ([ADR 0030](../../adr/0030-block-menu-from-the-keyboard.md)).
+
+Plus tard : ⌘A pour sélectionner toutes les cartes, Espace + glisser pour
+déplacer le canevas à la souris.

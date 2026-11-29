@@ -100,3 +100,28 @@ database), or make the page a row.
   the board from the mouse).
 - Dragging several documents at once (several cards, several page blocks)
   comes later.
+
+## Revised on 2026-11-29: several documents, and a page block into another
+
+Alexandre, after trying it: several selected page blocks, or several
+selected cards, must go to the tree in one drag, and a page block dropped
+on another page block of the page must go inside it.
+
+- **Several documents**: a selection made only of page blocks leaves the
+  page like a single one; with text in it, it stays in the page (text has
+  no place in the tree). On a whiteboard, dragging a card selected with
+  others carries the whole selection. The tree shows a place only where
+  every document can go (`Workspace::can_move_pages`, ADR 0031); the drop
+  is one `Workspace::move_pages`, so one undo step, and the documents land
+  side by side in the page's or the cards' order. The label reads
+  "Kyoto + 2".
+- **A page block into another**: dragged page blocks over the middle half
+  of another page block of the open page (the same share as a row of the
+  tree, `ROW_EDGE_SHARE`) go inside its document, if they all can: that
+  block lights up like a row of the tree, and no drop line shows. Over its
+  top or bottom quarter, they still drop between blocks.
+- Desktop: `editor/block_drag.rs` (`BlockDrag::documents`,
+  `into_document`, `page_block_to_go_into`), `editor/sidebar_drag.rs`
+  (`move_documents_in_tree`), `editor/document_drop.rs`
+  (`carried_documents`), `editor/whiteboard_view.rs`
+  (`pressed_documents`). The core already had every rule.

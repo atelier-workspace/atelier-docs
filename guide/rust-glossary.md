@@ -721,3 +721,32 @@ page. `std::mem::take` (see `std::mem::replace` above) does the same for a
 whole field: `mem::take(&mut view.selected_cards)` hands over the selected
 cards and leaves an empty list behind.
 → [`Vec::splice`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.splice), [Book ch. 8.1 (vectors)](https://doc.rust-lang.org/book/ch08-01-vectors.html)
+
+
+## A constant that belongs to a type: `const ALL: [Self; 3]`
+The Book (ch. 3.1) shows constants: a name bound to a value known when
+compiling, written in capitals, with its type always spelled out. Declared
+inside an `impl` block, a constant belongs to the type, like a method, and
+is reached with the type's name: `CardMenuLine::ALL`. Like a `static`
+class attribute in Python or JavaScript, or a constant variable of a
+Blueprint class, except that it can never change.
+
+In Atelier: `CardMenuLine::ALL` lists the cards' menu lines from the top,
+so `next` finds the line below or above by its index, and `%` (the
+remainder) wraps from the last line back to the first.
+→ [Book ch. 3.1 (constants)](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#constants), [Reference (associated constants)](https://doc.rust-lang.org/reference/items/associated-items.html#associated-constants)
+
+
+## All or none: `collect::<Option<Vec<_>>>()`
+The Book (ch. 13.2) shows `collect` turning an iterator into a collection.
+The type asked for decides what it builds: an iterator of `Option` values
+can be collected into **one** `Option<Vec<…>>`, which is `Some(list)` when
+every item was `Some`, and `None` as soon as one is `None` (it stops
+there). `Result` works the same way, stopping at the first error. Like
+`array.every(...)` and `array.map(...)` done in one pass in JavaScript.
+
+In Atelier: `start_block_drag` turns the dragged blocks into their linked
+documents; one block that isn't a page block (no linked document) makes the
+whole group `None`, and `unwrap_or_default()` turns that into an empty
+list: the group can't leave the page.
+→ [Book ch. 13.2 (`collect`)](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-produce-other-iterators), [`Option` implements `FromIterator`](https://doc.rust-lang.org/std/option/enum.Option.html#impl-FromIterator%3COption%3CA%3E%3E-for-Option%3CV%3E)
