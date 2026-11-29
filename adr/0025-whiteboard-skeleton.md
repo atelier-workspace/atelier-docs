@@ -1,7 +1,7 @@
 # ADR 0025: A whiteboard skeleton before the v0
 
-- **Status**: accepted (2026-11-29). Step 1 done the same day (with the
-  undo snapshots planned for step 2); steps 2 to 4 to come.
+- **Status**: accepted (2026-11-29). Steps 1 and 2 (the core) done the
+  same day; steps 3 and 4 (the desktop app) to come.
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0004](0004-pages-and-block-tree.md) (one
   `DocumentId` for every document, the light index),
@@ -150,11 +150,19 @@ pub enum WhiteboardCardKind {
    loading, `validate`, and undo snapshots of whiteboards
    (`DocumentVersion`), so creating a whiteboard can be undone
    (2026-11-29).
-2. Core: the tree operations handle whiteboards: placing a sub-document
-   on a board, move, copy, Bin, restore, delete. Until then, these
-   operations must not be offered on a whiteboard: `move_to_trash`, for
-   one, takes it out of the sidebar before failing (property tests:
-   any sequence of moves, Bin and restores keeps the workspace valid).
+2. ✅ Core: the tree operations handle whiteboards (2026-11-29). Every
+   operation asks the parent's kind how it lists a child (the `links`
+   module: a page block, a database row, a card); `create_on_whiteboard`
+   (a page, a database or a whiteboard, at a place on the canvas),
+   `create_sub_whiteboard` (`/whiteboard`), `move_whiteboard_card`
+   (dragging a card keeps the sidebar's order); move, copy, Bin, restore
+   and delete work on whiteboards and on documents placed on them. A
+   document moved onto a board, or restored there, goes to the board's
+   free position (right of the frontmost card); a card moved between two
+   boards gets one too. The workspace property tests now create boards and
+   cards; they found that `create_sub_page` and `create_sub_database`
+   accepted a database as parent, which broke the tree (fixed: only a page
+   takes page blocks).
 3. Desktop: create, list and open a whiteboard (empty canvas, move, zoom).
 4. Desktop: cards for sub-documents (pages, databases, whiteboards),
    created, dragged and opened; `/whiteboard`.
