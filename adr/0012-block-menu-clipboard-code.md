@@ -24,7 +24,8 @@ few pixels; a longer move is a drag) or a right-click on a block selects it
 second page with every type that holds text), "Duplicate", "Copy",
 "Delete". Up/Down, Enter, Right/Left (in and out of "Turn into") and
 Escape drive it. What the menu holds is kept apart from how it is drawn,
-for the visual rework.
+for the visual rework. Cmd+/ (Cmd+: on AZERTY) opens it without the mouse
+([ADR 0030](0030-block-menu-from-the-keyboard.md)).
 
 ### Copying and pasting blocks
 

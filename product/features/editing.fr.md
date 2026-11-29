@@ -146,9 +146,15 @@
   Une seule annulation remet tout. Dans une page : le menu du bloc. Sur un
   whiteboard : Shift+clic sélectionne des cartes, un clic droit ouvre leur
   menu. Jamais dans une base (ses lignes ne se regroupent pas)
-- **Le menu du bloc au clavier** (essentiel ajouté le 29 novembre 2026) :
-  un raccourci (⌘: sur un clavier AZERTY) sélectionne le bloc où l'on écrit
-  et ouvre son menu
+- ✅ **Le menu du bloc au clavier** (essentiel ajouté et fait le
+  29 novembre 2026, [ADR 0030](../../adr/0030-block-menu-from-the-keyboard.md)) :
+  **⌘:** sur un clavier AZERTY (⌘/ sur QWERTY, Ctrl+/ hors macOS)
+  sélectionne le bloc où l'on écrit et ouvre son menu, placé comme depuis
+  la poignée. Il se pilote au clavier (↑↓, →/←, Entrée, « Search
+  actions »). Échap, ou ⌘: à nouveau, le ferme et remet le curseur (et le
+  texte sélectionné) où il était ; « Turn into », « Font » et « Copy » le
+  remettent aussi, pour continuer à écrire. Sur des blocs déjà
+  sélectionnés, le menu agit sur tous et Échap les garde sélectionnés
 - Couleur du texte
 - Surlignage du bloc
 - ✅ **Liens web** (20 novembre 2026) : ⌘K sur du texte sélectionné ouvre

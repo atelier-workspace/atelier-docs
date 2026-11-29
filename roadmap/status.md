@@ -113,9 +113,12 @@ Added by Alexandre on 2026-11-29:
     page block where the line is), whiteboard (a card where it is dropped)
     or database (the page becomes its last row).
 12. **The block menu from the keyboard**: selecting the block being typed
-    in and opening its menu with one shortcut (Cmd+: on an AZERTY
-    keyboard, the key right of ";" on QWERTY: to settle with the command
-    registry).
+    in and opening its menu with one shortcut. ✅ Done on 2026-11-29
+    ([ADR 0030](../adr/0030-block-menu-from-the-keyboard.md)): Cmd+/ in
+    the code, which the layout turns into Cmd+: on AZERTY (Ctrl+/ outside
+    macOS). Escape puts the cursor back where it was; on selected blocks
+    the menu acts on all of them, and on a whiteboard it opens the
+    selected cards' menu.
 13. **The app's icon** (not final), with the packaging of item 8. ✅ Added
     on 2026-11-29: `assets/app-icon/` in `atelier-desktop`
     (`icon-1024.png`, exported from Figma on Apple's icon grid, and the

@@ -145,4 +145,7 @@ to », voir [Manipuler les blocs](editing.fr.md)), les déplacer (« Move
 to »), les supprimer, etc. En attendant le rectangle, Shift+clic
 sélectionne des cartes et un clic droit ouvre leur menu, qui propose déjà
 « Collapse to page » (29 novembre 2026,
-[ADR 0028](../../adr/0028-collapse-to-page.md)).
+[ADR 0028](../../adr/0028-collapse-to-page.md)). **⌘:** (⌘/ sur QWERTY)
+ouvre ce menu au clavier, sous la dernière carte sélectionnée : Entrée
+regroupe les cartes, Échap ferme le menu et garde la sélection
+([ADR 0030](../../adr/0030-block-menu-from-the-keyboard.md)).
