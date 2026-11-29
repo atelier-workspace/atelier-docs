@@ -81,10 +81,11 @@ reviewed on 2026-11-27; Alexandre picks the order.
    Data migrations start with this first release (ADR 0009), so the saved
    formats must be settled before.
 
-9. **Whiteboard skeleton** ([ADR 0025](../adr/0025-whiteboard-skeleton.md),
-   decided on 2026-11-29): a third kind of document holding cards for its
-   sub-pages, sub-databases and sub-whiteboards, so every next feature
-   handles it and the formats are settled before the v0.
+9. **Whiteboard skeleton** ([ADR 0025](../adr/0025-whiteboard-skeleton.md)):
+   a third kind of document holding cards for its sub-pages,
+   sub-databases and sub-whiteboards, so every next feature handles it and
+   the formats are settled before the v0. ✅ Done on 2026-11-29, in the core
+   and the desktop app.
 
 Proposed outside the v0: full whiteboards (strokes, tiles; a large project
 that makes sense with the iPad), the cover picker's "Link" tab, compressing images in the app,

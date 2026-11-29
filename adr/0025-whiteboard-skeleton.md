@@ -1,7 +1,6 @@
 # ADR 0025: A whiteboard skeleton before the v0
 
-- **Status**: accepted (2026-11-29). Steps 1 and 2 (the core) done the
-  same day; steps 3 and 4 (the desktop app) to come.
+- **Status**: accepted (2026-11-29). Every step done the same day.
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0004](0004-pages-and-block-tree.md) (one
   `DocumentId` for every document, the light index),
@@ -134,10 +133,22 @@ pub enum WhiteboardCardKind {
 ### In the desktop app
 
 - "New whiteboard" in the sidebar, and `/whiteboard` in a page.
-- On a whiteboard: "New page", "New database" and "New whiteboard" add a
-  card for a new sub-document where the board was clicked.
+- On a whiteboard, a toolbar at the bottom ("Page", "Database",
+  "Whiteboard") adds a card for a new sub-document at the centre of the
+  view, and opens it, ready for its title; Back returns to the board.
+  (Built this way rather than "where the board was clicked": no menu to
+  open on the canvas, and the same three buttons are always in sight.)
 - A whiteboard is listed, moved, renamed, copied, sent to the Bin and
   restored like a page.
+- A board lies right on the app's background (its colour, grain and dots,
+  the dots following the zoom), not in the page's white sheet. It fills
+  the whole window: a pinned sidebar is transparent and lets the board
+  show through, a floating one covers it. The board's title, its toolbar
+  and the top bar (with the path) stay right of a pinned sidebar
+  (Alexandre, 2026-11-29).
+- On a board, undo and redo come back to the board: the undo step
+  records the board, not the page shown before it.
+- Its icon sits before its title, top left: a click opens the icon picker.
 - Opening it shows the dot grid with its title and its cards; scrolling
   moves around, pinching zooms (from the phase 0 prototype,
   `examples/whiteboard.rs`). Cards can be dragged; double-clicking one
@@ -163,9 +174,17 @@ pub enum WhiteboardCardKind {
    cards; they found that `create_sub_page` and `create_sub_database`
    accepted a database as parent, which broke the tree (fixed: only a page
    takes page blocks).
-3. Desktop: create, list and open a whiteboard (empty canvas, move, zoom).
-4. Desktop: cards for sub-documents (pages, databases, whiteboards),
-   created, dragged and opened; `/whiteboard`.
+3. ✅ Desktop: create, list and open a whiteboard (2026-11-29). The
+   window's history holds documents; the page code works on
+   `Editor::shown_page`, the last page shown, which stays loaded while a
+   board is shown. The page's keys are muted on a board (unless a field or
+   the sidebar's tree has the keyboard). The title is renamed in place
+   (`Workspace::rename_whiteboard`); icons are set through
+   `Workspace::set_document_icon`, whatever the document.
+4. ✅ Desktop: cards for sub-documents, created from the toolbar, dragged
+   (one undo step per drop, the sidebar's order kept), opened by a
+   double click; `/whiteboard` in a page (2026-11-29). Module
+   `editor/whiteboard_view.rs`.
 
 ## Consequences
 

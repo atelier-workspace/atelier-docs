@@ -88,6 +88,23 @@ zoom) et affiche des **cartes** pour ses sous-pages, sous-bases et
 sous-whiteboards, qu'on glisse et qu'on ouvre. Pas encore de traits, de
 tuiles ni de cartes de texte.
 
+✅ **Fait le 29 novembre 2026** dans l'app desktop : bouton « nouveau
+whiteboard » en bas de la barre latérale (à côté de « nouvelle base ») et
+`/whiteboard` dans une page ; sur le board, le défilement déplace, le
+pincement ou ⌘ + molette zoome autour du pointeur ; un clic sur le titre le
+renomme ; une barre d'outils en bas (« Page », « Database »,
+« Whiteboard ») crée le document au centre de la vue et l'ouvre ; on glisse
+une carte pour la déplacer (⌘Z la remet), un double-clic l'ouvre, et ← (⌘[)
+ramène au board, cadré comme on l'avait laissé.
+
+Revu le 29 novembre 2026 après essai : le board est posé **directement sur
+le fond de l'app** (même couleur, même grain, mêmes points, qui suivent le
+zoom), pas dans le container blanc des pages. Il prend toute la fenêtre :
+la barre latérale épinglée reste à sa place mais devient transparente, et
+on voit le board à travers ; flottante, elle le recouvre.
+Le chemin reste visible en haut à gauche. Le board a une icône (emoji ou
+symbole) devant son titre, qu'on change d'un clic, comme une page.
+
 **Whiteboard et fond de l'app** (✅ décidé le 22 novembre 2026, animations à
 tester) :
 

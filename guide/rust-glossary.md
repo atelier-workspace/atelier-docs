@@ -629,3 +629,17 @@ of it in one test. In JS terms: `if (tag === "time" && (date = parse(attr)))`,
 but the compiler checks that `date` exists wherever it is used.
 → [Book ch. 6.3](https://doc.rust-lang.org/book/ch06-03-if-let.html),
 [Reference: `if` expressions](https://doc.rust-lang.org/reference/expressions/if-expr.html)
+
+## Returning a closure: `impl Fn(&A, &mut Window, &mut App) + 'static`
+
+The Book, [ch. 13.1, "Closures"](https://doc.rust-lang.org/book/ch13-01-closures.html),
+and [ch. 10.2, "Returning Types That Implement Traits"](https://doc.rust-lang.org/book/ch10-02-traits.html#returning-types-that-implement-traits):
+every closure has its own type, which can't be written down, so a
+function returning one says only what it can do: `impl Fn(…)`. `'static`
+means it borrows nothing short-lived, so GPUI may keep it as long as it
+likes.
+
+In Atelier: `Editor::page_action` wraps a page key's handler in a closure
+that first checks `keys_go_to_page()`. Like a Blueprint macro that adds a
+"Branch" in front of an event, without touching the event itself.
+
