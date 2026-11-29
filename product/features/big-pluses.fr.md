@@ -38,6 +38,18 @@
     (`libheif-rs`) marcherait partout, mais c'est une dépendance native en
     LGPL, avec un codec soumis à brevets : trop lourd pour l'instant
 
+15. **Métadonnées des pages** (sorties de la V0 le 29 novembre 2026) :
+    description, dates de création et de dernière modification, auteur.
+    Alexandre les ajoute d'abord dans ses prototypes d'interface
+    ([§6.1](documents.fr.md))
+16. **Mode sombre** (sorti de la V0 le 29 novembre 2026) : les couleurs
+    sont déjà des variables dans `theme.rs` ([§6.8](settings.fr.md))
+17. **Version Windows** (retirée des plateformes visées le 29 novembre
+    2026) : GPUI et SQLCipher tournent sous Windows, mais l'app n'y est ni
+    testée ni empaquetée. Il faudra alors une icône `.ico` et le coffre de
+    clés de Windows
+
 > Déplacés dans les essentielles car tu les avais déjà prévus ailleurs :
-> l'historique des pages ([§6.7](history-and-safety.fr.md)), le mode sombre (thème, [§6.8](settings.fr.md)) et les tags
-> ([§6.1](documents.fr.md)).
+> l'historique des pages ([§6.7](history-and-safety.fr.md)) et les tags
+> ([§6.1](documents.fr.md)). Le mode sombre y était aussi, il est revenu
+> ici le 29 novembre 2026.

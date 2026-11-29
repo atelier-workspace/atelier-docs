@@ -53,7 +53,8 @@ new conversation or on another computer.
 The v0 is the [phase 3](phase-3-mvp.md) milestone: a local, single-device
 alpha used every day, with every "essential" feature. Sync
 ([phase 4](phase-4-sync.md)) comes after it. The big projects left, as
-reviewed on 2026-11-27; Alexandre picks the order.
+reviewed on 2026-11-27 and revised on 2026-11-29; Alexandre picks the
+order.
 
 1. **Databases: finish the views** ([phase 2](phase-2-databases.md)):
    sorts and filters (D3, D6; the "Filter" entry is there, disabled), the
@@ -64,25 +65,28 @@ reviewed on 2026-11-27; Alexandre picks the order.
    decide), equations rendered as formulas (a renderer to choose).
    ✅ Done on 2026-11-27: image and file blocks (ADR 0017), equations
    rendered with latex-rust as SVG (ADR 0019).
-3. **Page metadata** (🔥 in the spec): description, created and last
-   edited time, author.
+3. ~~Page metadata~~: moved out of the v0 on 2026-11-29, to the "big
+   pluses" (Alexandre adds it to his interface prototypes first).
 4. **Searching the pages' content** (FTS5) in the Cmd+K palette, which only
    searches titles; then favorites in the core (their row is hidden until
    then). Search ✅ done on 2026-11-29 ([ADR 0027](../adr/0027-searching-content.md));
    favorites remain.
-5. **Reminders and tasks**: `@remind me…`, system notifications, the
-   "Upcoming" view (ADR 0014, paused since 2026-11-23). First decide whether
-   a task is a page or an object of its own
-   ([open questions](../product/open-questions.fr.md)).
+5. **Reminders and tasks**: `@remind me…`, the "Upcoming" view (ADR 0014,
+   paused since 2026-11-23). Decided on 2026-11-29: **a task is a page**,
+   with no object of its own; **a reminder is a notification the app
+   sends**.
 6. **Never lose anything**: export to Markdown (databases as CSV) and HTML,
    automatic backups, crash recovery. Crash safety tested on 2026-11-29
    ([ADR 0026](../adr/0026-crash-safety.md)); power cuts: `NORMAL` kept
    (the last saves may be lost).
-7. **Comfort**: dark mode (colors are already tokens in `theme.rs`), the
-   command registry (shortcuts with labels, tooltips, commands in Cmd+K),
-   multi-line text selection with Shift+Up and Shift+Down.
+7. **Comfort**: the command registry (shortcuts with labels, tooltips,
+   commands in Cmd+K), multi-line text selection with Shift+Up and
+   Shift+Down. Dark mode moved to the "big pluses" on 2026-11-29 (colours
+   are already tokens in `theme.rs`).
 8. **Shipping the v0**: a signed, packaged macOS app (which opens the way to
    Touch ID), a check of the Linux build, version numbers and a changelog.
+   The app's icon (not final) is ready for it (item 13). Targets: macOS
+   and Linux; Windows moved to the "big pluses" on 2026-11-29.
    Data migrations start with this first release (ADR 0009), so the saved
    formats must be settled before.
 
@@ -92,7 +96,28 @@ reviewed on 2026-11-27; Alexandre picks the order.
    the formats are settled before the v0. ✅ Done on 2026-11-29, in the core
    and the desktop app.
 
-Proposed outside the v0: full whiteboards (strokes, tiles; a large project
+Added by Alexandre on 2026-11-29:
+
+10. **"Collapse to"**: several selected blocks or pages, in a page or on a
+    whiteboard, go into a new page, which takes the place of the
+    selection's first block (or card).
+11. **Dragging a document to the sidebar**: a sub-page (its page block)
+    or a card dragged from a page or a board onto the sidebar's tree, to
+    move it there, whether the sidebar is floating or pinned.
+12. **The block menu from the keyboard**: selecting the block being typed
+    in and opening its menu with one shortcut (Cmd+: on an AZERTY
+    keyboard, the key right of ";" on QWERTY: to settle with the command
+    registry).
+13. **The app's icon** (not final), with the packaging of item 8. ✅ Added
+    on 2026-11-29: `assets/app-icon/` in `atelier-desktop`
+    (`icon-1024.png`, exported from Figma on Apple's icon grid, and the
+    drawing as SVG; see the README there); `bundle-macos.sh` turns it into
+    an `.icns`, `bundle-linux.sh` puts it in the AppImage. Windows is no longer a target (a "big plus" for later).
+14. **Selecting on a whiteboard by dragging**: a rectangle selects cards,
+    then "Collapse to" (item 10), "Move to", delete…
+
+Proposed outside the v0: page metadata and dark mode (moved there on
+2026-11-29), full whiteboards (strokes, tiles; a large project
 that makes sense with the iPad), the cover picker's "Link" tab, compressing images in the app,
 importing and exporting settings.
 

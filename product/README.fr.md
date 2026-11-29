@@ -46,8 +46,9 @@ qui **appartient à ses utilisateurs**.
 
 1. ✅ macOS
 2. ✅ Linux (Wayland, GNOME, Arch…)
-3. ✅ Windows
-4. ✅ Application compagnon iOS / Android, en v2
+3. ✅ Application compagnon iOS / Android, en v2
+4. ➕ Windows : retiré des plateformes visées le 29 novembre 2026, il
+   revient en « gros plus » ([§ gros plus](features/big-pluses.fr.md))
 
 ## Les pages du produit
 

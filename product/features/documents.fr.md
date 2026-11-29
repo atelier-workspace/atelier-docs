@@ -11,7 +11,8 @@ Chaque workspace a un nom et une couleur, et ses propres tags.
 Chaque page a des propriétés :
 
 - un titre 🔥
-- une description 🔥
+- une description (➕ après la V0, comme les autres métadonnées : voir les
+  [gros plus](big-pluses.fr.md))
 - ✅ une **icône** 🔥 (23 novembre 2026,
   [ADR 0017](../../adr/0017-page-icons-and-covers.md)) : un emoji ou l'un des
   81 symboles Ionicons, les mêmes que dans les dossiers de Zen, choisi dans
@@ -37,7 +38,7 @@ Chaque page a des propriétés :
   lecture d'images sur le web. « Reposition » n'existe que pour une image
 - des tags, comme dans Craft. Ils servent à retrouver les pages, et sont
   propres au workspace, pas à toute l'app 🔥
-- une date et heure de création 🔥
+- une date et heure de création (➕ après la V0)
 - une date et heure de dernière modification 🔥
 - un auteur 🔥 (le nom d'utilisateur choisi dans les paramètres)
 - son emplacement : le chemin de ses pages parentes, affiché en haut de la page

@@ -76,6 +76,10 @@
   contenu des pages (phase 3).
 - ✅ **Nom du workspace** (25 novembre 2026) : un clic sur le nom, en bas de
   la barre latérale, permet de le renommer ; Entrée enregistre.
+- **Glisser un document vers la barre latérale** (essentiel ajouté le
+  29 novembre 2026) : une sous-page (son bloc-page) ou une carte de
+  whiteboard, glissée depuis la page ou le board vers l'arbre, pour l'y
+  ranger, que la barre latérale soit flottante ou épinglée
 - Recherche dans la page (⌘F)
 - Rétroliens (« quelles pages parlent de celle-ci ? »)
 - Raccourcis clavier, affichés au survol de chaque bouton

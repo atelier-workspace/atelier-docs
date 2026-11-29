@@ -11,7 +11,7 @@ mobile later) are only clients of that core.
 ```mermaid
 flowchart TB
     subgraph UI["Interfaces"]
-        D["Desktop — GPUI (ADR 0006)<br/>macOS · Linux · Windows"]
+        D["Desktop — GPUI (ADR 0006)<br/>macOS · Linux"]
         M["Mobile (v2) — Swift / Kotlin<br/>through UniFFI"]
     end
 

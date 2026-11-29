@@ -9,8 +9,9 @@
 - ✅ ~~Icône du callout~~ → **modifiable** (25 octobre 2026). Demande de
   stocker des propriétés par bloc : à concevoir.
 
-- ❓ Une tâche est-elle une page particulière, ou un objet à part entière comme
-  dans Craft ?
+- ✅ ~~Une tâche est-elle une page particulière, ou un objet à part entière ?~~
+  → **une page**, sans objet spécifique ; un rappel est une notification
+  envoyée par l'app (29 novembre 2026)
 - ❓ Le bloc « Fichier » : lien vers un fichier local, ou copie chiffrée dans
   l'app ?
 - ❓ Mises à jour de l'app : intégrées, ou via un gestionnaire de paquets ?

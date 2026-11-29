@@ -134,3 +134,9 @@ tester) :
 - **Clics rapides** : toute transition peut s'inverser en cours de route.
 - **Barre latérale** : sur un whiteboard, elle reste flottante et disponible
   au survol, comme sur les pages.
+
+**Sélection au rectangle** (essentiel ajouté le 29 novembre 2026) : sur un
+whiteboard, glisser dans le vide trace un rectangle qui sélectionne des
+cartes ; on peut alors les regrouper dans une nouvelle page (« Collapse
+to », voir [Manipuler les blocs](editing.fr.md)), les déplacer (« Move
+to »), les supprimer, etc.

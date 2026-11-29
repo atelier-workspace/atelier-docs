@@ -40,7 +40,7 @@ GitHub organization:
 | Repository | Content |
 |---|---|
 | [atelier-core](https://github.com/Atelier-BrainHelper/atelier-core) | The Rust library: data model and editing rules, no UI |
-| [atelier-desktop](https://github.com/Atelier-BrainHelper/atelier-desktop) | The desktop app (macOS, Linux, Windows) |
+| [atelier-desktop](https://github.com/Atelier-BrainHelper/atelier-desktop) | The desktop app (macOS, Linux; Windows later) |
 | [atelier-docs](https://github.com/Atelier-BrainHelper/atelier-docs) | This documentation |
 
 ## Setting up a workspace

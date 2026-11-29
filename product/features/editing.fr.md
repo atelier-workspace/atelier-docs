@@ -136,6 +136,13 @@
   serif (Inter) ou Serif (Source Serif 4, provisoire en attendant la
   refonte visuelle), sur le bloc ou la sélection. Entrée garde la police ;
   le code reste toujours en police fixe
+- **« Collapse to »** (essentiel ajouté le 29 novembre 2026) : plusieurs
+  blocs ou pages sélectionnés, dans une page ou sur un whiteboard, partent
+  dans une nouvelle page, qui prend la place du premier bloc (ou de la
+  première carte) de la sélection
+- **Le menu du bloc au clavier** (essentiel ajouté le 29 novembre 2026) :
+  un raccourci (⌘: sur un clavier AZERTY) sélectionne le bloc où l'on écrit
+  et ouvre son menu
 - Couleur du texte
 - Surlignage du bloc
 - ✅ **Liens web** (20 novembre 2026) : ⌘K sur du texte sélectionné ouvre

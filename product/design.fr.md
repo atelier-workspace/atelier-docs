@@ -62,3 +62,15 @@ La couleur du papier se choisit dans les Settings : Natural, **Ice** (par
 défaut, `#dfe8ec` une fois teinté), Mist, Sage, Lilac, Blush, Sand, Slate.
 Ce choix est une préférence **de l'appareil**, valable pour tous les espaces
 ([ADR 0016](../adr/0016-device-preferences.md)).
+
+## L'icône de l'app
+
+Provisoire (29 novembre 2026) : un « A » tracé à la main, sombre, sur un
+carré arrondi clair au grain léger et à la grille de points, comme le fond
+de l'app. Dessinée dans le Figma d'Atelier, exportée en PNG de 1024 px sur
+la grille d'Apple (une forme d'environ 820 px, centrée, avec une marge
+transparente). Les fichiers sont dans `atelier-desktop/assets/app-icon/`,
+avec un README qui explique comment la changer. Elle n'apparaît que dans
+l'app empaquetée (`.app` sur macOS, AppImage sous Linux) ; pas de `.ico`,
+Windows n'étant plus visé pour l'instant.
+

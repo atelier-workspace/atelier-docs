@@ -7,7 +7,7 @@
 | Sujet | Choix | Statut |
 |---|---|---|
 | Langage du cœur | **Rust** | ✅ |
-| Interface desktop | **GPUI** (le framework de l'éditeur Zed), depuis son code source, figé sur une version ; police **Inter** ; une seule app identique sur macOS, Windows et Linux | ✅ validé le 31 octobre 2026, [ADR 0006](../adr/0006-gpui-from-zed-repository.md) |
+| Interface desktop | **GPUI** (le framework de l'éditeur Zed), depuis son code source, figé sur une version ; police **Inter** ; une seule app identique sur macOS et Linux (Windows plus tard, en « gros plus ») | ✅ validé le 31 octobre 2026, [ADR 0006](../adr/0006-gpui-from-zed-repository.md) |
 | Interface mobile | Swift et Kotlin natifs, branchés sur le cœur Rust | ✅ principe, v2 |
 | Fusion des modifications (CRDT) | **Loro** (ou Automerge) | 🔍 à tester |
 | Stockage local | SQLite chiffré (SQLCipher), une base par workspace ; enregistrement automatique 1 s après la dernière frappe | ✅ ADR 0003, ADR 0007 |

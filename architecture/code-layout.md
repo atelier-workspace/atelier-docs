@@ -8,7 +8,7 @@ Several repositories, cloned side by side
 | Repository | Folder | Role |
 |---|---|---|
 | `atelier-core` | `atelier-core/` | The Rust library: all the logic, no UI |
-| `atelier-desktop` | `atelier-desktop/` | GPUI app for macOS, Linux, Windows |
+| `atelier-desktop` | `atelier-desktop/` | GPUI app for macOS and Linux (Windows later) |
 | `atelier-docs` | `atelier-docs/` | Specs, roadmap, architecture, ADRs, guide |
 | *later* `atelier-mailbox` | `mailbox/` | Self-hosted sync server ("mailbox") |
 | *later* `atelier-ios`, `atelier-android` | | Mobile apps, through UniFFI bindings of the core |
