@@ -81,8 +81,13 @@ reviewed on 2026-11-27; Alexandre picks the order.
    Data migrations start with this first release (ADR 0009), so the saved
    formats must be settled before.
 
-Proposed outside the v0: whiteboards (a large project that makes sense with
-the iPad), the cover picker's "Link" tab, compressing images in the app,
+9. **Whiteboard skeleton** ([ADR 0025](../adr/0025-whiteboard-skeleton.md),
+   decided on 2026-11-29): a third kind of document holding cards for its
+   sub-pages, sub-databases and sub-whiteboards, so every next feature
+   handles it and the formats are settled before the v0.
+
+Proposed outside the v0: full whiteboards (strokes, tiles; a large project
+that makes sense with the iPad), the cover picker's "Link" tab, compressing images in the app,
 importing and exporting settings.
 
 Proposed order: sorts and filters, then the Date property, then image

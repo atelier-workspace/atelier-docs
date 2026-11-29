@@ -22,8 +22,9 @@ Dans les blocs d'une page : un bloc peut afficher un whiteboard.
 - Une **page** peut avoir des enfants pages et whiteboards, et affiche des
   blocs et des bases de données intégrées (« inline database »).
 - Un **whiteboard** peut avoir des enfants whiteboards et pages, et peut
-  afficher des blocs. (Ajouter les autres blocs et les bases de données dans un
-  whiteboard : à voir à l'usage.)
+  afficher des blocs. ✅ Il peut aussi contenir des **bases de données**
+  (29 novembre 2026), sous forme de carte qui l'ouvre. (Afficher une vue de
+  base ou d'autres blocs sur le whiteboard : à voir à l'usage.)
 
 **Deux façons de travailler, sur les mêmes données :**
 
@@ -76,6 +77,16 @@ tuiles** (des carrés du canevas). Ajouter un trait ne réécrit que la tuile
 touchée, et l'app ne charge que les tuiles visibles : un whiteboard de
 20 000 traits reste rapide à ouvrir et à enregistrer. Voir le
 [stockage](../storage-and-sync.fr.md) et l'[ADR 0007](../../adr/0007-saving-pages.md).
+
+**Un squelette avant la V0** (✅ décidé le 29 novembre 2026,
+[ADR 0025](../../adr/0025-whiteboard-skeleton.md)) : un whiteboard minimal,
+pour que le cœur gère dès maintenant un 3ᵉ type de document et que les
+formats soient fixés avant la première version. On le crée depuis la barre
+latérale ou avec `/whiteboard` ; on le range, déplace, copie et met à la
+corbeille comme une page ; il s'ouvre sur le fond à points (déplacement,
+zoom) et affiche des **cartes** pour ses sous-pages, sous-bases et
+sous-whiteboards, qu'on glisse et qu'on ouvre. Pas encore de traits, de
+tuiles ni de cartes de texte.
 
 **Whiteboard et fond de l'app** (✅ décidé le 22 novembre 2026, animations à
 tester) :

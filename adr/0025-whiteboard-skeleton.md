@@ -1,0 +1,179 @@
+# ADR 0025: A whiteboard skeleton before the v0
+
+- **Status**: accepted (2026-11-29). Step 1 done the same day (with the
+  undo snapshots planned for step 2); steps 2 to 4 to come.
+- **Deciders**: Alexandre, Claude
+- **Builds on**: [ADR 0004](0004-pages-and-block-tree.md) (one
+  `DocumentId` for every document, the light index),
+  [ADR 0005](0005-undo-with-page-snapshots.md) (undo),
+  [ADR 0007](0007-saving-pages.md) (saving),
+  [ADR 0009](0009-no-migrations-before-first-release.md) (no migrations
+  before the first release),
+  [ADR 0011](0011-trash.md) (the Bin).
+
+## Context
+
+Whiteboards are a document of their own, next to pages and databases
+([product spec](../product/features/whiteboards.fr.md)): a title, a place
+in the tree, sub-pages and sub-whiteboards, and later strokes drawn on an
+iPad, saved in tiles. The full feature is planned after the v0
+([status](../roadmap/status.md)): its value comes with the iPad, and the
+desktop app doesn't draw.
+
+But the core assumes today that **every document is a `Page`**:
+
+- the workspace keeps loaded documents in `loaded_pages:
+  HashMap<DocumentId, Page>`;
+- `DocumentKind` is worked out from the page (`DocumentKind::of_page`): a
+  database is a `Page` whose `database` field is set (ADR 0008);
+- a document's children are read from its page blocks, and the tree's
+  operations (move, copy, Bin, restore, delete) edit the parent's blocks;
+- the undo history keeps snapshots of pages;
+- the desktop app reads documents through `page()` and `page_mut()`
+  (162 calls on 2026-11-29).
+
+Every feature added before the v0 (export, content search, metadata)
+strengthens that assumption. And the saved formats will be frozen at the
+first release: after it, every change to the layout needs a migration.
+Adding a third kind of document **now**, even an almost empty one, makes
+every next feature handle it from the start, and settles the layout while
+changing it is still free.
+
+## Options
+
+### A. A whiteboard is a `Page` with a `whiteboard` field (like databases)
+
+- ✅ Cheapest: title, icon, parent, Bin, copy, move, save and undo work
+  with no new code.
+- ❌ A page's title is its first block and its children are its page
+  blocks: a whiteboard would carry a list of blocks it doesn't show, and
+  the positions of its cards would live apart from the blocks that make
+  them children.
+- ❌ A `Page` is saved and loaded in one piece. A whiteboard must load only
+  its visible tiles (20,000 strokes stay fast to open): it doesn't fit.
+- ❌ `Page` keeps growing into an object that is three things at once.
+
+### B. One `Document` enum for every loaded document
+
+`enum Document { Page(Page), Whiteboard(Whiteboard) }`, and
+`loaded_documents: HashMap<DocumentId, Document>`.
+
+- ✅ The cleanest model on paper.
+- ❌ Rewrites every place that reads a page (the 162 calls of the app, most
+  of the workspace) for a document that does almost nothing yet. Too big a
+  step for a skeleton, and databases would stay a special case anyway.
+
+### C. A `Whiteboard` type of its own, kept beside the pages (chosen)
+
+- `DocumentKind::Whiteboard` in the index. The index (`DocumentInfo`)
+  already describes any document: title, icon, parent, children, Bin.
+- `loaded_whiteboards: HashMap<DocumentId, Whiteboard>` beside
+  `loaded_pages`, with the same loading rules (last ones used kept,
+  unsaved ones never released).
+- Operations on the tree go through the index and ask the parent's kind
+  which content to change: a page block in a page, a card in a
+  whiteboard.
+- ✅ Pages don't change; the 162 calls of the app keep working.
+- ✅ Room for tiles later, without touching pages.
+- ⚠️ Each tree operation (move, copy, Bin, restore, delete, undo) needs a
+  whiteboard branch. **That is the point of the skeleton**: those branches
+  are written once, now, and tested.
+
+## Decision
+
+Option C, with the smallest whiteboard that still exercises the tree
+(Alexandre, 2026-11-29). A whiteboard can hold **pages, databases and
+other whiteboards** from the start.
+
+### In the core
+
+```rust
+/// A whiteboard: an infinite canvas holding cards.
+pub struct Whiteboard {
+    pub id: DocumentId,
+    pub parent: Option<DocumentId>,
+    pub title: String,
+    pub icon: Option<PageIcon>,
+    pub trashed_at: Option<u64>,
+    /// What is placed on the canvas, back to front.
+    pub cards: Vec<WhiteboardCard>,
+}
+
+/// One thing placed on a whiteboard, at a place in canvas coordinates.
+pub struct WhiteboardCard {
+    pub position: CanvasPoint,
+    pub kind: WhiteboardCardKind,
+}
+
+pub enum WhiteboardCardKind {
+    /// A sub-page, sub-database or sub-whiteboard: what makes it a child
+    /// of this board.
+    Document { document: DocumentId },
+    // Later: text, a link to any document, an image, a handwritten block.
+}
+```
+
+- **Children**: a whiteboard's children are its `Document` cards, back to
+  front, and may be pages, databases or whiteboards. A database on a
+  whiteboard is a card that opens it, not a table drawn on the canvas
+  (a view of a database inside a board: later, if use asks for it). The workspace invariant becomes "every child has exactly one page
+  block **or one card** in its parent pointing to it".
+- **A page may hold a whiteboard** as a sub-document: its page block
+  points to it, and the app shows it as a link with the whiteboard's icon.
+- **Undo** keeps snapshots of whiteboards the way it keeps pages
+  (ADR 0005): a whiteboard of cards is small.
+- **Saving**: the `pages` table gets the kind `"whiteboard"`; the
+  whiteboard's cards are saved in `page_content` as bytes, with their own
+  format version (`WHITEBOARD_FORMAT_VERSION = 1`). Strokes will go in a
+  `whiteboard_tiles` table, added with them: adding a table is the
+  simplest migration there is, so it doesn't need to exist before.
+- **Not in the skeleton**: strokes, tiles, text cards, links to any
+  document, whiteboards as database rows, the "an empty whiteboard isn't
+  kept" rule, the animations between a page and a board.
+
+### In the desktop app
+
+- "New whiteboard" in the sidebar, and `/whiteboard` in a page.
+- On a whiteboard: "New page", "New database" and "New whiteboard" add a
+  card for a new sub-document where the board was clicked.
+- A whiteboard is listed, moved, renamed, copied, sent to the Bin and
+  restored like a page.
+- Opening it shows the dot grid with its title and its cards; scrolling
+  moves around, pinching zooms (from the phase 0 prototype,
+  `examples/whiteboard.rs`). Cards can be dragged; double-clicking one
+  opens its document. Where the board was left is remembered in memory
+  for the session.
+
+### Steps
+
+1. ✅ Core: `Whiteboard`, its format, `DocumentKind::Whiteboard`, saving and
+   loading, `validate`, and undo snapshots of whiteboards
+   (`DocumentVersion`), so creating a whiteboard can be undone
+   (2026-11-29).
+2. Core: the tree operations handle whiteboards: placing a sub-document
+   on a board, move, copy, Bin, restore, delete. Until then, these
+   operations must not be offered on a whiteboard: `move_to_trash`, for
+   one, takes it out of the sidebar before failing (property tests:
+   any sequence of moves, Bin and restores keeps the workspace valid).
+3. Desktop: create, list and open a whiteboard (empty canvas, move, zoom).
+4. Desktop: cards for sub-documents (pages, databases, whiteboards),
+   created, dragged and opened; `/whiteboard`.
+
+## Consequences
+
+- Every feature built before the v0 (export, search, metadata) must say
+  what it does with a whiteboard. Export, for example: a Markdown file with
+  the title and links to its sub-documents.
+- The page format and the database layout don't change: a whiteboard is a
+  new value of the `kind` column. Older workspaces still open; an older
+  app refuses a workspace holding a whiteboard ("unknown kind of
+  document"), which is what we want.
+- When strokes come (with the iPad), the `Whiteboard` grows: the cards stay
+  loaded whole, the strokes are loaded by tile.
+
+## Choices made (2026-11-29)
+
+1. **The model**: option C, a `Whiteboard` type of its own (Alexandre).
+2. **The skeleton's contents**: sub-document cards, for pages, databases
+   and whiteboards; no text cards yet (Alexandre).
+3. **Where to create one**: the sidebar and `/whiteboard` (Alexandre).
