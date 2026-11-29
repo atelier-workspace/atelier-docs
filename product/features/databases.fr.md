@@ -45,6 +45,11 @@ Décidé le 19 novembre 2026, sur le modèle de Notion :
   nom et la couleur des options choisies) : la correspondance marche même si la
   base d'origine a été supprimée.
 - Tout ça fait partie du déplacement : ⌘Z l'annule en entier.
+- **Faire entrer une page** : depuis le 29 novembre 2026, on glisse une page
+  de l'arbre de la barre latérale sur une base ouverte, elle en devient la
+  dernière ligne, avec ses valeurs adaptées comme ci-dessus
+  ([ADR 0029](../../adr/0029-dragging-documents-to-and-from-the-tree.md)).
+  Une base ou un whiteboard ne devient jamais une ligne.
 
 **Bon à savoir** (trouvé par les tests de propriétés) : la correspondance se
 fait quand une page **entre** dans une base. Une propriété **ajoutée** à une

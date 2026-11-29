@@ -107,7 +107,11 @@ Added by Alexandre on 2026-11-29:
     right-click opens their menu (the rectangle comes with item 14).
 11. **Dragging a document to the sidebar**: a sub-page (its page block)
     or a card dragged from a page or a board onto the sidebar's tree, to
-    move it there, whether the sidebar is floating or pinned.
+    move it there, whether the sidebar is floating or pinned. ✅ Done on
+    2026-11-29 ([ADR 0029](../adr/0029-dragging-documents-to-and-from-the-tree.md)),
+    with the other way too: a row of the tree dropped on the open page (a
+    page block where the line is), whiteboard (a card where it is dropped)
+    or database (the page becomes its last row).
 12. **The block menu from the keyboard**: selecting the block being typed
     in and opening its menu with one shortcut (Cmd+: on an AZERTY
     keyboard, the key right of ";" on QWERTY: to settle with the command

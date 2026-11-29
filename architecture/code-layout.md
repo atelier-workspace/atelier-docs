@@ -60,6 +60,7 @@ atelier-core/src/
 │   ├── history.rs      # undo and redo (page snapshots, ADR 0005)
 │   ├── assets.rs       # images (covers): add_image, asset, ImageKind
 │   ├── moving.rs       # moving and copying a page in the tree: PagePlace, move_page, copy_page
+│   ├── placing.rs      # placing a document at a spot: in a page, on a whiteboard, as a database's row
 │   ├── trash.rs        # the trash: move_to_trash, restore, empty_trash (ADR 0011)
 │   ├── settings.rs     # WorkspaceSettings: the workspace's settings (default reminder time)
 │   └── invariants.rs   # workspace rules and their check (validate)

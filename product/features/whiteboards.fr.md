@@ -95,7 +95,10 @@ pincement ou ⌘ + molette zoome autour du pointeur ; un clic sur le titre le
 renomme ; une barre d'outils en bas (« Page », « Database »,
 « Whiteboard ») crée le document au centre de la vue et l'ouvre ; on glisse
 une carte pour la déplacer (⌘Z la remet), un double-clic l'ouvre, et ← (⌘[)
-ramène au board, cadré comme on l'avait laissé.
+ramène au board, cadré comme on l'avait laissé. Glissée jusqu'à l'arbre de
+la barre latérale, une carte quitte le board pour s'y ranger ; une ligne de
+l'arbre lâchée sur le board y devient une carte, à l'endroit du lâcher
+([ADR 0029](../../adr/0029-dragging-documents-to-and-from-the-tree.md)).
 
 Revu le 29 novembre 2026 après essai : le board est posé **directement sur
 le fond de l'app** (même couleur, même grain, mêmes points, qui suivent le

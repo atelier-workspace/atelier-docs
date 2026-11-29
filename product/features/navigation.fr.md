@@ -76,10 +76,21 @@
   contenu des pages (phase 3).
 - ✅ **Nom du workspace** (25 novembre 2026) : un clic sur le nom, en bas de
   la barre latérale, permet de le renommer ; Entrée enregistre.
-- **Glisser un document vers la barre latérale** (essentiel ajouté le
-  29 novembre 2026) : une sous-page (son bloc-page) ou une carte de
-  whiteboard, glissée depuis la page ou le board vers l'arbre, pour l'y
-  ranger, que la barre latérale soit flottante ou épinglée
+- ✅ **Glisser un document vers la barre latérale, et retour** (essentiel
+  ajouté et fait le 29 novembre 2026,
+  [ADR 0029](../../adr/0029-dragging-documents-to-and-from-the-tree.md)) :
+  une sous-page, une sous-base ou un sous-whiteboard (son bloc-page glissé
+  seul par sa poignée ⋮⋮), ou une carte de whiteboard, glissé depuis la page
+  ou le board jusqu'à l'arbre, s'y range avant, après ou dans un autre
+  document, avec les mêmes marques que pour réorganiser l'arbre. Barre
+  cachée : elle apparaît au bord gauche pendant le glissement. Dans l'autre
+  sens, une ligne de l'arbre lâchée sur la page ouverte devient un bloc-page
+  à l'endroit de la ligne bleue ; sur un whiteboard ouvert, une carte à
+  l'endroit du lâcher ; sur une base ouverte, sa dernière ligne (une page
+  seulement). Refusé sans marque : un document dans lui-même ou ses
+  sous-documents, une ligne de base, une base ou un whiteboard devenant une
+  ligne. Échap annule, ⌘Z remet en place. Plus tard : glisser plusieurs
+  documents d'un coup.
 - Recherche dans la page (⌘F)
 - Rétroliens (« quelles pages parlent de celle-ci ? »)
 - Raccourcis clavier, affichés au survol de chaque bouton
