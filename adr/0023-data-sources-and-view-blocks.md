@@ -174,10 +174,13 @@ migration ([ADR 0009](0009-no-migrations-before-first-release.md)).
      and whether a database was made in a page (`DocumentInfo` and SQLite
      schema 9); the page format is version 14, the clipboard version 2.
      `create_sub_database` only makes full-page databases now. The
-     desktop app creates inline databases as view blocks but still shows
-     and changes the database's own views: drawing the block's views
-     (every view function keyed by a `ViewsOwner` instead of a database
-     id) is left for the next part.
+     desktop app creates inline databases as view blocks, and every view
+     function of the editor (tabs, table, gallery, board, view menu,
+     sorts, filters, column widths, card and row drags, view icons) takes
+     a `ViewsOwner` instead of a database id, as does the state it keeps
+     (shown view, sideways scroll, "Load more" limits, cached rows, open
+     menus): a block shows and changes its own views.
+     `Workspace::move_card` takes a `ViewsOwner` too. Done 2026-11-29.
    - **2c** (app): the `/` menu's choice of data source, the sidebar
      entry and the scroll to the block, the "in the trash" and "deleted"
      states.
