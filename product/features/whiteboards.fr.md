@@ -139,4 +139,7 @@ tester) :
 whiteboard, glisser dans le vide trace un rectangle qui sélectionne des
 cartes ; on peut alors les regrouper dans une nouvelle page (« Collapse
 to », voir [Manipuler les blocs](editing.fr.md)), les déplacer (« Move
-to »), les supprimer, etc.
+to »), les supprimer, etc. En attendant le rectangle, Shift+clic
+sélectionne des cartes et un clic droit ouvre leur menu, qui propose déjà
+« Collapse to page » (29 novembre 2026,
+[ADR 0028](../../adr/0028-collapse-to-page.md)).

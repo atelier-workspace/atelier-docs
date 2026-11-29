@@ -136,10 +136,16 @@
   serif (Inter) ou Serif (Source Serif 4, provisoire en attendant la
   refonte visuelle), sur le bloc ou la sélection. Entrée garde la police ;
   le code reste toujours en police fixe
-- **« Collapse to »** (essentiel ajouté le 29 novembre 2026) : plusieurs
-  blocs ou pages sélectionnés, dans une page ou sur un whiteboard, partent
-  dans une nouvelle page, qui prend la place du premier bloc (ou de la
-  première carte) de la sélection
+- ✅ **« Collapse to page »** (essentiel ajouté et fait le 29 novembre
+  2026, [ADR 0028](../../adr/0028-collapse-to-page.md)) : plusieurs blocs
+  ou pages sélectionnés, dans une page ou sur un whiteboard, partent dans
+  une nouvelle page, qui prend la place du premier bloc (ou de la première
+  carte) de la sélection. Les blocs gardent leur imbrication et les
+  sous-pages, bases et whiteboards déplacés passent sous la nouvelle page.
+  Celle-ci s'ouvre, le curseur dans son titre vide, comme avec `/page`.
+  Une seule annulation remet tout. Dans une page : le menu du bloc. Sur un
+  whiteboard : Shift+clic sélectionne des cartes, un clic droit ouvre leur
+  menu. Jamais dans une base (ses lignes ne se regroupent pas)
 - **Le menu du bloc au clavier** (essentiel ajouté le 29 novembre 2026) :
   un raccourci (⌘: sur un clavier AZERTY) sélectionne le bloc où l'on écrit
   et ouvre son menu

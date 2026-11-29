@@ -46,6 +46,7 @@ new conversation or on another computer.
 | 2026-11-29 | Linux: the window buttons go left by default (close first), or right, or where the desktop puts them ("Window buttons" in Settings, followed live) | ADR 0016, `window_frame.rs` |
 | 2026-11-29 | Crash safety: the app killed while saving, writing files, closing or importing always reopens on its last save (crash tests); closing never drops unsaved changes (`CloseError`); quitting leaves only `workspace.db`, `keys` and `workspace.lock`; power cuts: `synchronous = NORMAL` kept | [ADR 0026](../adr/0026-crash-safety.md) |
 | 2026-11-29 | Omnisearch (Cmd+K): titles and content of pages, databases and whiteboards, through an FTS5 index inside the encrypted database, kept in each save's transaction; excerpts with the matched words; Enter goes to the matched word and flashes its block; filters typed then Tab (`db`, `page`, `wb`, `title`, `bin`, Tab on a result to search inside it, the result itself first); layout 10 (older workspaces refused) | [ADR 0027](../adr/0027-searching-content.md) |
+| 2026-11-29 | "Collapse to page": selected blocks (block menu) or cards (Shift+click, then right-click) go into a new page that takes the first one's place, keeping their nesting and taking their sub-documents along; the new page opens, ready for its title; one undo step | [ADR 0028](../adr/0028-collapse-to-page.md) |
 | 2026-11-24 | Links to sub-pages: Duplicate copies the sub-page, Delete or Backspace sends it to the trash; selected blocks come before the sidebar for Cmd+C/V/D | [ADR 0011](../adr/0011-trash.md) |
 
 ## Toward a usable v0
@@ -100,7 +101,10 @@ Added by Alexandre on 2026-11-29:
 
 10. **"Collapse to"**: several selected blocks or pages, in a page or on a
     whiteboard, go into a new page, which takes the place of the
-    selection's first block (or card).
+    selection's first block (or card). ✅ Done on 2026-11-29
+    ([ADR 0028](../adr/0028-collapse-to-page.md)): "Collapse to page" in
+    the block menu; on a whiteboard, Shift+click selects cards and a
+    right-click opens their menu (the rectangle comes with item 14).
 11. **Dragging a document to the sidebar**: a sub-page (its page block)
     or a card dragged from a page or a board onto the sidebar's tree, to
     move it there, whether the sidebar is floating or pinned.

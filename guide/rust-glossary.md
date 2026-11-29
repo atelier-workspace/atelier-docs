@@ -706,3 +706,18 @@ In Atelier: `atelier-core/benches/search.rs` searches a workspace of 5,000
 saved pages (2 to 6 ms) and measures a save with its re-indexing (0.1 ms).
 Like `timeit` in Python, with statistics.
 
+
+## Replacing part of a list: `Vec::splice`
+`blocks.splice(range, new_items)` removes the items of `range`, puts
+`new_items` in their place (any number of them), and returns the removed
+items as an iterator. One call does "cut these blocks out and put one block
+in their place", like `Array.prototype.splice` in JavaScript, which also
+returns what it removed. The returned iterator must be used (here,
+`.collect()` into a `Vec`): the change finishes when it is dropped.
+
+In Atelier: `Page::take_group_into_page_block` ("Collapse to page") swaps
+the selected blocks for the new page's block and keeps them for the new
+page. `std::mem::take` (see `std::mem::replace` above) does the same for a
+whole field: `mem::take(&mut view.selected_cards)` hands over the selected
+cards and leaves an empty list behind.
+→ [`Vec::splice`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.splice), [Book ch. 8.1 (vectors)](https://doc.rust-lang.org/book/ch08-01-vectors.html)
