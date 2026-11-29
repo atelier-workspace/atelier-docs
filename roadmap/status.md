@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-11-27**. Read this first to pick the work up again, in a
+Last updated **2026-11-29**. Read this first to pick the work up again, in a
 new conversation or on another computer.
 
 ## Resuming
@@ -44,6 +44,7 @@ new conversation or on another computer.
 | 2026-11-26 | Database views as tabs (add, rename, delete, reorder), hidden properties, view and property menus, icons for properties and views | [ADR 0008](../adr/0008-databases.md) |
 | 2026-11-27 | Table rows: selection boxes, drag and drop of the selection, inline title for "New page"; resizable columns (80 to 800 px, per view); Lucide "file" icon for pages; "Add cover" lights up while files are dragged in | ADR 0008, ADR 0017 |
 | 2026-11-29 | Linux: the window buttons go left by default (close first), or right, or where the desktop puts them ("Window buttons" in Settings, followed live) | ADR 0016, `window_frame.rs` |
+| 2026-11-29 | Crash safety: the app killed while saving, writing files, closing or importing always reopens on its last save (crash tests); closing never drops unsaved changes (`CloseError`); quitting leaves only `workspace.db`, `keys` and `workspace.lock`; power cuts: `synchronous = NORMAL` kept | [ADR 0026](../adr/0026-crash-safety.md) |
 | 2026-11-24 | Links to sub-pages: Duplicate copies the sub-page, Delete or Backspace sends it to the trash; selected blocks come before the sidebar for Cmd+C/V/D | [ADR 0011](../adr/0011-trash.md) |
 
 ## Toward a usable v0
@@ -72,7 +73,9 @@ reviewed on 2026-11-27; Alexandre picks the order.
    a task is a page or an object of its own
    ([open questions](../product/open-questions.fr.md)).
 6. **Never lose anything**: export to Markdown (databases as CSV) and HTML,
-   automatic backups, crash recovery.
+   automatic backups, crash recovery. Crash safety tested on 2026-11-29
+   ([ADR 0026](../adr/0026-crash-safety.md)); power cuts: `NORMAL` kept
+   (the last saves may be lost).
 7. **Comfort**: dark mode (colors are already tokens in `theme.rs`), the
    command registry (shortcuts with labels, tooltips, commands in Cmd+K),
    multi-line text selection with Shift+Up and Shift+Down.

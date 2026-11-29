@@ -99,10 +99,15 @@ for. Each state gets its own screen:
 ```
 <app data>/workspaces/<workspace-id>/
 ├── workspace.db       # SQLCipher: every page, encrypted
-├── workspace.db-wal   # only while the app is open (latest changes)
+├── workspace.db-wal   # only while the app is open, or after a crash (latest changes)
+├── workspace.db-shm   # the log's index, same lifetime
 ├── keys               # workspace id and key check (never the key)
-└── media/             # encrypted images and files (later)
+└── workspace.lock     # always there; locked while an app has the workspace open
 ```
+
+  (Images and files ended up inside `workspace.db`, ADR 0017. What stays
+  after quitting, and why the lock file is never deleted:
+  [ADR 0026](0026-crash-safety.md).)
 
   On macOS `<app data>` is `~/Library/Application Support/Atelier`. Time
   Machine backs it up. Copy it with the app closed (everything is then in

@@ -71,4 +71,8 @@ Option 2 for the space, option 3 for the moment.
 - The one-time switch of an older file ignores the time limit: about
   1.4 s for 272 MB, once, while the app is already hidden.
 - If the app is killed instead of quitting, nothing is lost: the next quit
-  does the work.
+  does the work (checked by killing it while it tidies up,
+  [ADR 0026](0026-crash-safety.md)).
+- Since ADR 0026, a failed save gives the workspace back
+  (`CloseError::NotSaved`) instead of dropping its changes, and closing
+  leaves only `workspace.db` (with `keys` and `workspace.lock`).

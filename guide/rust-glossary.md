@@ -249,6 +249,16 @@ the typed recovery phrase. Ownership tells exactly when this happens: no
 garbage collector, no "maybe later".
 → [Book ch. 15.3](https://doc.rust-lang.org/book/ch15-03-drop.html)
 
+**In which order.** The Book shows that variables are dropped in the
+reverse order they were created. The fields of a struct go the other way:
+in the order they are declared, *after* the struct's own `drop` (if it has
+one). [Reference: destructors](https://doc.rust-lang.org/reference/destructors.html).
+It mattered for crash safety (ADR 0026): `SqlitePageStore` declared its
+database connection before the image reader's, so the reader's connection
+closed last and left `workspace.db-wal` behind. Its `impl Drop` now closes
+the reader first. Like the order of "Event Destroyed" in Blueprints, but
+written down by the language.
+
 ## `std::mem::replace`
 Puts a new value in a variable and hands back the old one, in one move:
 `mem::replace(&mut self.root_documents, older_list)` restores the list kept
@@ -643,3 +653,28 @@ In Atelier: `Editor::page_action` wraps a page key's handler in a closure
 that first checks `keys_go_to_page()`. Like a Blueprint macro that adds a
 "Branch" in front of an event, without touching the event itself.
 
+
+## Sharing a flag between threads: `Arc<AtomicBool>`
+
+The Book, [ch. 16.3, "Shared-State Concurrency"](https://doc.rust-lang.org/book/ch16-03-shared-state.html),
+shares data between threads with `Arc<Mutex<T>>` and mentions the atomic
+types for simple values: an `AtomicBool` is a `bool` several threads (or
+owners) can read and change without a lock, with `load` and `store`; the
+`Ordering::SeqCst` argument asks for the simplest, strictest behaviour.
+
+In Atelier: the crash tests' `FailingStore` holds an `Arc<AtomicBool>` the
+test also keeps, to make the store's saves fail ("disk full") and work
+again. A Python `threading.Event`, or a shared variable two Blueprints both
+point to.
+
+## Starting a process: `std::process::Command`
+
+Not in the Book: see [`std::process`](https://doc.rust-lang.org/std/process/index.html).
+`Command::new(program).args(…).env(…).stdout(Stdio::piped()).spawn()`
+starts another program and gives a `Child`, whose output can be read line
+by line; `child.kill()` stops it at once (SIGKILL on macOS and Linux:
+nothing of it runs any more), `child.wait()` waits for its end.
+
+In Atelier: `tests/crash.rs` starts the test program itself again, kills
+it in the middle of a save, and checks what it left. Like
+`subprocess.Popen` in Python, or `child_process.spawn` in Node.

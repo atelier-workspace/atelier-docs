@@ -11,6 +11,7 @@ Four levels of tests, from the smallest to the biggest. `cargo test`
 | **Doc tests** | Code blocks inside `///` comments | That the examples in the docs are true | The example on `Page::split` |
 | **Integration** | `atelier-core/tests/editing.rs` | Realistic sessions through the public API, typed character by character | `writing_a_todo_list_and_ending_it` |
 | **Property** | `atelier-core/tests/properties.rs` | Rules that must hold for *any* input, tried on hundreds of random pages and edit sequences | `any_edit_sequence_keeps_the_page_valid` |
+| **Crash** | `atelier-core/tests/crash.rs` | The app's process killed (SIGKILL) while it saves, closes or imports, then the workspace opened again | `a_process_killed_while_saving_always_leaves_its_last_save` |
 | **UI** | `#[gpui::test]` in the desktop's `src/editor/` modules | The editor driven like a user, with keys and mouse, in a window without a screen | `escape_selects_the_cursor_block_and_a_second_escape_leaves_it` |
 
 ## UI tests (desktop)
@@ -189,6 +190,21 @@ and on a pasted divider (now named tests). The desktop clicks and types
 through the block menu, copies and pastes (blocks, Markdown, one line,
 over a selection, cut), and writes code (backticks, Enter, Tab, `/`,
 pasted lines, Down through its lines).
+
+## Crash tests
+
+`atelier-core/tests/crash.rs` checks that a crash never loses a save nor
+damages the workspace ([ADR 0026](../adr/0026-crash-safety.md)). Each test
+starts this same test program again as a child process (its
+`child_process` test does nothing in a normal run, and plays a scenario
+when the variable `ATELIER_CRASH_SCENARIO` is set). The child reports each
+step on its output (`@crash saved 12`); the test waits for a chosen step,
+waits a random moment (fixed seed), kills the child, then opens the
+workspace again and checks the file (`check_integrity`), the workspace
+(`validate`) and the content, which must be exactly one save's.
+
+To be sure such a test can fail, break what it protects for a moment:
+with `journal_mode = OFF` in `storage/sqlite.rs`, three crash tests fail.
 
 ## Saved data
 
