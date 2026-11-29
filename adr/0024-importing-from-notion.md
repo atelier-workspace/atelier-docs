@@ -184,7 +184,7 @@ by the app and can be copied. Nothing is dropped silently.
 | Crate | What for | Licence | Alternatives |
 |---|---|---|---|
 | `zip` | Reading the `.zip` exports | MIT | Asking the user to unzip first (worse for them); the system's `unzip` (not on every system, and a process per file) |
-| `scraper` (on `html5ever`, from the Servo project) | Reading the HTML into a tree and finding elements by class or attribute | ISC (`html5ever`: MIT or Apache-2.0) | `html5ever` alone (lower level: more code for us); a hand-written reader (Notion's HTML is regular, but HTML has many traps: entities, unclosed tags) |
+| `scraper` (on `html5ever`, from the Servo project) | Reading the HTML into a tree and finding elements by class or attribute | ISC; `html5ever` MIT or Apache-2.0; `selectors` and `cssparser` MPL-2.0 (file-level copyleft: only changes to their own files must be shared; we use them unchanged). Accepted by Alexandre 2026-11-29 | `html5ever` alone (lower level: more code for us); a hand-written reader (Notion's HTML is regular, but HTML has many traps: entities, unclosed tags) |
 
 Licences are checked again when each crate is added.
 
@@ -210,7 +210,24 @@ Licences are checked again when each crate is added.
    export among them): the name and avatar replaced (in file names too),
    the workspace id zeroed, a screenshot replaced by a placeholder image.
 2. **Pages and blocks** (core): the blocks table above, files copied, the
-   report.
+   report. In two parts:
+   - **2a, reading** (done 2026-11-29): `read_page_content` reads a page's
+     HTML (with `scraper`) into an `ImportedPage`: its title (from the
+     content), icon (an emoji, or the app's symbol name for step 4),
+     cover, blocks and notes. A block is either ready (`Block`, styles,
+     dates, equations, mentions and sub-page blocks already pointing to
+     the import's documents: each `ImportedDocument` gets its workspace id
+     when the export is read), a file of the export to add (image or
+     file), or a database view. The conversions follow the table above;
+     each leaves one note per page ("tabs became toggles"…). Files are
+     found through the page's links (`%20` read back, paths resolved),
+     in a page export as in a workspace export's `attachments/`; a linked
+     view finds its database by its link, its rows, or its title. A line
+     break at the end of a block, or a block of line breaks only, is the
+     export's layout and is dropped. The real order of sub-pages is the
+     order of their page blocks.
+   - **2b, writing**: the pages created in the workspace with their
+     blocks, files added, the report.
 3. **Databases** (core): properties, values, rows, created once; view
    blocks for inline databases and linked views.
 4. **Icons** (core): Notion icons to Atelier's symbols. Downloads come

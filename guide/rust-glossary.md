@@ -618,3 +618,14 @@ for them. In Blueprint terms: an interface that is only "has both of these
 interfaces", that every fitting actor gets automatically.
 → [Book ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html#using-trait-bounds-to-conditionally-implement-methods),
 [ch. 20.2](https://doc.rust-lang.org/book/ch20-02-advanced-traits.html#using-supertraits-to-require-one-traits-functionality-within-another-trait)
+
+## Several conditions with patterns: `if let … && let …` (let chains)
+Since Rust 2024, one `if` can chain patterns and plain conditions with
+`&&`: `if value.name() == "time" && let Some(date) = value.attr("datetime").and_then(date_of) { … }`
+runs only when the element is a `time` **and** its `datetime` reads as a
+date, with `date` usable inside. Before, it took two nested `if`s. The
+import's HTML reader uses it to recognise an element and pull a value out
+of it in one test. In JS terms: `if (tag === "time" && (date = parse(attr)))`,
+but the compiler checks that `date` exists wherever it is used.
+→ [Book ch. 6.3](https://doc.rust-lang.org/book/ch06-03-if-let.html),
+[Reference: `if` expressions](https://doc.rust-lang.org/reference/expressions/if-expr.html)
