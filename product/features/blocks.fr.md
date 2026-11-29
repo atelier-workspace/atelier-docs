@@ -24,7 +24,7 @@
 | Tableau simple | | |
 | Séparateur | | Déjà dans le prototype |
 | Lien web (signet avec aperçu) | | |
-| Titres dépliables 1 à 4 | | |
+| Titres dépliables 1 à 4 | | ✅ 29 novembre 2026 : `/toggle h1` à `/toggle h4`, ou « Turn into » depuis un titre (les enfants restent). Le style du titre de même niveau, avec un chevron à gauche (couleur du texte, même taille à tous les niveaux) qui plie et déplie les enfants (ou ⌘Entrée) ; l'état est enregistré. Entrée sur un titre ouvert écrit un paragraphe dedans ; sur un titre fermé, un paragraphe après ses enfants. Pas de raccourci Markdown pour l'instant ; en Markdown, écrit comme un titre |
 | Colonnes multiples | | |
 | Contenu web intégré | | 🔍 À étudier : pertinence, performance, confidentialité |
 | Fichier | | ✅ 27 novembre 2026 : une copie chiffrée dans le workspace (50 Mo au plus). `/file` choisit un fichier, ou on le glisse depuis le Finder sur un bloc. Le bloc montre un trombone, le nom et la taille ; « Open » écrit une copie déchiffrée temporaire et l'ouvre avec l'app du système (ces copies sont effacées quand on quitte l'app, et au lancement suivant après un plantage) ; « Save a copy… » l'enregistre où l'on veut |
