@@ -604,3 +604,17 @@ Blueprint terms: a node that gets two references for one call, one it may
 change and one it may only read.
 → [Book ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html),
 [ch. 10.3](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html#lifetime-annotations-in-struct-definitions)
+
+## One trait for several: `trait ArchiveSource: Read + Seek {}`
+An archive can be read from a file on disk or from bytes in memory: both
+can be read (`Read`) and jumped around in (`Seek`). `ExportFiles` keeps
+them in one list, as `Box<dyn ArchiveSource>`; but a trait object can only
+name **one** trait, so `ArchiveSource` gathers the two: it *requires*
+`Read` and `Seek` (a **supertrait**, Book ch. 20.2) and adds nothing.
+`impl<Source: Read + Seek> ArchiveSource for Source {}` then gives it to
+every type that already has both (a **blanket implementation**, Book
+ch. 10.2): `File` and `Cursor<Vec<u8>>` qualify without writing anything
+for them. In Blueprint terms: an interface that is only "has both of these
+interfaces", that every fitting actor gets automatically.
+→ [Book ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html#using-trait-bounds-to-conditionally-implement-methods),
+[ch. 20.2](https://doc.rust-lang.org/book/ch20-02-advanced-traits.html#using-supertraits-to-require-one-traits-functionality-within-another-trait)

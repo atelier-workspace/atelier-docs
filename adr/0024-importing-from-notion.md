@@ -170,6 +170,18 @@ Licences are checked again when each crate is added.
    pages and their files, build the tree of pages from their links and
    ids. No content yet. Test fixtures: the studied exports, cleaned of
    personal data and of the copyrighted avatar image.
+   Done 2026-11-29 (module `import`): `ExportFiles` opens one or several
+   `.zip` (an archive inside an archive too), lists their files and reads
+   one on demand; a path met twice keeps its first version. A file
+   `Title <32 hex>.html` is a page, a `.csv` of the same name makes it a
+   database (even without its HTML); what a page holds is in the folder
+   named after it. `read_page_export` gives an `ImportedTree`: each id
+   once, its kind, title, children, content path and files. The tree is
+   built from paths alone: the real order of sub-pages, and telling a
+   database's rows from its templates, need the content (steps 2 and 3).
+   Fixtures in `atelier-core/tests/fixtures/notion/` (124 KB): the name
+   and avatar replaced, the workspace id zeroed, a screenshot replaced by
+   a placeholder image.
 2. **Pages and blocks** (core): the blocks table above, files copied, the
    report.
 3. **Databases** (core): properties, values, rows, created once; view
