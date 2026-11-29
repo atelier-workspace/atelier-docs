@@ -23,9 +23,9 @@ a linked view.
 
 What we learned:
 
-- **The whole-workspace export is broken**: from Settings it gives an
-  empty archive (22 bytes), in every format. Exporting **a page with its
-  sub-pages** works.
+- **The whole-workspace export** first gave an empty archive (22 bytes,
+  2026-11-28); it worked the next day (see "The whole-workspace export"
+  below). Exporting **a page with its sub-pages** works too.
 - **HTML holds much more than Markdown & CSV.** Markdown loses page icons,
   toggles (they become headings and bullets), colours (of text, blocks
   and options), dates in text, and every property type (a CSV cell is
@@ -47,6 +47,31 @@ What we learned:
 - The archive points outside: Notion's own icons
   (`app.notion.com/icons/…`), avatars, scripts for code colouring. The
   files of the pages themselves (images, PDFs…) are inside the archive.
+
+### The whole-workspace export (studied 2026-11-29)
+
+It holds every top-level page and database of the workspace (including
+the ones the exporting app makes by itself), with the same HTML blocks as
+a page export, but:
+
+- everything sits in one more folder (`Export-<id>/`), and files (images,
+  PDFs…) are gathered in a shared `attachments/<id>/` folder, each once,
+  linked from the pages that use them: **files are found through the
+  pages' links**, not by folder, in both kinds of export;
+- a database's page only links to its CSV (`Title <id>_all.csv`): no
+  table, no option colours there. Its rows come from the row pages (which
+  keep each property's type and the option colours) and the CSV;
+- a page showing a database links to the database's page itself (with its
+  id), which makes linked views easier to find;
+- some databases list their view's filters and sorts ("Metadata: Filters &
+  Sorts"), which a page export leaves out;
+- it **leaves out** formula, relation, rollup, button and verification
+  properties (not even their column), the names in person properties, and
+  some sub-pages (meeting notes). A page export keeps them: the report
+  says what a workspace export couldn't bring.
+
+None of this changes the decisions below: the reader takes both, and the
+report tells the difference.
 
 ## Options
 
@@ -73,10 +98,9 @@ For where the code lives:
 
 ### What is imported
 
-- **Pages and databases**, from one or several `.zip` files of page
-  exports (several exports can be chosen at once, standing in for the
-  broken workspace export). The whole-workspace import comes when Notion
-  fixes its export, with the same code.
+- **Pages and databases**, from **a whole-workspace export** or from one
+  or several `.zip` files of page exports (several can be chosen at
+  once), with the same reader.
 - Into the workspace's top level, keeping the exported tree (a page and
   its sub-pages, a database and its rows).
 - Everything runs in the **core** (`atelier-core`, module `import`), with
@@ -174,14 +198,17 @@ Licences are checked again when each crate is added.
    `.zip` (an archive inside an archive too), lists their files and reads
    one on demand; a path met twice keeps its first version. A file
    `Title <32 hex>.html` is a page, a `.csv` of the same name makes it a
-   database (even without its HTML); what a page holds is in the folder
-   named after it. `read_page_export` gives an `ImportedTree`: each id
-   once, its kind, title, children, content path and files. The tree is
-   built from paths alone: the real order of sub-pages, and telling a
-   database's rows from its templates, need the content (steps 2 and 3).
-   Fixtures in `atelier-core/tests/fixtures/notion/` (124 KB): the name
-   and avatar replaced, the workspace id zeroed, a screenshot replaced by
-   a placeholder image.
+   database (even without its HTML, `_all.csv` too); a page's sub-pages or
+   rows are in the folder named after it. `read_page_export` gives an
+   `ImportedTree`: each id once, its kind, title, children and content
+   path. It reads a whole-workspace export too (its extra folder belongs
+   to no page, so its pages come at the top). The tree is built from paths
+   alone: the real order of sub-pages, telling a database's rows from its
+   templates, and the files (found through the pages' links) need the
+   content (steps 2 and 3). Fixtures in
+   `atelier-core/tests/fixtures/notion/` (243 KB, a whole-workspace
+   export among them): the name and avatar replaced (in file names too),
+   the workspace id zeroed, a screenshot replaced by a placeholder image.
 2. **Pages and blocks** (core): the blocks table above, files copied, the
    report.
 3. **Databases** (core): properties, values, rows, created once; view
