@@ -226,8 +226,19 @@ Licences are checked again when each crate is added.
      break at the end of a block, or a block of line breaks only, is the
      export's layout and is dropped. The real order of sub-pages is the
      order of their page blocks.
-   - **2b, writing**: the pages created in the workspace with their
-     blocks, files added, the report.
+   - **2b, writing** (done 2026-11-29): `Workspace::import_export` reads
+     the tree, builds every document in memory, then adds them together
+     after the top-level documents (one undo step with the app's). Pages
+     get their blocks, icon (emoji) and cover; files go into the
+     workspace (an image Atelier can't show becomes a file; one too big or
+     unreadable is left out, with a note). A page block for a page placed
+     elsewhere becomes a mention; sub-pages the content doesn't link get a
+     page block at the end; depths the page rules refuse are flattened. A
+     database shown by a view block of its parent page moves to the top
+     level, marked as made in a page (ADR 0023). Databases get their
+     title, icon and cover only: their rows and values come in step 3.
+     The result is an `ImportReport`: the documents created, and the notes
+     of each page.
 3. **Databases** (core): properties, values, rows, created once; view
    blocks for inline databases and linked views.
 4. **Icons** (core): Notion icons to Atelier's symbols. Downloads come

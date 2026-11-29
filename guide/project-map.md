@@ -20,7 +20,7 @@ Atelier/                    A plain folder (not a repository)
 │   │   ├── block/          Block (mod.rs) and BlockKind (kind.rs)
 │   │   ├── page/           Page (mod.rs), editing.rs, tree.rs (nested blocks), groups.rs (selected blocks, paste), styles.rs (text styles, links, fonts), inline_objects.rs, mentions.rs (@Page), equations.rs, dates.rs (@tomorrow), invariants.rs; dates.rs (CalendarDate, reading typed dates); markdown.rs and clipboard.rs (copying blocks)
 │   │   ├── database/       Database (mod.rs), property.rs, value.rs, page_properties_values.rs, editing.rs, input.rs, adoption.rs, conversion.rs, names.rs, invariants.rs
-│   │   ├── workspace/      Workspace and its index (mod.rs), history.rs (undo), moving.rs (moving and copying pages), assets.rs (images), trash.rs (the trash), settings.rs (WorkspaceSettings), store.rs, invariants.rs
+│   │   ├── workspace/      Workspace and its index (mod.rs), history.rs (undo), moving.rs (moving and copying pages), assets.rs (images), trash.rs (the trash), importing.rs (writing an import), settings.rs (WorkspaceSettings), store.rs, invariants.rs
 │   │   ├── storage/        Saving pages: format.rs (versioned bytes), sqlite.rs (the database), folder.rs (a workspace on disk)
 │   │   ├── import/         Importing other apps' exports (ADR 0024): ImportedTree (mod.rs), archive.rs (the .zip files), page_export.rs (the tree of documents), page_content.rs (a page's HTML into blocks)
 │   │   └── crypto/         Encryption: the key, the recovery phrase, the keys file, the keychain
