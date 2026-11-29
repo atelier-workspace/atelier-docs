@@ -22,7 +22,7 @@ Atelier/                    A plain folder (not a repository)
 │   │   ├── database/       Database (mod.rs), property.rs, value.rs, page_properties_values.rs, editing.rs, input.rs, adoption.rs, conversion.rs, names.rs, invariants.rs
 │   │   ├── workspace/      Workspace and its index (mod.rs), history.rs (undo), moving.rs (moving and copying pages), assets.rs (images), trash.rs (the trash), importing.rs (writing an import), settings.rs (WorkspaceSettings), store.rs, invariants.rs
 │   │   ├── storage/        Saving pages: format.rs (versioned bytes), sqlite.rs (the database), folder.rs (a workspace on disk)
-│   │   ├── import/         Importing other apps' exports (ADR 0024): ImportedTree (mod.rs), archive.rs (the .zip files), page_export.rs (the tree of documents), page_content.rs (a page's HTML into blocks)
+│   │   ├── import/         Importing other apps' exports (ADR 0024): ImportedTree (mod.rs), archive.rs (the .zip files), page_export.rs (the tree of documents), page_content.rs (a page's HTML into blocks), database_content.rs (a database's properties and rows)
 │   │   └── crypto/         Encryption: the key, the recovery phrase, the keys file, the keychain
 │   ├── tests/              Integration and property tests (see section 5)
 │   └── scripts/check.sh    All checks to run before a commit

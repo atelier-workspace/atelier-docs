@@ -247,7 +247,22 @@ Licences are checked again when each crate is added.
      The result is an `ImportReport`: the documents created, and the notes
      of each page.
 3. **Databases** (core): properties, values, rows, created once; view
-   blocks for inline databases and linked views.
+   blocks for inline databases and linked views. Done 2026-11-29:
+   `read_database_content` takes the columns and the rows' order from the
+   database page's table (a page export) or its CSV (a workspace export,
+   rows matched to pages by title), each property's type from the row
+   pages' tables, and the values and option colours from the same
+   tables; a page of the database's folder that neither lists is a
+   template, left out. Numbers get their format from how a value is
+   written (`US$12,000.00` → dollars, `75%` → percent, `5,000` →
+   thousands); statuses are grouped by name; the conversions follow the
+   table above, each with its note. The writer gives each database its
+   properties (its title property renamed after the first column) and
+   rows, each row page its values, and the files of its file properties
+   at its top. A column no row shows becomes text. Bug found by the
+   tests: in a page export, a linked view's table links its rows first;
+   only a database can be a view's target now. Not imported yet: the
+   view's filters and sorts that a workspace export lists.
 4. **Icons** (core): Notion icons to Atelier's symbols. Downloads come
    with the HTTP client's own decision.
 5. **The app**: an "Import" entry (Settings, and the sidebar), choosing
