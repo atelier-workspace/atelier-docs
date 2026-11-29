@@ -1,6 +1,7 @@
 # ADR 0023: Data sources and view blocks
 
-- **Status**: proposed (2026-11-29)
+- **Status**: accepted (2026-11-29); every step done the same day. Two
+  points stay open (see the end).
 - **Deciders**: Alexandre, Claude
 - **Revises**: [ADR 0008](0008-databases.md) (databases inside a page,
   2026-11-27: a database shown in a page was a sub-database of that page,
@@ -202,7 +203,14 @@ migration ([ADR 0009](0009-no-migrations-before-first-release.md)).
    "*Database* – *view*" under the page holding the block. The pages of a
    database (its rows) never show in the sidebar.
 3. **Push to data source**, and duplicating pages (the copy of child
-   databases, the question above 100 rows).
+   databases, the question above 100 rows). Done 2026-11-29:
+   `Workspace::push_view_to_data_source` adds a tidied copy of a block's
+   view to the database, numbered when its name is taken ("Table 2"); a
+   right click on a view block's tab offers it. `copy_page_without_rows`
+   copies the databases of a branch with their properties and views only,
+   and `rows_copied_with` counts the rows a copy would take; above
+   `MANY_ROWS_TO_COPY` (100), "Duplicate" asks: "Duplicate everything" or
+   "Properties and views only".
 
 ## Consequences
 

@@ -3,7 +3,7 @@
 - **Status**: accepted (2026-11-17), revised 2026-11-19: values belong to
   the page, and a page entering a database is matched to its properties;
   first views 2026-11-26. Databases shown in pages: see
-  [ADR 0023](0023-data-sources-and-view-blocks.md) (proposed).
+  [ADR 0023](0023-data-sources-and-view-blocks.md).
 - **Deciders**: Alexandre, Claude
 
 ## Context

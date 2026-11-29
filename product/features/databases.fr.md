@@ -272,8 +272,11 @@ viendront ensuite.
 > est rangée à la racine mais la barre latérale la montre sous la page, en
 > « Base – Vue » (un clic ouvre la page sur le bloc), tant qu'une page la
 > montre. Supprimer le bloc ne supprime jamais les données ; un bloc dont
-> la base est dans la corbeille propose « Restore ». À venir : « Push to
-> data source » et la duplication des bases enfants.
+> la base est dans la corbeille propose « Restore ». Clic droit sur l'onglet
+> d'une vue de bloc : « Push to data source » ajoute une copie de la vue à
+> la base (« Table 2 » si le nom est pris). Dupliquer une page dont les
+> bases ont plus de 100 lignes demande « Duplicate everything » ou
+> « Properties and views only ».
 
 1. **En pleine page** d'abord, avec leurs vues en onglets : depuis « New
    database » dans la barre latérale, ou `/database` dans une page (la base
