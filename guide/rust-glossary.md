@@ -590,3 +590,17 @@ some of its functions. `Deref` is not used to hide the `.source()`: the
 [API Guidelines](https://rust-lang.github.io/api-guidelines/predictability.html#c-deref)
 keep it for smart pointers.
 → [Book ch. 18.1](https://doc.rust-lang.org/book/ch18-01-what-is-oo.html)
+
+## Lending two fields of one struct at once: `ViewsEditor { source, views }`
+`Database::views_mut` lends its `source` read-only **and** its `views`
+writable, at the same time: `ViewsEditor { source: &self.source, views:
+&mut self.views }`. Rust allows it because the borrows touch **different
+fields** (the Book calls the rule "one writer or many readers" per
+value; two fields are two values). Lending the whole `&mut self` and
+`&self` together would be refused. The editor then lives only as long as
+both borrows (`<'a>`), and the same editor works on a block's views with
+its database's source: `ViewsEditor::new(&source, &mut block.views)`. In
+Blueprint terms: a node that gets two references for one call, one it may
+change and one it may only read.
+→ [Book ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html),
+[ch. 10.3](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html#lifetime-annotations-in-struct-definitions)

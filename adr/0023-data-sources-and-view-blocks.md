@@ -142,10 +142,34 @@ migration ([ADR 0009](0009-no-migrations-before-first-release.md)).
    `change_property_type`, `remove_option`) stay on `Database`; their
    `DataSource` versions are `pub(super)`. A test checks that a database is
    still saved as its properties, rows and views in a row.
-2. **View blocks** (core, then app): the block keeps its own views (kept by
-   the page, by block); creating from a new or an existing data source;
-   databases stored at the root; the sidebar entry and the scroll to the
-   block; the "in the trash" and "deleted" states.
+2. **View blocks**, in three parts (decided 2026-11-29):
+   - **2a** (core, no visible change, same saved format): the view
+     changes work on any list of views with the data source that checks
+     them, a `ViewsEditor` (`database.views_mut()`, or
+     `ViewsEditor::new(source, &mut views)` for a block). Reading the rows
+     through a view (`rows_in_view`, `board_columns`, `shown_properties`,
+     `values_for_new_row`) moves to `DataSource`, taking the view. Done
+     2026-11-29.
+   - **2b** (core, then the app shows block views; new page format): the
+     block keeps its views **in the block** (`Block::views`, empty for
+     other blocks), so copies, moves, the clipboard and undo carry them
+     with no extra code. `BlockKind::Database` becomes
+     `BlockKind::DatabaseView` and is no longer a sub-page link. Block
+     views are tidied when read: settings naming a property the data
+     source no longer has are ignored, as the data source doesn't know
+     the blocks that show it. `DocumentInfo` lists each page's view blocks
+     (block, database), like its mentions. Creating from a new data source
+     (stored at the root, marked as created from a block) or an existing
+     one (a copy of one of its views, or a new view).
+   - **2c** (app): the `/` menu's choice of data source, the sidebar
+     entry and the scroll to the block, the "in the trash" and "deleted"
+     states.
+
+   Sidebar rules (Alexandre, 2026-11-29): a database made by **New
+   database** sits at the root; one made by **/Database – Full page** sits
+   under its page; one made by **/Database – Inline** shows as
+   "*Database* – *view*" under the page holding the block. The pages of a
+   database (its rows) never show in the sidebar.
 3. **Push to data source**, and duplicating pages (the copy of child
    databases, the question above 100 rows).
 
