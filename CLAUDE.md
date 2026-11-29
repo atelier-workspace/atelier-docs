@@ -28,6 +28,13 @@ we agree on a new rule.
   - none for the app itself: **Atelier ships in English first**. Text shown
     to users is in English; translations (French first) come later through
     i18n. Keep user-facing strings easy to find;
+  - **the app's words are British English** (en-GB) by default: "Bin" (not
+    "Trash"), "colour", "grey", "favourite", "centre", "-ise" endings
+    ("organise", "customise")… This covers every text the user sees
+    (labels, menus, messages, the sample workspace) and the docs that quote
+    them. Code identifiers keep their names (`move_to_trash` stays);
+    a new identifier may use either spelling, as long as one file stays
+    consistent;
   - reference documents written for Alexandre are in French and end in
     `.fr.md` (for example the [product spec](product/README.fr.md)). Keep them in
     sync with the English docs when a decision changes.

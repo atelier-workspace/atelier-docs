@@ -263,13 +263,17 @@ viendront ensuite.
 
 ## Où apparaissent les bases
 
-> En cours de conception (29 novembre 2026,
-> [ADR 0023](../../adr/0023-data-sources-and-view-blocks.md)) : une base
-> affichée dans une page devient un **bloc de vue** avec ses propres vues,
-> copiées et jamais synchronisées (« Push to data source » en ajoute une à
-> la base). Une base créée depuis une page est rangée à la racine ; la page
-> montre une entrée « Base – Vue » dans la barre latérale. Supprimer le bloc
-> ne supprime jamais les données.
+> ✅ Fait le 29 novembre 2026
+> ([ADR 0023](../../adr/0023-data-sources-and-view-blocks.md)) : une base
+> affichée dans une page est un **bloc de vue** avec ses propres vues,
+> copiées et jamais synchronisées. « Database – Inline » demande d'où
+> viennent les données : « New data source », ou une base existante, puis
+> une de ses vues (copiée) ou « New view ». Une base créée depuis une page
+> est rangée à la racine mais la barre latérale la montre sous la page, en
+> « Base – Vue » (un clic ouvre la page sur le bloc), tant qu'une page la
+> montre. Supprimer le bloc ne supprime jamais les données ; un bloc dont
+> la base est dans la corbeille propose « Restore ». À venir : « Push to
+> data source » et la duplication des bases enfants.
 
 1. **En pleine page** d'abord, avec leurs vues en onglets : depuis « New
    database » dans la barre latérale, ou `/database` dans une page (la base

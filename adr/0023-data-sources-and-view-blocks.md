@@ -183,7 +183,18 @@ migration ([ADR 0009](0009-no-migrations-before-first-release.md)).
      `Workspace::move_card` takes a `ViewsOwner` too. Done 2026-11-29.
    - **2c** (app): the `/` menu's choice of data source, the sidebar
      entry and the scroll to the block, the "in the trash" and "deleted"
-     states.
+     states. Done 2026-11-29: "Database – Inline" opens the page palette
+     ("Show data from": "New data source" first, then the databases
+     matching what is typed); an existing database goes on to its views
+     ("Start from a view of …", then "New view"). The sidebar lists a
+     page's view blocks after its sub-pages ("*database* – *view*", the
+     database's icon); a click opens the page and scrolls to the block.
+     The top level comes from `Workspace::top_level_in_sidebar` (core),
+     which leaves out a database made in a page while a page shows it. A
+     block whose database is in the trash says so, with "Restore"; one
+     whose database was deleted says so too. Known limit: the index
+     doesn't keep where view blocks sit among sub-pages, so their rows
+     always come after them.
 
    Sidebar rules (Alexandre, 2026-11-29): a database made by **New
    database** sits at the root; one made by **/Database – Full page** sits

@@ -10,8 +10,8 @@
   précédente, comme l'historique de Google Docs. Il vient « gratuitement » du
   journal des modifications (technique CRDT, voir [§9](../storage-and-sync.fr.md))
 - ✅ **Corbeille** (20 novembre 2026, [ADR 0011](../../adr/0011-trash.md)) :
-  « Move to trash » dans le menu « … » d'une page (ou supprimer une ligne de
-  base de données) l'y envoie avec ses sous-pages. L'entrée « Trash » en bas
+  « Move to Bin » dans le menu « … » d'une page (ou supprimer une ligne de
+  base de données) l'y envoie avec ses sous-pages. L'entrée « Bin » en bas
   de la barre latérale ouvre la liste : ouvrir, restaurer (la page revient à
   la fin de son parent, ou au niveau principal s'il n'existe plus),
   supprimer pour de bon ou vider la corbeille, après confirmation. Une page

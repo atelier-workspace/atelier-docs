@@ -31,7 +31,7 @@ Ce qui existe :
   explique quoi faire, et rien n'est effacé. Touch ID viendra avec l'app
   signée ;
 - **supprimer une page** (30 octobre 2026) : « … » au survol d'une page dans
-  la barre latérale, puis « Move to trash » : la page et ses sous-pages
+  la barre latérale, puis « Move to Bin » : la page et ses sous-pages
   vont à la corbeille (20 novembre 2026), d'où on peut les restaurer ;
 - le **cœur** (dépôt `atelier-core`), organisé en un fichier par objet
   (`block/`, `page/`…), avec une soixantaine de tests, qui ont déjà trouvé et

@@ -69,7 +69,7 @@
   **Duplicate**, **Delete**. Sur une seule sous-page, « Change icon » vient
   en premier. **Mono** (25 novembre 2026) écrit le bloc en Lilex, la
   police du code, en gardant ses styles, mentions et liens ; Font est caché
-  sur une sous-page seule. **Color** est grisé : il demande de changer le
+  sur une sous-page seule. **Colour** est grisé : il demande de changer le
   format enregistré. Ouvert depuis la poignée, le menu se place à gauche
   du bloc, ou sous le bloc s'il manque de place. Au clavier : ↑↓, →/← pour
   les sous-menus, Entrée, Échap. Tant que la recherche est vide, les
