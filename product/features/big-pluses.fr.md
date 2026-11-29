@@ -7,7 +7,8 @@
 3. Synchro entre appareils, sans serveur et chiffrée de bout en bout ([§9](../storage-and-sync.fr.md))
 4. Correcteur orthographique
 5. Onglets multiples
-6. Import depuis Notion, Obsidian et Craft
+6. Import depuis Notion, Obsidian et Craft. Notion avancé à la v0.0.1
+   (29 novembre 2026, [ADR 0024](../../adr/0024-importing-from-notion.md))
 7. Partage d'une page en lecture seule (d'abord par export HTML)
 8. Synchro avec un calendrier externe
 9. Bloc d'écriture manuscrite (Apple Pencil, tablette graphique, écran tactile)

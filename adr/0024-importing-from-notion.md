@@ -1,0 +1,195 @@
+# ADR 0024: Importing from Notion
+
+- **Status**: accepted (2026-11-29). Alexandre validated the proposed
+  conversions and the two dependencies; the HTTP client is decided
+  later, on its own.
+- **Deciders**: Alexandre, Claude
+- **Builds on**: [ADR 0023](0023-data-sources-and-view-blocks.md) (data
+  sources and view blocks), [ADR 0008](0008-databases.md) (databases).
+
+## Context
+
+Atelier's first alpha (v0.0.1) should let people bring their notes from
+the app they leave. Notion comes first: it is the most common, and the
+closest to Atelier. The import was planned for the beta (roadmap B8); it
+moves to v0.0.1. The menu is meant to welcome other apps later (Anytype,
+AppFlowy, Obsidian, Craft).
+
+Notion exports pages as a `.zip`, in **HTML** or in **Markdown & CSV**
+(Notion's help: "Export your content"). We studied real exports of a test
+workspace (2026-11-28): a page using almost every block type, a database
+with almost every property type, and a page showing that database through
+a linked view.
+
+What we learned:
+
+- **The whole-workspace export is broken**: from Settings it gives an
+  empty archive (22 bytes), in every format. Exporting **a page with its
+  sub-pages** works.
+- **HTML holds much more than Markdown & CSV.** Markdown loses page icons,
+  toggles (they become headings and bullets), colours (of text, blocks
+  and options), dates in text, and every property type (a CSV cell is
+  formatted text: `US$12,000.00`, `03/24/2025`). HTML keeps them through
+  `data-notion-*` attributes, the classes of blocks, `<time datetime>` in
+  ISO form, option colours (`select-value-color-yellow`), and the **type
+  of every property** on each row page (`property-row-number`,
+  `property-row-select`…). Markdown's only extra is a CSV listing the
+  columns a view shows.
+- **Structure**: each page is `Title <32-character id>.html`; its files and
+  sub-pages sit in a folder named after it. Links to pages carry the
+  page's id (`data-notion-page-id`).
+- **A linked view** is exported with a full copy of its database: the same
+  rows, with the same ids, and the database's id in the names of its CSV
+  file and folder. The view's filters, sorts and columns are not exported,
+  nor are any database's views: a table only.
+- Some blocks arrive already flattened to text by Notion (bookmarks,
+  synced blocks, meeting notes).
+- The archive points outside: Notion's own icons
+  (`app.notion.com/icons/…`), avatars, scripts for code colouring. The
+  files of the pages themselves (images, PDFs…) are inside the archive.
+
+## Options
+
+For the format:
+
+1. **HTML** (chosen): everything above, at the cost of an HTML reader.
+2. Markdown & CSV: simpler to read, but types, colours, icons and
+   toggles would have to be guessed or lost. Kept for later importers
+   (Obsidian's notes are Markdown).
+3. Notion's API: needs the user to create an integration and a token,
+   and the network. Not for a local-first app's first import.
+
+For where the code lives:
+
+1. **A reader per app, one shared writer** (chosen): each importer turns
+   its export into a neutral tree (`ImportedTree`: pages, blocks,
+   databases, files), and one writer creates the documents in the
+   workspace. Rules like "a database met twice is created once" or "every
+   conversion is reported" live once, in the writer.
+2. One importer per app writing straight into the workspace: each would
+   repeat the same rules.
+
+## Decision
+
+### What is imported
+
+- **Pages and databases**, from one or several `.zip` files of page
+  exports (several exports can be chosen at once, standing in for the
+  broken workspace export). The whole-workspace import comes when Notion
+  fixes its export, with the same code.
+- Into the workspace's top level, keeping the exported tree (a page and
+  its sub-pages, a database and its rows).
+- Everything runs in the **core** (`atelier-core`, module `import`), with
+  no interface: it is tested on export files. The app only chooses the
+  files, shows the progress, and shows the report.
+
+### Blocks
+
+| Notion | Atelier |
+|---|---|
+| Text, headings 1 to 3, bulleted and numbered lists (nested), to-do (ticked or not), quote, divider, code (its language is kept for later), equation (inline and block, from its LaTeX source) | The same block |
+| Heading 4 | Heading 4 |
+| Toggle | Toggle, open or closed as exported |
+| Toggle heading 1 to 4 | Toggle heading of the same level, open or closed as exported |
+| Callout, with its icon | Callout (its icon when Atelier's callout gets one; reported until then) |
+| Bold, italic, underline, strikethrough, inline code, link | The same style |
+| Text colour and highlight, block background | Dropped (reported) until Atelier has colours |
+| Date mention (`<time datetime>`) | Date mention |
+| Page mention or link to a page | Mention of the imported page; text if the page isn't in the import (reported) |
+| Image | Image block, the file copied (encrypted) into the workspace |
+| File, PDF, audio, video, HTML embed | File block, the file copied |
+| Sub-page | Sub-page |
+| Database shown in the page (inline database, linked view) | View block (ADR 0023) on the database, created once |
+| Simple table | A table block once Atelier has one; until then, a bulleted list per row (reported) |
+| Columns | Their blocks one after the other (reported) |
+| Tabs | A toggle per tab, holding its blocks (reported) |
+| Table of contents | Dropped (Atelier will compute its own; reported) |
+| Bookmark, synced block, meeting notes | Already text in the export: imported as text |
+| Comments | Not imported (reported) |
+
+### Databases
+
+- Each database is created **once per import**, keyed by its Notion id
+  (from its file names and its rows' ids). Every other place showing it
+  becomes a view block on it (ADR 0023). Two separate imports of the same
+  database create two databases; no Notion id is kept in the workspace.
+- Its view is a table (views aren't exported). A view block copies it.
+- The **type of each property** comes from the row pages' classes; when
+  the database has no row, from the icons of its columns, else text.
+
+| Notion property | Atelier |
+|---|---|
+| Title, text, number, select, multi-select, status, checkbox, URL, email, phone, date, created time, last edited time | The same type |
+| Number formats | Number, percent, or a currency Atelier knows (€, $, £, ¥, CHF); other currencies become plain numbers (reported) |
+| Option colours | The same colour |
+| Status groups (not exported) | "Not started" → To-do, "In progress" → In progress, "Done" → Complete; other options go to To-do (reported) |
+| Formula, rollup | Their value, frozen as text (reported) |
+| Relation | The related pages' titles, as text (reported) |
+| Person, created by, last edited by | The names, as text (reported) |
+| Files | The file names as text, and the files as file blocks at the top of the row's page (reported) |
+| Auto-increment ID | Number |
+| Place | Text |
+| Button, verification | Dropped (reported) |
+| Database templates (the untitled page in a database's folder) | Not imported (reported) |
+
+Every line marked "(reported)" was validated by Alexandre (2026-11-29):
+an object Atelier doesn't have is decided together. A new case found
+while coding is asked the same way.
+
+### Icons and outside resources
+
+- An emoji icon stays an emoji. A Notion icon (`/icons/iterate_blue.svg`)
+  becomes the **closest symbol** among Atelier's (a table of names, kept
+  in the importer), else a default emoji (reported).
+- Files inside the archive are copied into the workspace. Resources
+  outside it (avatars, images inserted by address) are **kept as links**
+  and reported, for now. Downloading them needs an HTTP client, which
+  Atelier will use for more than the import (actions to define together):
+  it gets its own decision later, and the import will then download what
+  it can.
+- Notion's scripts and styles are ignored.
+
+### The report
+
+The import ends with a report listing **every** conversion, page by page:
+what was converted, dropped, or downloaded, and what failed. It is shown
+by the app and can be copied. Nothing is dropped silently.
+
+### New dependencies (to approve)
+
+| Crate | What for | Licence | Alternatives |
+|---|---|---|---|
+| `zip` | Reading the `.zip` exports | MIT | Asking the user to unzip first (worse for them); the system's `unzip` (not on every system, and a process per file) |
+| `scraper` (on `html5ever`, from the Servo project) | Reading the HTML into a tree and finding elements by class or attribute | ISC (`html5ever`: MIT or Apache-2.0) | `html5ever` alone (lower level: more code for us); a hand-written reader (Notion's HTML is regular, but HTML has many traps: entities, unclosed tags) |
+
+Licences are checked again when each crate is added.
+
+## Steps
+
+1. **Reading the archives** (core): open one or several `.zip`, list the
+   pages and their files, build the tree of pages from their links and
+   ids. No content yet. Test fixtures: the studied exports, cleaned of
+   personal data and of the copyrighted avatar image.
+2. **Pages and blocks** (core): the blocks table above, files copied, the
+   report.
+3. **Databases** (core): properties, values, rows, created once; view
+   blocks for inline databases and linked views.
+4. **Icons** (core): Notion icons to Atelier's symbols. Downloads come
+   with the HTTP client's own decision.
+5. **The app**: an "Import" entry (Settings, and the sidebar), choosing
+   files, progress, the report.
+
+## Consequences
+
+- People coming from Notion keep their pages, databases and files, with
+  the structure, and know exactly what changed.
+- Two new dependencies in the core, both permissive.
+- The neutral tree prepares the other importers: only their readers are
+  new.
+- Notion's export format may change: the fixtures and their tests will
+  show it, and the reader follows.
+
+## Open points
+
+- Whether the app offers "Import here" in a page's menu, to put an import
+  under that page instead of the top level.
