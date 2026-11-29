@@ -264,7 +264,14 @@ Licences are checked again when each crate is added.
    only a database can be a view's target now. Not imported yet: the
    view's filters and sorts that a workspace export lists.
 4. **Icons** (core): Notion icons to Atelier's symbols. Downloads come
-   with the HTTP client's own decision.
+   with the HTTP client's own decision. Done 2026-11-29: `closest_symbol`
+   drops the colour at the end of the name (`iterate_blue` → `iterate`)
+   and looks its words up in a table (about 200 words, the most precise
+   first: "calendar" → `time`, "groups" → `people`, "iterate" → `layers`,
+   "chart" → `stats-chart`…), giving one of Atelier's 81 symbols; a name
+   nothing matches leaves the icon out. Each case has its note in the
+   report. `IMPORT_SYMBOLS` lists every symbol the table gives: the
+   desktop app's tests check that it has each one.
 5. **The app**: an "Import" entry (Settings, and the sidebar), choosing
    files, progress, the report. Done 2026-11-29, as Alexandre decided:
    - a **whole workspace** from Settings ("Import a Notion workspace…"),
