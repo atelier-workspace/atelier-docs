@@ -231,7 +231,14 @@ Licences are checked again when each crate is added.
      after the top-level documents (one undo step with the app's). Pages
      get their blocks, icon (emoji) and cover; files go into the
      workspace (an image Atelier can't show becomes a file; one too big or
-     unreadable is left out, with a note). A page block for a page placed
+     unreadable is left out, with a note). Memory: the archive is read file
+     by file, pages are light, and **each file is written to the disk as
+     soon as it is read** instead of waiting in memory for the next save,
+     so a workspace of gigabytes of attachments never needs that much
+     memory. Files of an import that stops before its pages are added are
+     used by nothing: the tidying when the app quits deletes them (ADR
+     0022). Progress, cancelling and running in the background come with
+     the app's import screen (step 5). A page block for a page placed
      elsewhere becomes a mention; sub-pages the content doesn't link get a
      page block at the end; depths the page rules refuse are flattened. A
      database shown by a view block of its parent page moves to the top
