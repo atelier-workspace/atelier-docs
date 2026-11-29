@@ -30,5 +30,8 @@
   ADR 0004)
 - ❓ Loro ou Automerge pour la fusion des modifications
 - ❓ Modèle de financement : dons, boîte aux lettres payante, rien ?
-- ❓ Compatibilité de l'export Markdown avec Obsidian
+- ✅ ~~Compatibilité de l'export Markdown avec Obsidian~~ → liens Markdown
+  standards avec chemins relatifs (pas de `[[wikilinks]]`), propriétés en
+  front matter YAML, équations en `$…$`
+  ([ADR 0032](../adr/0032-never-lose-anything.md))
 - ✅ ~~Nom définitif du projet~~ → **Atelier**

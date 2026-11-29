@@ -116,9 +116,9 @@ for. Each state gets its own screen:
   recovery phrase (or a passkey), then adds a lock for this computer.
 - **"Show in Finder"** (menu): opens the workspace folder, which is hidden
   in `~/Library` by default.
-- **"Export a backup"** (later): one file, encrypted with the workspace
-  key, that any computer can open with the phrase. Other exports (Markdown
-  with images, HTML, PDF, JSON) come later, as their own feature.
+- **"Export a backup"**: one file, encrypted with the workspace key, that
+  any computer can open with the phrase. Done as automatic backups, with
+  Markdown and HTML exports: [ADR 0032](0032-never-lose-anything.md).
 - Not in a cloud folder (iCloud Drive, Dropbox) while the app uses it:
   they can copy a half-written database. Sync (phase 4) is made for that.
 - **Choosing where the workspace lives** (like an Obsidian vault): to

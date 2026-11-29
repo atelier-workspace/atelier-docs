@@ -27,6 +27,12 @@ Root key ── never stored in plain text, rebuilt when needed
   in the same transaction as each save
   ([ADR 0027](../adr/0027-searching-content.md); Tantivy only if FTS5
   proves too slow).
+- **Backups**: a backup is a copy of `workspace.db` made with
+  `sqlcipher_export`, encrypted with the same key, so the recovery phrase
+  alone opens it; kept in `<app data>/backups/<workspace id>/`
+  ([ADR 0032](../adr/0032-never-lose-anything.md)). Exports (Markdown,
+  CSV, HTML) are the only data that leaves encrypted storage, and the app
+  says so first.
 - **[Later]** Per-page keys will allow selective sharing without revealing the
   rest of the workspace.
 

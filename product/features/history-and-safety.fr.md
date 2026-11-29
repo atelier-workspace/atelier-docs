@@ -21,7 +21,24 @@
   lien d'une sous-page puis Retour arrière ou Suppr, ou « Delete » dans son
   menu (poignée ⋮⋮ ou clic droit), envoie la sous-page à la corbeille avec
   ses propres sous-pages, comme dans Notion. ⌘Z la remet
-- ➕ **Sauvegarde complète** : exporter tout un workspace dans un fichier
-  (chiffré), et le réimporter
-- Export Markdown et HTML d'une page ou d'un workspace
+- ✅ **Sauvegardes automatiques** (29 novembre 2026,
+  [ADR 0032](../../adr/0032-never-lose-anything.md)) : chaque jour, un
+  fichier chiffré `Atelier 2026-11-29 14-30-05.atelierbackup` (une copie
+  complète du workspace, images comprises) que la phrase de récupération
+  ouvre sur n'importe quel ordinateur. Rangées dans
+  `Atelier/backups/<id du workspace>/`, hors du dossier du workspace. On
+  garde la plus récente de chacun des 7 derniers jours, des 4 dernières
+  semaines et des 6 derniers mois. Settings › Backups : « Back up now »,
+  les dernières sauvegardes avec « Restore… », « Restore from a file… »,
+  « Show in Finder ». Restaurer redémarre l'app ; l'état d'avant est
+  gardé comme sauvegarde « before restore », pour revenir en arrière.
+  L'écran « Les pages de ce workspace manquent » propose aussi
+  « Restore from a backup… »
+- ✅ **Export Markdown et HTML** (29 novembre 2026, ADR 0032) : « Export… »
+  dans le menu d'un document (avec tout ce qu'il contient), dans le menu
+  des cartes d'un whiteboard, et « Export workspace… » dans Settings. Les
+  bases de données donnent aussi un fichier CSV, les images et les
+  fichiers sont déchiffrés dans `attachments/`, les mentions et les liens
+  deviennent des liens relatifs. Compatible Obsidian. La fenêtre prévient
+  que l'export n'est pas chiffré. La corbeille n'est jamais exportée
 - Chiffrement de toutes les pages stockées en local (voir [§8](../storage-and-sync.fr.md))

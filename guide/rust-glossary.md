@@ -750,3 +750,46 @@ documents; one block that isn't a page block (no linked document) makes the
 whole group `None`, and `unwrap_or_default()` turns that into an empty
 list: the group can't leave the page.
 → [Book ch. 13.2 (`collect`)](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-produce-other-iterators), [`Option` implements `FromIterator`](https://doc.rust-lang.org/std/option/enum.Option.html#impl-FromIterator%3COption%3CA%3E%3E-for-Option%3CV%3E)
+
+
+## Newest first: `sort_by_key(|item| Reverse(item.date))`
+The Book (ch. 13.1) shows `sort_by_key`: a list sorted by what a closure
+returns for each item. `std::cmp::Reverse` wraps a value so that it
+compares the other way round: sorting by `Reverse(date)` puts the latest
+date first. Like `items.sort((a, b) => b.date - a.date)` in JavaScript, or
+`sorted(items, key=..., reverse=True)` in Python. Clippy prefers it to
+`sort_by(|a, b| b.cmp(a))`, which says the same less plainly.
+
+In Atelier: `BackupFolder::list` sorts the backups newest first, and the
+rotation (`kept_backups`) walks them from the newest.
+→ [Book ch. 13.1 (closures, `sort_by_key`)](https://doc.rust-lang.org/book/ch13-01-closures.html#moving-captured-values-out-of-closures-and-the-fn-traits), [`std::cmp::Reverse`](https://doc.rust-lang.org/std/cmp/struct.Reverse.html)
+
+## A trait with default methods: `MarkdownLinks`
+The Book (ch. 10.2) shows that a trait can give a method a body: every
+type implementing the trait gets it, and may replace it with its own.
+Like a base class method that subclasses may override, or a Blueprint
+interface function with a default implementation. A function that takes
+`&dyn MarkdownLinks` then works with any of them (a trait object, see
+above).
+
+In Atelier: the Markdown writer asks a `MarkdownLinks` what a mention, a
+sub-page, an image or a file becomes. The clipboard's version writes
+titles and keeps line breaks (the defaults); the export's version writes
+relative links, `<br>` and empty lines between blocks.
+→ [Book ch. 10.2 (default implementations)](https://doc.rust-lang.org/book/ch10-02-traits.html#default-implementations)
+
+## Work on another thread that gives a result: `background_executor().spawn`
+The Book (ch. 16 and 17) shows threads and `async`: work that runs
+elsewhere and gives its result later. GPUI's `cx.background_executor().spawn(async move { … })`
+runs a block on a thread of its own and returns a `Task` with its
+result; `cx.spawn(async move |editor, cx| { let result = task.await; … })`
+waits for it without blocking the interface, then updates the editor. The
+values the block needs are moved in (`move`), so they must be `Send`
+(safe to send to another thread). Like a `Promise` resolved by a Web
+Worker, or an async Blueprint node with its "Completed" pin.
+
+In Atelier: `back_up_now` copies the database and prunes the old backups
+on a background thread (it reads the whole file), then
+`backup_finished` reads the list again on the interface's thread.
+→ [Book ch. 17 (async)](https://doc.rust-lang.org/book/ch17-00-async-await.html), [Book ch. 16.4 (`Send`)](https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html)
+

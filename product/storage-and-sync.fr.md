@@ -96,9 +96,14 @@
 - **Ouvrir une copie** sur un autre ordinateur : l'app demande la phrase de
   récupération (ou une passkey).
 - Un menu **« Afficher dans le Finder »** ouvre ce dossier, caché par défaut.
-- Plus tard : **« Exporter une sauvegarde »** (un seul fichier chiffré,
-  ouvrable partout avec la phrase), puis les exports dans d'autres formats
-  (Markdown avec images, HTML, PDF, JSON).
+- ✅ **Sauvegardes automatiques** (29 novembre 2026,
+  [ADR 0032](../adr/0032-never-lose-anything.md)) : un seul fichier
+  chiffré par sauvegarde, ouvrable partout avec la phrase, fait chaque
+  jour et gardé 6 mois au plus, plus une restauration. Exports Markdown
+  (bases en CSV) et HTML. Plus tard : PDF, JSON, choisir le dossier des
+  sauvegardes, ouvrir une sauvegarde au premier lancement sur un nouvel
+  ordinateur (en attendant : la renommer `workspace.db` dans le dossier
+  d'un workspace).
 - Ne pas mettre ce dossier dans iCloud Drive ou Dropbox pendant que l'app
   l'utilise : la synchronisation est faite pour ça.
 - ❓ Choisir l'emplacement du workspace (comme un coffre Obsidian) : à voir.

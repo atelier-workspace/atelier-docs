@@ -47,6 +47,7 @@ new conversation or on another computer.
 | 2026-11-29 | Crash safety: the app killed while saving, writing files, closing or importing always reopens on its last save (crash tests); closing never drops unsaved changes (`CloseError`); quitting leaves only `workspace.db`, `keys` and `workspace.lock`; power cuts: `synchronous = NORMAL` kept | [ADR 0026](../adr/0026-crash-safety.md) |
 | 2026-11-29 | Omnisearch (Cmd+K): titles and content of pages, databases and whiteboards, through an FTS5 index inside the encrypted database, kept in each save's transaction; excerpts with the matched words; Enter goes to the matched word and flashes its block; filters typed then Tab (`db`, `page`, `wb`, `title`, `bin`, Tab on a result to search inside it, the result itself first); layout 10 (older workspaces refused) | [ADR 0027](../adr/0027-searching-content.md) |
 | 2026-11-29 | "Collapse to page": selected blocks (block menu) or cards (Shift+click, then right-click) go into a new page that takes the first one's place, keeping their nesting and taking their sub-documents along; the new page opens, ready for its title; one undo step | [ADR 0028](../adr/0028-collapse-to-page.md) |
+| 2026-11-29 | Never lose anything: automatic encrypted backups (a copy of `workspace.db` the phrase opens anywhere; daily, kept 7 days / 4 weeks / 6 months, in `<app data>/backups/<id>/`), "Back up now" and restore in Settings (the app restarts; the state before is kept); exports to Markdown (databases also as CSV, Obsidian-friendly) and static HTML, attachments decrypted, relative links, from a document's menu, the cards' menu and Settings | [ADR 0032](../adr/0032-never-lose-anything.md) |
 | 2026-11-24 | Links to sub-pages: Duplicate copies the sub-page, Delete or Backspace sends it to the trash; selected blocks come before the sidebar for Cmd+C/V/D | [ADR 0011](../adr/0011-trash.md) |
 
 ## Toward a usable v0
@@ -79,7 +80,10 @@ order.
 6. **Never lose anything**: export to Markdown (databases as CSV) and HTML,
    automatic backups, crash recovery. Crash safety tested on 2026-11-29
    ([ADR 0026](../adr/0026-crash-safety.md)); power cuts: `NORMAL` kept
-   (the last saves may be lost).
+   (the last saves may be lost). ✅ Backups and exports done on 2026-11-29
+   ([ADR 0032](../adr/0032-never-lose-anything.md)); left for later:
+   opening a backup at the first launch on a new computer, choosing the
+   backups' folder, PDF.
 7. **Comfort**: the command registry (shortcuts with labels, tooltips,
    commands in Cmd+K), multi-line text selection with Shift+Up and
    Shift+Down. Dark mode moved to the "big pluses" on 2026-11-29 (colours
@@ -150,6 +154,17 @@ blocks, then export.
 - Tables showing through the floating sidebar.
 
 ## To watch
+
+- Backups take the workspace's size each (images included), up to 17 of
+  them: watch the space they take (ADR 0032).
+- A restore that fails while the app quits leaves the workspace as it
+  was; the error is only in the log.
+- Found on 2026-11-29 by the property tests (not caused by the backups):
+  "Collapse to page" after dragging pasted blocks can leave a block at a
+  depth the tree refuses (`MisplacedDepth`). Seen in
+  `a_page_moved_to_the_trash_and_restored_keeps_its_place_and_its_family`
+  and `any_workspace_saved_and_reopened_is_identical`; reproduce with
+  `PROPTEST_CASES=5000 cargo test --release --test properties` in the core.
 
 - Line breaks of Shift+Enter are written to Markdown as plain line
   breaks: read back, each line becomes its own block.
