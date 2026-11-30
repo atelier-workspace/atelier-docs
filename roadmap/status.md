@@ -91,8 +91,10 @@ order.
    ([ADR 0033](../adr/0033-command-registry-and-keyboard-layouts.md)):
    shortcuts adapted to the keyboard layout on macOS and Linux, shown as
    typed in menus, tooltips, the palette ("cmd" then Tab) and a list of
-   shortcuts in Settings. Left: multi-line selection, the Linux tables
-   tried on a real keyboard. Dark mode moved to the "big pluses" on 2026-11-29 (colours
+   shortcuts in Settings. Multi-line selection: ✅ enough as it is
+   (Alexandre, 2026-11-30): Shift+Up and Shift+Down select whole blocks,
+   one more at each press (ADR 0010). Left: the Linux tables tried on a
+   real keyboard. Dark mode moved to the "big pluses" on 2026-11-29 (colours
    are already tokens in `theme.rs`).
 8. **Shipping the v0**: a signed, packaged macOS app (which opens the way to
    Touch ID), a check of the Linux build, version numbers and a changelog.
