@@ -90,8 +90,10 @@ Option 3, with no new dependency.
     outside closes it. Read-only for now. While it is open, **the page
     takes no typing and no shortcut** (the editor's key context becomes
     `CoveredEditor`, and it accepts no text); only Escape and the app-wide
-    shortcuts (Quit) work. The Settings page will cover the page the same
-    way (`Editor::screen_covers_the_page`).
+    shortcuts (Quit) work. The export window
+    ([ADR 0032](0032-never-lose-anything.md)) covers the page the same way
+    (Escape closes it too), and the Settings page will
+    (`Editor::screen_covers_the_page`).
 - **Conflicts** are checked by tests, on every system and every known
   layout (US and AZERTY on macOS; US, French, Belgian, German on Linux):
   no two commands share an adapted shortcut, every adapted shortcut reads
