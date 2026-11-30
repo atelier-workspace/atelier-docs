@@ -18,7 +18,9 @@
 9. Bloc d'écriture manuscrite (Apple Pencil, tablette graphique, écran tactile)
 10. **Suggestions de raccourcis** : quand on fait à la souris une action
     possible au clavier, l'app propose discrètement le raccourci (désactivable
-    dans les paramètres)
+    dans les paramètres). Le registre des commandes
+    ([ADR 0033](../../adr/0033-command-registry-and-keyboard-layouts.md))
+    donne déjà le libellé de chaque raccourci
 11. ➕ Modèles de pages (templates)
 12. ✅ **Convertir l'écriture manuscrite en texte** (30 octobre 2026) : copier
     ou transformer le texte d'un bloc manuscrit ou d'un whiteboard en texte

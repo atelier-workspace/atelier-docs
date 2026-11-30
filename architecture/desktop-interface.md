@@ -2,10 +2,15 @@
 
 > [Home](../README.md) › [Architecture](README.md)
 
-- **"Commands" layer**: each action (create a page, convert a block…) is a
-  command registered with an id, a label, a shortcut and an icon. Menus, the
-  Cmd+K palette and shortcut tooltips are all generated from this single
-  registry.
+- **"Commands" layer** ([ADR 0033](../adr/0033-command-registry-and-keyboard-layouts.md)):
+  each action with a shortcut is a line of `commands::COMMANDS`
+  (`atelier-desktop/src/commands/`): its GPUI action, a name, a group, its
+  default shortcuts written for a US keyboard, and whether the Cmd+K
+  palette lists it. `bind_keys` adapts every shortcut to the system and
+  the keyboard layout (`KeyboardLayout`), binds it and keeps its label;
+  menus, hover tooltips (`editor/tooltip.rs`), the palette's "Commands"
+  filter and the list of shortcuts (`editor/shortcuts_screen.rs`) read
+  that label, so they always show what the user types.
 - **GPUI**, from Zed's repository at a pinned commit
   ([ADR 0006](../adr/0006-gpui-from-zed-repository.md)): one design for every
   OS, drawn by GPUI, with the **Inter** font shipped in the app. Native: menu

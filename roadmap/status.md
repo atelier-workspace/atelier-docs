@@ -48,6 +48,7 @@ new conversation or on another computer.
 | 2026-11-29 | Omnisearch (Cmd+K): titles and content of pages, databases and whiteboards, through an FTS5 index inside the encrypted database, kept in each save's transaction; excerpts with the matched words; Enter goes to the matched word and flashes its block; filters typed then Tab (`db`, `page`, `wb`, `title`, `bin`, Tab on a result to search inside it, the result itself first); layout 10 (older workspaces refused) | [ADR 0027](../adr/0027-searching-content.md) |
 | 2026-11-29 | "Collapse to page": selected blocks (block menu) or cards (Shift+click, then right-click) go into a new page that takes the first one's place, keeping their nesting and taking their sub-documents along; the new page opens, ready for its title; one undo step | [ADR 0028](../adr/0028-collapse-to-page.md) |
 | 2026-11-29 | Never lose anything: automatic encrypted backups (a copy of `workspace.db` the phrase opens anywhere; daily, kept 7 days / 4 weeks / 6 months, in `<app data>/backups/<id>/`), "Back up now" and restore in Settings (the app restarts; the state before is kept); exports to Markdown (databases also as CSV, Obsidian-friendly) and static HTML, attachments decrypted, relative links, from a document's menu, the cards' menu and Settings | [ADR 0032](../adr/0032-never-lose-anything.md) |
+| 2026-11-30 | Command registry: every shortcut in one table, adapted to the keyboard layout (GPUI's tables on macOS; French, Belgian and German on Linux) and shown as typed (⌘: on AZERTY, digits keep their label); tooltips on the sidebar's buttons; commands in Cmd+K with "cmd" then Tab; "Keyboard shortcuts" list from Settings | [ADR 0033](../adr/0033-command-registry-and-keyboard-layouts.md) |
 | 2026-11-24 | Links to sub-pages: Duplicate copies the sub-page, Delete or Backspace sends it to the trash; selected blocks come before the sidebar for Cmd+C/V/D | [ADR 0011](../adr/0011-trash.md) |
 
 ## Toward a usable v0
@@ -86,7 +87,12 @@ order.
    backups' folder, PDF.
 7. **Comfort**: the command registry (shortcuts with labels, tooltips,
    commands in Cmd+K), multi-line text selection with Shift+Up and
-   Shift+Down. Dark mode moved to the "big pluses" on 2026-11-29 (colours
+   Shift+Down. ✅ Command registry done on 2026-11-30
+   ([ADR 0033](../adr/0033-command-registry-and-keyboard-layouts.md)):
+   shortcuts adapted to the keyboard layout on macOS and Linux, shown as
+   typed in menus, tooltips, the palette ("cmd" then Tab) and a list of
+   shortcuts in Settings. Left: multi-line selection, the Linux tables
+   tried on a real keyboard. Dark mode moved to the "big pluses" on 2026-11-29 (colours
    are already tokens in `theme.rs`).
 8. **Shipping the v0**: a signed, packaged macOS app (which opens the way to
    Touch ID), a check of the Linux build, version numbers and a changelog.

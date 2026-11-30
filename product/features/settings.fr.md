@@ -15,7 +15,12 @@
 - Gestion des workspaces (nom, couleur)
 - Page d'accueil au lancement
 - Gestion de la synchronisation
-- Liste des raccourcis clavier
+- ✅ **Liste des raccourcis clavier** (30 novembre 2026,
+  [ADR 0033](../../adr/0033-command-registry-and-keyboard-layouts.md)) :
+  « Keyboard shortcuts » dans Settings ou dans Cmd+K ouvre la liste de
+  tous les raccourcis, par groupe, tels qu'on les tape sur son clavier
+  (⌘: en AZERTY, Ctrl+: sous Linux). En lecture seule pour l'instant ;
+  les raccourcis personnalisés (et leur import/export) viendront ensuite
 - Notifications (son, mode silencieux…)
 
 ## Où vivent les paramètres
