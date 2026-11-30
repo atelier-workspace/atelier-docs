@@ -50,6 +50,12 @@
     2026) : GPUI et SQLCipher tournent sous Windows, mais l'app n'y est ni
     testée ni empaquetée. Il faudra alors une icône `.ico` et le coffre de
     clés de Windows
+18. **Balayer à deux doigts sous Linux** (noté le 30 novembre 2026,
+    [ADR 0034](../../adr/0034-trackpad-gestures-and-haptic-feedback.md)) :
+    sous Wayland, le système dit quand les doigts quittent le pavé
+    (`axis_stop`), mais GPUI ne le transmet pas encore. Une petite
+    modification à proposer à Zed suffirait : le code d'Atelier marcherait
+    alors tel quel. Les boutons de souris marchent déjà sous Linux.
 
 > Déplacés dans les essentielles car tu les avais déjà prévus ailleurs :
 > l'historique des pages ([§6.7](history-and-safety.fr.md)) et les tags

@@ -16,6 +16,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-11-30 | Trackpad gestures: a two-finger swipe goes back or forward (macOS), with an arrow at the page's edge; a mouse's back and forward buttons (macOS and Linux); haptic clicks on the trackpad each time a drag's drop line moves and when a swipe navigates | [ADR 0034](../adr/0034-trackpad-gestures-and-haptic-feedback.md) |
 | 2026-11-30 | Command registry: every shortcut in one table, adapted to the keyboard layout (GPUI's tables on macOS; French, Belgian and German on Linux) and shown as typed (⌘: on AZERTY); tooltips on the sidebar's buttons; commands in Cmd+K with "cmd" then Tab; a "Keyboard shortcuts" list in Settings | [ADR 0033](../adr/0033-command-registry-and-keyboard-layouts.md) |
 | 2026-11-30 | Multi-line selection judged enough as it is: Shift+Up and Shift+Down select whole blocks, one more at each press | [ADR 0010](../adr/0010-block-selection.md) |
 | 2026-11-29 | Never lose anything: automatic encrypted backups (daily, kept 7 days / 4 weeks / 6 months), "Back up now" and restore in Settings; exports to Markdown (databases also as CSV) and static HTML | [ADR 0032](../adr/0032-never-lose-anything.md) |

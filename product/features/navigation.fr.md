@@ -8,6 +8,22 @@
   revenir à la page précédente et d'avancer, **comme l'historique d'un
   navigateur** (décidé le 25 octobre 2026).
   Le fil d'Ariane ([§6.1](documents.fr.md)) permet de remonter à n'importe quelle page parente.
+- ✅ **Gestes du trackpad et boutons de souris** (30 novembre 2026,
+  [ADR 0034](../../adr/0034-trackpad-gestures-and-haptic-feedback.md)) :
+  sur macOS, **balayer à deux doigts** vers la droite revient en arrière,
+  vers la gauche avance, comme dans un navigateur. Une petite flèche ronde
+  glisse depuis le bord de la page pendant le geste ; arrivé assez loin
+  (140 px), la fenêtre change de document tout de suite, avec un **petit
+  clic haptique** sous les doigts. Suit le réglage système « Balayer entre
+  les pages ». Une table large, un board ou le whiteboard gardent leur
+  défilement latéral ; une table déjà au bord laisse passer le geste. Les
+  **boutons latéraux d'une souris** (et le balayage à trois doigts) font
+  pareil, sur macOS et Linux. Le balayage sous Linux viendra plus tard
+  ([gros plus](big-pluses.fr.md)).
+- ✅ **Retours haptiques** (30 novembre 2026) : sur un trackpad Force Touch,
+  un micro-clic chaque fois que la barre bleue (ou la ligne en surbrillance)
+  d'un glisser-déposer change de place : blocs, arbre, cartes d'un board,
+  lignes d'une table, document déposé dans une page.
 - ✅ **Créer une page** : depuis le menu `/` (« Page »), ce qui crée une
   sous-page à cet endroit et l'ouvre, comme Notion ; puis depuis la barre
   latérale.

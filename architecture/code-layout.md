@@ -144,8 +144,10 @@ atelier-desktop/
 │   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail,
 │   │   │   text_field
 │   │   ├── backups, export_screen, import_screen
+│   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
 │   │   └── test_support    UI tests in GPUI's test window
 │   ├── navigation.rs       back and forward between documents
+│   ├── haptics.rs          the trackpad's haptic clicks (ADR 0034)
 │   ├── theme.rs            design tokens: colours, sizes, fonts
 │   ├── fonts.rs            the fonts shipped with the app
 │   ├── preferences.rs      this device's preferences (paper colour, window buttons)

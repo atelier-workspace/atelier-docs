@@ -820,3 +820,21 @@ In Atelier: `all("secondary-c")`, `mac("alt-left")` and `editor(…)` in the
 command registry are `const fn`, so the `static COMMANDS` table stays
 short to read.
 → [Book ch. 3.1 (constants)](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#constants), [Reference (const functions)](https://doc.rust-lang.org/reference/const_eval.html#const-functions)
+
+## Matching two values at once: `match (phase, self.state)`
+The Book (ch. 6.2 and 19.3) shows that `match` compares a value with
+patterns, and that a pattern can take apart a tuple. Putting two values
+in a tuple, `match (a, b)`, lets each arm describe a combination of both,
+and `_` stands for "any value". An arm can add a **match guard**,
+`if condition`, checked only when the pattern fits. Arms are tried from
+top to bottom, so a general arm placed first catches its cases before the
+ones below. Like a `switch` on two variables at once in JavaScript, or a
+Blueprint "Switch on Enum" for each of two enums, folded into one table.
+
+In Atelier: the swipe's tracker (`SwipeTracker::follow`, in
+`atelier-desktop/src/editor/navigation_gestures.rs`) matches
+`(phase, self.state)`: fingers leaving end any gesture whatever the state
+(`(TouchPhase::Ended | TouchPhase::Cancelled, _)`), and
+`(TouchPhase::Moved, _) if moved_content_sideways` gives the gesture to a
+table that scrolled. Each row of the "what happens next" table is one arm.
+→ [Book ch. 6.2 (`match`)](https://doc.rust-lang.org/book/ch06-02-match.html), [Book ch. 19.3 (match guards)](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html#extra-conditionals-with-match-guards)

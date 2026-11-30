@@ -21,7 +21,9 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
   la recherche dans le contenu (⌘K), les sauvegardes automatiques et les
   exports, la résistance aux plantages, l'import depuis Notion, le
   squelette des whiteboards, « Collapse to page », le glisser-déposer
-  entre l'arbre et le document ouvert, le registre des raccourcis.
+  entre l'arbre et le document ouvert, le registre des raccourcis, les
+  gestes du trackpad (balayer à deux doigts pour revenir ou avancer, sur
+  macOS) et les retours haptiques ([ADR 0034](../adr/0034-trackpad-gestures-and-haptic-feedback.md)).
 
 ## Ce qui reste pour la v0
 
@@ -37,7 +39,7 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
 
 Sortis de la v0 et passés en « gros plus » : les métadonnées des pages, le
 mode sombre, Windows, les whiteboards complets (traits, tuiles), l'onglet
-« Link » des couvertures.
+« Link » des couvertures, le balayage à deux doigts sous Linux.
 
 ## Retours de test du prototype
 
