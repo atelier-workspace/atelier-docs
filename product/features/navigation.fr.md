@@ -9,21 +9,38 @@
   navigateur** (décidé le 25 octobre 2026).
   Le fil d'Ariane ([§6.1](documents.fr.md)) permet de remonter à n'importe quelle page parente.
 - ✅ **Gestes du trackpad et boutons de souris** (30 novembre 2026,
-  [ADR 0034](../../adr/0034-trackpad-gestures-and-haptic-feedback.md)) :
-  sur macOS, **balayer à deux doigts** vers la droite revient en arrière,
-  vers la gauche avance, comme dans un navigateur. Une petite flèche ronde
-  glisse depuis le bord de la page pendant le geste ; arrivé assez loin
-  (140 px), la fenêtre change de document tout de suite, avec un **petit
-  clic haptique** sous les doigts. Suit le réglage système « Balayer entre
-  les pages ». Une table large, un board ou le whiteboard gardent leur
-  défilement latéral ; une table déjà au bord laisse passer le geste. Les
-  **boutons latéraux d'une souris** (et le balayage à trois doigts) font
-  pareil, sur macOS et Linux. Le balayage sous Linux viendra plus tard
-  ([gros plus](big-pluses.fr.md)).
-- ✅ **Retours haptiques** (30 novembre 2026) : sur un trackpad Force Touch,
-  un micro-clic chaque fois que la barre bleue (ou la ligne en surbrillance)
-  d'un glisser-déposer change de place : blocs, arbre, cartes d'un board,
-  lignes d'une table, document déposé dans une page.
+  [ADR 0034](../../adr/0034-trackpad-gestures-and-haptic-feedback.md), revu
+  le même jour par l'[ADR 0035](../../adr/0035-a-softer-swipe.md) pour un
+  geste plus doux, façon Zen browser) : sur macOS, **balayer à deux
+  doigts** vers la droite revient en arrière, vers la gauche avance, comme
+  dans un navigateur. Une petite flèche ronde glisse depuis le bord de la
+  page après un petit mouvement (24 px), vite au début puis de plus en
+  plus lentement, comme tenue par un ressort. Arrivé assez loin (180 px),
+  le geste est **armé** : la flèche devient bleue et grossit un peu, et un
+  **petit clic haptique** se sent sous les doigts. **Lever les doigts**
+  change alors de document ; revenir en arrière avant de les lever annule.
+  La flèche ressort ensuite en douceur. Il faut un geste nettement
+  horizontal : un défilement en diagonale reste un défilement. Suit le
+  réglage système « Balayer entre les pages ». Une table large, un board
+  ou le whiteboard gardent leur défilement latéral ; une table déjà au
+  bord laisse passer le geste. Une fois le geste reconnu comme un
+  balayage, il garde tout jusqu'au geste suivant : l'inertie ne fait
+  jamais défiler le document qui vient de s'ouvrir (une base large ne
+  glisse plus toute seule à l'arrivée). Les **boutons latéraux d'une
+  souris** (et le balayage à trois doigts) reviennent en arrière et
+  avancent aussi, sur macOS et Linux. Le balayage sous Linux viendra plus
+  tard ([gros plus](big-pluses.fr.md)).
+- ✅ **Retours haptiques** (30 novembre 2026,
+  [ADR 0034](../../adr/0034-trackpad-gestures-and-haptic-feedback.md)) : sur
+  un trackpad Force Touch, un micro-clic chaque fois que la ligne bleue (ou
+  la ligne ou le bloc-page qui s'allume) d'un glisser-déposer change de
+  place : blocs ([§ manipuler les blocs](editing.fr.md)), arbre, cartes
+  d'un board et lignes d'une table ([bases de données](databases.fr.md)),
+  document déposé dans une page ou une base. Rien quand la marque reste au
+  même endroit ou disparaît ; sur un whiteboard, la carte suit librement
+  le pointeur : un seul clic en y arrivant. Un clic aussi quand un
+  balayage est armé (lever les doigts change alors de document). macOS décide s'il se sent (trackpad Force
+  Touch, réglage « Clic forcé et retour haptique ») ; rien sous Linux.
 - ✅ **Créer une page** : depuis le menu `/` (« Page »), ce qui crée une
   sous-page à cet endroit et l'ouvre, comme Notion ; puis depuis la barre
   latérale.
@@ -48,7 +65,8 @@
 - ✅ **Réorganiser l'arbre au glisser-déposer** (23 novembre 2026) : on attrape
   une page dans la barre latérale, avec ses sous-pages. Le haut d'une ligne
   place avant, le milieu place dedans (une page repliée se déplie si on y
-  reste un instant), le bas place après. Une ligne bleue montre l'endroit,
+  reste un instant), le bas place après. Une ligne bleue montre l'endroit
+  (avec un micro-clic haptique à chaque nouvelle place, 30 novembre 2026),
   Échap annule et ⌘Z remet la page à sa place.
 - ✅ **Clavier dans l'arbre** (23 novembre 2026) : un clic sur une page rend sa
   ligne active. Les flèches parcourent l'arbre (← replie, → déplie), Entrée
@@ -105,7 +123,8 @@
   l'endroit du lâcher ; sur une base ouverte, sa dernière ligne (une page
   seulement). Refusé sans marque : un document dans lui-même ou ses
   sous-documents, une ligne de base, une base ou un whiteboard devenant une
-  ligne. Échap annule, ⌘Z remet en place. Plus tard : glisser plusieurs
+  ligne. Échap annule, ⌘Z remet en place. Chaque nouvelle place donne un
+  micro-clic haptique (30 novembre 2026). Plus tard : glisser plusieurs
   documents d'un coup.
 - Recherche dans la page (⌘F)
 - Rétroliens (« quelles pages parlent de celle-ci ? »)

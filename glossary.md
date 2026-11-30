@@ -69,8 +69,8 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Slash menu** | The menu opened by typing `/`, to insert a block. | | menu `/` |
 | **Collapse to page** | Putting selected blocks or cards into a new page that takes their place. | `collapsing.rs` | « Collapse to page » |
 | **Paper** | The sidebar's material, and its colour chosen per device. | `material.rs` | papier |
-| **Swipe** | Two fingers moving sideways on the trackpad, to go back or forward; a round **swipe arrow** shows the way at the page's edge. | `navigation_gestures.rs` | balayage, flèche de balayage |
-| **Haptic feedback** | The small click a Force Touch trackpad plays under the finger: when a drop line moves, when a swipe navigates. | `haptics.rs` | retour haptique |
+| **Swipe** | Two fingers moving sideways on the trackpad, to go back or forward; a round **swipe arrow** shows the way at the page's edge. Past a point the swipe is **armed** (the arrow turns blue): lifting the fingers then goes there. | `navigation_gestures.rs` | balayage, flèche de balayage, armé |
+| **Haptic feedback** | The small click a Force Touch trackpad plays under the finger: when a drop line moves, when a swipe is armed. | `haptics.rs` | retour haptique |
 
 ## Project words
 

@@ -10,7 +10,7 @@ en premier.
 - [Les objets de base](documents.fr.md) : workspace, pages, propriétés, imbrication
 - [Les blocs](blocks.fr.md) : la liste des types de blocs et leur priorité
 - [Manipuler les blocs et le texte](editing.fr.md)
-- [Organisation et navigation](navigation.fr.md) : pages, historique, recherche
+- [Organisation et navigation](navigation.fr.md) : pages, historique, gestes du trackpad et retours haptiques, recherche
 - [Bases de données](databases.fr.md)
 - [Rappels et tâches](tasks.fr.md)
 - [Ne jamais rien perdre](history-and-safety.fr.md) : historique, corbeille, sauvegardes

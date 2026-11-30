@@ -122,8 +122,9 @@ trouvera si la page ressort puis revient.
   case de l'en-tête sélectionne tout (ou rien). Avec des lignes
   sélectionnées, les onglets laissent place à « N selected » et
   **Delete** (les pages vont à la corbeille ; Cmd+Z les ramène) ; tirer la
-  poignée d'une ligne sélectionnée déplace toute la sélection. Échap vide la
-  sélection.
+  poignée d'une ligne sélectionnée déplace toute la sélection (un
+  micro-clic haptique à chaque nouvelle place de la ligne bleue, 30 novembre
+  2026). Échap vide la sélection.
 - Une page sans icône montre l'icône « page » de Lucide.
 - On **redimensionne une colonne** en tirant le bord droit de son en-tête,
   entre 80 et 800 pixels. Chaque vue garde ses propres largeurs (Cmd+Z
@@ -189,7 +190,8 @@ largeur), tris et filtres. Ordre de développement :
    board défile de côté quand il est plus large que la fenêtre. On glisse
    une carte vers une autre colonne (elle prend son option) ou à une
    autre place (si la vue n'est pas triée) : elle s'estompe, une ligne
-   bleue montre où elle tombe et son titre suit le pointeur ; Échap
+   bleue montre où elle tombe (un micro-clic haptique à chaque nouvelle
+   place, 30 novembre 2026) et son titre suit le pointeur ; Échap
    annule, ⌘Z revient en arrière. Un clic sans glisser ouvre la page. Chaque
    colonne montre 25 cartes, puis « Load more » en ajoute 25 (depuis le
    28 novembre 2026) ;

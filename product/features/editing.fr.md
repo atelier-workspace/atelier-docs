@@ -50,6 +50,9 @@
   vont tomber, et à quelle profondeur (aller vers la droite range une puce,
   une liste numérotée ou un toggle comme enfant du bloc du dessus, comme
   Tab ; les autres blocs restent au plus à côté de lui) ; Échap annule.
+  Chaque fois que la ligne change de place, le trackpad donne un
+  micro-clic haptique (30 novembre 2026,
+  [ADR 0034](../../adr/0034-trackpad-gestures-and-haptic-feedback.md)).
   Des blocs page (un ou plusieurs, sans texte avec eux) glissés jusqu'à
   l'arbre y partent ensemble ; lâchés au milieu d'un autre bloc page, qui
   s'allume, ils entrent dans son document (29 novembre 2026,
