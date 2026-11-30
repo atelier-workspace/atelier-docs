@@ -4,7 +4,7 @@
 
 **Workspace** ✅
 Comme dans Notion, un workspace est une couche au-dessus de tout le reste : il
-regroupe des pages, des bases de données et (plus tard) des tableaux blancs.
+regroupe des **documents** : pages, bases de données et whiteboards.
 Chaque workspace a un nom et une couleur, et ses propres tags.
 
 **Page** ✅

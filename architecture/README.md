@@ -2,45 +2,45 @@
 
 > [Home](../README.md)
 
-> A first draft, challenged during phase 0. Choices marked **[to validate]**
-> are settled by [ADRs](../adr/).
-
-A **shared Rust core** holds all the logic. The interfaces (desktop now,
-mobile later) are only clients of that core.
+How Atelier is built. A **shared Rust core** holds all the logic and the
+data; the interfaces (the desktop app now, mobile apps later) are only
+clients of that core. Decisions are recorded in the [ADRs](../adr/README.md),
+words in the [glossary](../glossary.md).
 
 ```mermaid
 flowchart TB
     subgraph UI["Interfaces"]
-        D["Desktop — GPUI (ADR 0006)<br/>macOS · Linux"]
-        M["Mobile (v2) — Swift / Kotlin<br/>through UniFFI"]
+        D["Desktop: atelier-desktop<br/>GPUI · macOS, Linux"]
+        M["Mobile (v2): Swift / Kotlin<br/>through UniFFI"]
     end
 
-    subgraph CORE["Rust core (atelier-core)"]
-        API["Application API<br/>(commands, queries, events)"]
-        DOC["Document model<br/>pages · blocks · databases<br/>CRDT (Loro) [to validate]"]
-        IDX["Local index<br/>search · backlinks · reminders"]
-        AI["Sandboxed AI<br/>Scope · tools · providers"]
-        CRY["Crypto<br/>keys · encryption"]
-        STO["Encrypted local storage<br/>log + snapshots"]
-        SYN["Sync<br/>engine + transports"]
+    subgraph CORE["Rust core: atelier-core"]
+        WS["Workspace<br/>index · loaded documents · undo"]
+        DOC["Documents<br/>pages · databases · whiteboards"]
+        SRCH["Search (FTS5)"]
+        IO["Export · import · backups"]
+        STO["Storage<br/>SQLCipher database"]
+        CRY["Crypto<br/>recovery phrase · keychain"]
+        SYN["Sync<br/>CRDT · transports"]
+        AI["Sandboxed AI"]
     end
 
-    D --> API
-    M --> API
-    API --> DOC
-    API --> IDX
-    API --> AI
-    AI -->|reads limited to the scope| DOC
-    DOC --> STO
+    D --> WS
+    M -.-> WS
+    WS --> DOC
+    WS --> SRCH
+    WS --> IO
+    WS --> STO
     STO --> CRY
-    SYN --> STO
-    DOC -.events.-> IDX
+    SYN -.-> STO
+    AI -.-> DOC
 
-    SYN --> T1["Cloud folder"]
-    SYN --> T2["S3 / WebDAV"]
-    SYN --> T3["Mailbox"]
-    SYN --> T4["P2P (iroh)"]
+    classDef later stroke-dasharray: 5 5
+    class M,SYN,AI later
 ```
+
+Dashed: not built yet (sync in [phase 4](../roadmap/phase-4-sync.md), mobile
+and AI in [v2](../roadmap/phase-6-v2.md)).
 
 **Golden rule:** the UI never touches storage or the network directly.
 Everything goes through the core's API. That's what makes mobile apps and
@@ -48,10 +48,23 @@ testing possible.
 
 ## Pages of this section
 
-- [Code layout](code-layout.md): repositories and core modules
-- [Data model](data-model.md): workspace, pages, blocks
-- [Storage and encryption](storage-and-encryption.md)
-- [Sync](sync.md)
+How it works today:
+
+- [How the core works](core.md): `Workspace`, the index, loaded documents,
+  the store, undo, the `links` module, search
+- [Desktop interface](desktop-interface.md): the `Editor`, from a key to
+  the disk, the sidebar, the whiteboard view, the command registry, the
+  performance budget
+- [Saving, backups and crashes](saving-and-crashes.md): the life of a
+  save, quitting, backups, what a crash leaves
+- [Data model](data-model.md): documents, blocks, databases, whiteboards
+- [Storage and encryption](storage-and-encryption.md): the workspace
+  folder, its tables, its keys
+- [Code layout](code-layout.md): every module of both repositories
+- [Performance](performance.md): every measurement and what it changed
+
+Later:
+
+- [Sync](sync.md) (phase 4)
 - [Per-page sandboxed AI](sandboxed-ai.md) (v2)
-- [Desktop interface](desktop-interface.md): commands, design tokens, performance budget
 - [Open questions](open-questions.md)

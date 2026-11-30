@@ -1,6 +1,7 @@
 # ADR 0014: Dates and reminders
 
 - **Status**: accepted (2026-11-22)
+- **Since then**: decided on 2026-11-29: a task is a page, with no object of its own, and a reminder is a notification the app sends. Reminders (step 5b-2) were designed on 2026-11-30, then **paused**: see [where we are](../roadmap/status.md#the-paused-project-reminders-and-tasks).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: step 5a (dates in the text) and step 5b-1 (the
   Settings panel) done on 2026-11-22. To come: step 5b-2 (reminders), then

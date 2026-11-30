@@ -2,27 +2,61 @@
 
 > [Home](../README.md) › [Architecture](README.md)
 
-One encrypted SQLite database (SQLCipher) per workspace, with page metadata,
-page content, change logs and the search index; media stored next to it as
-encrypted files. Full reasoning: [ADR 0003](../adr/0003-encrypted-local-database.md).
+One encrypted SQLite database (SQLCipher) per workspace: the index of
+documents, their content, their images and files, the settings and the
+search index, all in `workspace.db`. Full reasoning:
+[ADR 0003](../adr/0003-encrypted-local-database.md) and
+[ADR 0007](../adr/0007-saving-pages.md); how it is used:
+[how the core works](core.md) and
+[saving, backups and crashes](saving-and-crashes.md).
 
-## Key hierarchy
+## The workspace folder
 
 ```
-Recovery phrase (BIP-39, 12/24 words)
+workspace.db      everything, encrypted (SQLCipher)
+workspace.db-wal  the write-ahead log, while the app runs or after a crash
+keys              the workspace id and a check of the key (never the key)
+workspace.lock    only one app opens the workspace at a time
+```
+
+| Table | Holds |
+|---|---|
+| `pages` | The index: one row per document (kind, parent, position, title, icon, mentions…) |
+| `page_content` | Each document's content, as versioned bytes |
+| `page_properties_values` | The property values of each database row |
+| `assets` | Images and files, whole |
+| `meta` | The workspace id, settings, the workspace's name (the layout version is SQLite's `user_version`) |
+| `search`, `search_rows` | The FTS5 search index |
+
+## Keys, today
+
+```mermaid
+flowchart LR
+    PH["Recovery phrase<br/>24 words (BIP-39)"] -->|"Argon2id"| K["Workspace key<br/>(32 bytes)"]
+    K -->|"kept in"| KC["System keychain<br/>(macOS Keychain, Secret Service)"]
+    K -->|"opens"| DB[("workspace.db<br/>SQLCipher")]
+    K -->|"opens"| BK[("backups")]
+    KF["keys file"] -->|"checks"| K
+```
+
+The phrase is shown once, when the workspace is created. On another
+computer (or after the keychain was reset) the app asks for it and
+computes the key again.
+
+## Keys, later (with sync)
+
+```
+Recovery phrase
         │  Argon2id / HKDF
         ▼
 Root key ── never stored in plain text, rebuilt when needed
         │
-        ├── Workspace key ──► unlocks the workspace database (SQLCipher),
-        │        encrypts media files and sync packets
-        │        (stored in the OS keychain of each device)
-        │
+        ├── Workspace key ──► the database, sync packets
         └── Device key (Ed25519 signature) ──► signs the operations it sends
 ```
 
-- **At rest**: the whole database file is encrypted by SQLCipher; media are
-  encrypted files named by the hash of their content.
+- **At rest**: the whole database file is encrypted by SQLCipher,
+  images and files included.
 - **Search index**: SQLite FTS5 inside the same encrypted database, written
   in the same transaction as each save
   ([ADR 0027](../adr/0027-searching-content.md); Tantivy only if FTS5
@@ -36,7 +70,7 @@ Root key ── never stored in plain text, rebuilt when needed
 - **[Later]** Per-page keys will allow selective sharing without revealing the
   rest of the workspace.
 
-## Per-device log
+## Per-device log (later, with sync)
 
 ```
 device/<device_id>/ops/<seq>.bin        # encrypted + signed operations
@@ -44,5 +78,5 @@ device/<device_id>/snapshots/<doc>.bin  # periodic snapshots
 blobs/<hash>.bin                        # encrypted attachments
 ```
 
-These packets are what transports exchange. Locally, the same change log is
-stored in the workspace database (ADR 0003); a transport just copies packets.
+These packets are what transports will exchange; a transport just copies
+packets ([sync](sync.md)).

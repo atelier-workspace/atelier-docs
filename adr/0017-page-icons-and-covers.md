@@ -1,6 +1,7 @@
 # ADR 0017: Page icons and covers
 
 - **Status**: accepted (2026-11-23)
+- **Revised by**: [ADR 0022](0022-tidying-up-when-the-app-quits.md) (unused images are removed when the app quits, not when it opens a workspace).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: the icon picker (2026-11-23) and covers (2026-11-24)
   are done, with repositioning and dropped files. Dropping a web link

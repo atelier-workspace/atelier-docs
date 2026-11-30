@@ -105,7 +105,7 @@ trouvera si la page ressort puis revient.
   son **nom** (enregistré en fermant le menu), **Edit property** (couleur et
   suppression des options, ou format d'un nombre : nombre, avec virgules,
   pourcentage, €, $, £, ¥, CHF), **Change type** (les valeurs sont
-  converties, les options gardées), **Filter** (pas encore), **Hide**
+  converties, les options gardées), **Filter** (ajoute un filtre sur cette propriété), **Hide**
   (masque la colonne dans la vue affichée), **Duplicate** (avec ses
   valeurs), **Copy** (copie son nom) et **Delete property**. Le titre peut
   seulement être renommé et copié.
@@ -129,9 +129,9 @@ trouvera si la page ressort puis revient.
   entre 80 et 800 pixels. Chaque vue garde ses propres largeurs (Cmd+Z
   annule, Échap pendant le geste aussi).
 - Le bouton réglages ouvre le **menu de la vue** : son nom, puis « View
-  settings » (**Layout type** : tableau seulement pour l'instant ;
-  **Property visibility** : afficher ou masquer chaque propriété ; Filter,
-  Sort et Conditional Colour pas encore), puis « Data source » (**Edit
+  settings » (**Layout type** : tableau, galerie ou board ;
+  **Property visibility** : afficher ou masquer chaque propriété ;
+  **Filter** et **Sort** ; Conditional Colour pas encore), puis « Data source » (**Edit
   properties** : ouvre le menu d'une propriété ; Data Source et Lock
   Database pas encore), et **Delete view** en bas (grisé pour la dernière
   vue de la base, qui ne peut pas être supprimée).

@@ -1,0 +1,82 @@
+# Glossary
+
+> [Home](README.md)
+
+The words of Atelier, as the app, the docs and the code use them. The
+"Français" column gives the word to use in the French pages (`*.fr.md`).
+Words the user sees are in British English ("Bin", "colour",
+"favourite"); code names keep their own spelling (`move_to_trash`).
+Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md).
+
+## Documents and what they hold
+
+| Term | Meaning | In the code | Français |
+|---|---|---|---|
+| **Workspace** | Everything one user has: one encrypted folder on disk, with its tree of documents, its settings and its recovery phrase. | `Workspace` | workspace |
+| **Document** | Anything that has a title and a place in the tree: a **page**, a **database** or a **whiteboard**. "Document" covers all three; say "page" only for a page. | `DocumentId`, `DocumentKind` | document |
+| **Page** | A document made of blocks, written from top to bottom. | `Page`, `DocumentKind::Page` | page |
+| **Database** | A document showing pages (its rows) through views. It holds a data source and its own views. | `Database`, `DocumentKind::Database` | base de données |
+| **Whiteboard** | A document that is an infinite canvas holding cards. Not a page: it has no blocks. | `Whiteboard`, `DocumentKind::Whiteboard` | whiteboard |
+| **Sub-document** (sub-page, sub-database, sub-whiteboard) | A document whose parent is another document. | `DocumentInfo::parent` | sous-document (sous-page…) |
+| **Top level** | The documents with no parent, listed first in the sidebar. | | premier niveau |
+| **Tree** | All the documents and their parents, as the sidebar shows them. | the index | arbre |
+| **Index** | The light list of every document (title, kind, parent, icon, mentions…) the workspace keeps in memory, so a document's content is read only when it is opened. | `DocumentInfo` | index |
+| **Block** | One piece of a page: a paragraph, a heading, a list item, a to-do, an image… Blocks nest in blocks. | `Block`, `BlockKind` | bloc |
+| **Page block** | The block that lists a sub-document inside its parent page and opens it when clicked. Deleting it moves the sub-document to the Bin. | `BlockKind::Page` | bloc-page |
+| **View block** | A block showing a database in a page, through views of its own. The database lives elsewhere: deleting the block never touches it. | `BlockKind::DatabaseView` | bloc de vue |
+| **Card** | A sub-document placed on a whiteboard, at a spot of the canvas. The card is what makes the document a child of the whiteboard. On a database's gallery or board, a row shown as a card is also called a card. | `WhiteboardCard` | carte |
+| **Mention** | A link to a document written in the text (`@Page`). | `TextStyle::Mention` | mention |
+| **Backlinks** | The pages that mention the open page, listed under its last block. | `Workspace::backlinks` | rétroliens (« Backlinks ») |
+| **Icon**, **cover** | A document's emoji or symbol; a page's image or pattern above its title. | `PageIcon`, `PageCover` | icône, couverture |
+| **Asset** | An image or file kept, encrypted, inside the workspace's database. | `AssetId`, table `assets` | fichier joint |
+
+## Databases
+
+| Term | Meaning | In the code | Français |
+|---|---|---|---|
+| **Data source** | The data behind a database: its properties and the order of its rows. | `DataSource` | source de données |
+| **Row** | A page that belongs to a database. It can be opened and written in like any page. | | ligne |
+| **Property** | A column of a database (text, number, select, status, date…). A page's **values** are its answers to those properties. | `Property`, `PropertyValue` | propriété, valeur |
+| **View** | One way of showing a database: its layout, its shown properties, sorts and filters. | `View` | vue |
+| **Layout** | A view's shape: **table**, **gallery** (a grid of cards) or **board** (cards in columns, one per option). | `ViewLayout` | disposition : tableau, galerie, board |
+| **Push** | Copying a view block's view back to its database, as a new view. | | « Push » |
+
+"Board" always means a database layout; the canvas document is always a
+**whiteboard**.
+
+## Safety
+
+| Term | Meaning | In the code | Français |
+|---|---|---|---|
+| **Bin** | Where deleted documents wait until restored or deleted for good. "Move to Bin", "Empty Bin". | `move_to_trash`, `empty_trash` | corbeille (« Bin ») |
+| **Undo step** | What one Cmd+Z takes back. | `EditKind`, `history.rs` | étape d'annulation |
+| **Saving** | Writing the changed documents to the database, alone: a second after the last change (five at most while typing), and when quitting. | `Workspace::save_changes` | enregistrement |
+| **Backup** | An encrypted copy of the whole workspace, made automatically every day, that the recovery phrase opens anywhere. | `BackupFolder` | sauvegarde |
+| **Export** | A copy of documents as Markdown, CSV or HTML, **not encrypted**, to read them elsewhere. | `ExportJob` | export |
+| **Import** | Reading another app's export into the workspace. | `ImportJob` | import |
+| **Recovery phrase** | The 24 words that open the workspace on any computer: the key is computed from them. | `RecoveryPhrase` | phrase de récupération |
+| **Workspace key** | The key that encrypts the workspace; kept in the system keychain. | `WorkspaceKey`, `KeyVault` | clé du workspace |
+
+## The interface
+
+| Term | Meaning | In the code | Français |
+|---|---|---|---|
+| **Sidebar** | The panel with the tree, hidden, floating or pinned. | `sidebar.rs` | barre latérale |
+| **Top bar** | The bar above the document: back, forward, the path to it, its menu. | | barre du haut |
+| **Omnisearch** (Cmd+K) | The palette that finds documents by title and content, and commands. | `omnisearch.rs` | recherche (Cmd+K) |
+| **Command** | An action with a name and maybe a shortcut, listed in the command registry. | `commands::COMMANDS` | commande |
+| **Block menu** | The menu of selected blocks (⋮⋮ handle, or Cmd+/): turn into, colour, duplicate, "Collapse to page"… | `block_menu.rs` | menu du bloc |
+| **Slash menu** | The menu opened by typing `/`, to insert a block. | | menu `/` |
+| **Collapse to page** | Putting selected blocks or cards into a new page that takes their place. | `collapsing.rs` | « Collapse to page » |
+| **Paper** | The sidebar's material, and its colour chosen per device. | `material.rs` | papier |
+
+## Project words
+
+| Term | Meaning | Français |
+|---|---|---|
+| **Atelier** | The app's name, since 2026-10-25 (formerly "Brain2"). | Atelier |
+| **Core** | `atelier-core`: the rules and the data, no interface. | le cœur |
+| **Desktop app** | `atelier-desktop`: the app for macOS and Linux. Windows is a "big plus" for later. | l'app desktop |
+| **v0** | The first version used every day: the [phase 3](roadmap/phase-3-mvp.md) milestone. | v0 |
+| **Essentials, big pluses, v2** | The three tiers of the [product spec](product/features/README.fr.md). | essentielles, gros plus, v2 |
+| **ADR** | A record of one decision, in [`adr/`](adr/README.md). | ADR |

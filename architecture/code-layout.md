@@ -2,79 +2,165 @@
 
 > [Home](../README.md) › [Architecture](README.md)
 
-Several repositories, cloned side by side
-([ADR 0002](../adr/0002-multiple-repositories.md)):
+Every module of the code, as it is on 2026-11-30. Each file starts with a
+module doc (`//!`) that says more; `cargo doc --no-deps --open` shows them
+all. How the parts work together: [how the core works](core.md) and
+[desktop interface](desktop-interface.md).
+
+## Repositories
+
+Cloned side by side ([ADR 0002](../adr/0002-multiple-repositories.md)):
 
 | Repository | Folder | Role |
 |---|---|---|
-| `atelier-core` | `atelier-core/` | The Rust library: all the logic, no UI |
-| `atelier-desktop` | `atelier-desktop/` | GPUI app for macOS and Linux (Windows later) |
-| `atelier-docs` | `atelier-docs/` | Specs, roadmap, architecture, ADRs, guide |
-| *later* `atelier-mailbox` | `mailbox/` | Self-hosted sync server ("mailbox") |
+| `atelier-core` | `atelier-core/` | The Rust library: all the logic and the data, no UI |
+| `atelier-desktop` | `atelier-desktop/` | The GPUI app for macOS and Linux |
+| `atelier-docs` | `atelier-docs/` | Product spec, roadmap, architecture, ADRs, guide |
+| *later* `atelier-mailbox` | | Self-hosted sync server ("mailbox") |
 | *later* `atelier-ios`, `atelier-android` | | Mobile apps, through UniFFI bindings of the core |
 
-Inside `atelier-core`, one module (file) per object, plus modules for shared
-logic, interactions, the public API, storage and sync. Current layout, with
-what comes next:
+## atelier-core
 
 ```
-atelier-core/src/
-├── lib.rs              # entry point: declares modules, re-exports the public API
-├── ids.rs              # BlockId, DocumentId, WorkspaceId, PropertyId, SelectOptionId
-├── caret.rs            # Caret, a cursor position
-├── markdown.rs         # blocks as Markdown, and Markdown read as blocks
-├── clipboard.rs        # copied blocks as clipboard text (encode_blocks, decode_blocks)
-├── text.rs             # moving through text (graphemes, words)
-├── dates.rs            # CalendarDate, TimeOfDay: dates in the text, what typed text means, labels
-├── block/
-│   ├── mod.rs          # the Block object
-│   ├── kind.rs         # block types, their labels and Markdown shortcuts
-│   └── marks.rs        # text styles (bold…) as marks, and how they follow edits
-├── page/
-│   ├── mod.rs          # the Page object
-│   ├── editing.rs      # interactions between blocks: split, merge, turn into
-│   ├── tree.rs         # nested blocks: depths, toggles, Tab and Shift+Tab
-│   ├── groups.rs       # selected blocks: delete, duplicate, move, indent, paste
-│   ├── styles.rs       # text styles on a selection, shortcuts while typing, links, fonts
-│   ├── inline_objects.rs # inline objects (a mention, an equation, a date): one character and its mark
-│   ├── appearance.rs   # PageIcon (emoji or symbol), PageCover (image or pattern), CoverPattern
-│   ├── mentions.rs     # page mentions (@Page): insert_mention, mentioned_pages
-│   ├── equations.rs    # inline equations: insert, turn into, change, the $$ shortcut
-│   ├── dates.rs        # dates in the text: insert_date, date_at, set_date
-│   └── invariants.rs   # page rules and their check (validate)
-├── database/           # databases (ADR 0008)
-│   ├── mod.rs          # Database (property definitions), is_visible
-│   ├── property.rs     # Property, PropertyType, NumberFormat, options, status groups
-│   ├── value.rs        # PropertyValue, the value of one property in one page
-│   ├── page_properties_values.rs  # PagePropertiesValues: a page's property values, with snapshots and edit order
-│   ├── editing.rs      # properties and options (applied to the pages inside), values
-│   ├── adoption.rs     # a page entering a database: matching its values
-│   ├── conversion.rs   # turning a value into another type
-│   ├── names.rs        # comparing names without case or accents
-│   ├── input.rs        # typed text in a cell ↔ value (forgiving number reading)
-│   └── invariants.rs   # DatabaseError and validate
-├── workspace/
-│   ├── mod.rs          # the Workspace: index of documents, loaded pages, edit_page
-│   ├── databases.rs    # databases in the workspace: rows, cells, open_database, edit_database
-│   ├── store.rs        # PageStore trait, StoreError, MemoryPageStore
-│   ├── history.rs      # undo and redo (page snapshots, ADR 0005)
-│   ├── assets.rs       # images (covers): add_image, asset, ImageKind
-│   ├── moving.rs       # moving and copying a page in the tree: PagePlace, move_page, copy_page
-│   ├── placing.rs      # placing a document at a spot: in a page, on a whiteboard, as a database's row
-│   ├── trash.rs        # the trash: move_to_trash, restore, empty_trash (ADR 0011)
-│   ├── settings.rs     # WorkspaceSettings: the workspace's settings (default reminder time)
-│   └── invariants.rs   # workspace rules and their check (validate)
-├── storage/
-│   ├── mod.rs          # how pages are saved (ADR 0003, ADR 0007)
-│   ├── format.rs       # a page (and its property values) as bytes: format version + postcard
-│   ├── sqlite.rs       # SqlitePageStore: the database of a workspace
-│   └── folder.rs       # a workspace on disk: lock, keys file, every state of the folder
-├── crypto/             # encryption (ADR 0007)
-│   ├── key.rs          # WorkspaceKey: 32 random bytes, wiped when dropped
-│   ├── phrase.rs       # RecoveryPhrase: 24 words, the key is derived from it
-│   ├── keys_file.rs    # KeysFile: workspace id and key check (never the key)
-│   └── vault.rs        # KeyVault: the OS keychain, or memory for tests
-└── test_support.rs     # helpers for unit tests
-
-next: "Show in Finder", api.rs (commands), sync/, ffi/
+atelier-core/
+├── src/
+│   ├── lib.rs              entry point: module list, the public API (re-exports)
+│   ├── ids.rs              BlockId, DocumentId, WorkspaceId, PropertyId, AssetId, ViewId…
+│   ├── caret.rs            Caret: the cursor position in a page
+│   ├── text.rs             cursor movement inside text (graphemes, words)
+│   ├── dates.rs            CalendarDate, TimeOfDay: dates in the text, reading typed dates
+│   ├── markdown.rs         blocks as Markdown, and back (clipboard, export)
+│   ├── clipboard.rs        copied blocks: Markdown for other apps, exact blocks for Atelier
+│   ├── block/
+│   │   ├── mod.rs          Block
+│   │   ├── kind.rs         BlockKind: block types and the rules that depend only on the type
+│   │   └── marks.rs        text styles as marks (bold…, links, mentions, dates, equations)
+│   ├── page/
+│   │   ├── mod.rs          Page: a title followed by blocks
+│   │   ├── editing.rs      what the keyboard does: split, merge, Markdown shortcuts, turn into
+│   │   ├── tree.rs         nested blocks: depths, toggles, Tab and Shift+Tab (ADR 0004)
+│   │   ├── groups.rs       selected blocks: delete, duplicate, move, indent, paste (ADR 0010)
+│   │   ├── styles.rs       text styles on a selection, shortcuts while typing, fonts
+│   │   ├── inline_objects.rs  a mention, an equation or a date: one character and its mark
+│   │   ├── mentions.rs     page mentions (@Page)
+│   │   ├── equations.rs    inline equations
+│   │   ├── dates.rs        dates in the text (@tomorrow)
+│   │   ├── images.rs       image and file blocks
+│   │   ├── appearance.rs   PageIcon, PageCover
+│   │   ├── database_views.rs  the databases a page shows through view blocks
+│   │   └── invariants.rs   the rules every page respects (validate)
+│   ├── database/           databases (ADR 0008, ADR 0023)
+│   │   ├── mod.rs          Database
+│   │   ├── data_source.rs  DataSource: properties and rows
+│   │   ├── property.rs     Property, PropertyType, options, status groups
+│   │   ├── value.rs        PropertyValue
+│   │   ├── date_value.rs   date values (a day, or a period)
+│   │   ├── page_properties_values.rs  the values a page holds, wherever it is
+│   │   ├── editing.rs      changing properties, options and values
+│   │   ├── adoption.rs     a page entering a database: matching its values
+│   │   ├── conversion.rs   turning a value into another type
+│   │   ├── input.rs        typed text in a cell ↔ value
+│   │   ├── names.rs        comparing names without case or accents
+│   │   ├── view.rs         View, ViewLayout (table, gallery, board)
+│   │   ├── sort.rs, filter.rs, date_filter.rs  which rows a view shows, in which order
+│   │   ├── board.rs        a board's columns
+│   │   ├── rows.rs         the manual order of rows
+│   │   └── invariants.rs   DatabaseError and validate
+│   ├── whiteboard/
+│   │   └── mod.rs          Whiteboard, WhiteboardCard, the canvas (ADR 0025)
+│   ├── workspace/
+│   │   ├── mod.rs          Workspace: the index, loaded documents, edit_page, save_changes
+│   │   ├── store.rs        PageStore trait, StoreError, MemoryPageStore
+│   │   ├── history.rs      undo and redo (ADR 0005)
+│   │   ├── links.rs        how a parent lists a child: page block, card, row, top level
+│   │   ├── moving.rs       moving and copying documents in the tree
+│   │   ├── placing.rs      placing a document at a spot (page, whiteboard, database)
+│   │   ├── collapsing.rs   "Collapse to page" (ADR 0028)
+│   │   ├── trash.rs        the Bin (ADR 0011)
+│   │   ├── whiteboards.rs  creating, opening and changing whiteboards
+│   │   ├── databases.rs    databases in the workspace: rows, cells, open_database
+│   │   ├── database_views.rs  view blocks (ADR 0023)
+│   │   ├── assets.rs       images and files; closing and tidying up (ADR 0022)
+│   │   ├── search.rs       Workspace::search, the omnisearch (ADR 0027)
+│   │   ├── importing.rs    writing an import into the workspace (ImportJob)
+│   │   ├── settings.rs     WorkspaceSettings
+│   │   ├── name.rs         the workspace's name
+│   │   └── invariants.rs   the rules every workspace respects (validate)
+│   ├── storage/
+│   │   ├── mod.rs          how documents are written and read back
+│   │   ├── format.rs       versioned bytes of pages, whiteboards and values (postcard)
+│   │   ├── sqlite.rs       SqlitePageStore: the encrypted database, the FTS5 index
+│   │   ├── folder.rs       a workspace on disk: lock, keys file, every state of the folder
+│   │   └── backup.rs       BackupFolder, restore_backup (ADR 0032)
+│   ├── crypto/
+│   │   ├── key.rs          WorkspaceKey
+│   │   ├── phrase.rs       RecoveryPhrase: 24 words, the key is computed from them
+│   │   ├── keys_file.rs    KeysFile: workspace id and key check (never the key)
+│   │   └── vault.rs        KeyVault: the system keychain, or memory/files for tests
+│   ├── search/
+│   │   └── mod.rs          search words, filters, excerpts (ADR 0027)
+│   ├── export/             ExportJob: Markdown, CSV, HTML (ADR 0032)
+│   │   ├── plan.rs         where each document goes, relative links
+│   │   ├── markdown_files.rs, html_files.rs, values.rs
+│   │   └── tests.rs
+│   ├── import/             reading other apps' exports (ADR 0024)
+│   │   ├── archive.rs      the .zip files
+│   │   ├── page_export.rs  the tree of documents
+│   │   ├── page_content.rs, database_content.rs
+│   │   └── icons.rs        other apps' symbols matched to Atelier's
+│   └── test_support.rs     helpers for unit tests
+├── tests/                  integration, property and crash tests (see the testing guide)
+├── benches/                criterion benchmarks
+└── scripts/check.sh        every check before a commit
 ```
+
+## atelier-desktop
+
+```
+atelier-desktop/
+├── src/
+│   ├── main.rs             entry point: log, startup, fonts, shortcuts, the window
+│   ├── startup.rs          which workspace opens, where it lives on disk
+│   ├── key_screens.rs      the recovery phrase screens, restoring a missing database
+│   ├── commands/           the command registry (ADR 0033)
+│   │   ├── mod.rs          COMMANDS, bind_keys, shortcut labels
+│   │   ├── keyboard.rs     KeyboardLayout: adapting shortcuts to the layout
+│   │   └── linux_layouts.rs  French, Belgian and German tables on Linux
+│   ├── editor/             the window (one Editor, one module per feature)
+│   │   ├── mod.rs          Editor: input, the page's blocks, saving, render()
+│   │   ├── text and blocks: caret_motion, code_edges, text_styles, link_editor,
+│   │   │   inline_objects, mentions, equation_editor, equation_render,
+│   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images
+│   │   ├── selecting and moving: block_selection, block_drag, block_flash,
+│   │   │   block_menu, text_menu, drag_label
+│   │   ├── databases: table, cell_editing, property_menu, column_resize,
+│   │   │   row_selection, view_menu, view_sorts, view_filters, view_cache,
+│   │   │   gallery, board, card_drag, inline_database
+│   │   ├── whiteboard_view  a whiteboard: canvas, cards, selection (ADR 0025)
+│   │   ├── sidebar, sidebar_motion, sidebar_folds, sidebar_drag,
+│   │   │   sidebar_keyboard, document_drop, workspace_name, material, emoji_colors
+│   │   ├── menus and panels: menu, page_menu, page_palette, omnisearch,
+│   │   │   settings, shortcuts_screen, tooltip, notice, trash (the Bin),
+│   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail,
+│   │   │   text_field
+│   │   ├── backups, export_screen, import_screen
+│   │   └── test_support    UI tests in GPUI's test window
+│   ├── navigation.rs       back and forward between documents
+│   ├── theme.rs            design tokens: colours, sizes, fonts
+│   ├── fonts.rs            the fonts shipped with the app
+│   ├── preferences.rs      this device's preferences (paper colour, window buttons)
+│   ├── page_icons.rs, icon_search.rs  the icon catalogue and its search
+│   ├── window_frame.rs     the window's frame on Linux
+│   ├── app_log.rs          the log file and the crash mark (ADR 0020)
+│   ├── assets.rs           files GPUI loads by path (icons)
+│   ├── sample.rs           the welcome pages, generated workspaces
+│   ├── stress_databases.rs `--stress-databases`
+│   └── perf.rs             timings printed with --timings
+├── assets/                 fonts, icons, the app's icon, search keywords
+├── examples/               prototypes: motion, whiteboard, fonts
+├── scripts/                check.sh, run.sh, bundle-macos.sh, bundle-linux.sh, release.sh
+└── .github/workflows/      CI (checks on macOS and Linux) and release builds
+```
+
+Next: "Show in Finder", an `api.rs` of commands for the mobile apps,
+`sync/`, `ffi/`.

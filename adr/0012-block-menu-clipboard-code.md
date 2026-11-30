@@ -1,6 +1,7 @@
 # ADR 0012: Block menu, copying blocks, Markdown and code blocks
 
 - **Status**: accepted (2026-11-20)
+- **Extended by**: [ADR 0028](0028-collapse-to-page.md) ("Collapse to page" in the block menu), [ADR 0030](0030-block-menu-from-the-keyboard.md) (the block menu from the keyboard).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: done on 2026-11-20. Core: `markdown.rs`,
   `clipboard.rs`, `Page::paste_blocks` (`page/groups.rs`), the code block

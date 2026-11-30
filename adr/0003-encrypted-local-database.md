@@ -1,6 +1,7 @@
 # ADR 0003: One encrypted local database per workspace
 
 - **Status**: accepted
+- **Revised by**: [ADR 0017](0017-page-icons-and-covers.md) (images and files are kept in the database's `assets` table, not in a `media/` folder), [ADR 0027](0027-searching-content.md) (the FTS5 search index, built as planned here), [ADR 0032](0032-never-lose-anything.md) (backups).
 - **Date**: 2026-10-25
 
 ## Context

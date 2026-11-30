@@ -72,8 +72,8 @@
 - ✅ **Recherche ⌘K** (25 novembre 2026) : ⌘K, ou un clic sur « Search »
   dans la barre latérale, ouvre une recherche par titre ; ↑/↓, Entrée pour
   ouvrir, Échap pour fermer. Sur du texte sélectionné ou un lien, ⌘K édite
-  toujours le lien, comme dans Notion. À venir : chercher aussi dans le
-  contenu des pages (phase 3).
+  toujours le lien, comme dans Notion. Depuis le 29 novembre 2026, elle
+  cherche aussi dans le contenu (voir l'omnisearch, [ADR 0027](../../adr/0027-searching-content.md)).
 - ✅ **Nom du workspace** (25 novembre 2026) : un clic sur le nom, en bas de
   la barre latérale, permet de le renommer ; Entrée enregistre.
 - ✅ **Glisser un document vers la barre latérale, et retour** (essentiel

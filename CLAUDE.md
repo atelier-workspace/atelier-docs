@@ -93,7 +93,17 @@ we agree on a new rule.
 - Docs are updated **together with** the code, in the docs repository:
   `guide/`, `architecture/`, `roadmap/` and `product/` (one page per topic;
   see the map in [README.md](README.md)). New pages go in the right folder and
-  are linked from its index page.
+  are linked from its index page. When a project is done, add it to
+  [`roadmap/history.md`](roadmap/history.md) and update
+  [`roadmap/status.md`](roadmap/status.md) (and its French summary,
+  `product/status.fr.md`).
+- **One word per thing**, as defined in the [glossary](glossary.md)
+  ("document" for a page, a database or a whiteboard; "Bin"; "data
+  source", "view block", "page block", "card"). A new word of the app goes
+  there first.
+- An ADR is an archive: once accepted, its reasoning is not rewritten.
+  When a later decision changes it, add a "Revised by ADR NNNN" line to its
+  header and update [`adr/README.md`](adr/README.md).
 - Each significant decision gets an ADR (Architecture Decision Record) in
   `adr/NNNN-short-title.md` (docs repository): context, options, decision, consequences.
 
@@ -155,6 +165,7 @@ We test extensively, at every level, to build something solid.
 ```bash
 # in any repository
 scripts/check.sh                          # everything, before a commit
+                                          # (in atelier-docs: the links)
 
 # in atelier-core/
 cargo test                                # all core tests

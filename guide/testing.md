@@ -108,19 +108,19 @@ operation, and three properties check that a move never loses or gains a
 block and keeps the group's order, that a deletion removes exactly the
 group's text blocks, and that a duplicate copies exactly their text.
 
-The trash (`atelier-core/src/workspace/trash.rs`, ADR 0011): one test per rule (a
+The Bin (`atelier-core/src/workspace/trash.rs`, ADR 0011): one test per rule (a
 trashed page leaves the tree with its sub-pages and remembers its parent;
 restored at the end of its parent, or at the top level if the parent was
-deleted or is in the trash; a database row comes back into its database;
-the breadcrumb stops at a trashed page; Cmd+Z; emptying; the trash survives
+deleted or is in the Bin; a database row comes back into its database;
+the breadcrumb stops at a trashed page; Cmd+Z; emptying; the Bin survives
 saving and reopening). The random workspace operations include moving to
-the trash, restoring and emptying, and a property checks that a page moved
-to the trash then restored keeps every document and comes back last under
+the Bin, restoring and emptying, and a property checks that a page moved
+to the Bin then restored keeps every document and comes back last under
 the same parent. In the desktop, `editor/trash.rs` clicks through the
-sidebar menu, the trash panel, the bar of a trashed page and the
+sidebar menu, the Bin panel, the bar of a trashed page and the
 confirmation (Escape cancels, Enter confirms).
 
-Text styles (ADR 0013): `core/src/block/marks.rs` tests how marks follow
+Text styles (ADR 0013): `atelier-core/src/block/marks.rs` tests how marks follow
 each change (typing after bold continues it, not after code; deleting
 shrinks marks; Enter cuts them; merging joins them; a style put on then
 off a range); `page/styles.rs` tests the page rules (selection, selected
@@ -146,12 +146,12 @@ shipped without its italic files, and GPUI then draws italic text upright,
 which tests in GPUI's test window can't see (it has no real fonts). An
 input trace in the real app (with a French keyboard, `^` a dead key)
 showed the shortcuts worked; `fonts.rs` now reads every bundled font file
-and checks that each weight of a page font has its italic. Step 3 (mentions): `core/src/page/mentions.rs` tests a
+and checks that each weight of a page font has its italic. Step 3 (mentions): `atelier-core/src/page/mentions.rs` tests a
 mention as one character with its mark (Backspace deletes it whole,
 typing after it is plain text, two side by side stay two, typed U+FFFC is
 removed, Enter and merges carry it, merged into the title or turned into
 code it goes, mentions of deleted pages removed); the workspace tests the
-backlinks (sorted by title, without the page itself or pages in the trash,
+backlinks (sorted by title, without the page itself or pages in the Bin,
 gone with the mention), that deleting a page for good removes its mentions
 everywhere and undo brings them back, and `documents_matching`; the random
 workspace operations mention pages, and `validate` refuses a mention of a
@@ -164,7 +164,7 @@ code, left its character without its mark. In the desktop,
 (the menu, Enter, Escape, no match, an `@` inside a word), steps over a
 mention, renames the page, trashes and restores it ("@Deleted page"),
 deletes it for good, clicks a mention, and copies one as `@Title`.
-Step 4 (equations): `core/src/page/equations.rs` tests an equation as
+Step 4 (equations): `atelier-core/src/page/equations.rs` tests an equation as
 one character with its source, no blank equation, selected text turned
 into one, its source changed or removed, the `$$` shortcut (and `$$$$`,
 `$$ $$` left as text), none in a title or code, the source kept when the

@@ -1,6 +1,7 @@
 # ADR 0013: Text styles, mentions and backlinks
 
 - **Status**: accepted (2026-11-20)
+- **Revised by**: [ADR 0019](0019-rendering-equations.md) (equations drawn as formulas, no longer as their source).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: step 1a (bold, italic, underline, strikethrough,
   inline code), step 1b (Markdown shortcuts while typing, web links),
