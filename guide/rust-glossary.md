@@ -793,3 +793,30 @@ on a background thread (it reads the whole file), then
 `backup_finished` reads the list again on the interface's thread.
 → [Book ch. 17 (async)](https://doc.rust-lang.org/book/ch17-00-async-await.html), [Book ch. 16.4 (`Send`)](https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html)
 
+
+## A function stored in a field: `fn() -> Box<dyn Action>`
+The Book (ch. 20.4) shows function pointers: the type `fn(i32) -> i32`
+names any function with that signature, and a value of that type can be
+stored and called later like the function itself. A closure that captures
+nothing becomes one too: `|| Box::new(Copy)`. Unlike `impl Fn` or
+`Box<dyn Fn>`, it needs no generic and no allocation, so it fits in a
+table known when compiling. Like storing a function in an object in
+JavaScript (`{ action: () => new Copy() }`), or a Blueprint variable
+holding a reference to a function.
+
+In Atelier: each line of the command registry (`COMMANDS`, in
+`atelier-desktop/src/commands/mod.rs`) keeps `action: fn() -> Box<dyn Action>`,
+which makes a new action each time a shortcut is bound.
+→ [Book ch. 20.4 (function pointers)](https://doc.rust-lang.org/book/ch20-04-advanced-functions-and-closures.html#function-pointers)
+
+## A function usable when compiling: `const fn`
+The Book (ch. 3.1) says a constant must be computed when compiling. A
+function marked `const fn` can be called there, so a `const` or a
+`static` can be written with it instead of spelling every field. Only
+simple code is allowed inside (no allocation, no I/O). Like a pure helper
+that a build step runs once to write a table into the program.
+
+In Atelier: `all("secondary-c")`, `mac("alt-left")` and `editor(…)` in the
+command registry are `const fn`, so the `static COMMANDS` table stays
+short to read.
+→ [Book ch. 3.1 (constants)](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#constants), [Reference (const functions)](https://doc.rust-lang.org/reference/const_eval.html#const-functions)
