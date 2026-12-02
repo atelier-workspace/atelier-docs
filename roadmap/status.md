@@ -31,6 +31,10 @@ when, is in [the history](history.md); the words are defined in the
 - **Last release**: `v0.0.1-alpha` (2026-11-29), a test release made with
   `scripts/release.sh` in `atelier-desktop`. Everything after "Collapse to
   page" in [the history](history.md) is only on `proto`.
+- **Releases** follow [ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md):
+  an open window on `proto`, then a freeze on a `release/vX.Y` branch with
+  release candidates (`-rc.N`) and a week of daily use before the release.
+  The first freeze, `release/v0.1`, comes once favourites and reminders are in.
 
 ## Toward a usable v0
 
@@ -48,7 +52,7 @@ alpha used every day, with every "essential" feature of the
 | 5 | **Reminders and tasks** (ADR 0014) | ⏸ Paused on 2026-11-30, with a proposal (below) |
 | 6 | Never lose anything: crash safety, backups, exports | ✅ Done (2026-11-29). Left for later: opening a backup at the first launch on a new computer, choosing the backups' folder, PDF export |
 | 7 | Comfort: command registry, tooltips, multi-block selection | ✅ Done (2026-11-30). Left: trying the Linux keyboard tables on a real keyboard |
-| 8 | **Shipping the v0** | 🚧 A test release exists (`v0.0.1-alpha`: a disk image signed ad hoc and an AppImage, built by GitHub). Left: a macOS app signed and notarised (which opens the way to Touch ID), a check of the Linux build on a real machine, a changelog, and the saved formats settled for good (migrations start with the first release, ADR 0009) |
+| 8 | **Shipping the v0** | 🚧 A test release exists (`v0.0.1-alpha`: a disk image signed ad hoc and an AppImage, built by GitHub). Left: a macOS app signed and notarised (which opens the way to Touch ID), a check of the Linux build on a real machine, a changelog, the saved formats settled for good (migrations start with the first release, ADR 0009), then a freeze with release candidates (ADR 0036) |
 | 9 | Whiteboard skeleton ([ADR 0025](../adr/0025-whiteboard-skeleton.md)) | ✅ Done (2026-11-29) |
 | 10 | "Collapse to page" ([ADR 0028](../adr/0028-collapse-to-page.md)) | ✅ Done (2026-11-29) |
 | 11 | Dragging documents to and from the tree ([ADR 0029](../adr/0029-dragging-documents-to-and-from-the-tree.md)) | ✅ Done (2026-11-29) |

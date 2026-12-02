@@ -149,11 +149,30 @@ We test extensively, at every level, to build something solid.
 
 ## Git workflow
 
-- Every repository has the same two branches.
-- **`proto`** is our working branch during prototyping. All work happens on it,
-  or on short-lived branches cut from it and merged back.
-- **`main`** is for releases only. It only receives merges from `proto` when we
-  cut a release, and each release is tagged `vX.Y.Z`.
+- Every repository has the same branches.
+- **`proto`** is our working branch. All work happens on it, or on
+  short-lived branches cut from it and merged back (`feat/…`, `test/…`).
+- **`main`** is for releases only. It only receives merges from a release
+  branch, and each release is tagged `vX.Y.Z`.
+- **A release has two phases**
+  ([ADR 0036](adr/0036-release-cycle-open-window-and-freeze.md)):
+  - **open window**: features, refactors and saved-format changes come
+    into `proto`;
+  - **freeze**: we cut `release/vX.Y` from `proto` and tag
+    `vX.Y.0-rc.1`. That branch only takes, each with its failing test,
+    fixes for a regression, a loss of data, a crash, a security problem
+    or a broken build, plus docs. Everything else, even a real fix of an
+    old subtle bug, waits for the next window. No saved-format change.
+    Each fix gives a new `-rc.N` and is merged back into `proto`.
+  - a candidate becomes the release once Alexandre has used it every day
+    for a week with no new fix.
+- **A fix is a change.** Never call a fix safe because it is "just a fix"
+  or because tests pass: say whether the bug is a regression or an old
+  one, and what the fix could break.
+- **Say the size.** Every walk-through gives the diff's size
+  (`git diff --shortstat`). Past about 500 changed lines, split the
+  change or put it on its own branch. Big batches of new tests go on a
+  `test/…` branch: their fixes come in small steps, in an open window.
 - Never commit directly to `main`. Never push or force-push without asking.
 - Claude commits only when Alexandre asks or approves a proposed commit.
 - Commits are small, in English, and follow

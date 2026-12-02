@@ -36,6 +36,10 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    Touch ID), le build Linux vérifié sur une vraie machine, un journal des
    changements, et les formats d'enregistrement figés (les migrations
    commencent avec la première version, [ADR 0009](../adr/0009-no-migrations-before-first-release.md)).
+   Ensuite, un gel : une branche `release/v0.1`, des versions candidates
+   (`-rc.1`, `-rc.2`…) qui ne reçoivent que les corrections de régressions,
+   de pertes de données et de plantages, et une semaine d'usage quotidien
+   avant la version ([ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md)).
 
 Sortis de la v0 et passés en « gros plus » : les métadonnées des pages, le
 mode sombre, Windows, les whiteboards complets (traits, tuiles), l'onglet

@@ -49,3 +49,4 @@ Consequences.
 | 0033 | [The command registry and keyboard layouts](0033-command-registry-and-keyboard-layouts.md) | 2026-11-30 | accepted |
 | 0034 | [Trackpad gestures and haptic feedback](0034-trackpad-gestures-and-haptic-feedback.md) | 2026-11-30 | accepted; revised by [0035](0035-a-softer-swipe.md) |
 | 0035 | [A softer swipe, armed then released](0035-a-softer-swipe.md) | 2026-11-30 | accepted |
+| 0036 | [The release cycle, an open window then a freeze](0036-release-cycle-open-window-and-freeze.md) | 2026-11-30 | accepted |
