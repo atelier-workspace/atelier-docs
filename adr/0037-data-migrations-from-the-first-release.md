@@ -18,8 +18,12 @@
     `written_by_version`, `FIRST_RELEASED_SCHEMA_VERSION`), tested with
     test-only steps; the layout version is now read before any pragma, so
     a refused newer database is left byte for byte (it was not: its
-    first page was rewritten). Left: the before-upgrade backup, opening
-    a workspace that needs an upgrade, the crash test.
+    first page was rewritten).
+  - 2026-12-02: `BackupKind::BeforeUpgrade { from_layout }` (never
+    pruned, "· before upgrade" in Settings › Backups); `inspect_backup`
+    accepts every layout from `FIRST_RELEASED_SCHEMA_VERSION` and gives
+    it in `BackupSummary::layout_version`. Left: opening a workspace that
+    needs an upgrade, the crash test.
 
 ## Context
 

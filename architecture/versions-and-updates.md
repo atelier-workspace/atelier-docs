@@ -12,9 +12,10 @@ release cycle),
 (migrations) and [ADR 0038](../adr/0038-updating-the-app.md) (updates).
 
 > **Partly built** (2026-12-02): the core has the registry of steps and
-> the upgrade transaction (`storage/migrations/`), with no step yet; it
-> still refuses older workspaces (ADR 0009) until `v0.1.0-rc.1`. The
-> backup before an upgrade, the opening screen and the updater are to
+> the upgrade transaction (`storage/migrations/`), with no step yet, and
+> the before-upgrade backups (`BackupKind::BeforeUpgrade`); it still
+> refuses older workspaces (ADR 0009) until `v0.1.0-rc.1`. Opening a
+> workspace that needs an upgrade, its screen and the updater are to
 > come.
 
 ## Two separate things
