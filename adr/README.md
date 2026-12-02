@@ -20,9 +20,9 @@ Consequences.
 | 0004 | [Pages in a workspace, and blocks as a tree](0004-pages-and-block-tree.md) | 2026-10-25 | accepted; revised by [0025](0025-whiteboard-skeleton.md), [0023](0023-data-sources-and-view-blocks.md) |
 | 0005 | [Undo and redo with page snapshots](0005-undo-with-page-snapshots.md) | 2026-10-30 | accepted; revised by [0011](0011-trash.md), [0025](0025-whiteboard-skeleton.md) |
 | 0006 | [GPUI from Zed's repository, pinned to one commit](0006-gpui-from-zed-repository.md) | 2026-10-31 | accepted; revised on 2026-11-23 (fonts) |
-| 0007 | [Saving pages automatically to the encrypted database, and its keys](0007-saving-pages.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0017](0017-page-icons-and-covers.md), [0022](0022-tidying-up-when-the-app-quits.md), [0025](0025-whiteboard-skeleton.md), [0026](0026-crash-safety.md), [0032](0032-never-lose-anything.md) |
+| 0007 | [Saving pages automatically to the encrypted database, and its keys](0007-saving-pages.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0017](0017-page-icons-and-covers.md), [0022](0022-tidying-up-when-the-app-quits.md), [0025](0025-whiteboard-skeleton.md), [0026](0026-crash-safety.md), [0032](0032-never-lose-anything.md), [0037](0037-data-migrations-from-the-first-release.md) |
 | 0008 | [Databases](0008-databases.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0023](0023-data-sources-and-view-blocks.md) |
-| 0009 | [No data migrations before the first release](0009-no-migrations-before-first-release.md) | 2026-11-19 | accepted |
+| 0009 | [No data migrations before the first release](0009-no-migrations-before-first-release.md) | 2026-11-19 | accepted; revised by [0037](0037-data-migrations-from-the-first-release.md) |
 | 0010 | [Selecting, moving and dragging whole blocks](0010-block-selection.md) | 2026-11-19 | accepted; extended by [0031](0031-selecting-cards-on-a-whiteboard.md) |
 | 0011 | [The trash](0011-trash.md) | 2026-11-20 | accepted (the app says "Bin"); extended by [0025](0025-whiteboard-skeleton.md) |
 | 0012 | [Block menu, copying blocks, Markdown and code blocks](0012-block-menu-clipboard-code.md) | 2026-11-20 | accepted; extended by [0028](0028-collapse-to-page.md), [0030](0030-block-menu-from-the-keyboard.md) |
@@ -50,3 +50,5 @@ Consequences.
 | 0034 | [Trackpad gestures and haptic feedback](0034-trackpad-gestures-and-haptic-feedback.md) | 2026-11-30 | accepted; revised by [0035](0035-a-softer-swipe.md) |
 | 0035 | [A softer swipe, armed then released](0035-a-softer-swipe.md) | 2026-11-30 | accepted |
 | 0036 | [The release cycle, an open window then a freeze](0036-release-cycle-open-window-and-freeze.md) | 2026-11-30 | accepted |
+| 0037 | [Data migrations from the first release](0037-data-migrations-from-the-first-release.md) | 2026-11-30 | accepted |
+| 0038 | [Updating the app, and one HTTP client](0038-updating-the-app.md) | 2026-11-30 | accepted |

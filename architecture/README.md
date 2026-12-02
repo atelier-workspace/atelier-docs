@@ -43,7 +43,9 @@ Dashed: not built yet (sync in [phase 4](../roadmap/phase-4-sync.md), mobile
 and AI in [v2](../roadmap/phase-6-v2.md)).
 
 **Golden rule:** the UI never touches storage or the network directly.
-Everything goes through the core's API. That's what makes mobile apps and
+Everything goes through the core's API; the app's own network needs
+(updates, images from a web address) go through its network module
+([ADR 0038](../adr/0038-updating-the-app.md)), never from a view. That's what makes mobile apps and
 testing possible.
 
 ## Pages of this section
@@ -55,6 +57,9 @@ How it works today:
 - [Desktop interface](desktop-interface.md): the `Editor`, from a key to
   the disk, the sidebar, the whiteboard view, the command registry, the
   performance budget
+- [Versions, migrations and updates](versions-and-updates.md): which
+  versions are read, how a workspace is upgraded, how the app updates
+  itself
 - [Saving, backups and crashes](saving-and-crashes.md): the life of a
   save, quitting, backups, what a crash leaves
 - [Data model](data-model.md): documents, blocks, databases, whiteboards

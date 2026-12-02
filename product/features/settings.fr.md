@@ -7,8 +7,14 @@
   « Settings » au-dessus de la corbeille. Premier réglage : **l'heure par
   défaut des rappels** (8 h), pour les rappels sur une date sans heure. On
   tape une heure (`8am`, `7:30 pm`, `17:45`), Entrée applique, Échap ferme
-- Version de l'app, notes de version et mise à jour
-  (❓ mise à jour intégrée, ou via un gestionnaire de paquets ?)
+- Version de l'app, notes de version et mise à jour. Décidé le 30 novembre
+  2026 ([ADR 0038](../../adr/0038-updating-the-app.md)) : **mise à jour
+  intégrée**, automatique par défaut (vérifiée, téléchargée, installée
+  quand on quitte). Réglages : « Update automatically » (désactivé, l'app
+  n'envoie plus aucune requête), le canal (Stable ou Release candidates),
+  « Check now », « Restart to update ». Le choix sera aussi proposé à
+  l'onboarding. Homebrew et Flathub viendront plus tard, mis à jour par
+  eux-mêmes.
 - Langue de l'interface
 - Nom d'utilisateur (sert d'auteur des pages)
 - Thème : clair, sombre ou système

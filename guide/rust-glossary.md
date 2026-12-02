@@ -838,3 +838,31 @@ In Atelier: the swipe's tracker (`SwipeTracker::follow`, in
 `(TouchPhase::Moved, _) if moved_content_sideways` gives the gesture to a
 table that scrolled. Each row of the "what happens next" table is one arm.
 → [Book ch. 6.2 (`match`)](https://doc.rust-lang.org/book/ch06-02-match.html), [Book ch. 19.3 (match guards)](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html#extra-conditionals-with-match-guards)
+
+## Function pointers: `run: fn(&Transaction<'_>) -> Result<(), StoreError>`
+A field can hold a function: its type is `fn(arguments) -> result`, the
+plain function pointer the Book describes in "Advanced Functions and
+Closures". It can be given a named function or a closure that captures
+nothing (`|transaction| record_step(transaction, 9)`), and called with
+`(step.run)(&transaction)` (the parentheses say "call the field", not "call
+a method named `run`"). Unlike `impl Fn…`, it is a single concrete type, so
+a list of them can be a `const`. Like storing a function in an object in
+JavaScript (`{ from: 11, run: upgradeFrom11 }`), or a table of Blueprint
+function references indexed by version.
+
+In Atelier: each upgrade step (`MigrationStep`, in
+`atelier-core/src/storage/migrations/mod.rs`, ADR 0037) is a layout number
+and the function that turns that layout into the next; `STEPS` lists them
+all, and `upgrade` runs the ones a database needs, in order.
+→ [Book ch. 20.4 (function pointers)](https://doc.rust-lang.org/book/ch20-04-advanced-functions-and-closures.html#function-pointers)
+
+## The `expect` lint attribute: `#[expect(dead_code, reason = "…")]`
+Says a warning is expected here, with why. Unlike `#[allow(…)]`, which
+silences a warning for good, `expect` warns when the warning it waits for
+no longer happens: a temporary exception can't outlive its reason.
+`cfg_attr(not(test), …)` applies it only outside the tests.
+
+In Atelier: the migrations module expects `dead_code` until opening a
+workspace calls `upgrade` (the next step of ADR 0037); once it does, the
+compiler asks to remove the attribute.
+→ [Rust Reference: lint check attributes](https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-expect-attribute)

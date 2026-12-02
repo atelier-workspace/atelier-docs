@@ -34,8 +34,13 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    par l'app.
 3. **Livrer la v0** : une app macOS signée et notariée (ce qui permettra
    Touch ID), le build Linux vérifié sur une vraie machine, un journal des
-   changements, et les formats d'enregistrement figés (les migrations
-   commencent avec la première version, [ADR 0009](../adr/0009-no-migrations-before-first-release.md)).
+   changements, et les formats d'enregistrement figés. À partir de la
+   première version, un workspace plus ancien est mis à niveau à
+   l'ouverture, après une sauvegarde et en une seule transaction
+   ([ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)) ;
+   l'app se met à jour toute seule, depuis un flux signé, avec un canal
+   « Stable » et un canal « Release candidates »
+   ([ADR 0038](../adr/0038-updating-the-app.md)).
    Ensuite, un gel : une branche `release/v0.1`, des versions candidates
    (`-rc.1`, `-rc.2`…) qui ne reçoivent que les corrections de régressions,
    de pertes de données et de plantages, et une semaine d'usage quotidien
