@@ -544,6 +544,24 @@ for now, so it carries
 warning on Linux, while macOS still warns if it ever goes unused.
 → [Reference: conditional compilation](https://doc.rust-lang.org/reference/conditional-compilation.html)
 
+## `option_env!` (a value read when compiling)
+
+`option_env!("NAME")` reads an environment variable **while the app is
+compiled**, not while it runs: it gives `Some("…")` if the variable was
+set for the compiler, `None` otherwise, and that value is written into
+the program. Cargo compiles again when the variable changes.
+`env!("NAME")` is the same but refuses to compile without the variable.
+
+`startup::OFFICIAL_BUILD` is
+`option_env!("ATELIER_OFFICIAL_BUILD").is_some()`: only the release
+workflow sets the variable, so only its builds use the "Atelier" data
+folder. A `const` like this one is computed once, when compiling;
+`const { assert!(…) }` even checks it there. In JavaScript, it is the
+`process.env.NODE_ENV` a bundler replaces by its value; in Unreal, a
+setting of the packaging, fixed in the shipped game.
+→ [Book ch. 20.5 (macros)](https://doc.rust-lang.org/book/ch20-05-macros.html) ·
+[`option_env!`](https://doc.rust-lang.org/std/macro.option_env.html)
+
 ## A value only when a condition holds: `condition.then_some(value)`
 `bool::then_some` turns a `bool` into an `Option`: `Some(value)` when it is
 `true`, `None` otherwise. `self.name_changed.then_some(self.name.as_str())`

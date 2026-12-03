@@ -59,7 +59,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Update** (of the app) | Replacing the app with a newer version, downloaded and checked by the app itself. The data is untouched; the new version upgrades it when it opens. | `src/updates/` (desktop) | mise à jour |
 | **Read-only** (workspace) | A newer workspace opened by an older app that can still read it: shown, never edited or written, with a banner offering to update Atelier. | `readable_from_layout` | lecture seule |
 | **Bridge** | A small program shipped inside the app, made of the upgrade code of the last release of an older major version, that brings an old workspace up to that release before the app's own steps. | `atelier-bridge-1`… | passerelle |
-| **Official build** | A build made by `scripts/release.sh`: the only one that uses the data folder "Atelier" and has the updater. Every other build uses "Atelier Dev". | | version officielle |
+| **Official build** | A build made by the release workflow: the only one that uses the data folder "Atelier" and has the updater. Every other build uses "Atelier Dev". | `OFFICIAL_BUILD` | version officielle |
 | **Update channel** | Which releases the updater offers: **Stable**, or **Release candidates** (each `-rc.N`, then the release). | | canal de mise à jour |
 | **Recovery phrase** | The 24 words that open the workspace on any computer: the key is computed from them. | `RecoveryPhrase` | phrase de récupération |
 | **Workspace key** | The key that encrypts the workspace; kept in the system keychain. | `WorkspaceKey`, `KeyVault` | clé du workspace |

@@ -13,6 +13,19 @@
   aren't official; the short upgrade screen and the failure screen; the
   newer-workspace screen; the read-only mode before the first step that
   keeps older readers; the bridges with the first major release (2.0).
+  - 2026-12-03: `OFFICIAL_BUILD` in `atelier-desktop/src/startup.rs`,
+    set by `ATELIER_OFFICIAL_BUILD` in the release workflow; the data
+    folder and the log folder are "Atelier Dev" (`atelier-dev` on Linux)
+    for every other build.
+  - Changed during implementation (2026-12-03, with Alexandre): **the
+    marker is set by the release workflow** (`.github/workflows/release.yml`),
+    which builds the app, not by `scripts/release.sh`, which only tags:
+    a disk image made on a laptop with `bundle-macos.sh` is not official.
+    **The keychain is shared**: entries are named after the workspace's
+    id, so a dev workspace never meets a real one, and a copy of the real
+    workspace opened by a dev build (`--workspace`) finds its key instead
+    of asking for the recovery phrase. **The log** is kept apart too, so
+    a dev build's crash never makes the installed app say it crashed.
 
 ## Context
 

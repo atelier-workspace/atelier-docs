@@ -95,10 +95,12 @@ bridge 2, then its own steps, behind the same short screen.
 
 ## Builds that aren't official
 
-Only builds made by `scripts/release.sh` use the data folder "Atelier"
-and its keychain entries, and have the updater. Every other build
+Only builds made by the release workflow (it sets `ATELIER_OFFICIAL_BUILD`
+when it compiles) use the data folder "Atelier", and have the updater. Every other build
 (`cargo run`, `scripts/run.sh`, the tests) uses "Atelier Dev": nothing
 launched from a project folder touches the installed app's workspace.
+The keychain is shared: entries are named after each workspace's id.
+Built on 2026-12-03 (`OFFICIAL_BUILD`, `atelier-desktop/src/startup.rs`).
 
 ## Tests that keep old workspaces readable
 

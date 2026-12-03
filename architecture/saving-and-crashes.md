@@ -144,3 +144,7 @@ closed.
 | Workspace folder | `~/Library/Application Support/Atelier/workspaces/<id>/` | `~/.local/share/atelier/workspaces/<id>/` |
 | Backups | `~/Library/Application Support/Atelier/backups/<id>/` | `~/.local/share/atelier/backups/<id>/` |
 | Log | `~/Library/Logs/Atelier/atelier.log` | `~/.local/state/atelier/atelier.log` |
+
+These are the folders of an official build. Every other build (`cargo
+run`, the tests) uses "Atelier Dev" (`atelier-dev` on Linux) instead
+([ADR 0039](../adr/0039-several-versions-of-atelier-and-one-workspace.md)).
