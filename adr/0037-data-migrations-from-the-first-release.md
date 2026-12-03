@@ -54,8 +54,18 @@
     `expected.txt` (`ATELIER_BLESS=1` writes them again). The transcript
     writes every document in order, then the Bin, as `{:#?}` prints it
     (every field), and files as size and checksum. None is kept yet: the
-    first comes at `v0.1.0-rc.1`. Left: the generator
-    (`examples/make_golden_workspace.rs`) with every kind of content.
+    first comes at `v0.1.0-rc.1`.
+  - 2026-12-03: the generator, `cargo run --example
+    make_golden_workspace -- 0.1.0-rc.1` then `ATELIER_BLESS=1 cargo
+    test --test golden`. Its content (`tests/support/golden_content.rs`,
+    shared with the test) holds every block kind, text style and font,
+    mentions, an equation and a date in a line, a database with each
+    property type, values, a sort, a filter, a hidden property and each
+    view layout, view blocks, a sub-database, a whiteboard with a card of
+    each kind, an image, a file, two covers, icons, the Bin, the
+    workspace's name and settings. It refuses a folder that exists.
+    Left: `scripts/release.sh` checking that the golden workspace of the
+    version exists.
   - Changed during implementation (2026-12-03, with Alexandre): **no
     free-space check before starting** (Rust's standard library can't
     read it, and the core has no dependency that can): a full disk makes

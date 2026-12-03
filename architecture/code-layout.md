@@ -110,6 +110,10 @@ atelier-core/
 │   │   └── icons.rs        other apps' symbols matched to Atelier's
 │   └── test_support.rs     helpers for unit tests
 ├── tests/                  integration, property and crash tests (see the testing guide)
+│   ├── golden.rs           every golden workspace opens with all it held (ADR 0037)
+│   ├── support/            content shared with the examples (golden_content.rs)
+│   └── fixtures/workspaces/  one golden workspace per release, never deleted
+├── examples/               make_golden_workspace.rs, run at each release candidate
 ├── benches/                criterion benchmarks
 └── scripts/check.sh        every check before a commit
 ```

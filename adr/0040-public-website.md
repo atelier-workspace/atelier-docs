@@ -21,19 +21,38 @@ GitHub, with the site of the Zed editor as its main inspiration.
    pages, but a build step and a dependency to keep up to date for what
    is one page today.
 3. **Its own repository, `atelier-website`, in plain HTML, CSS and
-   JavaScript**, served by GitHub Pages with no build.
+   JavaScript**, served by GitHub Pages.
+
+And for what GitHub Pages serves:
+
+- **the sources as they are**: nothing to build, but one long page that
+  is hard to read, or several files the browser fetches one by one;
+- **a compressed copy committed to a `gh-pages` branch**: a second
+  history full of unreadable files, easy to forget to update;
+- **a copy built by GitHub Actions from readable sources**, never
+  committed. The tools: the Python standard library to assemble the page,
+  and [minify](https://github.com/tdewolff/minify) to compress it (one
+  program with no dependencies, MIT licence). esbuild was set aside: it
+  doesn't compress HTML and needs Node.
 
 ## Decision
 
 Option 3.
 
-- **One page** in plain HTML, CSS and JavaScript, with no framework and no
-  build step. A generator can come later, if the site grows past three or
-  four pages.
-- **Served by GitHub Pages from `main`.** Work happens on `proto` like in
-  the other repositories; merging into `main` publishes it. The site has
-  no release candidates: the freeze of
+- **One page** in plain HTML, CSS and JavaScript, with no framework. A
+  generator can come later, if the site grows past three or four pages.
+- **Two versions of the site.** `src/` is the readable one we edit,
+  split into short files (the page, three stylesheets, three scripts, one
+  file per icon). `scripts/build.sh` assembles them into one page, keeps
+  only the icons it uses, and compresses it with minify, in `dist/`.
+- **Published by GitHub Actions when `main` changes**: it runs the checks,
+  builds `dist/` and deploys it; `dist/` is never committed. Work happens
+  on `proto` like in the other repositories. The site has no release
+  candidates: the freeze of
   [ADR 0036](0036-release-cycle-open-window-and-freeze.md) is for the app.
+- **Light files**: the paper's grain is the app's texture reduced to one
+  channel and its transparency, at half size (75 KB instead of 410 KB);
+  Lilex is the plain web font (72 KB), not the Nerd Font the app ships.
 - **The repository is public**, as GitHub Pages needs for a free
   organisation.
 - **The look is the app's**: the "Ice" paper with its dot grid and grain,
@@ -53,6 +72,9 @@ Option 3.
 
 - A fourth repository, cloned next to the others, with the same `proto`
   and `main` branches and its own `scripts/check.sh`.
+- Building the site locally needs `minify` (`brew install minify`); the
+  workflow downloads a pinned release and checks its checksum.
+- GitHub Pages' source is "GitHub Actions", not a branch.
 - The sketch of the app must follow the app's look by hand when it
   changes; nothing checks it.
 - The download links point to the Releases of `atelier-desktop`, which
