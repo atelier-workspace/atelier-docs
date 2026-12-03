@@ -108,6 +108,13 @@ on voit le board à travers ; flottante, elle le recouvre.
 Le chemin reste visible en haut à gauche. Le board a une icône (emoji ou
 symbole) devant son titre, qu'on change d'un clic, comme une page.
 
+Revu le 3 décembre 2026 : les points du board gardent à peu près le même
+écart à l'écran quel que soit le zoom (entre 12 et 24 pixels). En
+dézoomant, un point sur deux s'efface en fondu ; en zoomant, de nouveaux
+points apparaissent entre les autres. Tous les points ont la même taille,
+calée sur les pixels de l'écran, au lieu de tailles inégales qui
+scintillaient pendant les déplacements.
+
 **Whiteboard et fond de l'app** (✅ décidé le 22 novembre 2026, animations à
 tester) :
 

@@ -144,7 +144,16 @@ flowchart LR
 ```
 
 The camera (where the view is, and its zoom) is remembered per board for
-the session (`whiteboard_cameras`), not saved. Both the board and the page
+the session (`whiteboard_cameras`), not saved.
+
+The board's dots keep about the same spacing on screen at any zoom, so
+the screen always holds about the same number of them (a few thousand
+quads): `DotSpacing` doubles or halves the page's 18-pixel pitch to stay
+between 12 and 24 pixels apart, and the dots in between fade out before
+the spacing doubles, so nothing pops. GPUI rounds each edge of a shape
+to the device pixels on its own, which made dots at uneven places come
+out in mixed sizes; `material::paint_background_dot` gives every dot a
+whole number of device pixels and puts its corner on one. Both the board and the page
 under it are kept in memory while it is shown (`set_pages_in_view`).
 
 ## The command registry

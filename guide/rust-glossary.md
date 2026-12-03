@@ -899,3 +899,22 @@ In Atelier: the migrations module expects `dead_code` until opening a
 workspace calls `upgrade` (the next step of ADR 0037); once it does, the
 compiler asks to remove the attribute.
 → [Rust Reference: lint check attributes](https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-expect-attribute)
+
+## Converting a number: `as`
+`(camera.origin.y / pitch).ceil() as i64` turns a float into an integer.
+The Book lists `as` among the operators: it converts between primitive
+types, explicitly, because Rust never converts numbers on its own. From a
+float to an integer it drops the fractional part and saturates at the
+integer's limits (no crash, no wrap-around). In Python it is `int(x)`; in
+Blueprint, the "Truncate" node. Use it for numbers only; between your own
+types, write `From` (see above).
+→ [Book, Appendix B](https://doc.rust-lang.org/book/appendix-02-operators.html), [Reference: `as`](https://doc.rust-lang.org/reference/expressions/operator-expr.html#type-cast-expressions)
+
+## A remainder that is never negative: `rem_euclid`
+The Book's `%` gives the remainder of a division, keeping the sign of the
+left side: `-3 % 2` is `-1`. `(-3_i64).rem_euclid(2)` is `1`, always
+between 0 and the divisor. The whiteboard uses it to know whether a dot's
+row is even, including left of or above the canvas's origin, where rows
+are negative. Python's `%` already behaves like `rem_euclid`; JavaScript's
+`%` behaves like Rust's.
+→ [Book ch. 3.2, numeric operations](https://doc.rust-lang.org/book/ch03-02-data-types.html#numeric-operations), [`i64::rem_euclid`](https://doc.rust-lang.org/std/primitive.i64.html#method.rem_euclid)
