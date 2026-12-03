@@ -43,6 +43,20 @@
     "before upgrade"). The word shown for the layout version is
     "format". After an update, a notification card also says it (ADR
     0038).
+  - 2026-12-03: the newer-workspace screen
+    (`atelier-desktop/src/newer_workspace_screen.rs`): "This workspace
+    was updated by a newer Atelier", naming both versions, with "Update
+    Atelier" (the newest GitHub Release until the updater exists),
+    "Restore the backup from before the update…" (after a confirmation;
+    only if this computer has one) and "Quit". In the core, opening gives
+    `OpenedFolder::Newer` / `OpenedWorkspace::Newer` (a `NewerWorkspace`,
+    folder still locked, nothing written) instead of an error;
+    `NewerWorkspace::restore_backup` keeps the newer database whole in a
+    "before restore" backup first. That backup is copied without reading
+    its documents (a quick integrity check, the same format, the
+    workspace's id): this relies on every format keeping the `meta`
+    table and its `workspace_id` row. `--simulate-newer-workspace` shows
+    the screen in a development build.
 
 ## Context
 

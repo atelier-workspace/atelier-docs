@@ -81,7 +81,12 @@ it **keeps older readers** (it only adds tables or columns); the
 database keeps `readable_from_layout`, the oldest layout that can still
 read it. An app at or above it opens the workspace **read-only**, with
 an "Update Atelier" banner; an older one refuses it and names the
-version that updated it. Two copies of Atelier on one computer (an
+version that updated it, with "Update Atelier" and "Restore the backup
+from before the update…" (the newer workspace is kept whole in a backup
+first; built: `newer_workspace_screen.rs`, `NewerWorkspace` in the
+core). Every format keeps the `meta` table and its `workspace_id` row,
+so an older app can still back a newer workspace up. Two copies of
+Atelier on one computer (an
 AppImage and the Flathub build) follow the same rules; the folder lock
 keeps them from opening it at the same time.
 

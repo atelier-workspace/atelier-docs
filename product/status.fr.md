@@ -44,7 +44,8 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    La mise à niveau est discrète (un court écran « Getting your workspace
    ready… », une ligne dans les paramètres) ; une app plus ancienne
    n'écrit jamais dans un workspace plus récent, et pourra l'ouvrir en
-   lecture seule ; les versions de développement utilisent leur propre
+   lecture seule ; en attendant, un écran propose de mettre Atelier à
+   jour ou de restaurer la sauvegarde d'avant la mise à jour (fait) ; les versions de développement utilisent leur propre
    dossier « Atelier Dev » ; à partir de la 2.0, des « passerelles »
    livrées avec l'app font passer les très vieux workspaces
    ([ADR 0039](../adr/0039-several-versions-of-atelier-and-one-workspace.md)).
