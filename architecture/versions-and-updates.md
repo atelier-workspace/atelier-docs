@@ -22,10 +22,10 @@ release cycle),
 > (`FIRST_RELEASED_SCHEMA_VERSION` is the current one), so older
 > workspaces are still refused (ADR 0009). Builds that aren't official
 > keep their data in "Atelier Dev". The updater is built (2026-12-03),
-> waiting for the official signing keys. The read-only mode is built
+> with its official signing keys. The read-only mode is built
 > (2026-12-03): `NewerWorkspace::open_read_only`, `Workspace::is_read_only`
 > and the desktop's bar (`read_only_banner.rs`); the controls that edit
-> still show, and do nothing.
+> are hidden.
 
 ## Two separate things
 

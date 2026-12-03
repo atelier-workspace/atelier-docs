@@ -78,8 +78,18 @@
     and "Update Atelier"); typing and the page part of every shortcut
     that edits are refused, Cut only copies, the palette lists no
     command that edits, and an edit that slips through runs on a copy
-    of the page, thrown away. Left: hiding the controls that edit
-    (handles, "+", menus), which still show and do nothing.
+    of the page, thrown away.
+  - 2026-12-03: the controls that edit are hidden in a read-only
+    workspace: the blocks' handles, "Add icon" and "Add cover", the
+    cover's buttons, files dropped on the page, the block menu and the
+    text menu; the page menu keeps only "Copy" and "Export…"; no "New
+    page" in the sidebar, no dragging in the tree, no "Restore", "Delete
+    forever" or "Empty Bin"; in databases no "New", no "+" for a view or
+    a property, no view settings or property menu, no row handles, no
+    column resizing, no cell editing; on whiteboards no tools and no
+    cards' menu, and a pressed card stays a click (it opens). The
+    pickers, renaming the workspace or a whiteboard, and importing from
+    Settings are refused too.
 
 ## Context
 

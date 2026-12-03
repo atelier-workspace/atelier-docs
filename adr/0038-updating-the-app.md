@@ -12,7 +12,7 @@
   launch of a new version upgrades the workspace).
 - **Answers**: the open question of the [settings page](../product/features/settings.fr.md)
   ("built-in update, or through a package manager?").
-- **Implementation**: built, waiting for the official keys (see below). `atelier-desktop`: `src/network/`
+- **Implementation**: built (see below). `atelier-desktop`: `src/network/`
   (the HTTP client), `src/updates/` (the updater), the Settings rows;
   the release workflow (signing, notarising, the feeds).
   - Added on 2026-12-03, with Alexandre: **after an update, a
@@ -57,9 +57,13 @@
       (`tests/fixtures/updates/test-key`, `scripts/test-minisign.py`),
       only with `--update-feed`; official builds trust only the official
       keys.
-    - Left: the official minisign key pair (and its spare), made by
-      Alexandre, its public halves in `src/updates/signature.rs` and the
-      secret in `MINISIGN_SECRET_KEY`; the small "Restart to update"
+    - 2026-12-03: the official key pair and its spare, made by Alexandre
+      with `minisign -G` (the spare protected by a password, both secrets
+      kept offline); their public halves are in
+      `src/updates/signature.rs`. A fixture signed by the real `minisign`
+      tool checks that the app reads the workflow's signatures.
+    - Left: the secret key in the `MINISIGN_SECRET_KEY` secret of the
+      repository; the small "Restart to update"
       notice outside Settings; "Update Atelier" on the newer-workspace
       screen still opens the download page; the Linux path tried on a
       real AppImage.

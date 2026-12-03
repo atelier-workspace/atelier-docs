@@ -44,15 +44,15 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    l'app se met à jour toute seule, depuis un flux signé, avec un canal
    « Stable » et un canal « Release candidates »
    ([ADR 0038](../adr/0038-updating-the-app.md)) (fait, le 3 décembre ;
-   reste à créer les clés de signature officielles, et un petit avis
+   les clés de signature officielles sont créées ; reste à mettre la clé
+   secrète dans GitHub, et un petit avis
    « Restart to update » hors des réglages).
    La mise à niveau est discrète (un court écran « Getting your workspace
    ready… », une ligne dans les paramètres) ; une app plus ancienne
    n'écrit jamais dans un workspace plus récent : elle l'ouvre en
    lecture seule quand elle sait encore le lire, avec un bandeau
-   « Update Atelier » (fait, le 3 décembre ; reste à cacher les
-   poignées et boutons de modification, qui s'affichent encore sans
-   rien faire), sinon un écran propose de mettre Atelier à jour ou de
+   « Update Atelier », sans poignées, boutons ni menus de
+   modification (fait, le 3 décembre), sinon un écran propose de mettre Atelier à jour ou de
    restaurer la sauvegarde d'avant la mise à jour (fait) ; les versions de développement utilisent leur propre
    dossier « Atelier Dev » ; à partir de la 2.0, des « passerelles »
    livrées avec l'app font passer les très vieux workspaces
