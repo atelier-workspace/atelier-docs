@@ -57,6 +57,7 @@ GitHub organization:
 | [atelier-core](https://github.com/Atelier-BrainHelper/atelier-core) | The Rust library: the data, the editing rules, storage, search; no UI |
 | [atelier-desktop](https://github.com/Atelier-BrainHelper/atelier-desktop) | The desktop app (macOS, Linux) |
 | [atelier-docs](https://github.com/Atelier-BrainHelper/atelier-docs) | This documentation |
+| [atelier-website](https://github.com/Atelier-BrainHelper/atelier-website) | The public website, served by GitHub Pages ([ADR 0040](adr/0040-public-website.md)) |
 
 ## Setting up a workspace
 
@@ -69,7 +70,8 @@ mkdir Atelier && cd Atelier
 git clone git@github.com:Atelier-BrainHelper/atelier-core.git
 git clone git@github.com:Atelier-BrainHelper/atelier-desktop.git
 git clone git@github.com:Atelier-BrainHelper/atelier-docs.git
-for repository in atelier-core atelier-desktop atelier-docs; do git -C $repository switch proto; done
+git clone git@github.com:Atelier-BrainHelper/atelier-website.git
+for repository in atelier-core atelier-desktop atelier-docs atelier-website; do git -C $repository switch proto; done
 echo "@atelier-docs/CLAUDE.md" > CLAUDE.md
 ```
 

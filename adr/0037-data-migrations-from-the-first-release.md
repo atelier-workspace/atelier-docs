@@ -48,6 +48,14 @@
     start of the backup to after the commit: the workspace is always
     entirely old or entirely new, whole, with every page; every backup
     left is whole; opening again finishes the upgrade.
+  - 2026-12-03: the golden workspaces' test (`tests/golden.rs`): each
+    folder of `tests/fixtures/workspaces/` is copied, opened with its
+    `phrase.txt` alone, upgraded, and its transcript compared with
+    `expected.txt` (`ATELIER_BLESS=1` writes them again). The transcript
+    writes every document in order, then the Bin, as `{:#?}` prints it
+    (every field), and files as size and checksum. None is kept yet: the
+    first comes at `v0.1.0-rc.1`. Left: the generator
+    (`examples/make_golden_workspace.rs`) with every kind of content.
   - Changed during implementation (2026-12-03, with Alexandre): **no
     free-space check before starting** (Rust's standard library can't
     read it, and the core has no dependency that can): a full disk makes
