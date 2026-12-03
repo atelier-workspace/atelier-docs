@@ -48,9 +48,12 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    « Restart to update » hors des réglages).
    La mise à niveau est discrète (un court écran « Getting your workspace
    ready… », une ligne dans les paramètres) ; une app plus ancienne
-   n'écrit jamais dans un workspace plus récent, et pourra l'ouvrir en
-   lecture seule ; en attendant, un écran propose de mettre Atelier à
-   jour ou de restaurer la sauvegarde d'avant la mise à jour (fait) ; les versions de développement utilisent leur propre
+   n'écrit jamais dans un workspace plus récent : elle l'ouvre en
+   lecture seule quand elle sait encore le lire, avec un bandeau
+   « Update Atelier » (fait, le 3 décembre ; reste à cacher les
+   poignées et boutons de modification, qui s'affichent encore sans
+   rien faire), sinon un écran propose de mettre Atelier à jour ou de
+   restaurer la sauvegarde d'avant la mise à jour (fait) ; les versions de développement utilisent leur propre
    dossier « Atelier Dev » ; à partir de la 2.0, des « passerelles »
    livrées avec l'app font passer les très vieux workspaces
    ([ADR 0039](../adr/0039-several-versions-of-atelier-and-one-workspace.md)).

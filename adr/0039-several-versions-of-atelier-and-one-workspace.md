@@ -57,6 +57,29 @@
     workspace's id): this relies on every format keeping the `meta`
     table and its `workspace_id` row. `--simulate-newer-workspace` shows
     the screen in a development build.
+  - 2026-12-03: the read-only mode. In the core, `MigrationStep` has
+    `keeps_older_readers`, and the `meta` row `readable_from_layout` is
+    written when a database is created and in each upgrade's
+    transaction; a test checks every step that claims to keep older
+    readers on the golden workspaces (every table, column and row still
+    there). `NewerWorkspace::can_be_read` and `open_read_only` open it
+    with a read-only store: the file is opened as immutable (not a byte
+    written, not even SQLite's lock files), or read-only when a newer
+    Atelier stopped and left its write-ahead log (the database and the
+    log stay as they are; only SQLite's index of the log is rebuilt).
+    `Workspace::is_read_only`: every method that would change it refuses
+    first (`None`, `false`, or a `ReadOnly` error); `create_page` and the
+    other top-level creations return an id that belongs to no document;
+    saving and closing write nothing. `Workspace::into_read_only` makes
+    any workspace read-only, for the apps' tests and
+    `--simulate-read-only-workspace`. In the desktop, a readable newer
+    workspace opens in the editor with the bar ("This workspace was
+    updated by Atelier 0.3. This copy of Atelier (0.2) can only read it."
+    and "Update Atelier"); typing and the page part of every shortcut
+    that edits are refused, Cut only copies, the palette lists no
+    command that edits, and an edit that slips through runs on a copy
+    of the page, thrown away. Left: hiding the controls that edit
+    (handles, "+", menus), which still show and do nothing.
 
 ## Context
 

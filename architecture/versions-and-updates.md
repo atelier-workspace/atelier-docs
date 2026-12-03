@@ -22,7 +22,10 @@ release cycle),
 > (`FIRST_RELEASED_SCHEMA_VERSION` is the current one), so older
 > workspaces are still refused (ADR 0009). Builds that aren't official
 > keep their data in "Atelier Dev". The updater is built (2026-12-03),
-> waiting for the official signing keys. The read-only mode is to come.
+> waiting for the official signing keys. The read-only mode is built
+> (2026-12-03): `NewerWorkspace::open_read_only`, `Workspace::is_read_only`
+> and the desktop's bar (`read_only_banner.rs`); the controls that edit
+> still show, and do nothing.
 
 ## Two separate things
 
@@ -80,7 +83,8 @@ An older app never writes to a newer workspace. Each step says whether
 it **keeps older readers** (it only adds tables or columns); the
 database keeps `readable_from_layout`, the oldest layout that can still
 read it. An app at or above it opens the workspace **read-only**, with
-an "Update Atelier" banner; an older one refuses it and names the
+an "Update Atelier" banner (built: every change refused by the core's
+public API, the file opened as immutable); an older one refuses it and names the
 version that updated it, with "Update Atelier" and "Restore the backup
 from before the update…" (the newer workspace is kept whole in a backup
 first; built: `newer_workspace_screen.rs`, `NewerWorkspace` in the
