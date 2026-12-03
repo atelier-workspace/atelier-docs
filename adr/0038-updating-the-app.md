@@ -62,8 +62,9 @@
       kept offline); their public halves are in
       `src/updates/signature.rs`. A fixture signed by the real `minisign`
       tool checks that the app reads the workflow's signatures.
-    - Left: the secret key in the `MINISIGN_SECRET_KEY` secret of the
-      repository; the small "Restart to update"
+    - 2026-12-03: the secret key is in the repository's
+      `MINISIGN_SECRET_KEY` secret: the next release publishes its feeds.
+    - Left: the small "Restart to update"
       notice outside Settings; "Update Atelier" on the newer-workspace
       screen still opens the download page; the Linux path tried on a
       real AppImage.

@@ -44,8 +44,8 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    l'app se met à jour toute seule, depuis un flux signé, avec un canal
    « Stable » et un canal « Release candidates »
    ([ADR 0038](../adr/0038-updating-the-app.md)) (fait, le 3 décembre ;
-   les clés de signature officielles sont créées ; reste à mettre la clé
-   secrète dans GitHub, et un petit avis
+   les clés de signature officielles sont créées et la clé secrète est
+   dans GitHub ; reste un petit avis
    « Restart to update » hors des réglages).
    La mise à niveau est discrète (un court écran « Getting your workspace
    ready… », une ligne dans les paramètres) ; une app plus ancienne
