@@ -115,6 +115,14 @@ points apparaissent entre les autres. Tous les points ont la même taille,
 calée sur les pixels de l'écran, au lieu de tailles inégales qui
 scintillaient pendant les déplacements.
 
+Ajouté le 3 décembre 2026 : un petit bouton de zoom en bas à droite
+affiche le zoom (« 100% »). Au survol, il s'ouvre en un menu : un bouton
+pour revenir au **centre du board**, un curseur de zoom (de 10 % à 400 %,
+qui s'accroche à 100 %) et le zoom, qu'un clic remet à 100 %. Le centre du
+board est le milieu de la zone qui a le plus de cartes, pour ne jamais se
+perdre ; une petite croix discrète, couleur d'accent, le marque et suit
+les cartes quand elles bougent. Le design du menu est provisoire.
+
 **Whiteboard et fond de l'app** (✅ décidé le 22 novembre 2026, animations à
 tester) :
 

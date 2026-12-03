@@ -141,6 +141,7 @@ atelier-desktop/
 │   │   │   row_selection, view_menu, view_sorts, view_filters, view_cache,
 │   │   │   gallery, board, card_drag, inline_database
 │   │   ├── whiteboard_view  a whiteboard: canvas, cards, selection (ADR 0025)
+│   │   ├── whiteboard_zoom  a whiteboard's zoom menu, board centre and its cross
 │   │   ├── sidebar, sidebar_motion, sidebar_folds, sidebar_drag,
 │   │   │   sidebar_keyboard, document_drop, workspace_name, material, emoji_colors
 │   │   ├── menus and panels: menu, page_menu, page_palette, omnisearch,

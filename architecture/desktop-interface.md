@@ -153,7 +153,15 @@ between 12 and 24 pixels apart, and the dots in between fade out before
 the spacing doubles, so nothing pops. GPUI rounds each edge of a shape
 to the device pixels on its own, which made dots at uneven places come
 out in mixed sizes; `material::paint_background_dot` gives every dot a
-whole number of device pixels and puts its corner on one. Both the board and the page
+whole number of device pixels and puts its corner on one.
+
+The zoom menu (`whiteboard_zoom.rs`) sits in the board's bottom-right
+corner: the zoom alone, opening on hover into a button back to the board
+centre, a logarithmic slider (10 % to 400 %, snapping to 100 %) and the
+zoom, which a click sets back to 100 %. The board centre comes from the
+core (`Whiteboard::centre`: the square of two by two patches of the canvas
+holding the most cards) and is marked by a small accent cross. Going back
+to it glides there at 100 %; scrolling or pinching stops the glide. Both the board and the page
 under it are kept in memory while it is shown (`set_pages_in_view`).
 
 ## The command registry

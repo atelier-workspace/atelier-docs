@@ -25,6 +25,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Page block** | The block that lists a sub-document inside its parent page and opens it when clicked. Deleting it moves the sub-document to the Bin. | `BlockKind::Page` | bloc-page |
 | **View block** | A block showing a database in a page, through views of its own. The database lives elsewhere: deleting the block never touches it. | `BlockKind::DatabaseView` | bloc de vue |
 | **Card** | A sub-document placed on a whiteboard, at a spot of the canvas. The card is what makes the document a child of the whiteboard. On a database's gallery or board, a row shown as a card is also called a card. | `WhiteboardCard` | carte |
+| **Board centre** | The middle of the part of a whiteboard holding the most cards, marked by a small cross. The zoom menu's button brings the view back to it, so nobody gets lost on the canvas. It moves as the cards move. | `Whiteboard::centre` | centre du board |
 | **Mention** | A link to a document written in the text (`@Page`). | `TextStyle::Mention` | mention |
 | **Backlinks** | The pages that mention the open page, listed under its last block. | `Workspace::backlinks` | rétroliens (« Backlinks ») |
 | **Icon**, **cover** | A document's emoji or symbol; a page's image or pattern above its title. | `PageIcon`, `PageCover` | icône, couverture |

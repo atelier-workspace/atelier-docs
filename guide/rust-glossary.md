@@ -918,3 +918,19 @@ row is even, including left of or above the canvas's origin, where rows
 are negative. Python's `%` already behaves like `rem_euclid`; JavaScript's
 `%` behaves like Rust's.
 → [Book ch. 3.2, numeric operations](https://doc.rust-lang.org/book/ch03-02-data-types.html#numeric-operations), [`i64::rem_euclid`](https://doc.rust-lang.org/std/primitive.i64.html#method.rem_euclid)
+
+## Counting in a map: `entry(key).or_insert(0)`
+`*cards_per_patch.entry(patch).or_insert(0) += 1;` adds one to a patch's
+count, starting it at 0 the first time. `entry` finds the key's place in
+the `HashMap` once, whether the key is there or not; `or_insert` puts the
+starting value there if needed and gives back a mutable reference, which
+`*… += 1` changes. In Python it is `counts[patch] = counts.get(patch, 0) + 1`
+(or a `Counter`); in Blueprint, a "Find" then an "Add" on a Map.
+→ [Book ch. 8.3, updating a value based on the old value](https://doc.rust-lang.org/book/ch08-03-hash-maps.html#updating-a-value-based-on-the-old-value)
+
+## Filling an `Option` on first use: `get_or_insert`
+`let started = *glide.started.get_or_insert(now);` keeps the time a glide
+started: the first frame stores `now` in the empty `Option`, the next ones
+read what is already there. Same idea as `entry().or_insert()`, for an
+`Option` instead of a map.
+→ [`Option::get_or_insert`](https://doc.rust-lang.org/std/option/enum.Option.html#method.get_or_insert), [Book ch. 6.1, `Option`](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html#the-option-enum-and-its-advantages-over-null-values)
