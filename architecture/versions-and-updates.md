@@ -118,7 +118,7 @@ Built on 2026-12-03 (`OFFICIAL_BUILD`, `atelier-desktop/src/startup.rs`).
 - Properties: upgrading keeps titles, texts, tree and values; running an
   upgrade again after a rollback gives the same result.
 - Crash tests: killed while upgrading, the workspace is entirely old or
-  entirely new.
+  entirely new (built: `storage/migrations/crash_tests.rs`).
 - A newer workspace is left byte for byte after being refused.
 
 ## The updater (desktop)

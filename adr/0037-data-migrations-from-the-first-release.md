@@ -42,6 +42,12 @@
     again): the slow part runs on another thread, while a `Workspace`
     can't move between threads. The desktop's `upgrade_screen` shows the
     short screen, then the editor, or the failure screen.
+  - 2026-12-03: the crash test (`storage/migrations/crash_tests.rs`,
+    inside the crate: only test steps make an upgrade happen before the
+    first release). A child process is killed at twelve moments, from the
+    start of the backup to after the commit: the workspace is always
+    entirely old or entirely new, whole, with every page; every backup
+    left is whole; opening again finishes the upgrade.
   - Changed during implementation (2026-12-03, with Alexandre): **no
     free-space check before starting** (Rust's standard library can't
     read it, and the core has no dependency that can): a full disk makes
