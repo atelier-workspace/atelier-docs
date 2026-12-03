@@ -50,5 +50,6 @@ Consequences.
 | 0034 | [Trackpad gestures and haptic feedback](0034-trackpad-gestures-and-haptic-feedback.md) | 2026-11-30 | accepted; revised by [0035](0035-a-softer-swipe.md) |
 | 0035 | [A softer swipe, armed then released](0035-a-softer-swipe.md) | 2026-11-30 | accepted |
 | 0036 | [The release cycle, an open window then a freeze](0036-release-cycle-open-window-and-freeze.md) | 2026-11-30 | accepted |
-| 0037 | [Data migrations from the first release](0037-data-migrations-from-the-first-release.md) | 2026-11-30 | accepted |
-| 0038 | [Updating the app, and one HTTP client](0038-updating-the-app.md) | 2026-11-30 | accepted |
+| 0037 | [Data migrations from the first release](0037-data-migrations-from-the-first-release.md) | 2026-11-30 | accepted; revised by [0039](0039-several-versions-of-atelier-and-one-workspace.md) |
+| 0038 | [Updating the app, and one HTTP client](0038-updating-the-app.md) | 2026-11-30 | accepted; revised by [0039](0039-several-versions-of-atelier-and-one-workspace.md) |
+| 0039 | [Several versions of Atelier and one workspace](0039-several-versions-of-atelier-and-one-workspace.md) | 2026-12-03 | accepted |

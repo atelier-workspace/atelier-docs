@@ -2,6 +2,9 @@
 
 - **Status**: accepted (2026-11-30). The two new dependencies (`ureq`,
   `minisign-verify`) approved by Alexandre on 2026-12-02.
+- **Revised by**: [ADR 0039](0039-several-versions-of-atelier-and-one-workspace.md)
+  (the updater is off outside an official build, made by
+  `scripts/release.sh`).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0036](0036-release-cycle-open-window-and-freeze.md)
   (release branches, `-rc.N` tags),

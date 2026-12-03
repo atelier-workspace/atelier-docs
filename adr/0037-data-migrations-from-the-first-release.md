@@ -1,6 +1,10 @@
 # ADR 0037: Data migrations from the first release
 
 - **Status**: accepted (2026-11-30)
+- **Revised by**: [ADR 0039](0039-several-versions-of-atelier-and-one-workspace.md)
+  (a short, quiet screen instead of "Upgrading your workspace…"; a
+  major release reads only the previous major's last format, older ones
+  through bridges; an older app may open a newer workspace read-only).
 - **Deciders**: Alexandre, Claude
 - **Revises**: [ADR 0009](0009-no-migrations-before-first-release.md)
   (no migrations before the first release: this ADR says how they work
@@ -29,8 +33,9 @@
     (or reuses, if the database didn't change since) the before-upgrade
     backup, runs the transaction, then opens; nothing is written before
     the backup. `StoreError::NewerDatabase` gives `written_by`. The
-    desktop upgrades at launch, with no screen yet. Left: the
-    "Upgrading your workspace…" and failure screens, the crash test.
+    desktop upgrades at launch, with no screen yet. Left: the short
+    upgrade screen and the failure screen (as revised by ADR 0039), the
+    crash test.
   - Changed during implementation (2026-12-03, with Alexandre): **no
     free-space check before starting** (Rust's standard library can't
     read it, and the core has no dependency that can): a full disk makes

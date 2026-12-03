@@ -57,6 +57,9 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Upgrade** (of a workspace) | Converting a workspace saved by an older release to the current version, once, when it opens: a backup first, then one transaction. Never "update", which is for the app. | `storage/migrations/` | mise à niveau |
 | **Before-upgrade backup** | The backup made just before an upgrade, never pruned by the app: the way back if a newer workspace must be opened by an older app. | `BackupKind::BeforeUpgrade` | sauvegarde d'avant mise à niveau |
 | **Update** (of the app) | Replacing the app with a newer version, downloaded and checked by the app itself. The data is untouched; the new version upgrades it when it opens. | `src/updates/` (desktop) | mise à jour |
+| **Read-only** (workspace) | A newer workspace opened by an older app that can still read it: shown, never edited or written, with a banner offering to update Atelier. | `readable_from_layout` | lecture seule |
+| **Bridge** | A small program shipped inside the app, made of the upgrade code of the last release of an older major version, that brings an old workspace up to that release before the app's own steps. | `atelier-bridge-1`… | passerelle |
+| **Official build** | A build made by `scripts/release.sh`: the only one that uses the data folder "Atelier" and has the updater. Every other build uses "Atelier Dev". | | version officielle |
 | **Update channel** | Which releases the updater offers: **Stable**, or **Release candidates** (each `-rc.N`, then the release). | | canal de mise à jour |
 | **Recovery phrase** | The 24 words that open the workspace on any computer: the key is computed from them. | `RecoveryPhrase` | phrase de récupération |
 | **Workspace key** | The key that encrypts the workspace; kept in the system keychain. | `WorkspaceKey`, `KeyVault` | clé du workspace |
