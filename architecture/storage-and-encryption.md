@@ -19,6 +19,13 @@ keys              the workspace id and a check of the key (never the key)
 workspace.lock    only one app opens the workspace at a time
 ```
 
+The lock on `workspace.lock` belongs to the open file, not to the app. A
+process the app starts (to convert a cover image, for example) shares
+every open file for a few milliseconds while it starts, so a workspace
+that was just closed can stay locked for a moment. Opening it therefore
+keeps trying for up to half a second before saying the workspace is
+already open elsewhere.
+
 | Table | Holds |
 |---|---|
 | `pages` | The index: one row per document (kind, parent, position, title, icon, mentions…) |
