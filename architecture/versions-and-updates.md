@@ -21,8 +21,8 @@ release cycle),
 > screen (`upgrade_screen`). Until `v0.1.0-rc.1` no layout is upgraded
 > (`FIRST_RELEASED_SCHEMA_VERSION` is the current one), so older
 > workspaces are still refused (ADR 0009). Builds that aren't official
-> keep their data in "Atelier Dev". The line in Settings, the read-only
-> mode and the updater are to come.
+> keep their data in "Atelier Dev". The updater is built (2026-12-03),
+> waiting for the official signing keys. The read-only mode is to come.
 
 ## Two separate things
 
@@ -123,13 +123,49 @@ Built on 2026-12-03 (`OFFICIAL_BUILD`, `atelier-desktop/src/startup.rs`).
 
 ## The updater (desktop)
 
-- `src/network/`: the app's only HTTP client (`ureq`), behind GPUI's
-  `HttpClient` trait, also used by `img` for web addresses.
-- `src/updates/`: reads the signed JSON feed of the chosen channel
-  (Stable or Release candidates), ignores any version not newer than the
-  running one, downloads into `<app data>/updates/`, checks the minisign
-  signature and, on macOS, Apple's signature and team id, then replaces
-  the app when it quits.
+- `src/network/`: the app's only HTTP client (`ureq`, HTTPS only, the
+  proxy from the environment, `Atelier/<version>` as user agent). Built;
+  GPUI's `HttpClient` adapter (images from web addresses) comes later.
+- `src/updates/` (built 2026-12-03):
+  - `feed`: the signed JSON feed of the channel (Stable or Release
+    candidates), at
+    `…/atelier-desktop/releases/download/update-feeds/<stable|candidates>.json`;
+    it gives the version, its notes, its **workspace format**, and per
+    system a download (a path on the same server, a size, a minisign
+    signature). A version not newer than the running one is ignored.
+  - `signature`: minisign, against the official keys (the current one
+    and a spare). Each signature's trusted comment says what it signs
+    ("atelier feed stable", "atelier 0.2.0 macos-aarch64") and is checked.
+  - `install`: the download is unpacked (`ditto`) and checked next to the
+    app (`.Atelier-update.app`: `codesign --verify --deep --strict`, the
+    same team, bundle id and version), then **swapped in one step** with
+    the app when it quits (`renamex_np`, `RENAME_SWAP`). On Linux the
+    AppImage is renamed over itself. Leftovers are removed at launch. An
+    app it can't write to (the disk image, a translocated copy) offers the
+    download page.
+  - `check` does the work, blocking; the `Updater` (a GPUI global) runs
+    it on background threads: 30 s after launch, every 6 hours, and
+    "Check now"; Settings › Updates shows its state.
+
+```mermaid
+flowchart LR
+    feed["Feed + .minisig<br/>(signature, channel)"] --> newer{"Newer than<br/>the running app?"}
+    newer -->|no| done["Up to date"]
+    newer -->|yes| download["Download into<br/>app data/updates"]
+    download --> sig["minisign + trusted comment"]
+    sig --> unpack["Unpack next to the app<br/>codesign, bundle id, version"]
+    unpack --> ready["Ready"]
+    ready -->|quit, or Restart to update| swap["Swap in one step"]
+    sig -->|refused| kept["Old app kept,<br/>download removed"]
+    unpack -->|refused| kept
+```
+
+- **Trying it without a release**: `scripts/serve-test-update.sh` builds
+  the app, puts a copy in `target/update-test/Applications/`, makes a
+  pretend newer version signed with the test key, and serves it on
+  `127.0.0.1`; the copy, started with
+  `--update-feed http://127.0.0.1:8765/feeds/`, updates itself. Only
+  builds that aren't official accept `--update-feed`.
 - **After an update** (however it happened), a notification card says
   "Atelier was updated", "0.1.0 → 0.2.0", with "What's new" (the
   release notes); it goes after 30 seconds unless the pointer came on

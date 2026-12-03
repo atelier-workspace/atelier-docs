@@ -43,7 +43,9 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    release refuse une version qui l'a oublié (fait) ;
    l'app se met à jour toute seule, depuis un flux signé, avec un canal
    « Stable » et un canal « Release candidates »
-   ([ADR 0038](../adr/0038-updating-the-app.md)).
+   ([ADR 0038](../adr/0038-updating-the-app.md)) (fait, le 3 décembre ;
+   reste à créer les clés de signature officielles, et un petit avis
+   « Restart to update » hors des réglages).
    La mise à niveau est discrète (un court écran « Getting your workspace
    ready… », une ligne dans les paramètres) ; une app plus ancienne
    n'écrit jamais dans un workspace plus récent, et pourra l'ouvrir en

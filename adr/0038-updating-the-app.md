@@ -12,7 +12,7 @@
   launch of a new version upgrades the workspace).
 - **Answers**: the open question of the [settings page](../product/features/settings.fr.md)
   ("built-in update, or through a package manager?").
-- **Implementation**: not started. `atelier-desktop`: `src/network/`
+- **Implementation**: built, waiting for the official keys (see below). `atelier-desktop`: `src/network/`
   (the HTTP client), `src/updates/` (the updater), the Settings rows;
   the release workflow (signing, notarising, the feeds).
   - Added on 2026-12-03, with Alexandre: **after an update, a
@@ -28,6 +28,41 @@
     Nothing on the first launch, the same version, or an older one.
     Built on 2026-12-03: `atelier-desktop/src/last_version.rs` and
     `src/editor/notification_card.rs`.
+  - Built on 2026-12-03: `src/network/` (the `ureq` client; the GPUI
+    `HttpClient` adapter for images comes later), `src/updates/` (`feed`,
+    `signature`, `install`, `check`, the `Updater`), Settings › Updates
+    (`src/editor/updates_settings.rs`), the feeds in the release workflow
+    (the release `update-feeds`), `scripts/serve-test-update.sh` and the
+    `--update-feed` option to try it all without a release. New direct
+    dependencies approved on 2026-12-03: `serde`/`serde_json` (the feed)
+    and `libc` (`renamex_np`), all already built for GPUI.
+  - Changed during implementation (2026-12-03, with Alexandre):
+    - **the feed gives the workspace format** of the version (the core's
+      `SCHEMA_VERSION`), not "whether it upgrades": the app compares it
+      with its own, so the warning is right even when versions are skipped;
+    - **every signature says what it signs** in its trusted comment
+      ("atelier feed stable", "atelier 0.2.0 macos-aarch64"), checked by
+      the app: a signed file can't be passed off as another one;
+    - **a download is a path on the feed's server**, never another
+      address;
+    - **the bundles are swapped in one step** (`renamex_np` with
+      `RENAME_SWAP`, macOS): two renames would leave a moment without an
+      app, and then no app to tidy up at the next launch. The update is
+      unpacked and checked next to the app (`.Atelier-update.app`), so the
+      swap never crosses disks;
+    - **no Apple team id yet**: the app is signed ad hoc until the Apple
+      Developer account; `codesign --verify` still runs, the team ids
+      compare as "none", and minisign is what protects;
+    - development builds trust a **test key**
+      (`tests/fixtures/updates/test-key`, `scripts/test-minisign.py`),
+      only with `--update-feed`; official builds trust only the official
+      keys.
+    - Left: the official minisign key pair (and its spare), made by
+      Alexandre, its public halves in `src/updates/signature.rs` and the
+      secret in `MINISIGN_SECRET_KEY`; the small "Restart to update"
+      notice outside Settings; "Update Atelier" on the newer-workspace
+      screen still opens the download page; the Linux path tried on a
+      real AppImage.
 
 ## Context
 

@@ -15,6 +15,16 @@
   « Check now », « Restart to update ». Le choix sera aussi proposé à
   l'onboarding. Homebrew et Flathub viendront plus tard, mis à jour par
   eux-mêmes.
+  - ✅ **Section « Updates »** (3 décembre 2026,
+    [ADR 0038](../../adr/0038-updating-the-app.md)) : ce que fait la
+    mise à jour (« Checking for updates… », « Downloading Atelier 0.2.0…
+    40% », « Atelier 0.2.0 is ready. It is installed when you quit. »,
+    avec un avertissement si elle prépare le workspace), « Restart to
+    update », « What's new », « Check now », « Update automatically »
+    (On/Off) et le canal (Stable / Release candidates). Une copie qui ne
+    peut pas se mettre à jour (lancée depuis l'image disque, par exemple)
+    le dit et propose « Download… ». Hors version officielle : « Updates
+    are off in development builds. »
   - ✅ **Section « About »** (3 décembre 2026,
     [ADR 0039](../../adr/0039-several-versions-of-atelier-and-one-workspace.md)) :
     la version de l'app (« · development build » hors version officielle),

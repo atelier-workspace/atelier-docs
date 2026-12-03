@@ -934,3 +934,43 @@ started: the first frame stores `now` in the empty `Option`, the next ones
 read what is already there. Same idea as `entry().or_insert()`, for an
 `Option` instead of a map.
 → [`Option::get_or_insert`](https://doc.rust-lang.org/std/option/enum.Option.html#method.get_or_insert), [Book ch. 6.1, `Option`](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html#the-option-enum-and-its-advantages-over-null-values)
+
+## Calling a C function: `unsafe` and `CString`
+
+The Book, [ch. 20.1, "Unsafe Rust"](https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html#using-extern-functions-to-call-external-code),
+explains that a function from another language (here C, through the `libc`
+crate) can't be checked by Rust's compiler, so calling it needs an
+`unsafe { … }` block: the programmer promises what the compiler can't
+see, written in a `// SAFETY:` comment. C strings end with a zero byte, so
+a path is turned into a
+[`CString`](https://doc.rust-lang.org/std/ffi/struct.CString.html) first,
+and `.as_ptr()` lends it to C.
+
+In Atelier: `swap` in `updates/install.rs` calls macOS's `renamex_np` to
+exchange the installed app and its update in one step; that one line is
+the only `unsafe` of the updater. Like Python's `ctypes`, or a Blueprint
+node that calls C++ the editor can't check.
+
+## Reading JSON into a struct: `#[derive(Deserialize)]`
+
+Not in the Book: see [serde](https://serde.rs/derive.html). Writing
+`#[derive(Deserialize)]` on a struct makes the `serde` crate generate the
+code that fills it from data; `serde_json::from_slice(&bytes)` then reads
+JSON into it, and fails if a field is missing or of the wrong kind.
+Fields the struct doesn't name are skipped.
+
+In Atelier: `Feed` and `FeedDownload` in `updates/feed.rs` are read from
+the update feed this way. Like `json.loads` into a dataclass in Python, or
+a Blueprint "Struct" filled from a "Data Table" row.
+
+## A closure called at once: `(|| { … })()`
+
+The Book, [ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html),
+shows closures as values; writing one and calling it straight away gives
+a block where `?` returns from the closure, not from the function. Handy
+when something must happen after every outcome.
+
+In Atelier: `download_and_prepare` (`updates/check.rs`) downloads, checks
+and prepares inside such a closure, then removes the download whatever the
+result. Like an immediately invoked function `(() => { … })()` in
+JavaScript.
