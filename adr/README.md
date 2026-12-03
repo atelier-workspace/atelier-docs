@@ -54,3 +54,4 @@ Consequences.
 | 0038 | [Updating the app, and one HTTP client](0038-updating-the-app.md) | 2026-11-30 | accepted; revised by [0039](0039-several-versions-of-atelier-and-one-workspace.md) |
 | 0039 | [Several versions of Atelier and one workspace](0039-several-versions-of-atelier-and-one-workspace.md) | 2026-12-03 | accepted |
 | 0040 | [A public website, in its own repository](0040-public-website.md) | 2026-12-03 | accepted |
+| 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
