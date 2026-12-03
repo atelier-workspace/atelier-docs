@@ -94,6 +94,10 @@ Atelier on one computer (an
 AppImage and the Flathub build) follow the same rules; the folder lock
 keeps them from opening it at the same time.
 
+Later, a bonus: a read-only workspace could look more clearly read-only
+than a bar and missing controls (for example a quieter page, a lock
+beside the workspace's name, a word on what "Update Atelier" will do).
+
 ## Major releases and bridges
 
 A major release reads only the last format of the previous major (every

@@ -89,7 +89,11 @@
     column resizing, no cell editing; on whiteboards no tools and no
     cards' menu, and a pressed card stays a click (it opens). The
     pickers, renaming the workspace or a whiteboard, and importing from
-    Settings are refused too.
+    Settings are refused too. Then, after a first try in the app: no
+    "New whiteboard" nor "New database" in the sidebar either, a click
+    under the page only moves the cursor, equations, dates and to-dos
+    can't be changed, and toggles open and close for the session only
+    (the editor keeps its own copy of the page, never saved).
 
 ## Context
 
