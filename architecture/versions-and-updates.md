@@ -125,6 +125,14 @@ Built on 2026-12-03 (`OFFICIAL_BUILD`, `atelier-desktop/src/startup.rs`).
   running one, downloads into `<app data>/updates/`, checks the minisign
   signature and, on macOS, Apple's signature and team id, then replaces
   the app when it quits.
+- **After an update** (however it happened), a notification card says
+  "Atelier was updated", "0.1.0 → 0.2.0", with "What's new" (the
+  release notes); it goes after 30 seconds unless the pointer came on
+  it. The app compares its version with the last one that ran here
+  (`last-version.txt`, `src/last_version.rs`). Built.
+- **Settings › About** shows the app's version, the workspace's format,
+  and which version created it and last updated it, when and from which
+  (`Workspace::versions()`, from `meta` rows). Built.
 - Automatic by default; "Update automatically" off means no request at
   all. Off outside an official build and in package-manager builds.
 

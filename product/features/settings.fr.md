@@ -15,6 +15,17 @@
   « Check now », « Restart to update ». Le choix sera aussi proposé à
   l'onboarding. Homebrew et Flathub viendront plus tard, mis à jour par
   eux-mêmes.
+  - ✅ **Section « About »** (3 décembre 2026,
+    [ADR 0039](../../adr/0039-several-versions-of-atelier-and-one-workspace.md)) :
+    la version de l'app (« · development build » hors version officielle),
+    le format du workspace, et quelle version l'a créé et l'a mis à jour
+    en dernier, quand, et depuis laquelle.
+  - ✅ **Carte de notification après une mise à jour** (3 décembre 2026,
+    [ADR 0038](../../adr/0038-updating-the-app.md)) : « Atelier was
+    updated », « 0.1.0 → 0.2.0 », bouton « What's new » (notes de version
+    sur GitHub en attendant le site). Elle part après 30 secondes, sauf
+    si la souris est passée dessus : elle reste alors jusqu'à ce qu'on la
+    ferme.
 - Langue de l'interface
 - Nom d'utilisateur (sert d'auteur des pages)
 - Thème : clair, sombre ou système

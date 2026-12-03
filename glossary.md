@@ -77,6 +77,9 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Collapse to page** | Putting selected blocks or cards into a new page that takes their place. | `collapsing.rs` | « Collapse to page » |
 | **Paper** | The sidebar's material, and its colour chosen per device. | `material.rs` | papier |
 | **Swipe** | Two fingers moving sideways on the trackpad, to go back or forward; a round **swipe arrow** shows the way at the page's edge. Past a point the swipe is **armed** (the arrow turns blue): lifting the fingers then goes there. | `navigation_gestures.rs` | balayage, flèche de balayage, armé |
+| **Notice bar** | The bar at the top of the page area that says something went wrong; it stays until its ✕. | `notice.rs` | barre de message |
+| **Toast** | Very short, discreet feedback that goes in a second or two, with no button: "Copied". Not built yet. | | toast |
+| **Notification card** | A card in the window's corner that tells about something new, with a title, a line of text and maybe a button: "Atelier was updated · 0.1.0 → 0.2.0 · What's new". It goes after 30 seconds unless the pointer came on it, then stays until closed. Not for problems, which go in the notice bar. | `notification_card.rs` | carte de notification |
 | **Haptic feedback** | The small click a Force Touch trackpad plays under the finger: when a drop line moves, when a swipe is armed. | `haptics.rs` | retour haptique |
 
 ## Project words

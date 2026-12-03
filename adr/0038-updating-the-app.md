@@ -15,6 +15,19 @@
 - **Implementation**: not started. `atelier-desktop`: `src/network/`
   (the HTTP client), `src/updates/` (the updater), the Settings rows;
   the release workflow (signing, notarising, the feeds).
+  - Added on 2026-12-03, with Alexandre: **after an update, a
+    notification card** in the window's corner: "Atelier was updated",
+    "0.1.0 → 0.2.0", and a "What's new" button that opens the release
+    notes (the GitHub Release of that tag until the website has its
+    page). It goes after 30 seconds, unless the pointer came on it: then
+    it stays until closed. The app knows it was updated by comparing its
+    version with the last one that ran on this device
+    (`last-version.txt` in its data folder, a plain file: editing it can
+    only bring the card back or hide it), not through the updater: a disk
+    image downloaded by hand, Homebrew or Flathub give the same card.
+    Nothing on the first launch, the same version, or an older one.
+    Built on 2026-12-03: `atelier-desktop/src/last_version.rs` and
+    `src/editor/notification_card.rs`.
 
 ## Context
 

@@ -31,6 +31,18 @@
     phrase or a restored backup. "Try again" is offered while the
     workspace is untouched; once it was made ready but can't be shown,
     only "Quit". Left: the line in Settings › Backups.
+  - Changed on 2026-12-03, with Alexandre: the line in Settings becomes
+    an **"About" section**: "Atelier 0.2.0" (or "· development build"),
+    "Workspace format 11", "Updated by Atelier 0.2.0 on 14 December 2026,
+    from 0.1.0", "Created by Atelier 0.1.0". The database keeps them in
+    `meta` rows: `created_by_version` (written when it is created, so
+    the workspaces of `v0.1` say it too), and, in the upgrade's
+    transaction, `upgraded_from_version` and `upgraded_at` next to
+    `written_by_version`; `Workspace::versions()` reads them. The
+    before-upgrade backup's label says "· before updating Atelier" (not
+    "before upgrade"). The word shown for the layout version is
+    "format". After an update, a notification card also says it (ADR
+    0038).
 
 ## Context
 
