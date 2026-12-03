@@ -165,7 +165,8 @@ atelier-desktop/
 │   └── perf.rs             timings printed with --timings
 ├── assets/                 fonts, icons, the app's icon, search keywords
 ├── examples/               prototypes: motion, whiteboard, fonts
-├── scripts/                check.sh, run.sh, bundle-macos.sh, bundle-linux.sh, release.sh
+├── scripts/                check.sh, run.sh, bundle-macos.sh, bundle-linux.sh, release.sh,
+│                           check-golden-workspace.sh (and its test)
 └── .github/workflows/      CI (checks on macOS and Linux) and release builds
 ```
 

@@ -38,6 +38,9 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    première version, un workspace plus ancien est mis à niveau à
    l'ouverture, après une sauvegarde et en une seule transaction
    ([ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)) ;
+   chaque version, dès `v0.1.0-rc.1`, laisse un « golden workspace » que
+   toutes les suivantes doivent ouvrir à l'identique, et le script de
+   release refuse une version qui l'a oublié (fait) ;
    l'app se met à jour toute seule, depuis un flux signé, avec un canal
    « Stable » et un canal « Release candidates »
    ([ADR 0038](../adr/0038-updating-the-app.md)).

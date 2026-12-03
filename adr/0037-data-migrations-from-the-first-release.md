@@ -66,6 +66,15 @@
     workspace's name and settings. It refuses a folder that exists.
     Left: `scripts/release.sh` checking that the golden workspace of the
     version exists.
+  - 2026-12-03: `scripts/release.sh` (atelier-desktop) stops a release
+    whose golden workspace isn't committed in the core: from
+    `0.1.0-rc.1` on (alphas, betas and `0.0.x` need none), the four
+    files of `tests/fixtures/workspaces/v<version>/` must be in git, or
+    it prints the two commands that make them. Every version gets its
+    own, the final release and patch releases too. The check is
+    `scripts/check-golden-workspace.sh`, tested against a throwaway git
+    repository by `scripts/test-check-golden-workspace.sh`, which
+    `scripts/check.sh` runs.
   - Changed during implementation (2026-12-03, with Alexandre): **no
     free-space check before starting** (Rust's standard library can't
     read it, and the core has no dependency that can): a full disk makes
@@ -293,5 +302,5 @@ older changes with the same steps as a migration.
   thousand pages); later openings are not.
 - Before-upgrade backups add up (one per upgrade, the size of the
   workspace): to watch, maybe pruned after the next upgrade succeeds.
-- `scripts/release.sh` will check that a golden workspace exists for
-  the version being released.
+- `scripts/release.sh` checks that a golden workspace is committed for
+  the version being released (done, 2026-12-03).
