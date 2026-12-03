@@ -22,8 +22,21 @@
   - 2026-12-02: `BackupKind::BeforeUpgrade { from_layout }` (never
     pruned, "· before upgrade" in Settings › Backups); `inspect_backup`
     accepts every layout from `FIRST_RELEASED_SCHEMA_VERSION` and gives
-    it in `BackupSummary::layout_version`. Left: opening a workspace that
-    needs an upgrade, the crash test.
+    it in `BackupSummary::layout_version`.
+  - 2026-12-03: opening finds the upgrade (`OpenedFolder::NeedsUpgrade`,
+    and `OpenedWorkspace` from `LockedFolder::unlock` and
+    `MissingDatabase::restore_backup`); `PendingUpgrade::upgrade` makes
+    (or reuses, if the database didn't change since) the before-upgrade
+    backup, runs the transaction, then opens; nothing is written before
+    the backup. `StoreError::NewerDatabase` gives `written_by`. The
+    desktop upgrades at launch, with no screen yet. Left: the
+    "Upgrading your workspace…" and failure screens, the crash test.
+  - Changed during implementation (2026-12-03, with Alexandre): **no
+    free-space check before starting** (Rust's standard library can't
+    read it, and the core has no dependency that can): a full disk makes
+    the transaction fail and roll back, with nothing changed, and the
+    error says so. **No document count** on the upgrading screen until
+    the first real step exists.
 
 ## Context
 

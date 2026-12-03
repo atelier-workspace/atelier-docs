@@ -11,12 +11,14 @@ release cycle),
 [ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)
 (migrations) and [ADR 0038](../adr/0038-updating-the-app.md) (updates).
 
-> **Partly built** (2026-12-02): the core has the registry of steps and
-> the upgrade transaction (`storage/migrations/`), with no step yet, and
-> the before-upgrade backups (`BackupKind::BeforeUpgrade`); it still
-> refuses older workspaces (ADR 0009) until `v0.1.0-rc.1`. Opening a
-> workspace that needs an upgrade, its screen and the updater are to
-> come.
+> **Partly built** (2026-12-03): the core has the registry of steps and
+> the upgrade transaction (`storage/migrations/`), with no step yet, the
+> before-upgrade backups (`BackupKind::BeforeUpgrade`), and opening that
+> finds an upgrade (`OpenedFolder::NeedsUpgrade`, `PendingUpgrade`); the
+> desktop upgrades at launch. Until `v0.1.0-rc.1` no layout is upgraded
+> (`FIRST_RELEASED_SCHEMA_VERSION` is the current one), so older
+> workspaces are still refused (ADR 0009). The upgrading screen and the
+> updater are to come.
 
 ## Two separate things
 
@@ -51,12 +53,10 @@ flowchart TD
     read -->|current| ok["Open the workspace"]
     read -->|newer| newer["Refuse, write nothing<br/>(update Atelier, or restore<br/>the before-upgrade backup)"]
     read -->|older than the first release| proto["Refuse: a prototype"]
-    read -->|older, supported| room{"Twice the database's<br/>size free?"}
-    room -->|no| full["Say how much room is needed,<br/>change nothing"]
-    room -->|yes| backup["Before-upgrade backup<br/>(never pruned)"]
+    read -->|older, supported| backup["Before-upgrade backup<br/>(never pruned; reused if<br/>the database didn't change)"]
     backup --> tx["BEGIN IMMEDIATE<br/>steps N→N+1→…→current<br/>decode and check every row<br/>user_version, written_by_version<br/>COMMIT"]
     tx -->|committed| keys["Rewrite the keys file<br/>if its format changed"] --> ok
-    tx -->|a step fails| rollback["Roll back: nothing changed<br/>show the error"]
+    tx -->|a step fails,<br/>or the disk is full| rollback["Roll back: nothing changed<br/>show the error"]
 ```
 
 - Each step (`storage/migrations/`) converts one layout to the next, with
