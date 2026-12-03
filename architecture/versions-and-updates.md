@@ -17,10 +17,11 @@ release cycle),
 > the upgrade transaction (`storage/migrations/`), with no step yet, the
 > before-upgrade backups (`BackupKind::BeforeUpgrade`), and opening that
 > finds an upgrade (`OpenedFolder::NeedsUpgrade`, `PendingUpgrade`); the
-> desktop upgrades at launch. Until `v0.1.0-rc.1` no layout is upgraded
+> desktop upgrades at launch, off the interface's thread, behind a short
+> screen (`upgrade_screen`). Until `v0.1.0-rc.1` no layout is upgraded
 > (`FIRST_RELEASED_SCHEMA_VERSION` is the current one), so older
-> workspaces are still refused (ADR 0009). The short upgrade screen, the
-> separate data folder for builds that aren't official, the read-only
+> workspaces are still refused (ADR 0009). Builds that aren't official
+> keep their data in "Atelier Dev". The line in Settings, the read-only
 > mode and the updater are to come.
 
 ## Two separate things

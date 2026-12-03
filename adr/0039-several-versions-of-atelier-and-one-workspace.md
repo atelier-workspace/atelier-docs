@@ -26,6 +26,11 @@
     workspace opened by a dev build (`--workspace`) finds its key instead
     of asking for the recovery phrase. **The log** is kept apart too, so
     a dev build's crash never makes the installed app say it crashed.
+  - 2026-12-03: the short screen and the failure screen
+    (`atelier-desktop/src/upgrade_screen.rs`), also after the recovery
+    phrase or a restored backup. "Try again" is offered while the
+    workspace is untouched; once it was made ready but can't be shown,
+    only "Quit". Left: the line in Settings › Backups.
 
 ## Context
 

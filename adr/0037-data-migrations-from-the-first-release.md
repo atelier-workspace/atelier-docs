@@ -36,6 +36,12 @@
     desktop upgrades at launch, with no screen yet. Left: the short
     upgrade screen and the failure screen (as revised by ADR 0039), the
     crash test.
+  - 2026-12-03: `PendingUpgrade::upgrade` takes the pending upgrade and
+    gives an `UpgradedWorkspace` (opened by `open`, quick) or a
+    `FailedUpgrade` (the error, and the pending upgrade back to try
+    again): the slow part runs on another thread, while a `Workspace`
+    can't move between threads. The desktop's `upgrade_screen` shows the
+    short screen, then the editor, or the failure screen.
   - Changed during implementation (2026-12-03, with Alexandre): **no
     free-space check before starting** (Rust's standard library can't
     read it, and the core has no dependency that can): a full disk makes

@@ -809,6 +809,21 @@ Worker, or an async Blueprint node with its "Completed" pin.
 In Atelier: `back_up_now` copies the database and prunes the old backups
 on a background thread (it reads the whole file), then
 `backup_finished` reads the list again on the interface's thread.
+
+When a value isn't `Send`, the compiler refuses to move it to another
+thread: a `Workspace` holds its store behind a `dyn PageStore`, which
+isn't. So upgrading a workspace is cut in two
+(`PendingUpgrade::upgrade`, then `UpgradedWorkspace::open`): the slow
+part, made only of values that are `Send`, runs elsewhere; the
+`Workspace` is made back on the interface's thread. A test states it
+with an empty generic function, `fn can_move_between_threads<T: Send>()
+{}`: it only compiles if `T` is `Send`.
+
+A function that takes a value (`self`) and can fail may give the value
+back in its error, so the caller can try again:
+`Result<UpgradedWorkspace, Box<FailedUpgrade>>`, where `FailedUpgrade`
+holds the error and the `PendingUpgrade`. The standard library does the
+same with `mpsc::SendError(T)`.
 → [Book ch. 17 (async)](https://doc.rust-lang.org/book/ch17-00-async-await.html), [Book ch. 16.4 (`Send`)](https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html)
 
 
