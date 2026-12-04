@@ -7,6 +7,8 @@
   workspaces a major release reads) and
   [ADR 0038](0038-updating-the-app.md) (when the updater is off: outside
   an official build, not only outside a bundle).
+- **Revised by**: [ADR 0043](0043-official-versions-and-local-release-candidates.md) (a third kind of
+  build, the local release candidate; no update channel to switch).
 - **Builds on**: [ADR 0036](0036-release-cycle-open-window-and-freeze.md)
   (a patch release never changes a format).
 - **Implementation**: in order, the separate data folder for builds that

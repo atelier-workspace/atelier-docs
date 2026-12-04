@@ -4,6 +4,9 @@
 - **Deciders**: Alexandre, Claude
 - **Revises**: the "Git workflow" rules of [`CLAUDE.md`](../CLAUDE.md)
   (`main` now receives the release branch, not `proto`).
+- **Revised by**: [ADR 0043](0043-official-versions-and-local-release-candidates.md)
+  (release candidates are built and installed locally, not tagged and
+  published).
 - **Implementation**: rules only, in `CLAUDE.md`. `scripts/release.sh`
   may later cut the release branch and tag the release candidates.
 

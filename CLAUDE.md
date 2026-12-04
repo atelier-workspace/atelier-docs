@@ -158,14 +158,21 @@ We test extensively, at every level, to build something solid.
   ([ADR 0036](adr/0036-release-cycle-open-window-and-freeze.md)):
   - **open window**: features, refactors and saved-format changes come
     into `proto`;
-  - **freeze**: we cut `release/vX.Y` from `proto` and tag
-    `vX.Y.0-rc.1`. That branch only takes, each with its failing test,
+  - **freeze**: we cut `release/vX.Y` from `proto`, raise
+    `Cargo.toml` to `X.Y.0`, and install `X.Y.0-rc.1` on Alexandre's
+    computer with `scripts/install-candidate.sh` (nothing is tagged or
+    published, [ADR 0043](adr/0043-official-versions-and-local-release-candidates.md)).
+    That branch only takes, each with its failing test,
     fixes for a regression, a loss of data, a crash, a security problem
     or a broken build, plus docs. Everything else, even a real fix of an
     old subtle bug, waits for the next window. No saved-format change.
-    Each fix gives a new `-rc.N` and is merged back into `proto`.
+    Each fix gives a new `-rc.N`, installed the same way, and is merged
+    back into `proto`.
   - a candidate becomes the release once Alexandre has used it every day
-    for a week with no new fix.
+    for a week with no new fix: `scripts/release.sh X.Y.0` publishes it.
+    **Official versions are plain numbers** (`0.0.4`, never `-alpha` or
+    `-rc.N`), equal to `Cargo.toml`'s; the installed candidate updates
+    itself to the release.
 - **A fix is a change.** Never call a fix safe because it is "just a fix"
   or because tests pass: say whether the bug is a regression or an old
   one, and what the fix could break.

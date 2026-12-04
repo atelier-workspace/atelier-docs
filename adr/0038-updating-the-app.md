@@ -4,7 +4,8 @@
   `minisign-verify`) approved by Alexandre on 2026-12-02.
 - **Revised by**: [ADR 0039](0039-several-versions-of-atelier-and-one-workspace.md)
   (the updater is off outside an official build, made by
-  `scripts/release.sh`).
+  `scripts/release.sh`), [ADR 0043](0043-official-versions-and-local-release-candidates.md) (one channel: official releases
+  only).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0036](0036-release-cycle-open-window-and-freeze.md)
   (release branches, `-rc.N` tags),
