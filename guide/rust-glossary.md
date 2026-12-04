@@ -974,3 +974,21 @@ In Atelier: `download_and_prepare` (`updates/check.rs`) downloads, checks
 and prepares inside such a closure, then removes the download whatever the
 result. Like an immediately invoked function `(() => { … })()` in
 JavaScript.
+
+## Values fixed when the app is compiled: `option_env!` and `const fn`
+`env!("NAME")` and `option_env!("NAME")` read an environment variable
+**while compiling**, not when the app runs: the value is written into the
+program ([`std::option_env`](https://doc.rust-lang.org/std/macro.option_env.html)).
+`option_env!` gives an `Option<&str>`, `None` when the variable wasn't
+set; Cargo builds again when it changes. A `const` is evaluated while
+compiling too, and may call a `const fn`: a function the compiler can run
+([The Rust Reference, constant evaluation](https://doc.rust-lang.org/reference/const_eval.html);
+[The Book, constants](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#constants)).
+A `panic!` reached while evaluating a `const` stops the build.
+
+In Atelier: `BUILD_KIND` and `APP_VERSION` (`atelier-desktop/src/build_kind.rs`)
+come from `ATELIER_OFFICIAL_BUILD` and `ATELIER_CANDIDATE_VERSION`, set by
+the release workflow and `scripts/install-candidate.sh`; both set at once
+fails the build. Like a constant fixed when a game is packaged (a
+Blueprint's default value baked into the build), or a value a JavaScript
+bundler replaces in the code (`process.env.NODE_ENV`).

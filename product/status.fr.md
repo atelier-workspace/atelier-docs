@@ -2,7 +2,7 @@
 
 > [Accueil](../README.md) › [Produit](README.fr.md)
 
-Mis à jour le **30 novembre 2026**. La version détaillée et à jour, en
+Mis à jour le **4 décembre 2026**. La version détaillée et à jour, en
 anglais, est [Where we are](../roadmap/status.md) ; tout ce qui a été fait,
 date par date, est dans [l'historique](../roadmap/history.md). Les mots
 de l'app sont expliqués dans le [glossaire](../glossary.md).
@@ -38,12 +38,14 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    première version, un workspace plus ancien est mis à niveau à
    l'ouverture, après une sauvegarde et en une seule transaction
    ([ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)) ;
-   chaque version, dès `v0.1.0-rc.1`, laisse un « golden workspace » que
+   chaque version, dès `v0.1.0`, laisse un « golden workspace » que
    toutes les suivantes doivent ouvrir à l'identique, et le script de
    release refuse une version qui l'a oublié (fait) ;
-   l'app se met à jour toute seule, depuis un flux signé, avec un canal
-   « Stable » et un canal « Release candidates »
-   ([ADR 0038](../adr/0038-updating-the-app.md)) (fait, le 3 décembre ;
+   l'app se met à jour toute seule, depuis un flux signé qui ne contient
+   que les versions officielles, des numéros simples comme `0.0.4`
+   ([ADR 0038](../adr/0038-updating-the-app.md), un seul canal depuis
+   l'[ADR 0043](../adr/0043-official-versions-and-local-release-candidates.md),
+   le 4 décembre) (fait, le 3 décembre ;
    les clés de signature officielles sont créées et la clé secrète est
    dans GitHub ; une carte « Atelier 0.2.0 is ready » propose aussi
    « Restart to update » hors des réglages, et « Update Atelier », sur
@@ -60,7 +62,9 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    livrées avec l'app font passer les très vieux workspaces
    ([ADR 0039](../adr/0039-several-versions-of-atelier-and-one-workspace.md)).
    Ensuite, un gel : une branche `release/v0.1`, des versions candidates
-   (`-rc.1`, `-rc.2`…) qui ne reçoivent que les corrections de régressions,
+   (`-rc.1`, `-rc.2`…), construites et installées sur le Mac d'Alexandre
+   par `scripts/install-candidate.sh` sans être publiées (elles se mettent
+   à jour toutes seules vers la version officielle), qui ne reçoivent que les corrections de régressions,
    de pertes de données et de plantages, et une semaine d'usage quotidien
    avant la version ([ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md)).
 
