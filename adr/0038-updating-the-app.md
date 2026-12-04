@@ -64,8 +64,12 @@
       tool checks that the app reads the workflow's signatures.
     - 2026-12-03: the secret key is in the repository's
       `MINISIGN_SECRET_KEY` secret: the next release publishes its feeds.
-    - Left: the small "Restart to update"
-      notice outside Settings; "Update Atelier" on the newer-workspace
+    - 2026-12-03: the notice outside Settings is a **notification card**
+      ("Atelier 0.2.0 is ready", "It is installed when you quit.", with
+      a line when older versions won't change the workspace after it, and
+      "Restart to update"), shown once per update, like the card after
+      an update (`src/editor/notification_card.rs`).
+    - Left: "Update Atelier" on the newer-workspace
       screen still opens the download page; the Linux path tried on a
       real AppImage.
 

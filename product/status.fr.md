@@ -45,7 +45,7 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    « Stable » et un canal « Release candidates »
    ([ADR 0038](../adr/0038-updating-the-app.md)) (fait, le 3 décembre ;
    les clés de signature officielles sont créées et la clé secrète est
-   dans GitHub ; reste un petit avis
+   dans GitHub ; une carte « Atelier 0.2.0 is ready » propose aussi
    « Restart to update » hors des réglages).
    La mise à niveau est discrète (un court écran « Getting your workspace
    ready… », une ligne dans les paramètres) ; une app plus ancienne

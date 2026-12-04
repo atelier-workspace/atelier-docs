@@ -36,6 +36,12 @@
     sur GitHub en attendant le site). Elle part après 30 secondes, sauf
     si la souris est passée dessus : elle reste alors jusqu'à ce qu'on la
     ferme.
+  - ✅ **Carte « Atelier 0.2.0 is ready »** (3 décembre 2026,
+    [ADR 0038](../../adr/0038-updating-the-app.md)) : quand une mise à
+    jour est téléchargée et vérifiée, une carte le dit une fois, « It is
+    installed when you quit. » (et, si elle prépare le workspace, que les
+    versions plus anciennes ne pourront plus le modifier), avec le bouton
+    « Restart to update ». Mêmes règles que la carte d'après mise à jour.
 - Langue de l'interface
 - Nom d'utilisateur (sert d'auteur des pages)
 - Thème : clair, sombre ou système
