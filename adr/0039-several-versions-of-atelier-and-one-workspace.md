@@ -94,6 +94,16 @@
     under the page only moves the cursor, equations, dates and to-dos
     can't be changed, and toggles open and close for the session only
     (the editor keeps its own copy of the page, never saved).
+  - 2026-12-04: "Update Atelier" (the newer-workspace screen and the
+    read-only bar) goes through the updater
+    (`atelier-desktop/src/update_atelier_button.rs`): a click checks the
+    channel and downloads, the button shows "Checking…" then
+    "Downloading… 40%", then "Restart to update" installs and relaunches.
+    A version older than the one that updated the workspace isn't
+    offered to open it: a line says so ("Atelier 0.2.0 is ready, but this
+    workspace needs Atelier 0.3.0 or newer.") and the button opens the
+    download page, as it does when the updater is off, can't replace the
+    app, finds nothing newer or fails (with a line saying why).
 
 ## Context
 

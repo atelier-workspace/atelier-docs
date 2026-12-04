@@ -25,7 +25,8 @@ release cycle),
 > with its official signing keys. The read-only mode is built
 > (2026-12-03): `NewerWorkspace::open_read_only`, `Workspace::is_read_only`
 > and the desktop's bar (`read_only_banner.rs`); the controls that edit
-> are hidden.
+> are hidden. Their "Update Atelier" goes through the updater
+> (2026-12-04, `update_atelier_button.rs`).
 
 ## Two separate things
 
@@ -154,6 +155,13 @@ Built on 2026-12-03 (`OFFICIAL_BUILD`, `atelier-desktop/src/startup.rs`).
   - `check` does the work, blocking; the `Updater` (a GPUI global) runs
     it on background threads: 30 s after launch, every 6 hours, and
     "Check now"; Settings › Updates shows its state.
+- When an update is ready, a notification card says so once, with
+  "Restart to update".
+- "Update Atelier", on the newer-workspace screen and the read-only bar
+  (`src/update_atelier_button.rs`), asks the updater: "Checking…",
+  "Downloading… 40%", then "Restart to update". It opens the download
+  page when the updater is off or can't help, and when the version found
+  is older than the one that updated the workspace (a line says why).
 
 ```mermaid
 flowchart LR

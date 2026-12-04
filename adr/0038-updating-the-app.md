@@ -69,9 +69,10 @@
       a line when older versions won't change the workspace after it, and
       "Restart to update"), shown once per update, like the card after
       an update (`src/editor/notification_card.rs`).
-    - Left: "Update Atelier" on the newer-workspace
-      screen still opens the download page; the Linux path tried on a
-      real AppImage.
+    - 2026-12-04: "Update Atelier", on the newer-workspace screen and the
+      read-only bar, goes through the updater, then "Restart to update"
+      (ADR 0039); the download page when the updater can't.
+    - Left: the Linux path tried on a real AppImage.
 
 ## Context
 
