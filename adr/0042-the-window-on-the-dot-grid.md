@@ -39,8 +39,9 @@ so that the window's parts follow the dots, with a lighter sidebar.
   controls (36), then half a step (9) and search (45, a larger target, which
   ends on a grid line), favourites (36), "Private" (18), page rows (32, 4
   apart, so one every 36), each part one step (18) apart, except "Private",
-  which sits 11 px above its first page (and 7 px lower) to read as part of
-  its list while the pages stay on the grid; at the bottom, the
+  which sits on its grid line and 11 px above its first page, to read as
+  part of its list (so the pages start 7 px above the grid lines: Alexandre
+  preferred the heading on the grid to the pages); at the bottom, the
   footer's icons (36) and the workspace (36), without a dividing line. Text
   is 14 px medium for page titles and search, 13 px for "Private"; 18 px
   icons sit 18 px apart, centred on columns of dots. The footer's buttons go settings, new
