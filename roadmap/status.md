@@ -31,17 +31,17 @@ when, is in [the history](history.md); the words are defined in the
   | Database layout | 10 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
-- **Last release**: `v0.0.1-alpha` (2026-11-29), a test release made with
-  `scripts/release.sh` in `atelier-desktop`. Everything after "Collapse to
-  page" in [the history](history.md) is only on `proto`.
+- **Last release**: `v0.0.4` (2026-12-04), made with `scripts/release.sh`
+  in `atelier-desktop`; the installed apps update themselves to it.
+  `proto` is at `0.0.5`, and Alexandre runs the local release candidate
+  `0.0.5-rc.1`.
 - **Releases** follow [ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md):
   an open window on `proto`, then a freeze on a `release/vX.Y` branch with
   release candidates (`-rc.N`) and a week of daily use before the release.
   Since [ADR 0043](../adr/0043-official-versions-and-local-release-candidates.md)
   (2026-12-04), official versions are plain numbers (`0.0.4`), the app
   follows one update feed, and candidates are built and installed locally
-  by `scripts/install-candidate.sh`, never published. The next official
-  release is `0.0.4`.
+  by `scripts/install-candidate.sh`, never published.
   The first freeze, `release/v0.1`, comes once favourites and reminders are in.
 
 ## Toward a usable v0
@@ -60,7 +60,7 @@ alpha used every day, with every "essential" feature of the
 | 5 | **Reminders and tasks** (ADR 0014) | ⏸ Paused on 2026-11-30, with a proposal (below) |
 | 6 | Never lose anything: crash safety, backups, exports | ✅ Done (2026-11-29). Left for later: opening a backup at the first launch on a new computer, choosing the backups' folder, PDF export |
 | 7 | Comfort: command registry, tooltips, multi-block selection | ✅ Done (2026-11-30). Left: trying the Linux keyboard tables on a real keyboard |
-| 8 | **Shipping the v0** | 🚧 A test release exists (`v0.0.1-alpha`: a disk image signed ad hoc and an AppImage, built by GitHub). Left: a macOS app signed and notarised (which opens the way to Touch ID), a check of the Linux build on a real machine, a changelog, the saved formats settled for good, the end of the migration skeleton (built: the registry, the before-upgrade backups, opening that upgrades; the short screen and the failure screen, the notification card after an update, Settings › About with the workspace's versions, the crash test, the golden workspaces' test, their generator, and `scripts/release.sh` refusing a version without its golden workspace) and the first golden workspace, made at `v0.1.0` ([ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)), the read-only mode (built: the separate "Atelier Dev" data folder for builds that aren't official, the newer-workspace screen with "Restore the backup from before the update", the read-only mode itself with its bar, the controls that edit hidden in a read-only workspace) ([ADR 0039](../adr/0039-several-versions-of-atelier-and-one-workspace.md)), the built-in updater and its signed feeds (built: the network module, the feed and its signatures, the swap of the app when it quits, Settings › Updates, the feeds in the release workflow, `scripts/serve-test-update.sh`; the official minisign keys, with the secret one in GitHub, the "Restart to update" card, "Update Atelier" on the newer-workspace screen and the read-only bar through the updater; left: the Linux path tried on a real AppImage) ([ADR 0038](../adr/0038-updating-the-app.md)); one update channel, plain official versions and local release candidates (`scripts/install-candidate.sh`, a third kind of build) ([ADR 0043](../adr/0043-official-versions-and-local-release-candidates.md)), then a freeze with release candidates (ADR 0036) |
+| 8 | **Shipping the v0** | 🚧 Test releases exist (the last one `v0.0.4`: a disk image signed ad hoc and an AppImage, built by GitHub, and the update feed the installed apps follow). Left: a macOS app signed and notarised (which opens the way to Touch ID), a check of the Linux build on a real machine, a changelog, the saved formats settled for good, the end of the migration skeleton (built: the registry, the before-upgrade backups, opening that upgrades; the short screen and the failure screen, the notification card after an update, Settings › About with the workspace's versions, the crash test, the golden workspaces' test, their generator, and `scripts/release.sh` refusing a version without its golden workspace) and the first golden workspace, made at `v0.1.0` ([ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)), the read-only mode (built: the separate "Atelier Dev" data folder for builds that aren't official, the newer-workspace screen with "Restore the backup from before the update", the read-only mode itself with its bar, the controls that edit hidden in a read-only workspace) ([ADR 0039](../adr/0039-several-versions-of-atelier-and-one-workspace.md)), the built-in updater and its signed feeds (built: the network module, the feed and its signatures, the swap of the app when it quits, Settings › Updates, the feeds in the release workflow, `scripts/serve-test-update.sh`; the official minisign keys, with the secret one in GitHub, the "Restart to update" card, "Update Atelier" on the newer-workspace screen and the read-only bar through the updater; left: the Linux path tried on a real AppImage) ([ADR 0038](../adr/0038-updating-the-app.md)); one update channel, plain official versions and local release candidates (`scripts/install-candidate.sh`, a third kind of build) ([ADR 0043](../adr/0043-official-versions-and-local-release-candidates.md)), then a freeze with release candidates (ADR 0036) |
 | 9 | Whiteboard skeleton ([ADR 0025](../adr/0025-whiteboard-skeleton.md)) | ✅ Done (2026-11-29) |
 | 10 | "Collapse to page" ([ADR 0028](../adr/0028-collapse-to-page.md)) | ✅ Done (2026-11-29) |
 | 11 | Dragging documents to and from the tree ([ADR 0029](../adr/0029-dragging-documents-to-and-from-the-tree.md)) | ✅ Done (2026-11-29) |
@@ -93,7 +93,7 @@ Decided on 2026-11-29: **a task is a page**, with no object of its own;
 ## Outside the v0
 
 Moved to the "big pluses" ([product spec](../product/features/big-pluses.fr.md)):
-page metadata, dark mode (colours are already tokens in `theme.rs`),
+page metadata (dark mode came with the visual system of ADR 0044),
 Windows, full whiteboards (strokes, tiles; they make sense with the
 iPad), the cover picker's "Link" tab, compressing images in the app,
 importing and exporting settings, the two-finger swipe on Linux.

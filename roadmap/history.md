@@ -10,7 +10,16 @@ defined in the [glossary](../glossary.md).
 
 | Date | Version | What |
 |---|---|---|
+| 2026-12-04 | `v0.0.4` | First release with a plain version and one update channel ([ADR 0043](../adr/0043-official-versions-and-local-release-candidates.md)): the installed 0.0.2 updated itself to it. `v0.0.2-alpha` and `v0.0.3-alpha` (2026-12-03) came before it; their updates were refused (the app said 0.0.3, the feed 0.0.3-alpha). |
 | 2026-11-29 | `v0.0.1-alpha` | First test release: `proto` merged into `main` and tagged by `scripts/release.sh`; the GitHub workflow builds the macOS disk image and the Linux AppImage. Everything up to "Collapse to page" (below) is in it. |
+
+## December 2026
+
+| Date | What | Where |
+|---|---|---|
+| 2026-12-05 | A "System" tint, the default: the tint nearest to the system's accent colour, read on macOS and through the Linux desktop portal (GNOME, KDE) when the window comes back to the front | [ADR 0046](../adr/0046-the-system-tint-follows-the-accent-colour.md) |
+| 2026-12-04 | A flat visual system: a palette computed in OKLCH from the tint (Blue, Ink, Sage, Lilac, Blush, Sand, Carbon) and the mode; dark mode with an "Appearance" setting (System, Light, Dark); 1 px strokes instead of shadows, one overlay shadow, menus of tracing paper (light) or Paper (dark); `theme.rs` split into the `theme/` module | [ADR 0044](../adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md) |
+| 2026-12-04 | Official versions are plain numbers, the app follows one update feed, release candidates are built and installed locally (`scripts/install-candidate.sh`, a third kind of build that keeps the real workspace and its updates) | [ADR 0043](../adr/0043-official-versions-and-local-release-candidates.md) |
 
 ## November 2026
 

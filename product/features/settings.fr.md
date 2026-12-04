@@ -44,7 +44,19 @@
     « Restart to update ». Mêmes règles que la carte d'après mise à jour.
 - Langue de l'interface
 - Nom d'utilisateur (sert d'auteur des pages)
-- Thème : clair, sombre ou système
+- ✅ **Teinte et apparence** (4 décembre 2026,
+  [ADR 0044](../../adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md)) :
+  « Tint », sept pastilles rondes (Blue par défaut, Ink, Sage, Lilac,
+  Blush, Sand, Carbon) qui teintent toute l'app aussitôt ; « Appearance »,
+  System (par défaut, suit le Mac en direct), Light ou Dark. Les deux
+  sont des préférences de l'appareil (`preferences.txt`,
+  [ADR 0016](../../adr/0016-device-preferences.md)).
+- ✅ **Teinte « System »** (5 décembre 2026,
+  [ADR 0046](../../adr/0046-the-system-tint-follows-the-accent-colour.md)) :
+  un choix « System », par défaut, avant les pastilles : la teinte la plus
+  proche de la couleur d'accentuation du Mac (relue quand la fenêtre
+  revient au premier plan). Sous Linux (GNOME 47 et plus, KDE), via le
+  portail du bureau, de la même façon ; ailleurs : Blue.
 - Gestion des workspaces (nom, couleur)
 - Page d'accueil au lancement
 - Gestion de la synchronisation

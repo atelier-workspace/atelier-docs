@@ -13,9 +13,11 @@ The core it calls is described in [how the core works](core.md).
   alerts, window blur.
 - **Fonts**: San Francisco (the system font) on macOS, Inter on Linux;
   Lora for serif blocks, Lilex for code and the Mono font (`fonts.rs`,
-  `theme.rs`, [design](../product/design.fr.md)).
+  `theme/fonts.rs`, [design](../product/design.fr.md)).
 - **Design tokens** (colours, spacing, type, radii, animation durations)
-  in `theme.rs`. Light only today; dark mode is a "big plus".
+  in the `theme/` module. Colours form a palette computed from the tint
+  and the mode, light or dark
+  ([ADR 0044](../adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md)).
 - Targets: **macOS and Linux** (Wayland and X11). Windows is a "big plus"
   for later.
 

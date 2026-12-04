@@ -9,9 +9,10 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
 
 ## En résumé
 
-- **Une première version de test** existe : `v0.0.1-alpha`, publiée le
-  29 novembre 2026 (une image disque pour macOS et une AppImage pour
-  Linux).
+- **Des versions de test** existent : la dernière, `v0.0.4`, publiée le
+  4 décembre 2026 (une image disque pour macOS et une AppImage pour
+  Linux) ; l'app installée s'y est mise à jour toute seule. Alexandre
+  utilise la version candidate `0.0.5-rc.1`, installée sur son Mac.
 - Les **phases 0, 1 et 2** de la [feuille de route](../roadmap/README.md)
   sont faites : l'éditeur de blocs, les pages et sous-pages,
   l'enregistrement chiffré, l'annulation, les bases de données (tableau,
@@ -68,8 +69,8 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    de pertes de données et de plantages, et une semaine d'usage quotidien
    avant la version ([ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md)).
 
-Sortis de la v0 et passés en « gros plus » : les métadonnées des pages, le
-mode sombre, Windows, les whiteboards complets (traits, tuiles), l'onglet
+Sortis de la v0 et passés en « gros plus » : les métadonnées des pages
+(le mode sombre est arrivé avec le système visuel de l'ADR 0044), Windows, les whiteboards complets (traits, tuiles), l'onglet
 « Link » des couvertures, le balayage à deux doigts sous Linux.
 
 ## Retours de test du prototype

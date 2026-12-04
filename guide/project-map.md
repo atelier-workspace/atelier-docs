@@ -22,7 +22,7 @@ Atelier/                    a plain folder (not a repository)
 ├── atelier-desktop/        the app people run
 │   ├── Cargo.toml          depends on GPUI and on ../atelier-core
 │   ├── src/                main.rs, editor/ (the window), commands/,
-│   │                       theme.rs, startup.rs…
+│   │                       theme/, startup.rs…
 │   ├── assets/             fonts, icons, the app's icon
 │   ├── examples/           small prototypes (motion, whiteboard, fonts)
 │   └── scripts/            check.sh, run.sh, bundle and release scripts
