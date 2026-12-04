@@ -51,7 +51,7 @@ alpha used every day, with every "essential" feature of the
 | 1 | Databases: views, sorts, filters, Date, gallery, board, databases in pages ([phase 2](phase-2-databases.md)) | ✅ Done (2026-11-27, ADR 0023 on 2026-11-29). Left: conditional colours; the two open points of [ADR 0023](../adr/0023-data-sources-and-view-blocks.md) |
 | 2 | Media: image and file blocks, equations drawn as formulas | ✅ Done (2026-11-27) |
 | 3 | Omnisearch (titles, content, commands) | ✅ Done (2026-11-29, 2026-11-30) |
-| 4 | **Favourites** in the core (their row in the sidebar is hidden until then) | To do |
+| 4 | **Favourites** in the core (their row in the sidebar shows empty tiles until then, [ADR 0042](../adr/0042-the-window-on-the-dot-grid.md)) | To do |
 | 5 | **Reminders and tasks** (ADR 0014) | ⏸ Paused on 2026-11-30, with a proposal (below) |
 | 6 | Never lose anything: crash safety, backups, exports | ✅ Done (2026-11-29). Left for later: opening a backup at the first launch on a new computer, choosing the backups' folder, PDF export |
 | 7 | Comfort: command registry, tooltips, multi-block selection | ✅ Done (2026-11-30). Left: trying the Linux keyboard tables on a real keyboard |

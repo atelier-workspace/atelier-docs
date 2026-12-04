@@ -28,10 +28,10 @@ Consequences.
 | 0012 | [Block menu, copying blocks, Markdown and code blocks](0012-block-menu-clipboard-code.md) | 2026-11-20 | accepted; extended by [0028](0028-collapse-to-page.md), [0030](0030-block-menu-from-the-keyboard.md) |
 | 0013 | [Text styles, mentions and backlinks](0013-text-styles-mentions.md) | 2026-11-20 | accepted; revised by [0019](0019-rendering-equations.md) |
 | 0014 | [Dates and reminders](0014-dates-and-reminders.md) | 2026-11-22 | accepted; reminders paused |
-| 0015 | [A sidebar that hides, floats and pins](0015-sidebar-hidden-floating-pinned.md) | 2026-11-23 | accepted; extended by [0029](0029-dragging-documents-to-and-from-the-tree.md) |
+| 0015 | [A sidebar that hides, floats and pins](0015-sidebar-hidden-floating-pinned.md) | 2026-11-23 | accepted; extended by [0029](0029-dragging-documents-to-and-from-the-tree.md), revised by [0042](0042-the-window-on-the-dot-grid.md) |
 | 0016 | [Device preferences for the app's look](0016-device-preferences.md) | 2026-11-23 | accepted |
 | 0017 | [Page icons and covers](0017-page-icons-and-covers.md) | 2026-11-23 | accepted; revised by [0022](0022-tidying-up-when-the-app-quits.md) |
-| 0018 | [A first search palette, and the workspace's name](0018-search-palette-and-workspace-name.md) | 2026-11-25 | accepted; revised by [0027](0027-searching-content.md), [0033](0033-command-registry-and-keyboard-layouts.md) |
+| 0018 | [A first search palette, and the workspace's name](0018-search-palette-and-workspace-name.md) | 2026-11-25 | accepted; revised by [0027](0027-searching-content.md), [0033](0033-command-registry-and-keyboard-layouts.md), [0042](0042-the-window-on-the-dot-grid.md) |
 | 0019 | [Rendering equations with latex-rust, as SVG](0019-rendering-equations.md) | 2026-11-27 | accepted |
 | 0020 | [A log file, and what a crash leaves behind](0020-app-log.md) | 2026-11-27 | accepted |
 | 0021 | [Reading images off the interface's thread](0021-reading-images-off-the-interface-thread.md) | 2026-11-28 | accepted |
@@ -55,3 +55,4 @@ Consequences.
 | 0039 | [Several versions of Atelier and one workspace](0039-several-versions-of-atelier-and-one-workspace.md) | 2026-12-03 | accepted |
 | 0040 | [A public website, in its own repository](0040-public-website.md) | 2026-12-03 | accepted |
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
+| 0042 | [The window on the dot grid](0042-the-window-on-the-dot-grid.md) | 2026-12-04 | accepted |

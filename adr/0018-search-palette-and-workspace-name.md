@@ -1,7 +1,7 @@
 # ADR 0018: A first search palette, and the workspace's name
 
 - **Status**: accepted (2026-11-25)
-- **Revised by**: [ADR 0027](0027-searching-content.md) (the palette searches content too, with filters), [ADR 0033](0033-command-registry-and-keyboard-layouts.md) (commands in the palette).
+- **Revised by**: [ADR 0027](0027-searching-content.md) (the palette searches content too, with filters), [ADR 0033](0033-command-registry-and-keyboard-layouts.md) (commands in the palette), [ADR 0042](0042-the-window-on-the-dot-grid.md) (the favourites row shown as a placeholder).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: `editor/page_palette.rs`, `editor/workspace_name.rs`
   and `editor/page_menu.rs` in the desktop app; `workspace/name.rs` and the
