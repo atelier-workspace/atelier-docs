@@ -49,10 +49,11 @@ Consequences.
 | 0033 | [The command registry and keyboard layouts](0033-command-registry-and-keyboard-layouts.md) | 2026-11-30 | accepted |
 | 0034 | [Trackpad gestures and haptic feedback](0034-trackpad-gestures-and-haptic-feedback.md) | 2026-11-30 | accepted; revised by [0035](0035-a-softer-swipe.md) |
 | 0035 | [A softer swipe, armed then released](0035-a-softer-swipe.md) | 2026-11-30 | accepted |
-| 0036 | [The release cycle, an open window then a freeze](0036-release-cycle-open-window-and-freeze.md) | 2026-11-30 | accepted |
+| 0036 | [The release cycle, an open window then a freeze](0036-release-cycle-open-window-and-freeze.md) | 2026-11-30 | accepted; revised by [0043](0043-official-versions-and-local-release-candidates.md) |
 | 0037 | [Data migrations from the first release](0037-data-migrations-from-the-first-release.md) | 2026-11-30 | accepted; revised by [0039](0039-several-versions-of-atelier-and-one-workspace.md) |
-| 0038 | [Updating the app, and one HTTP client](0038-updating-the-app.md) | 2026-11-30 | accepted; revised by [0039](0039-several-versions-of-atelier-and-one-workspace.md) |
-| 0039 | [Several versions of Atelier and one workspace](0039-several-versions-of-atelier-and-one-workspace.md) | 2026-12-03 | accepted |
+| 0038 | [Updating the app, and one HTTP client](0038-updating-the-app.md) | 2026-11-30 | accepted; revised by [0039](0039-several-versions-of-atelier-and-one-workspace.md), [0043](0043-official-versions-and-local-release-candidates.md) |
+| 0039 | [Several versions of Atelier and one workspace](0039-several-versions-of-atelier-and-one-workspace.md) | 2026-12-03 | accepted; revised by [0043](0043-official-versions-and-local-release-candidates.md) |
 | 0040 | [A public website, in its own repository](0040-public-website.md) | 2026-12-03 | accepted |
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
 | 0042 | [The window on the dot grid](0042-the-window-on-the-dot-grid.md) | 2026-12-04 | accepted |
+| 0043 | [Official versions, local release candidates, one update channel](0043-official-versions-and-local-release-candidates.md) | 2026-12-04 | accepted |
