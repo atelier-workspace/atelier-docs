@@ -50,6 +50,16 @@ Option 3.
   on `proto` like in the other repositories. The site has no release
   candidates: the freeze of
   [ADR 0036](0036-release-cycle-open-window-and-freeze.md) is for the app.
+- **A release of the app asks for an update of the site.** The version
+  and the date the site shows live in `src/release.json`. When
+  `atelier-desktop` publishes a release (not a release candidate), its
+  release workflow sends an `app-released` signal to `atelier-website`,
+  saying whether `src/theme.rs` changed since the previous release. The
+  site's "App release" workflow records the version on a branch and opens
+  a pull request to `proto`, with a list of what a person must check: the
+  roadmap, the sketch of the app, the comparison. A daily check of the
+  releases from the site was set aside: up to a day late, and it needs a
+  token all the same, as `atelier-desktop` is private.
 - **Light files**: the paper's grain is the app's texture reduced to one
   channel and its transparency, at half size (75 KB instead of 410 KB);
   Lilex is the plain web font (72 KB), not the Nerd Font the app ships.
@@ -75,6 +85,11 @@ Option 3.
 - Building the site locally needs `minify` (`brew install minify`); the
   workflow downloads a pinned release and checks its checksum.
 - GitHub Pages' source is "GitHub Actions", not a branch.
+- The signal needs a fine-grained token that may only write to
+  `atelier-website`, kept as the `WEBSITE_DISPATCH_TOKEN` secret of
+  `atelier-desktop`, and the organisation must let GitHub Actions open
+  pull requests. Without the token, a release still succeeds and warns;
+  the "App release" workflow can then be run by hand.
 - The sketch of the app must follow the app's look by hand when it
   changes; nothing checks it.
 - The download links point to the Releases of `atelier-desktop`, which
