@@ -2,7 +2,9 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Decided in [ADR 0008](../adr/0008-databases.md) (2026-11-17).
+Decided in [ADR 0008](../adr/0008-databases.md) (2026-11-17), revised by
+[ADR 0023](../adr/0023-data-sources-and-view-blocks.md) (data sources and
+view blocks). **Done** on 2026-11-29, except conditional colours.
 
 | Feature | Steps |
 |---|---|
@@ -19,9 +21,9 @@ Decided in [ADR 0008](../adr/0008-databases.md) (2026-11-17).
 |---|---|---|---|
 | D1 | core | Ids (`PropertyId`, `SelectOptionId`) and `PropertyValue` | ✅ Started by Alexandre, finished by Claude (2026-11-19) |
 | D2 | core | Properties and their settings, the database document, adding rows, setting values, `validate` | ✅ Claude (2026-11-19) |
-| D3 | core | Views: visible properties, sorts, filters; the pure "which rows, in which order" function | 🚧 Claude: views with hidden properties (2026-11-26), column widths, sorts and filters (2026-11-27) |
+| D3 | core | Views: visible properties, sorts, filters; the pure "which rows, in which order" function | ✅ Claude: views with hidden properties (2026-11-26), column widths, sorts and filters (2026-11-27) |
 | D4 | core | Storage (`row_values` table, last edited time, migration) and undo | Claude |
 | D5 | desktop | Full-page database, table view, editable cells, add rows and properties, open a row | Claude |
 | D6 | desktop | Sort and filter from the interface | ✅ Claude: sorts and filters (2026-11-27) |
 | D7 | desktop | Gallery view, then board view | ✅ Claude: gallery and board, cards dragged between columns (2026-11-27); cover images on cards later |
-| D8 | core + desktop | Database views inside a page | 🚧 Claude: databases inside a page (2026-11-27); linked views (a view of a database from elsewhere, with its own views) later |
+| D8 | core + desktop | Database views inside a page | ✅ Claude: databases inside a page (2026-11-27); view blocks showing any data source with their own views (2026-11-29, [ADR 0023](../adr/0023-data-sources-and-view-blocks.md)) |

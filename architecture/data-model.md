@@ -23,12 +23,17 @@ erDiagram
     WHITEBOARD ||--o{ CARD : "places"
     CARD ||--|| PAGE : "opens (page, database or whiteboard)"
     BLOCK ||--o| WHITEBOARD : "page block / link"
+    BLOCK ||--o| DATABASE : "view block (shows, not owns)"
 ```
 
 - **Identifiers**: UUIDv7 (time-sortable, generated offline without
   collisions).
-- **One CRDT document per page.** It holds the page's blocks (an ordered
-  tree) and, if the page is a database row, its property values.
+- **One saved document per page, whiteboard or database.** Today a page is
+  saved whole, as versioned bytes (postcard), at each save: its blocks
+  (a flat list with a depth per block, ADR 0004) and, for a database, its
+  data source and views. A row's property values are saved apart
+  (`page_properties_values`). With sync, each document becomes a CRDT
+  document ([sync](sync.md)).
 - **Database = a workspace document with a data source and views.** Its
   data source holds its properties and the order of its rows (ADR 0023). Each row is
   a real page whose parent is the database: you can open it and write in it.
@@ -38,13 +43,16 @@ erDiagram
   databases, whiteboards), in the order of the cards; each card has a
   place on the canvas. A page links a whiteboard with a page block, like a
   sub-page. Strokes, saved in tiles, come later.
-- **View**: type (table, gallery, board…), visible properties, sorts,
-  filters. Stored in the database's document.
-- **The page tree** (parent, order) lives in a separate "workspace" document.
-  Moving a page only touches that document.
-- **Attachments**: encrypted blobs addressed by their hash, outside the CRDT,
-  synced separately.
+- **View**: layout (table, gallery, board), shown properties, sorts,
+  filters. A database's own views are stored in its document; a **view
+  block** in a page keeps views of its own (ADR 0023).
+- **The tree** (parent, order) is kept in the index (the `pages` table, one
+  row per document, with its parent and position); the parent's content
+  says how it lists the child (a page block, a card, a row) — see
+  [the `links` module](core.md#where-documents-live-in-the-tree-the-links-module).
+- **Assets** (images, files): kept whole in the encrypted database (table
+  `assets`, ADR 0017), outside the documents that show them.
 
-**Why one document per page:** we only load what we display. We sync and
-encrypt page by page. And the AI sandbox naturally works at the document
+**Why one document per page:** we only load what we display, and later
+we sync page by page. And the AI sandbox naturally works at the document
 level.

@@ -1,6 +1,7 @@
 # ADR 0005: Undo and redo with page snapshots
 
 - **Status**: accepted (2026-10-30)
+- **Revised by**: [ADR 0011](0011-trash.md) (the Bin), [ADR 0025](0025-whiteboard-skeleton.md) (whiteboards are snapshotted whole, like pages).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: `atelier-core/src/workspace/history.rs`, wired to Cmd+Z and
   Cmd+Shift+Z in the desktop editor (2026-10-30).

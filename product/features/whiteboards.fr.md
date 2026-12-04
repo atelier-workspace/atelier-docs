@@ -95,7 +95,10 @@ pincement ou ⌘ + molette zoome autour du pointeur ; un clic sur le titre le
 renomme ; une barre d'outils en bas (« Page », « Database »,
 « Whiteboard ») crée le document au centre de la vue et l'ouvre ; on glisse
 une carte pour la déplacer (⌘Z la remet), un double-clic l'ouvre, et ← (⌘[)
-ramène au board, cadré comme on l'avait laissé.
+ramène au board, cadré comme on l'avait laissé. Glissée jusqu'à l'arbre de
+la barre latérale, une carte quitte le board pour s'y ranger ; une ligne de
+l'arbre lâchée sur le board y devient une carte, à l'endroit du lâcher
+([ADR 0029](../../adr/0029-dragging-documents-to-and-from-the-tree.md)).
 
 Revu le 29 novembre 2026 après essai : le board est posé **directement sur
 le fond de l'app** (même couleur, même grain, mêmes points, qui suivent le
@@ -104,6 +107,21 @@ la barre latérale épinglée reste à sa place mais devient transparente, et
 on voit le board à travers ; flottante, elle le recouvre.
 Le chemin reste visible en haut à gauche. Le board a une icône (emoji ou
 symbole) devant son titre, qu'on change d'un clic, comme une page.
+
+Revu le 3 décembre 2026 : les points du board gardent à peu près le même
+écart à l'écran quel que soit le zoom (entre 12 et 24 pixels). En
+dézoomant, un point sur deux s'efface en fondu ; en zoomant, de nouveaux
+points apparaissent entre les autres. Tous les points ont la même taille,
+calée sur les pixels de l'écran, au lieu de tailles inégales qui
+scintillaient pendant les déplacements.
+
+Ajouté le 3 décembre 2026 : un petit bouton de zoom en bas à droite
+affiche le zoom (« 100% »). Au survol, il s'ouvre en un menu : un bouton
+pour revenir au **centre du board**, un curseur de zoom (de 10 % à 400 %,
+qui s'accroche à 100 %) et le zoom, qu'un clic remet à 100 %. Le centre du
+board est le milieu de la zone qui a le plus de cartes, pour ne jamais se
+perdre ; une petite croix discrète, couleur d'accent, le marque et suit
+les cartes quand elles bougent. Le design du menu est provisoire.
 
 **Whiteboard et fond de l'app** (✅ décidé le 22 novembre 2026, animations à
 tester) :
@@ -139,7 +157,34 @@ tester) :
 whiteboard, glisser dans le vide trace un rectangle qui sélectionne des
 cartes ; on peut alors les regrouper dans une nouvelle page (« Collapse
 to », voir [Manipuler les blocs](editing.fr.md)), les déplacer (« Move
-to »), les supprimer, etc. En attendant le rectangle, Shift+clic
-sélectionne des cartes et un clic droit ouvre leur menu, qui propose déjà
-« Collapse to page » (29 novembre 2026,
-[ADR 0028](../../adr/0028-collapse-to-page.md)).
+to »), les supprimer, etc.
+
+✅ **Fait le 29 novembre 2026**
+([ADR 0031](../../adr/0031-selecting-cards-on-a-whiteboard.md)) :
+
+- glisser dans le vide trace un rectangle qui sélectionne les cartes qu'il
+  **touche** ; avec **Shift**, elles s'ajoutent à la sélection. Faire
+  défiler pendant le tracé déplace le canevas sous le rectangle, qui reste
+  accroché au board ;
+- Shift+clic ajoute ou retire une carte ; un clic dans le vide désélectionne
+  tout ; **Échap** ferme le menu, puis arrête le rectangle (ses cartes
+  restent sélectionnées), puis désélectionne tout ;
+- glisser une carte sélectionnée **déplace toute la sélection** : une seule
+  étape d'annulation, et l'ordre de la barre latérale ne change pas.
+  Glissées jusqu'à l'arbre de la barre latérale, toutes les cartes
+  sélectionnées quittent le board ensemble, côte à côte, là où chacune peut
+  aller ;
+- **Suppr** ou **Retour arrière** met la sélection à la **Bin**, en une
+  étape d'annulation ;
+- le clic droit ouvre le menu des cartes : « Collapse to page »
+  ([ADR 0028](../../adr/0028-collapse-to-page.md)), « Move to » (la palette
+  qui déplace les documents, qui ne propose que les endroits où toutes les
+  cartes peuvent aller ; elles y arrivent côte à côte, dans l'ordre des
+  cartes) et « Move to Bin ». **⌘:** (⌘/ sur QWERTY) ouvre ce menu au
+  clavier, sous la dernière carte sélectionnée, sa première ligne
+  surlignée : ↑ et ↓ changent de ligne, Entrée choisit, Échap ferme le menu
+  et garde la sélection
+  ([ADR 0030](../../adr/0030-block-menu-from-the-keyboard.md)).
+
+Plus tard : ⌘A pour sélectionner toutes les cartes, Espace + glisser pour
+déplacer le canevas à la souris.

@@ -544,6 +544,24 @@ for now, so it carries
 warning on Linux, while macOS still warns if it ever goes unused.
 → [Reference: conditional compilation](https://doc.rust-lang.org/reference/conditional-compilation.html)
 
+## `option_env!` (a value read when compiling)
+
+`option_env!("NAME")` reads an environment variable **while the app is
+compiled**, not while it runs: it gives `Some("…")` if the variable was
+set for the compiler, `None` otherwise, and that value is written into
+the program. Cargo compiles again when the variable changes.
+`env!("NAME")` is the same but refuses to compile without the variable.
+
+`startup::OFFICIAL_BUILD` is
+`option_env!("ATELIER_OFFICIAL_BUILD").is_some()`: only the release
+workflow sets the variable, so only its builds use the "Atelier" data
+folder. A `const` like this one is computed once, when compiling;
+`const { assert!(…) }` even checks it there. In JavaScript, it is the
+`process.env.NODE_ENV` a bundler replaces by its value; in Unreal, a
+setting of the packaging, fixed in the shipped game.
+→ [Book ch. 20.5 (macros)](https://doc.rust-lang.org/book/ch20-05-macros.html) ·
+[`option_env!`](https://doc.rust-lang.org/std/macro.option_env.html)
+
 ## A value only when a condition holds: `condition.then_some(value)`
 `bool::then_some` turns a `bool` into an `Option`: `Some(value)` when it is
 `true`, `None` otherwise. `self.name_changed.then_some(self.name.as_str())`
@@ -721,3 +739,238 @@ page. `std::mem::take` (see `std::mem::replace` above) does the same for a
 whole field: `mem::take(&mut view.selected_cards)` hands over the selected
 cards and leaves an empty list behind.
 → [`Vec::splice`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.splice), [Book ch. 8.1 (vectors)](https://doc.rust-lang.org/book/ch08-01-vectors.html)
+
+
+## A constant that belongs to a type: `const ALL: [Self; 3]`
+The Book (ch. 3.1) shows constants: a name bound to a value known when
+compiling, written in capitals, with its type always spelled out. Declared
+inside an `impl` block, a constant belongs to the type, like a method, and
+is reached with the type's name: `CardMenuLine::ALL`. Like a `static`
+class attribute in Python or JavaScript, or a constant variable of a
+Blueprint class, except that it can never change.
+
+In Atelier: `CardMenuLine::ALL` lists the cards' menu lines from the top,
+so `next` finds the line below or above by its index, and `%` (the
+remainder) wraps from the last line back to the first.
+→ [Book ch. 3.1 (constants)](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#constants), [Reference (associated constants)](https://doc.rust-lang.org/reference/items/associated-items.html#associated-constants)
+
+
+## All or none: `collect::<Option<Vec<_>>>()`
+The Book (ch. 13.2) shows `collect` turning an iterator into a collection.
+The type asked for decides what it builds: an iterator of `Option` values
+can be collected into **one** `Option<Vec<…>>`, which is `Some(list)` when
+every item was `Some`, and `None` as soon as one is `None` (it stops
+there). `Result` works the same way, stopping at the first error. Like
+`array.every(...)` and `array.map(...)` done in one pass in JavaScript.
+
+In Atelier: `start_block_drag` turns the dragged blocks into their linked
+documents; one block that isn't a page block (no linked document) makes the
+whole group `None`, and `unwrap_or_default()` turns that into an empty
+list: the group can't leave the page.
+→ [Book ch. 13.2 (`collect`)](https://doc.rust-lang.org/book/ch13-02-iterators.html#methods-that-produce-other-iterators), [`Option` implements `FromIterator`](https://doc.rust-lang.org/std/option/enum.Option.html#impl-FromIterator%3COption%3CA%3E%3E-for-Option%3CV%3E)
+
+
+## Newest first: `sort_by_key(|item| Reverse(item.date))`
+The Book (ch. 13.1) shows `sort_by_key`: a list sorted by what a closure
+returns for each item. `std::cmp::Reverse` wraps a value so that it
+compares the other way round: sorting by `Reverse(date)` puts the latest
+date first. Like `items.sort((a, b) => b.date - a.date)` in JavaScript, or
+`sorted(items, key=..., reverse=True)` in Python. Clippy prefers it to
+`sort_by(|a, b| b.cmp(a))`, which says the same less plainly.
+
+In Atelier: `BackupFolder::list` sorts the backups newest first, and the
+rotation (`kept_backups`) walks them from the newest.
+→ [Book ch. 13.1 (closures, `sort_by_key`)](https://doc.rust-lang.org/book/ch13-01-closures.html#moving-captured-values-out-of-closures-and-the-fn-traits), [`std::cmp::Reverse`](https://doc.rust-lang.org/std/cmp/struct.Reverse.html)
+
+## A trait with default methods: `MarkdownLinks`
+The Book (ch. 10.2) shows that a trait can give a method a body: every
+type implementing the trait gets it, and may replace it with its own.
+Like a base class method that subclasses may override, or a Blueprint
+interface function with a default implementation. A function that takes
+`&dyn MarkdownLinks` then works with any of them (a trait object, see
+above).
+
+In Atelier: the Markdown writer asks a `MarkdownLinks` what a mention, a
+sub-page, an image or a file becomes. The clipboard's version writes
+titles and keeps line breaks (the defaults); the export's version writes
+relative links, `<br>` and empty lines between blocks.
+→ [Book ch. 10.2 (default implementations)](https://doc.rust-lang.org/book/ch10-02-traits.html#default-implementations)
+
+## Work on another thread that gives a result: `background_executor().spawn`
+The Book (ch. 16 and 17) shows threads and `async`: work that runs
+elsewhere and gives its result later. GPUI's `cx.background_executor().spawn(async move { … })`
+runs a block on a thread of its own and returns a `Task` with its
+result; `cx.spawn(async move |editor, cx| { let result = task.await; … })`
+waits for it without blocking the interface, then updates the editor. The
+values the block needs are moved in (`move`), so they must be `Send`
+(safe to send to another thread). Like a `Promise` resolved by a Web
+Worker, or an async Blueprint node with its "Completed" pin.
+
+In Atelier: `back_up_now` copies the database and prunes the old backups
+on a background thread (it reads the whole file), then
+`backup_finished` reads the list again on the interface's thread.
+
+When a value isn't `Send`, the compiler refuses to move it to another
+thread: a `Workspace` holds its store behind a `dyn PageStore`, which
+isn't. So upgrading a workspace is cut in two
+(`PendingUpgrade::upgrade`, then `UpgradedWorkspace::open`): the slow
+part, made only of values that are `Send`, runs elsewhere; the
+`Workspace` is made back on the interface's thread. A test states it
+with an empty generic function, `fn can_move_between_threads<T: Send>()
+{}`: it only compiles if `T` is `Send`.
+
+A function that takes a value (`self`) and can fail may give the value
+back in its error, so the caller can try again:
+`Result<UpgradedWorkspace, Box<FailedUpgrade>>`, where `FailedUpgrade`
+holds the error and the `PendingUpgrade`. The standard library does the
+same with `mpsc::SendError(T)`.
+→ [Book ch. 17 (async)](https://doc.rust-lang.org/book/ch17-00-async-await.html), [Book ch. 16.4 (`Send`)](https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html)
+
+
+## A function stored in a field: `fn() -> Box<dyn Action>`
+The Book (ch. 20.4) shows function pointers: the type `fn(i32) -> i32`
+names any function with that signature, and a value of that type can be
+stored and called later like the function itself. A closure that captures
+nothing becomes one too: `|| Box::new(Copy)`. Unlike `impl Fn` or
+`Box<dyn Fn>`, it needs no generic and no allocation, so it fits in a
+table known when compiling. Like storing a function in an object in
+JavaScript (`{ action: () => new Copy() }`), or a Blueprint variable
+holding a reference to a function.
+
+In Atelier: each line of the command registry (`COMMANDS`, in
+`atelier-desktop/src/commands/mod.rs`) keeps `action: fn() -> Box<dyn Action>`,
+which makes a new action each time a shortcut is bound.
+→ [Book ch. 20.4 (function pointers)](https://doc.rust-lang.org/book/ch20-04-advanced-functions-and-closures.html#function-pointers)
+
+## A function usable when compiling: `const fn`
+The Book (ch. 3.1) says a constant must be computed when compiling. A
+function marked `const fn` can be called there, so a `const` or a
+`static` can be written with it instead of spelling every field. Only
+simple code is allowed inside (no allocation, no I/O). Like a pure helper
+that a build step runs once to write a table into the program.
+
+In Atelier: `all("secondary-c")`, `mac("alt-left")` and `editor(…)` in the
+command registry are `const fn`, so the `static COMMANDS` table stays
+short to read.
+→ [Book ch. 3.1 (constants)](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#constants), [Reference (const functions)](https://doc.rust-lang.org/reference/const_eval.html#const-functions)
+
+## Matching two values at once: `match (phase, self.state)`
+The Book (ch. 6.2 and 19.3) shows that `match` compares a value with
+patterns, and that a pattern can take apart a tuple. Putting two values
+in a tuple, `match (a, b)`, lets each arm describe a combination of both,
+and `_` stands for "any value". An arm can add a **match guard**,
+`if condition`, checked only when the pattern fits. Arms are tried from
+top to bottom, so a general arm placed first catches its cases before the
+ones below. Like a `switch` on two variables at once in JavaScript, or a
+Blueprint "Switch on Enum" for each of two enums, folded into one table.
+
+In Atelier: the swipe's tracker (`SwipeTracker::follow`, in
+`atelier-desktop/src/editor/navigation_gestures.rs`) matches
+`(phase, self.state)`: fingers leaving end any gesture whatever the state
+(`(TouchPhase::Ended | TouchPhase::Cancelled, _)`), and
+`(TouchPhase::Moved, _) if moved_content_sideways` gives the gesture to a
+table that scrolled. Each row of the "what happens next" table is one arm.
+→ [Book ch. 6.2 (`match`)](https://doc.rust-lang.org/book/ch06-02-match.html), [Book ch. 19.3 (match guards)](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html#extra-conditionals-with-match-guards)
+
+## Function pointers: `run: fn(&Transaction<'_>) -> Result<(), StoreError>`
+A field can hold a function: its type is `fn(arguments) -> result`, the
+plain function pointer the Book describes in "Advanced Functions and
+Closures". It can be given a named function or a closure that captures
+nothing (`|transaction| record_step(transaction, 9)`), and called with
+`(step.run)(&transaction)` (the parentheses say "call the field", not "call
+a method named `run`"). Unlike `impl Fn…`, it is a single concrete type, so
+a list of them can be a `const`. Like storing a function in an object in
+JavaScript (`{ from: 11, run: upgradeFrom11 }`), or a table of Blueprint
+function references indexed by version.
+
+In Atelier: each upgrade step (`MigrationStep`, in
+`atelier-core/src/storage/migrations/mod.rs`, ADR 0037) is a layout number
+and the function that turns that layout into the next; `STEPS` lists them
+all, and `upgrade` runs the ones a database needs, in order.
+→ [Book ch. 20.4 (function pointers)](https://doc.rust-lang.org/book/ch20-04-advanced-functions-and-closures.html#function-pointers)
+
+## The `expect` lint attribute: `#[expect(dead_code, reason = "…")]`
+Says a warning is expected here, with why. Unlike `#[allow(…)]`, which
+silences a warning for good, `expect` warns when the warning it waits for
+no longer happens: a temporary exception can't outlive its reason.
+`cfg_attr(not(test), …)` applies it only outside the tests.
+
+In Atelier: the migrations module expects `dead_code` until opening a
+workspace calls `upgrade` (the next step of ADR 0037); once it does, the
+compiler asks to remove the attribute.
+→ [Rust Reference: lint check attributes](https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-expect-attribute)
+
+## Converting a number: `as`
+`(camera.origin.y / pitch).ceil() as i64` turns a float into an integer.
+The Book lists `as` among the operators: it converts between primitive
+types, explicitly, because Rust never converts numbers on its own. From a
+float to an integer it drops the fractional part and saturates at the
+integer's limits (no crash, no wrap-around). In Python it is `int(x)`; in
+Blueprint, the "Truncate" node. Use it for numbers only; between your own
+types, write `From` (see above).
+→ [Book, Appendix B](https://doc.rust-lang.org/book/appendix-02-operators.html), [Reference: `as`](https://doc.rust-lang.org/reference/expressions/operator-expr.html#type-cast-expressions)
+
+## A remainder that is never negative: `rem_euclid`
+The Book's `%` gives the remainder of a division, keeping the sign of the
+left side: `-3 % 2` is `-1`. `(-3_i64).rem_euclid(2)` is `1`, always
+between 0 and the divisor. The whiteboard uses it to know whether a dot's
+row is even, including left of or above the canvas's origin, where rows
+are negative. Python's `%` already behaves like `rem_euclid`; JavaScript's
+`%` behaves like Rust's.
+→ [Book ch. 3.2, numeric operations](https://doc.rust-lang.org/book/ch03-02-data-types.html#numeric-operations), [`i64::rem_euclid`](https://doc.rust-lang.org/std/primitive.i64.html#method.rem_euclid)
+
+## Counting in a map: `entry(key).or_insert(0)`
+`*cards_per_patch.entry(patch).or_insert(0) += 1;` adds one to a patch's
+count, starting it at 0 the first time. `entry` finds the key's place in
+the `HashMap` once, whether the key is there or not; `or_insert` puts the
+starting value there if needed and gives back a mutable reference, which
+`*… += 1` changes. In Python it is `counts[patch] = counts.get(patch, 0) + 1`
+(or a `Counter`); in Blueprint, a "Find" then an "Add" on a Map.
+→ [Book ch. 8.3, updating a value based on the old value](https://doc.rust-lang.org/book/ch08-03-hash-maps.html#updating-a-value-based-on-the-old-value)
+
+## Filling an `Option` on first use: `get_or_insert`
+`let started = *glide.started.get_or_insert(now);` keeps the time a glide
+started: the first frame stores `now` in the empty `Option`, the next ones
+read what is already there. Same idea as `entry().or_insert()`, for an
+`Option` instead of a map.
+→ [`Option::get_or_insert`](https://doc.rust-lang.org/std/option/enum.Option.html#method.get_or_insert), [Book ch. 6.1, `Option`](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html#the-option-enum-and-its-advantages-over-null-values)
+
+## Calling a C function: `unsafe` and `CString`
+
+The Book, [ch. 20.1, "Unsafe Rust"](https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html#using-extern-functions-to-call-external-code),
+explains that a function from another language (here C, through the `libc`
+crate) can't be checked by Rust's compiler, so calling it needs an
+`unsafe { … }` block: the programmer promises what the compiler can't
+see, written in a `// SAFETY:` comment. C strings end with a zero byte, so
+a path is turned into a
+[`CString`](https://doc.rust-lang.org/std/ffi/struct.CString.html) first,
+and `.as_ptr()` lends it to C.
+
+In Atelier: `swap` in `updates/install.rs` calls macOS's `renamex_np` to
+exchange the installed app and its update in one step; that one line is
+the only `unsafe` of the updater. Like Python's `ctypes`, or a Blueprint
+node that calls C++ the editor can't check.
+
+## Reading JSON into a struct: `#[derive(Deserialize)]`
+
+Not in the Book: see [serde](https://serde.rs/derive.html). Writing
+`#[derive(Deserialize)]` on a struct makes the `serde` crate generate the
+code that fills it from data; `serde_json::from_slice(&bytes)` then reads
+JSON into it, and fails if a field is missing or of the wrong kind.
+Fields the struct doesn't name are skipped.
+
+In Atelier: `Feed` and `FeedDownload` in `updates/feed.rs` are read from
+the update feed this way. Like `json.loads` into a dataclass in Python, or
+a Blueprint "Struct" filled from a "Data Table" row.
+
+## A closure called at once: `(|| { … })()`
+
+The Book, [ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html),
+shows closures as values; writing one and calling it straight away gives
+a block where `?` returns from the closure, not from the function. Handy
+when something must happen after every outcome.
+
+In Atelier: `download_and_prepare` (`updates/check.rs`) downloads, checks
+and prepares inside such a closure, then removes the download whatever the
+result. Like an immediately invoked function `(() => { … })()` in
+JavaScript.

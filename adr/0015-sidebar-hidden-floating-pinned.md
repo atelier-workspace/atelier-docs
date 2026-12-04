@@ -1,6 +1,8 @@
 # ADR 0015: A sidebar that hides, floats and pins
 
 - **Status**: accepted (2026-11-23)
+- **Extended by**: [ADR 0029](0029-dragging-documents-to-and-from-the-tree.md) (dragging documents to and from the tree).
+- **Revised by**: [ADR 0042](0042-the-window-on-the-dot-grid.md) (the pinned sidebar on the dot grid).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: `sidebar_motion.rs` and `material.rs` in the desktop
   app. Prototypes and the Figma material cards are kept outside the

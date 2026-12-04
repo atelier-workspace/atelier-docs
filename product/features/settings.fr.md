@@ -7,15 +7,53 @@
   « Settings » au-dessus de la corbeille. Premier réglage : **l'heure par
   défaut des rappels** (8 h), pour les rappels sur une date sans heure. On
   tape une heure (`8am`, `7:30 pm`, `17:45`), Entrée applique, Échap ferme
-- Version de l'app, notes de version et mise à jour
-  (❓ mise à jour intégrée, ou via un gestionnaire de paquets ?)
+- Version de l'app, notes de version et mise à jour. Décidé le 30 novembre
+  2026 ([ADR 0038](../../adr/0038-updating-the-app.md)) : **mise à jour
+  intégrée**, automatique par défaut (vérifiée, téléchargée, installée
+  quand on quitte). Réglages : « Update automatically » (désactivé, l'app
+  n'envoie plus aucune requête), le canal (Stable ou Release candidates),
+  « Check now », « Restart to update ». Le choix sera aussi proposé à
+  l'onboarding. Homebrew et Flathub viendront plus tard, mis à jour par
+  eux-mêmes.
+  - ✅ **Section « Updates »** (3 décembre 2026,
+    [ADR 0038](../../adr/0038-updating-the-app.md)) : ce que fait la
+    mise à jour (« Checking for updates… », « Downloading Atelier 0.2.0…
+    40% », « Atelier 0.2.0 is ready. It is installed when you quit. »,
+    avec un avertissement si elle prépare le workspace), « Restart to
+    update », « What's new », « Check now », « Update automatically »
+    (On/Off) et le canal (Stable / Release candidates). Une copie qui ne
+    peut pas se mettre à jour (lancée depuis l'image disque, par exemple)
+    le dit et propose « Download… ». Hors version officielle : « Updates
+    are off in development builds. »
+  - ✅ **Section « About »** (3 décembre 2026,
+    [ADR 0039](../../adr/0039-several-versions-of-atelier-and-one-workspace.md)) :
+    la version de l'app (« · development build » hors version officielle),
+    le format du workspace, et quelle version l'a créé et l'a mis à jour
+    en dernier, quand, et depuis laquelle.
+  - ✅ **Carte de notification après une mise à jour** (3 décembre 2026,
+    [ADR 0038](../../adr/0038-updating-the-app.md)) : « Atelier was
+    updated », « 0.1.0 → 0.2.0 », bouton « What's new » (notes de version
+    sur GitHub en attendant le site). Elle part après 30 secondes, sauf
+    si la souris est passée dessus : elle reste alors jusqu'à ce qu'on la
+    ferme.
+  - ✅ **Carte « Atelier 0.2.0 is ready »** (3 décembre 2026,
+    [ADR 0038](../../adr/0038-updating-the-app.md)) : quand une mise à
+    jour est téléchargée et vérifiée, une carte le dit une fois, « It is
+    installed when you quit. » (et, si elle prépare le workspace, que les
+    versions plus anciennes ne pourront plus le modifier), avec le bouton
+    « Restart to update ». Mêmes règles que la carte d'après mise à jour.
 - Langue de l'interface
 - Nom d'utilisateur (sert d'auteur des pages)
 - Thème : clair, sombre ou système
 - Gestion des workspaces (nom, couleur)
 - Page d'accueil au lancement
 - Gestion de la synchronisation
-- Liste des raccourcis clavier
+- ✅ **Liste des raccourcis clavier** (30 novembre 2026,
+  [ADR 0033](../../adr/0033-command-registry-and-keyboard-layouts.md)) :
+  « Keyboard shortcuts » dans Settings ou dans Cmd+K ouvre la liste de
+  tous les raccourcis, par groupe, tels qu'on les tape sur son clavier
+  (⌘: en AZERTY, Ctrl+: sous Linux). En lecture seule pour l'instant ;
+  les raccourcis personnalisés (et leur import/export) viendront ensuite
 - Notifications (son, mode silencieux…)
 
 ## Où vivent les paramètres

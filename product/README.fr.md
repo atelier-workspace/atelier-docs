@@ -52,10 +52,14 @@ qui **appartient à ses utilisateurs**.
 
 ## Les pages du produit
 
+- [Le glossaire](../glossary.md) : les mots de l'app, en anglais avec leur
+  équivalent français (document, page, base de données, whiteboard,
+  bloc-page, bloc de vue, carte, corbeille « Bin »…)
+
 - [Le design](design.fr.md) : entre Notion et Craft, polices, couleurs
 - [Les fonctionnalités](features/README.fr.md) : essentielles, gros plus, v2
 - [Stockage et synchronisation](storage-and-sync.fr.md)
 - [Choix techniques et organisation](technical-choices.fr.md)
-- [Où on en est](status.fr.md) : avancement et retours de test
+- [Où on en est](status.fr.md) : avancement, ce qui reste pour la v0, retours de test
 - [Questions ouvertes](open-questions.fr.md)
 - [Ressources](resources.fr.md)

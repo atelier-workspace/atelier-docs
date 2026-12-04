@@ -4,6 +4,7 @@
   keeps only a light index of its pages in memory and loads page contents on
   demand (Alexandre's performance review). The editing rules of nested blocks
   will be refined when we build them (step 2).
+- **Revised by**: [ADR 0025](0025-whiteboard-skeleton.md) (whiteboards built as a document kind of their own, not a page), [ADR 0023](0023-data-sources-and-view-blocks.md) (a database shown in a page is a view block, not a sub-page).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: sections 1 to 3 (pages) built on 2026-10-30, with
   `DocumentId` and `DocumentInfo`; `DocumentInfo::children` holds the

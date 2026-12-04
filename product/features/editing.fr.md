@@ -50,6 +50,13 @@
   vont tomber, et à quelle profondeur (aller vers la droite range une puce,
   une liste numérotée ou un toggle comme enfant du bloc du dessus, comme
   Tab ; les autres blocs restent au plus à côté de lui) ; Échap annule.
+  Chaque fois que la ligne change de place, le trackpad donne un
+  micro-clic haptique (30 novembre 2026,
+  [ADR 0034](../../adr/0034-trackpad-gestures-and-haptic-feedback.md)).
+  Des blocs page (un ou plusieurs, sans texte avec eux) glissés jusqu'à
+  l'arbre y partent ensemble ; lâchés au milieu d'un autre bloc page, qui
+  s'allume, ils entrent dans son document (29 novembre 2026,
+  [ADR 0029](../../adr/0029-dragging-documents-to-and-from-the-tree.md)).
   **⌘⇧↑ / ⌘⇧↓** (20 novembre 2026) : le bloc du curseur, ou les blocs
   sélectionnés, passent au-dessus de leur frère précédent ou sous le
   suivant, en sautant toute sa branche ; un premier ou dernier enfant sort
@@ -146,9 +153,15 @@
   Une seule annulation remet tout. Dans une page : le menu du bloc. Sur un
   whiteboard : Shift+clic sélectionne des cartes, un clic droit ouvre leur
   menu. Jamais dans une base (ses lignes ne se regroupent pas)
-- **Le menu du bloc au clavier** (essentiel ajouté le 29 novembre 2026) :
-  un raccourci (⌘: sur un clavier AZERTY) sélectionne le bloc où l'on écrit
-  et ouvre son menu
+- ✅ **Le menu du bloc au clavier** (essentiel ajouté et fait le
+  29 novembre 2026, [ADR 0030](../../adr/0030-block-menu-from-the-keyboard.md)) :
+  **⌘:** sur un clavier AZERTY (⌘/ sur QWERTY, Ctrl+/ hors macOS)
+  sélectionne le bloc où l'on écrit et ouvre son menu, placé comme depuis
+  la poignée. Il se pilote au clavier (↑↓, →/←, Entrée, « Search
+  actions »). Échap, ou ⌘: à nouveau, le ferme et remet le curseur (et le
+  texte sélectionné) où il était ; « Turn into », « Font » et « Copy » le
+  remettent aussi, pour continuer à écrire. Sur des blocs déjà
+  sélectionnés, le menu agit sur tous et Échap les garde sélectionnés
 - Couleur du texte
 - Surlignage du bloc
 - ✅ **Liens web** (20 novembre 2026) : ⌘K sur du texte sélectionné ouvre

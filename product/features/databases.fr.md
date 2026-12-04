@@ -45,6 +45,11 @@ Décidé le 19 novembre 2026, sur le modèle de Notion :
   nom et la couleur des options choisies) : la correspondance marche même si la
   base d'origine a été supprimée.
 - Tout ça fait partie du déplacement : ⌘Z l'annule en entier.
+- **Faire entrer une page** : depuis le 29 novembre 2026, on glisse une page
+  de l'arbre de la barre latérale sur une base ouverte, elle en devient la
+  dernière ligne, avec ses valeurs adaptées comme ci-dessus
+  ([ADR 0029](../../adr/0029-dragging-documents-to-and-from-the-tree.md)).
+  Une base ou un whiteboard ne devient jamais une ligne.
 
 **Bon à savoir** (trouvé par les tests de propriétés) : la correspondance se
 fait quand une page **entre** dans une base. Une propriété **ajoutée** à une
@@ -100,7 +105,7 @@ trouvera si la page ressort puis revient.
   son **nom** (enregistré en fermant le menu), **Edit property** (couleur et
   suppression des options, ou format d'un nombre : nombre, avec virgules,
   pourcentage, €, $, £, ¥, CHF), **Change type** (les valeurs sont
-  converties, les options gardées), **Filter** (pas encore), **Hide**
+  converties, les options gardées), **Filter** (ajoute un filtre sur cette propriété), **Hide**
   (masque la colonne dans la vue affichée), **Duplicate** (avec ses
   valeurs), **Copy** (copie son nom) et **Delete property**. Le titre peut
   seulement être renommé et copié.
@@ -117,16 +122,17 @@ trouvera si la page ressort puis revient.
   case de l'en-tête sélectionne tout (ou rien). Avec des lignes
   sélectionnées, les onglets laissent place à « N selected » et
   **Delete** (les pages vont à la corbeille ; Cmd+Z les ramène) ; tirer la
-  poignée d'une ligne sélectionnée déplace toute la sélection. Échap vide la
-  sélection.
+  poignée d'une ligne sélectionnée déplace toute la sélection (un
+  micro-clic haptique à chaque nouvelle place de la ligne bleue, 30 novembre
+  2026). Échap vide la sélection.
 - Une page sans icône montre l'icône « page » de Lucide.
 - On **redimensionne une colonne** en tirant le bord droit de son en-tête,
   entre 80 et 800 pixels. Chaque vue garde ses propres largeurs (Cmd+Z
   annule, Échap pendant le geste aussi).
 - Le bouton réglages ouvre le **menu de la vue** : son nom, puis « View
-  settings » (**Layout type** : tableau seulement pour l'instant ;
-  **Property visibility** : afficher ou masquer chaque propriété ; Filter,
-  Sort et Conditional Colour pas encore), puis « Data source » (**Edit
+  settings » (**Layout type** : tableau, galerie ou board ;
+  **Property visibility** : afficher ou masquer chaque propriété ;
+  **Filter** et **Sort** ; Conditional Colour pas encore), puis « Data source » (**Edit
   properties** : ouvre le menu d'une propriété ; Data Source et Lock
   Database pas encore), et **Delete view** en bas (grisé pour la dernière
   vue de la base, qui ne peut pas être supprimée).
@@ -184,7 +190,8 @@ largeur), tris et filtres. Ordre de développement :
    board défile de côté quand il est plus large que la fenêtre. On glisse
    une carte vers une autre colonne (elle prend son option) ou à une
    autre place (si la vue n'est pas triée) : elle s'estompe, une ligne
-   bleue montre où elle tombe et son titre suit le pointeur ; Échap
+   bleue montre où elle tombe (un micro-clic haptique à chaque nouvelle
+   place, 30 novembre 2026) et son titre suit le pointeur ; Échap
    annule, ⌘Z revient en arrière. Un clic sans glisser ouvre la page. Chaque
    colonne montre 25 cartes, puis « Load more » en ajoute 25 (depuis le
    28 novembre 2026) ;

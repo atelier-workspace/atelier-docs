@@ -4,6 +4,7 @@
 
 | Step | Details |
 |---|---|
+| Change log (CRDT) | Moved here from phase 0: Loro or Automerge, chosen with a prototype; each editing operation becomes a CRDT operation ([sync](../architecture/sync.md)). |
 | Pairing | QR code between devices + recovery phrase. |
 | Folder transport | Per-device logs in a folder (iCloud, Drive, Syncthing). |
 | S3 / WebDAV transport | Same format, another adapter. |

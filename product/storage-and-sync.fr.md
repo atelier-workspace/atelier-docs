@@ -72,20 +72,23 @@
 - **Plusieurs appareils** (Mac, iPhone…) : c'est la synchronisation, plus
   bas, qui fusionne les modifications.
 
-### Les autres documents : tableaux blancs et bases de données
+### Les autres documents : whiteboards et bases de données
 
-- La base est prête pour eux : la liste des documents a une colonne « type »
-  (page aujourd'hui, tableau blanc et base de données demain), et tous les
-  documents partagent le même genre d'identifiant. Un tableau blanc est
+- La liste des documents a une colonne « type » (page, base de données ou
+  whiteboard), et tous les documents partagent le même genre
+  d'identifiant. Un whiteboard est
   rangé, imbriqué, supprimé et annulé comme une page.
 - Le contenu est enregistré **en octets** (pas en texte), dans un format
   versionné propre à chaque type de document. Le texte en clair ne sert
-  qu'aux titres (barre latérale, tris) et, plus tard, à la recherche.
-- **Un tableau blanc est enregistré par tuiles** (des carrés du canevas) :
-  ajouter un trait ne réécrit que sa tuile, et l'app ne charge que les
-  tuiles visibles. Une page, elle, est enregistrée d'un bloc.
-- Les images et fichiers vont dans le dossier `media/`, chiffrés, pas dans
-  la base.
+  qu'aux titres (barre latérale, tris) et à l'index de recherche (FTS5,
+  29 novembre 2026, [ADR 0027](../adr/0027-searching-content.md)).
+- **Un whiteboard sera enregistré par tuiles** (des carrés du canevas)
+  quand il aura des traits : ajouter un trait ne réécrira que sa tuile.
+  Aujourd'hui, le squelette du whiteboard (ses cartes) est enregistré d'un
+  bloc, comme une page ([ADR 0025](../adr/0025-whiteboard-skeleton.md)).
+- Les images et fichiers sont rangés **dans la base chiffrée** (table
+  `assets`, [ADR 0017](../adr/0017-page-icons-and-covers.md)), et non dans
+  un dossier `media/` comme prévu au départ.
 
 ### Sauvegarder et déplacer un workspace
 
@@ -96,9 +99,14 @@
 - **Ouvrir une copie** sur un autre ordinateur : l'app demande la phrase de
   récupération (ou une passkey).
 - Un menu **« Afficher dans le Finder »** ouvre ce dossier, caché par défaut.
-- Plus tard : **« Exporter une sauvegarde »** (un seul fichier chiffré,
-  ouvrable partout avec la phrase), puis les exports dans d'autres formats
-  (Markdown avec images, HTML, PDF, JSON).
+- ✅ **Sauvegardes automatiques** (29 novembre 2026,
+  [ADR 0032](../adr/0032-never-lose-anything.md)) : un seul fichier
+  chiffré par sauvegarde, ouvrable partout avec la phrase, fait chaque
+  jour et gardé 6 mois au plus, plus une restauration. Exports Markdown
+  (bases en CSV) et HTML. Plus tard : PDF, JSON, choisir le dossier des
+  sauvegardes, ouvrir une sauvegarde au premier lancement sur un nouvel
+  ordinateur (en attendant : la renommer `workspace.db` dans le dossier
+  d'un workspace).
 - Ne pas mettre ce dossier dans iCloud Drive ou Dropbox pendant que l'app
   l'utilise : la synchronisation est faite pour ça.
 - ❓ Choisir l'emplacement du workspace (comme un coffre Obsidian) : à voir.

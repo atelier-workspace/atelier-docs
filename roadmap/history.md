@@ -1,0 +1,73 @@
+# What was built, and when
+
+> [Home](../README.md) › [Roadmap](README.md)
+
+Everything Atelier can do, in the order it was built, with the decision
+behind it. What comes next is in [where we are](status.md). Words are
+defined in the [glossary](../glossary.md).
+
+## Releases
+
+| Date | Version | What |
+|---|---|---|
+| 2026-11-29 | `v0.0.1-alpha` | First test release: `proto` merged into `main` and tagged by `scripts/release.sh`; the GitHub workflow builds the macOS disk image and the Linux AppImage. Everything up to "Collapse to page" (below) is in it. |
+
+## November 2026
+
+| Date | What | Where |
+|---|---|---|
+| 2026-11-30 | A softer swipe: armed past 180 px (blue arrow, haptic click), it goes when the fingers leave; the arrow resists like a spring and slides back out | [ADR 0035](../adr/0035-a-softer-swipe.md) |
+| 2026-11-30 | Trackpad gestures: a two-finger swipe goes back or forward (macOS), with an arrow at the page's edge; a mouse's back and forward buttons (macOS and Linux); haptic clicks on the trackpad each time a drag's drop line moves and when a swipe navigates; the end of a swipe and its momentum never scroll the document it opened | [ADR 0034](../adr/0034-trackpad-gestures-and-haptic-feedback.md) |
+| 2026-11-30 | Command registry: every shortcut in one table, adapted to the keyboard layout (GPUI's tables on macOS; French, Belgian and German on Linux) and shown as typed (⌘: on AZERTY); tooltips on the sidebar's buttons; commands in Cmd+K with "cmd" then Tab; a "Keyboard shortcuts" list in Settings | [ADR 0033](../adr/0033-command-registry-and-keyboard-layouts.md) |
+| 2026-11-30 | Multi-line selection judged enough as it is: Shift+Up and Shift+Down select whole blocks, one more at each press | [ADR 0010](../adr/0010-block-selection.md) |
+| 2026-11-29 | Never lose anything: automatic encrypted backups (daily, kept 7 days / 4 weeks / 6 months), "Back up now" and restore in Settings; exports to Markdown (databases also as CSV) and static HTML | [ADR 0032](../adr/0032-never-lose-anything.md) |
+| 2026-11-29 | Selecting cards on a whiteboard with a rectangle; dragging, moving or binning several cards at once | [ADR 0031](../adr/0031-selecting-cards-on-a-whiteboard.md) |
+| 2026-11-29 | The block menu from the keyboard (Cmd+/, Cmd+: on AZERTY) | [ADR 0030](../adr/0030-block-menu-from-the-keyboard.md) |
+| 2026-11-29 | Dragging documents between the sidebar's tree and the open document (page, whiteboard or database), several at once | [ADR 0029](../adr/0029-dragging-documents-to-and-from-the-tree.md) |
+| 2026-11-29 | "Collapse to page": selected blocks or cards go into a new page that takes the first one's place, in one undo step | [ADR 0028](../adr/0028-collapse-to-page.md) |
+| 2026-11-29 | The app's icon (not final), used by both bundle scripts | `atelier-desktop/assets/app-icon/` |
+| 2026-11-29 | Omnisearch (Cmd+K): titles and content of every document through an FTS5 index inside the encrypted database; filters (`db`, `page`, `wb`, `title`, `bin`) typed then Tab; database layout 10 | [ADR 0027](../adr/0027-searching-content.md) |
+| 2026-11-29 | Crash safety: the app killed while saving, writing files, closing or importing reopens on its last save; closing never drops unsaved changes | [ADR 0026](../adr/0026-crash-safety.md) |
+| 2026-11-29 | Whiteboard skeleton: a third kind of document holding cards for its sub-documents, shown on the app's background | [ADR 0025](../adr/0025-whiteboard-skeleton.md) |
+| 2026-11-29 | Importing from Notion: page and workspace exports, databases with their properties and rows, step by step with progress, cancelling and a report | [ADR 0024](../adr/0024-importing-from-notion.md) |
+| 2026-11-29 | Data sources and view blocks: a database shown in any page through a view block with its own views; "Push" to the data source; rows in the sidebar | [ADR 0023](../adr/0023-data-sources-and-view-blocks.md) |
+| 2026-11-29 | Toggle headings 1 to 4 | `BlockKind` (core) |
+| 2026-11-29 | British English for every word the user sees | [CLAUDE.md](../CLAUDE.md) |
+| 2026-11-29 | Linux: window buttons on the left by default, or on the right, or where the desktop puts them | [ADR 0016](../adr/0016-device-preferences.md) |
+| 2026-11-28 | Speed of big databases and images: views kept between frames, big galleries and boards shown in parts ("Load more"), pages on screen never unloaded, images decoded into smaller copies off the interface thread, a few at a time | [Performance](../architecture/performance.md), [ADR 0021](../adr/0021-reading-images-off-the-interface-thread.md) |
+| 2026-11-28 | Tidying the workspace up when quitting (unused files removed, space given back) | [ADR 0022](../adr/0022-tidying-up-when-the-app-quits.md) |
+| 2026-11-27 | A log file, and a notice after a crash | [ADR 0020](../adr/0020-app-log.md) |
+| 2026-11-27 | Equations drawn as formulas (inline and as blocks) | [ADR 0019](../adr/0019-rendering-equations.md) |
+| 2026-11-27 | Image blocks and file blocks | [ADR 0017](../adr/0017-page-icons-and-covers.md) |
+| 2026-11-27 | Databases: sorts and filters, the Date property, gallery and board views (cards dragged between columns), databases shown inside a page | [ADR 0008](../adr/0008-databases.md) |
+| 2026-11-27 | Table rows: selection boxes, dragging the selection, inline title for "New page"; resizable columns | ADR 0008 |
+| 2026-11-26 | Database views as tabs (add, rename, delete, reorder), hidden properties, view and property menus, icons for properties and views | ADR 0008 |
+| 2026-11-26 | Cover picker with tabs (Pattern, Local); dot grid and graph paper covers drawn by the app | [ADR 0017](../adr/0017-page-icons-and-covers.md) |
+| 2026-11-25 | Toward V0.1: Cmd+K search of titles, "Move to" and "Rename" in the page menu, the workspace's name renamed in place | [ADR 0018](../adr/0018-search-palette-and-workspace-name.md) |
+| 2026-11-25 | Shift+Enter: a line break inside a block; the "Mono" block font | `Page::insert_line_break`, `BlockFont::Mono` (core) |
+| 2026-11-25 | Polish: the cursor blinks with fades and glides; inline code has an inside and an outside; the ⋮⋮ handle covers its block; "Delete" and "Move to Bin" turn red | `caret_motion.rs`, `code_edges.rs` (desktop) |
+| 2026-11-24 | Covers: file dialog or dropped file, repositioning, shown through the floating sidebar; only unsaved images in memory | ADR 0017 |
+| 2026-11-24 | Block menu with search and sub-menus, menu over selected text, Lucide icons for the menus | [ADR 0012](../adr/0012-block-menu-clipboard-code.md) |
+| 2026-11-24 | Links to sub-pages: Duplicate copies the sub-page, Delete sends it to the Bin | [ADR 0011](../adr/0011-trash.md) |
+| 2026-11-24 | Hover trail on sidebar rows; top bar back above the page | [ADR 0015](../adr/0015-sidebar-hidden-floating-pinned.md) |
+| 2026-11-23 | Sidebar hidden, floating or pinned, with the paper material; paper colour per device | ADR 0015, [ADR 0016](../adr/0016-device-preferences.md) |
+| 2026-11-23 | Sidebar tree: drag and drop, keyboard, copying a page with its sub-pages | ADR 0015 |
+| 2026-11-23 | Page icons: emoji or symbol, with a picker and a forgiving English and French search | ADR 0017 |
+| 2026-11-23 | Fonts: San Francisco on macOS, Inter elsewhere; Lora and Lilex | [Design](../product/design.fr.md) |
+| 2026-11-22 | Dates in the text (`@tomorrow`), the date panel; Settings panel (Cmd+,) | [ADR 0014](../adr/0014-dates-and-reminders.md) |
+| 2026-11-20 | Text styles, Markdown shortcuts while typing, web links, a font per block, page mentions and backlinks, inline equations | [ADR 0013](../adr/0013-text-styles-mentions.md) |
+| 2026-11-20 | The Bin: deleted pages can be restored | [ADR 0011](../adr/0011-trash.md) |
+| 2026-11-20 | Block menu, copy and paste of blocks, code blocks; moving blocks with Cmd+Shift+Up/Down | ADR 0012 |
+| 2026-11-20 | Linux: windows on Wayland and X11, the window frame drawn by the app | `window_frame.rs` (desktop) |
+| 2026-11-19 | Nested blocks, folding toggles; selecting, dragging and moving whole blocks; the first UI tests | [ADR 0004](../adr/0004-pages-and-block-tree.md), [ADR 0010](../adr/0010-block-selection.md) |
+| 2026-11-19 | Databases: properties, values and rows; the table with editable cells | ADR 0008 |
+| 2026-11-19 | No data migrations before the first release | [ADR 0009](../adr/0009-no-migrations-before-first-release.md) |
+| 2026-11-17 | Saving to disk (versioned format, SQLite), encryption with a key derived from the recovery phrase, one app per workspace | [ADR 0003](../adr/0003-encrypted-local-database.md), [ADR 0007](../adr/0007-saving-pages.md) |
+
+## October 2026
+
+| Date | What | Where |
+|---|---|---|
+| 2026-10-31 | GPUI from Zed's repository, Inter shipped; the editor draws only the visible blocks (`--stress`, `--scroll-test`); motion and whiteboard prototypes | [ADR 0006](../adr/0006-gpui-from-zed-repository.md), [phase 0](phase-0-prototypes.md) |
+| 2026-10-30 | Pages and sub-pages, the sidebar, back and forward; undo and redo | ADR 0004, [ADR 0005](../adr/0005-undo-with-page-snapshots.md) |
+| 2026-10-25 | Split into three repositories; the core split into one module per object; the project renamed Atelier (formerly "Brain2") | [ADR 0002](../adr/0002-multiple-repositories.md) |

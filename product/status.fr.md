@@ -2,52 +2,71 @@
 
 > [Accueil](../README.md) › [Produit](README.fr.md)
 
-**Phase 0 : prototypes techniques**, en cours.
+Mis à jour le **30 novembre 2026**. La version détaillée et à jour, en
+anglais, est [Where we are](../roadmap/status.md) ; tout ce qui a été fait,
+date par date, est dans [l'historique](../roadmap/history.md). Les mots
+de l'app sont expliqués dans le [glossaire](../glossary.md).
 
-Ce qui existe :
+## En résumé
 
-- un **mini-éditeur de blocs** qui tourne sur Mac : texte, titres 1 à 4,
-  listes, to-do, toggles, citations, callouts, séparateurs, menu `/`,
-  raccourcis Markdown, accents et emoji ;
-- des **pages et sous-pages** (30 octobre 2026) : barre latérale avec
-  l'arbre des pages, `/page`, blocs-pages cliquables, flèches ← → (⌘[ ⌘]) et
-  fil d'Ariane. Les pages vivent en mémoire tant que l'app est ouverte
-  (pas encore d'enregistrement) ;
-- **annuler / rétablir** (30 octobre 2026) : ⌘Z et ⌘⇧Z, mot par mot pour la
-  frappe, y compris la création de pages ; ⌥⌫ et ⌘⌫ ; raccourcis adaptés au
-  clavier AZERTY ;
-- **grosses pages fluides** (31 octobre 2026) : seuls les blocs visibles sont
-  dessinés. Une page de 50 000 blocs s'ouvre en 0,2 s (au lieu de 3,7 s) et
-  occupe 164 Mo (au lieu de 2,6 Go) ; le défilement rapide ne saccade pas.
-  Test de charge : `cargo run --release -- --stress` ;
-- **enregistrement sur le disque** (17 novembre 2026) : l'app rouvre ton
-  workspace au lancement et enregistre toute seule (1 s après la dernière
-  frappe, en changeant de page, en quittant). Une seule copie de l'app peut
-  ouvrir un workspace ;
-- **chiffrement** (17 novembre 2026) : le workspace est chiffré sur le
-  disque, sa clé est dans le Trousseau, et une phrase de récupération de 24
-  mots permet de l'ouvrir ailleurs (la clé est calculée à partir d'elle).
-  Si un fichier du dossier manque ou ne correspond pas, un écran clair
-  explique quoi faire, et rien n'est effacé. Touch ID viendra avec l'app
-  signée ;
-- **supprimer une page** (30 octobre 2026) : « … » au survol d'une page dans
-  la barre latérale, puis « Move to Bin » : la page et ses sous-pages
-  vont à la corbeille (20 novembre 2026), d'où on peut les restaurer ;
-- le **cœur** (dépôt `atelier-core`), organisé en un fichier par objet
-  (`block/`, `page/`…), avec une soixantaine de tests, qui ont déjà trouvé et
-  corrigé deux bugs ;
-- la documentation (feuille de route, architecture, guide pour débuter en Rust).
+- **Une première version de test** existe : `v0.0.1-alpha`, publiée le
+  29 novembre 2026 (une image disque pour macOS et une AppImage pour
+  Linux).
+- Les **phases 0, 1 et 2** de la [feuille de route](../roadmap/README.md)
+  sont faites : l'éditeur de blocs, les pages et sous-pages,
+  l'enregistrement chiffré, l'annulation, les bases de données (tableau,
+  galerie, board, tris, filtres, dates, bases dans une page), les médias
+  et les équations.
+- La **phase 3**, la v0 utilisée tous les jours, est en cours. Déjà faits :
+  la recherche dans le contenu (⌘K), les sauvegardes automatiques et les
+  exports, la résistance aux plantages, l'import depuis Notion, le
+  squelette des whiteboards, « Collapse to page », le glisser-déposer
+  entre l'arbre et le document ouvert, le registre des raccourcis, les
+  gestes du trackpad (balayer à deux doigts pour revenir ou avancer, sur
+  macOS) et les retours haptiques ([ADR 0034](../adr/0034-trackpad-gestures-and-haptic-feedback.md)).
 
-Ce qui est décidé pour la suite (25 octobre 2026) :
+## Ce qui reste pour la v0
 
-1. **ralentir**, et reprendre le projet pas à pas pour qu'Alexandre comprenne
-   et valide chaque partie du code ;
-2. ✅ **éclater le projet en plusieurs dépôts** (`core`, `desktop`, `docs`,
-   fait le 25 octobre 2026) ;
-3. ✅ passer les textes de l'interface **en anglais** et renommer le projet en
-   **Atelier** dans le code (fait) ;
-4. **réorganiser le cœur en un fichier par objet**, ensemble, une étape à la
-   fois.
+1. **Les favoris** dans la barre latérale (gardés par le cœur).
+2. **Les rappels et les tâches** : en pause depuis le 30 novembre 2026,
+   avec une proposition prête (voir [Where we are](../roadmap/status.md#the-paused-project-reminders-and-tasks)).
+   Décidé : une tâche est une page, un rappel est une notification envoyée
+   par l'app.
+3. **Livrer la v0** : une app macOS signée et notariée (ce qui permettra
+   Touch ID), le build Linux vérifié sur une vraie machine, un journal des
+   changements, et les formats d'enregistrement figés. À partir de la
+   première version, un workspace plus ancien est mis à niveau à
+   l'ouverture, après une sauvegarde et en une seule transaction
+   ([ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)) ;
+   chaque version, dès `v0.1.0-rc.1`, laisse un « golden workspace » que
+   toutes les suivantes doivent ouvrir à l'identique, et le script de
+   release refuse une version qui l'a oublié (fait) ;
+   l'app se met à jour toute seule, depuis un flux signé, avec un canal
+   « Stable » et un canal « Release candidates »
+   ([ADR 0038](../adr/0038-updating-the-app.md)) (fait, le 3 décembre ;
+   les clés de signature officielles sont créées et la clé secrète est
+   dans GitHub ; une carte « Atelier 0.2.0 is ready » propose aussi
+   « Restart to update » hors des réglages, et « Update Atelier », sur
+   l'écran du workspace plus récent et le bandeau lecture seule, passe
+   par le Updater).
+   La mise à niveau est discrète (un court écran « Getting your workspace
+   ready… », une ligne dans les paramètres) ; une app plus ancienne
+   n'écrit jamais dans un workspace plus récent : elle l'ouvre en
+   lecture seule quand elle sait encore le lire, avec un bandeau
+   « Update Atelier », sans poignées, boutons ni menus de
+   modification (fait, le 3 décembre), sinon un écran propose de mettre Atelier à jour ou de
+   restaurer la sauvegarde d'avant la mise à jour (fait) ; les versions de développement utilisent leur propre
+   dossier « Atelier Dev » ; à partir de la 2.0, des « passerelles »
+   livrées avec l'app font passer les très vieux workspaces
+   ([ADR 0039](../adr/0039-several-versions-of-atelier-and-one-workspace.md)).
+   Ensuite, un gel : une branche `release/v0.1`, des versions candidates
+   (`-rc.1`, `-rc.2`…) qui ne reçoivent que les corrections de régressions,
+   de pertes de données et de plantages, et une semaine d'usage quotidien
+   avant la version ([ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md)).
+
+Sortis de la v0 et passés en « gros plus » : les métadonnées des pages, le
+mode sombre, Windows, les whiteboards complets (traits, tuiles), l'onglet
+« Link » des couvertures, le balayage à deux doigts sous Linux.
 
 ## Retours de test du prototype
 
@@ -55,11 +74,11 @@ Retours d'Alexandre du 25 octobre 2026 :
 
 | Retour | Statut |
 |---|---|
-| `---` ne crée pas de séparateur (reste trois tirets) | 🐛 Bug : le raccourci n'est vérifié qu'après un espace. À corriger, en commençant par un test qui échoue |
+| `---` ne crée pas de séparateur (reste trois tirets) | ✅ Corrigé : taper `---` crée un séparateur (test `typing_three_dashes_creates_a_divider`) |
 | `>` doit créer un toggle, comme Notion | ✅ Fait par Alexandre (`" ` pour la citation, `| ` pour le callout) |
-| Le toggle ne se déplie pas | Attendu : il faut d'abord l'imbrication des blocs. ✅ Décidé : un **arbre** (chaque bloc peut avoir des enfants, comme Notion), le curseur désigne un bloc par son identifiant. Ordre : **les pages d'abord, l'imbrication ensuite** ([ADR 0004](../adr/0004-pages-and-block-tree.md)) |
+| Le toggle ne se déplie pas | ✅ Fait le 19 novembre 2026 : les blocs s'imbriquent, le toggle se plie et se déplie ([ADR 0004](../adr/0004-pages-and-block-tree.md)) |
 | L'icône du callout doit être modifiable | ✅ Décidé : propriétés par bloc, à concevoir |
-| Rendu du texte moins net que Zed | ✅ Corrigé (31 octobre 2026) : bug de la police système dans GPUI 0.2.2. GPUI vient maintenant du code de Zed ([ADR 0006](../adr/0006-gpui-from-zed-repository.md)) et l'app utilise la police libre Inter |
-| Raccourcis et paramètres dans un fichier de config | Revu le 22 novembre 2026 : un écran Settings (✅ commencé), et un import/export des paramètres en JSON ou TOML à la place d'un fichier édité à la main ([§6.9](features/settings.fr.md)) |
-| Pas de sélection au clavier sur plusieurs lignes (⇧↑, ⇧↓) | À faire : sélection sur plusieurs lignes et plusieurs blocs |
+| Rendu du texte moins net que Zed | ✅ Corrigé (31 octobre 2026) : GPUI vient du code de Zed ([ADR 0006](../adr/0006-gpui-from-zed-repository.md)) ; San Francisco sur macOS, Inter sur Linux (23 novembre 2026) |
+| Raccourcis et paramètres dans un fichier de config | Revu le 22 novembre 2026 : un écran Settings (✅ fait), la liste des raccourcis (✅ 30 novembre 2026), et un import/export des paramètres plus tard ([§6.9](features/settings.fr.md)) |
+| Pas de sélection au clavier sur plusieurs lignes (⇧↑, ⇧↓) | ✅ Jugé suffisant le 30 novembre 2026 : ⇧↑ et ⇧↓ sélectionnent des blocs entiers, un de plus à chaque appui ([ADR 0010](../adr/0010-block-selection.md)) |
 | Les autres fonctions marchent | ✅ |

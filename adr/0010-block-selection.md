@@ -1,6 +1,7 @@
 # ADR 0010: Selecting, moving and dragging whole blocks
 
 - **Status**: accepted (2026-11-19)
+- **Extended by**: [ADR 0031](0031-selecting-cards-on-a-whiteboard.md) (the same rectangle selects cards on a whiteboard); 2026-11-30: Shift+Up and Shift+Down judged enough for selecting several blocks.
 - **Deciders**: Alexandre, Claude
 - **Implementation**: all three steps done on 2026-11-19: core rules
   (`atelier-core/src/page/groups.rs`, `Page::depths_for_move` in `tree.rs`),

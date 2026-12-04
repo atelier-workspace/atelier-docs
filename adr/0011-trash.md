@@ -1,6 +1,7 @@
 # ADR 0011: The trash
 
 - **Status**: accepted (2026-11-20)
+- **Words**: the app calls it the **Bin** ("Move to Bin"); the code keeps `trash`. Extended by [ADR 0025](0025-whiteboard-skeleton.md) (whiteboards go to the Bin too).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: done on 2026-11-20: `atelier-core/src/workspace/trash.rs`,
   `atelier-desktop/src/editor/trash.rs`. Revises ADR 0005 ("a trash comes with

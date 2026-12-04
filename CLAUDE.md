@@ -93,7 +93,17 @@ we agree on a new rule.
 - Docs are updated **together with** the code, in the docs repository:
   `guide/`, `architecture/`, `roadmap/` and `product/` (one page per topic;
   see the map in [README.md](README.md)). New pages go in the right folder and
-  are linked from its index page.
+  are linked from its index page. When a project is done, add it to
+  [`roadmap/history.md`](roadmap/history.md) and update
+  [`roadmap/status.md`](roadmap/status.md) (and its French summary,
+  `product/status.fr.md`).
+- **One word per thing**, as defined in the [glossary](glossary.md)
+  ("document" for a page, a database or a whiteboard; "Bin"; "data
+  source", "view block", "page block", "card"). A new word of the app goes
+  there first.
+- An ADR is an archive: once accepted, its reasoning is not rewritten.
+  When a later decision changes it, add a "Revised by ADR NNNN" line to its
+  header and update [`adr/README.md`](adr/README.md).
 - Each significant decision gets an ADR (Architecture Decision Record) in
   `adr/NNNN-short-title.md` (docs repository): context, options, decision, consequences.
 
@@ -139,11 +149,30 @@ We test extensively, at every level, to build something solid.
 
 ## Git workflow
 
-- Every repository has the same two branches.
-- **`proto`** is our working branch during prototyping. All work happens on it,
-  or on short-lived branches cut from it and merged back.
-- **`main`** is for releases only. It only receives merges from `proto` when we
-  cut a release, and each release is tagged `vX.Y.Z`.
+- Every repository has the same branches.
+- **`proto`** is our working branch. All work happens on it, or on
+  short-lived branches cut from it and merged back (`feat/…`, `test/…`).
+- **`main`** is for releases only. It only receives merges from a release
+  branch, and each release is tagged `vX.Y.Z`.
+- **A release has two phases**
+  ([ADR 0036](adr/0036-release-cycle-open-window-and-freeze.md)):
+  - **open window**: features, refactors and saved-format changes come
+    into `proto`;
+  - **freeze**: we cut `release/vX.Y` from `proto` and tag
+    `vX.Y.0-rc.1`. That branch only takes, each with its failing test,
+    fixes for a regression, a loss of data, a crash, a security problem
+    or a broken build, plus docs. Everything else, even a real fix of an
+    old subtle bug, waits for the next window. No saved-format change.
+    Each fix gives a new `-rc.N` and is merged back into `proto`.
+  - a candidate becomes the release once Alexandre has used it every day
+    for a week with no new fix.
+- **A fix is a change.** Never call a fix safe because it is "just a fix"
+  or because tests pass: say whether the bug is a regression or an old
+  one, and what the fix could break.
+- **Say the size.** Every walk-through gives the diff's size
+  (`git diff --shortstat`). Past about 500 changed lines, split the
+  change or put it on its own branch. Big batches of new tests go on a
+  `test/…` branch: their fixes come in small steps, in an open window.
 - Never commit directly to `main`. Never push or force-push without asking.
 - Claude commits only when Alexandre asks or approves a proposed commit.
 - Commits are small, in English, and follow
@@ -155,6 +184,7 @@ We test extensively, at every level, to build something solid.
 ```bash
 # in any repository
 scripts/check.sh                          # everything, before a commit
+                                          # (in atelier-docs: the links)
 
 # in atelier-core/
 cargo test                                # all core tests

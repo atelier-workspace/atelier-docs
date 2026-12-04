@@ -1,6 +1,7 @@
 # ADR 0006: GPUI from Zed's repository, pinned to one commit
 
 - **Status**: accepted (2026-10-31)
+- **Revised on 2026-11-23** (no ADR; see the [design page](../product/design.fr.md)): the interface uses San Francisco, the system font, on macOS, and Inter only on Linux.
 - **Deciders**: Alexandre, Claude
 - **Implementation**: `atelier-desktop/Cargo.toml` (2026-10-31). Study:
   [Is GPUI right for Atelier's interface?](../research/gpui-evaluation.md)
