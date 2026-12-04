@@ -28,8 +28,26 @@
 
 ### Couleurs
 
-❓ À définir (la palette actuelle du prototype est proche de Notion :
-texte gris foncé chaud sur blanc, un accent bleu).
+✅ Décidé le 4 décembre 2026
+([ADR 0044](../adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md)),
+pas encore dans l'app :
+
+- **plat par défaut** : ni la fenêtre, ni la page, ni les blocs n'ont
+  d'ombre ; ils se détachent par un trait de 1 px, un gris tiré vers la
+  teinte de l'app, comme un dessin technique ;
+- **toute la palette découle de la teinte**, en clair comme en sombre, en
+  OKLCH ; les gris n'en prennent presque rien (intensité 0.001) : ce sont
+  les traits et l'accent qui portent la couleur ;
+- **un accent** (liens, focus, sélection) et **une couleur de CTA** qui en
+  découle, plus douce, pour les boutons d'action, le chargement,
+  « What's new? » et la mise à jour ; le rouge reste pour ce qui détruit ;
+- une to-do cochée a une **coche blanche** ;
+- **sept teintes**, au choix de l'appareil : **Blue** (par défaut, un
+  cobalt avec un CTA « denim »), Ink (vers l'indigo), Sage, Lilac, Blush,
+  Sand, et **Carbon**, le gris graphite d'un crayon à papier ;
+- un **mode sombre** « papier de nuit », légèrement teinté, jamais noir.
+
+Le spécimen de référence est `design-protos/palette-specimen.html`.
 
 ### Menus
 
@@ -62,6 +80,18 @@ La couleur du papier se choisit dans les Settings : Natural, **Ice** (par
 défaut, `#dfe8ec` une fois teinté), Mist, Sage, Lilac, Blush, Sand, Slate.
 Ce choix est une préférence **de l'appareil**, valable pour tous les espaces
 ([ADR 0016](../adr/0016-device-preferences.md)).
+
+✅ Décidé le 4 décembre 2026, pas encore dans l'app
+([ADR 0044](../adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md)) :
+ces huit couleurs deviennent les sept teintes de l'app (voir Couleurs). Le
+Paper sert à **tout ce qui flotte**, et seulement à ça : la barre latérale
+flottante et les menus, les seuls éléments avec une ombre (`0 6 24`, noir à
+10 %). En clair, un menu est un **papier calque** : surface à 92 %, flou de
+24, ce qui passe dessous perd sa couleur. En sombre, le menu a le même
+papier que la barre flottante. Dans le Paper, les gris des champs, des
+survols et de la page ouverte prennent un peu de la teinte. Le grain reste
+celui d'aujourd'hui (6 % sur la feuille, 5 % sur le Paper), en clair comme
+en sombre ; la page n'en a pas.
 
 ## L'icône de l'app
 

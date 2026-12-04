@@ -1,6 +1,7 @@
 # ADR 0016: Device preferences for the app's look
 
 - **Status**: accepted (2026-11-23)
+- **Revised by**: [ADR 0044](0044-a-flat-visual-system-with-tints-and-dark-mode.md) (the paper colours become the app's tints).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: `preferences.rs` and `PaperColor` in `theme.rs`, in the
   desktop app.
