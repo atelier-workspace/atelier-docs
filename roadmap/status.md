@@ -93,7 +93,7 @@ Decided on 2026-11-29: **a task is a page**, with no object of its own;
 ## Outside the v0
 
 Moved to the "big pluses" ([product spec](../product/features/big-pluses.fr.md)):
-page metadata, dark mode (colours are already tokens in `theme.rs`),
+page metadata (dark mode came with the visual system of ADR 0044),
 Windows, full whiteboards (strokes, tiles; they make sense with the
 iPad), the cover picker's "Link" tab, compressing images in the app,
 importing and exporting settings, the two-finger swipe on Linux.

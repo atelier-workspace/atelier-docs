@@ -69,8 +69,8 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
    de pertes de données et de plantages, et une semaine d'usage quotidien
    avant la version ([ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md)).
 
-Sortis de la v0 et passés en « gros plus » : les métadonnées des pages, le
-mode sombre, Windows, les whiteboards complets (traits, tuiles), l'onglet
+Sortis de la v0 et passés en « gros plus » : les métadonnées des pages
+(le mode sombre est arrivé avec le système visuel de l'ADR 0044), Windows, les whiteboards complets (traits, tuiles), l'onglet
 « Link » des couvertures, le balayage à deux doigts sous Linux.
 
 ## Retours de test du prototype

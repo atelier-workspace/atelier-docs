@@ -44,8 +44,9 @@
     description, dates de création et de dernière modification, auteur.
     Alexandre les ajoute d'abord dans ses prototypes d'interface
     ([§6.1](documents.fr.md))
-16. **Mode sombre** (sorti de la V0 le 29 novembre 2026) : les couleurs
-    sont déjà des variables dans `theme.rs` ([§6.8](settings.fr.md))
+16. **Mode sombre** (sorti de la V0 le 29 novembre 2026) : fait le
+    4 décembre 2026 avec le nouveau système visuel ([ADR 0044](../../adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md)),
+    réglage « Appearance » : System, Light ou Dark ([§6.8](settings.fr.md))
 17. **Version Windows** (retirée des plateformes visées le 29 novembre
     2026) : GPUI et SQLCipher tournent sous Windows, mais l'app n'y est ni
     testée ni empaquetée. Il faudra alors une icône `.ico` et le coffre de

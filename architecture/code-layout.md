@@ -153,9 +153,15 @@ atelier-desktop/
 │   │   └── test_support    UI tests in GPUI's test window
 │   ├── navigation.rs       back and forward between documents
 │   ├── haptics.rs          the trackpad's haptic clicks (ADR 0034)
-│   ├── theme.rs            design tokens: colours, sizes, fonts
+│   ├── theme/              design tokens (ADR 0044)
+│   │   ├── colour          OKLCH to Hsla, mixing, contrast
+│   │   ├── tint, appearance  what the user picks: the tint, light/dark/system
+│   │   ├── palette/        the colour tokens, the rules of each mode, derived roles
+│   │   ├── active          the palette in use, as GPUI global state
+│   │   ├── paper           how the sheet and the Paper are drawn
+│   │   └── fonts, layout, blocks, menus, whiteboard  the sizes
 │   ├── fonts.rs            the fonts shipped with the app
-│   ├── preferences.rs      this device's preferences (paper colour, window buttons)
+│   ├── preferences.rs      this device's preferences (tint, appearance, window buttons)
 │   ├── page_icons.rs, icon_search.rs  the icon catalogue and its search
 │   ├── window_frame.rs     the window's frame on Linux
 │   ├── app_log.rs          the log file and the crash mark (ADR 0020)

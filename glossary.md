@@ -77,7 +77,8 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Slash menu** | The menu opened by typing `/`, to insert a block. | | menu `/` |
 | **Collapse to page** | Putting selected blocks or cards into a new page that takes their place. | `collapsing.rs` | « Collapse to page » |
 | **Paper** | The material of everything that floats: the floating sidebar and the menus. | `material.rs` | papier |
-| **Tint** | The app's colour, chosen per device (Blue, Ink, Sage, Lilac, Blush, Sand, Carbon): it gives the hue of the greys, the strokes, the accent and the CTA colour ([ADR 0044](adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md)). | `PaperColor` until it is renamed | teinte |
+| **Tint** | The app's colour, chosen per device (Blue, Ink, Sage, Lilac, Blush, Sand, Carbon): it gives the hue of the greys, the strokes, the accent and the CTA colour ([ADR 0044](adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md)). | `Tint` | teinte |
+| **Appearance** | Light, dark, or as the system shows: the setting that picks the mode the app is drawn in. | `Appearance`, `Mode` | apparence |
 | **Stroke** | The 1 px line that sets parts apart instead of a shadow, a grey pulled toward the tint. | | trait |
 | **Accent** / **CTA colour** | The accent marks links, focus and selected text; the CTA colour, derived from it, fills the buttons that act. | | accent / couleur d'action |
 | **Swipe** | Two fingers moving sideways on the trackpad, to go back or forward; a round **swipe arrow** shows the way at the page's edge. Past a point the swipe is **armed** (the arrow turns blue): lifting the fingers then goes there. | `navigation_gestures.rs` | balayage, flèche de balayage, armé |

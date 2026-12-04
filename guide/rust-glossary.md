@@ -992,3 +992,31 @@ the release workflow and `scripts/install-candidate.sh`; both set at once
 fails the build. Like a constant fixed when a game is packaged (a
 Blueprint's default value baked into the build), or a value a JavaScript
 bundler replaces in the code (`process.env.NODE_ENV`).
+
+## State shared by the whole app: GPUI's `Global`
+A GPUI app can keep one value of a type for the whole app: the type
+implements the empty trait `Global` (a marker, like the `Copy` of
+[The Book, ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html)),
+`cx.set_global(value)` stores it, and `cx.try_global::<T>()` reads it,
+`None` before anything was stored. Storing a new value and calling
+`cx.refresh_windows()` redraws every window with it.
+
+In Atelier: the theme in use (`ActiveTheme`, `theme/active.rs`) holds the
+tint, the appearance and the palette; `theme::palette(cx)` reads it, or a
+default palette when none is installed (in tests). Like a variable of the
+Game Instance in Unreal: one copy, reachable from every widget that has
+the context.
+
+## Copying a value before a closure that outlives the function
+A closure that GPUI keeps (`drag_over`, `on_click`, a `canvas`'s paint)
+runs later, after the function that built it has returned, so it can't
+borrow the function's arguments: the compiler says "borrowed data escapes"
+([The Book, ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html),
+capturing with `move`). Copy what the closure needs first, then move the
+copy in. A closure that runs at once (`.hover(|style| …)`) may borrow.
+
+In Atelier: `let drop_target = theme::palette(cx).drop_target();` then
+`.drag_over(move |style, …| style.bg(drop_target))` (`cover_picker.rs`).
+A canvas's paint closure gets its own `cx` and reads the palette there.
+Like copying a value into a JavaScript closure instead of keeping a
+reference to an object that may be gone when it runs.

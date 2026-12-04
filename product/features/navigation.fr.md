@@ -91,7 +91,7 @@
 - ✅ **Traînée au survol** (24 novembre 2026) : le survol d'une page de la
   barre latérale s'allume tout de suite et s'éteint en 160 ms quand la souris
   part. Balayer vite une liste laisse une petite traînée de deux ou trois
-  lignes qui s'effacent. Réglage : `HOVER_TRAIL_FADE_MS` dans `theme.rs`.
+  lignes qui s'effacent. Réglage : `HOVER_TRAIL_FADE_MS` dans `theme/layout.rs`.
   Les liens vers des sous-pages, dans les pages, ont le même survol (mêmes
   coins arrondis, même traînée)
 - ✅ **Barre du haut** (24 novembre 2026) : opaque, au-dessus de la page, sans

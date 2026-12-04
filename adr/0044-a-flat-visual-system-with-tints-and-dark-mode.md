@@ -5,10 +5,12 @@
 - **Revises**: [ADR 0016](0016-device-preferences.md) (the paper colours
   become the app's tints), [ADR 0042](0042-the-window-on-the-dot-grid.md)
   (the colour of the sheet, of the dots and of the page's outline).
-- **Implementation**: not started. The reference is the specimen
-  `design-protos/palette-specimen.html` (outside the repositories, like the
-  other prototypes), to be ported into `theme.rs` and `editor/material.rs`
-  in the desktop app.
+- **Implementation**: 2026-12-04, the `theme/` module (palette, tints,
+  appearance), `editor/material.rs`, `editor/menu.rs`, `preferences.rs`
+  and `editor/settings.rs` in the desktop app. The reference is the
+  specimen `design-protos/palette-specimen.html` (outside the
+  repositories, like the other prototypes). The appearance is a setting
+  (System, Light, Dark), see ADR 0016.
 
 ## Context
 
