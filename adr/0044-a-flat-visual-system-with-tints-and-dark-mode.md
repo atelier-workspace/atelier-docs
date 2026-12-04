@@ -12,7 +12,8 @@
   repositories, like the other prototypes). The appearance is a setting
   (System, Light, Dark), see ADR 0016.
 - **Revised by**: [ADR 0045](0045-secondary-text-reads-at-body-text-contrast.md)
-  (`text-muted` in light mode).
+  (`text-muted` in light mode), [ADR 0046](0046-the-system-tint-follows-the-accent-colour.md)
+  (a "System" tint, the default).
 
 ## Context
 

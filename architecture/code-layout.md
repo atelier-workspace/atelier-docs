@@ -153,9 +153,11 @@ atelier-desktop/
 │   │   └── test_support    UI tests in GPUI's test window
 │   ├── navigation.rs       back and forward between documents
 │   ├── haptics.rs          the trackpad's haptic clicks (ADR 0034)
+│   ├── system_accent.rs    the system's accent colour, for the "System" tint (ADR 0046)
 │   ├── theme/              design tokens (ADR 0044)
 │   │   ├── colour          OKLCH to Hsla, mixing, contrast
 │   │   ├── tint, appearance  what the user picks: the tint, light/dark/system
+│   │   ├── tint_choice     a tint or "System", the tint nearest to the system's accent
 │   │   ├── palette/        the colour tokens, the rules of each mode, derived roles
 │   │   ├── active          the palette in use, as GPUI global state
 │   │   ├── paper           how the sheet and the Paper are drawn
