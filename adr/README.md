@@ -57,4 +57,5 @@ Consequences.
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
 | 0042 | [The window on the dot grid](0042-the-window-on-the-dot-grid.md) | 2026-12-04 | accepted; revised by [0044](0044-a-flat-visual-system-with-tints-and-dark-mode.md) |
 | 0043 | [Official versions, local release candidates, one update channel](0043-official-versions-and-local-release-candidates.md) | 2026-12-04 | accepted |
-| 0044 | [A flat visual system, with tints and a dark mode](0044-a-flat-visual-system-with-tints-and-dark-mode.md) | 2026-12-04 | accepted |
+| 0044 | [A flat visual system, with tints and a dark mode](0044-a-flat-visual-system-with-tints-and-dark-mode.md) | 2026-12-04 | accepted; revised by [0045](0045-secondary-text-reads-at-body-text-contrast.md) |
+| 0045 | [Secondary text reads at body-text contrast](0045-secondary-text-reads-at-body-text-contrast.md) | 2026-12-04 | accepted |
