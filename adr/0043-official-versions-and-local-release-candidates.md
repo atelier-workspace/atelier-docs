@@ -10,7 +10,14 @@
   third kind of build, the local release candidate; no channel to switch).
 - **Builds on**: [ADR 0037](0037-data-migrations-from-the-first-release.md)
   (the before-upgrade backup).
-- **Implementation**: to do, in small steps (see Consequences).
+- **Implementation**: built on 2026-12-04. `atelier-desktop`:
+  `src/build_kind.rs` (the three kinds and `APP_VERSION`), one feed in
+  `src/updates/`, `scripts/release.sh` and the release workflow (plain
+  `vX.Y.Z` tags), `scripts/install-candidate.sh`.
+  - Tried on 2026-12-04 by Alexandre: the installed 0.0.2 (on "Release
+    candidates") found `v0.0.4` through `candidates.json`, downloaded and
+    installed it; then `install-candidate.sh 0.0.5-rc.1` replaced it with
+    the candidate, which keeps its updates on.
 
 ## Context
 
