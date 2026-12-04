@@ -17,7 +17,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
-| 2026-12-05 | A "System" tint, the default: the tint nearest to the system's accent colour, read on macOS when the window comes back to the front | [ADR 0046](../adr/0046-the-system-tint-follows-the-accent-colour.md) |
+| 2026-12-05 | A "System" tint, the default: the tint nearest to the system's accent colour, read on macOS and through the Linux desktop portal (GNOME, KDE) when the window comes back to the front | [ADR 0046](../adr/0046-the-system-tint-follows-the-accent-colour.md) |
 | 2026-12-04 | A flat visual system: a palette computed in OKLCH from the tint (Blue, Ink, Sage, Lilac, Blush, Sand, Carbon) and the mode; dark mode with an "Appearance" setting (System, Light, Dark); 1 px strokes instead of shadows, one overlay shadow, menus of tracing paper (light) or Paper (dark); `theme.rs` split into the `theme/` module | [ADR 0044](../adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md) |
 | 2026-12-04 | Official versions are plain numbers, the app follows one update feed, release candidates are built and installed locally (`scripts/install-candidate.sh`, a third kind of build that keeps the real workspace and its updates) | [ADR 0043](../adr/0043-official-versions-and-local-release-candidates.md) |
 

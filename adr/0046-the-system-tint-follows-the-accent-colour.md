@@ -8,8 +8,8 @@
   `preferences.txt`).
 - **Implementation**: 2026-12-05, `theme/tint_choice.rs`,
   `theme/active.rs`, `system_accent.rs`, `preferences.rs` and
-  `editor/settings.rs` in the desktop app. macOS only for now; GNOME
-  comes next.
+  `editor/settings.rs` in the desktop app; on Linux (GNOME, KDE), the
+  desktop portal, 2026-12-05.
 
 ## Context
 
@@ -55,14 +55,20 @@ How the app hears of a change, on macOS:
   Blush (5°) and Sand (70°). Ink is never picked: it is too close to Blue.
   Blush catches at 5° rather than its own 15°, so a red goes to Blush and
   an orange to Sand.
-- Where the system gives no accent (Windows, older GNOME, for now every
-  Linux), `System` is Blue.
+- Where the system gives no accent (Windows, GNOME before 47, a desktop
+  without the portal), `System` is Blue.
 - macOS: the accent is read with `NSColor.controlAccentColor`, in sRGB, at
   launch and each time the main window comes back to the front. This uses
   the `NSColor`, `NSColorSpace` and `objc2-core-foundation` features of
   `objc2-app-kit`, already a dependency (approved on 2026-12-05).
-- GNOME (next step): the XDG desktop portal's `accent-color`, followed
-  live through its `SettingChanged` signal.
+- Linux: the XDG desktop portal's `accent-color` (GNOME 47 and later,
+  KDE), read with `ashpd` 0.13 (MIT, already built for GPUI with the same
+  features; approved on 2026-12-05), at launch and when the main window
+  comes back to the front, like on macOS. The portal answers
+  asynchronously: the app starts in Blue and takes the tint when the
+  answer comes. Following its `SettingChanged` signal live was left out:
+  it needs a second dependency to read the stream, for a change the user
+  makes while the app is in the background anyway.
 
 | System accent | Tint |
 |---|---|

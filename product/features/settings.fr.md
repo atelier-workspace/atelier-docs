@@ -55,7 +55,8 @@
   [ADR 0046](../../adr/0046-the-system-tint-follows-the-accent-colour.md)) :
   un choix « System », par défaut, avant les pastilles : la teinte la plus
   proche de la couleur d'accentuation du Mac (relue quand la fenêtre
-  revient au premier plan). Sur GNOME : à venir ; ailleurs : Blue.
+  revient au premier plan). Sous Linux (GNOME 47 et plus, KDE), via le
+  portail du bureau, de la même façon ; ailleurs : Blue.
 - Gestion des workspaces (nom, couleur)
 - Page d'accueil au lancement
 - Gestion de la synchronisation
