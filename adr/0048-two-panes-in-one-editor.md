@@ -5,7 +5,9 @@
 - **Implementation**: step 1 on 2026-12-05 (`editor/pane.rs`, branch
   `refactor/pane` of the desktop app); step 2 on 2026-12-05
   (`editor/side_panel.rs`, branch `feat/side-panel`); its motion on
-  2026-12-05 (`editor/panel_motion.rs`, branch `feat/panel-motion`).
+  2026-12-05 (`editor/panel_motion.rs`, branch `feat/panel-motion`);
+  step 3 on 2026-12-05 (`editor/panel_resize.rs`, branch
+  `feat/panel-resize`).
 
 ## Context
 

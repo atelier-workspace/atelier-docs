@@ -347,9 +347,16 @@ les vues. Un seul éditeur montre alors deux
   2026). Il glisse depuis le bord droit de la page à l'ouverture (260 ms)
   et y repart à la fermeture (210 ms) ; avec ⌘O, il s'agrandit par-dessus la page
   jusqu'à la remplacer (330 ms), en gardant son curseur et son défilement, le
-  contenu de la page apparaissant en fondu. À venir : On le redimensionne par crans, calés sur l'écart de la grille de
-  points du fond, avec un retour haptique à chaque cran ; la largeur est
-  retenue pour toute l'app.
+  contenu de la page apparaissant en fondu. On le redimensionne en
+  tirant son bord gauche, par crans calés sur la grille de points du
+  fond, avec un retour haptique à chaque cran ; il garde au moins 360 px
+  et laisse toujours 216 px de page ; sa largeur est retenue pour toute
+  l'app, dans les préférences de l'appareil. Tant que le bord est tenu,
+  le curseur de redimensionnement reste affiché partout dans la fenêtre,
+  et la couverture garde sa largeur sous un flou très fort ; une fois le
+  bord lâché, elle revient nette en fondu, à la nouvelle largeur. Les
+  boutons des couvertures (des deux volets) ne s'affichent pas pendant
+  ce temps.
 - **Au centre**, par-dessus la vue ;
 - **Pleine page**, comme aujourd'hui.
 

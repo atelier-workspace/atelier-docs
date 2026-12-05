@@ -17,6 +17,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-05 | The side panel is resized: its left edge is dragged in steps of the dot grid, with a haptic tick at each step, between 360 px and 216 px of page left in view; its width is kept in the device's preferences for every panel. While the edge is held, the resize cursor stays over the whole window and the panel's cover keeps its width under a strong Gaussian blur, then fades back in, sharp, at the new width; the covers' buttons stay hidden | [ADR 0048](../adr/0048-two-panes-in-one-editor.md), `panel_resize.rs` (desktop) |
 | 2026-12-05 | Covers fade between pages: going to another page (in full page or in the side panel), its cover fades in over the cover left (220 ms); the side panel keeps its cover's frame when it changes row | `page_cover.rs` (desktop) |
 | 2026-12-05 | The side panel moves: it slides in from the page's right edge and out again (closed at once, out of reach while it leaves); on ⌘O it grows over the page it covers and becomes the page, keeping its caret and scroll, the page's content fading in | [ADR 0048](../adr/0048-two-panes-in-one-editor.md), `panel_motion.rs`, `motion.rs` (desktop) |
 | 2026-12-05 | Back and forward return to where a page was left: the item at the top, named by what it shows (a block, a database row), and the tables' sideways scroll; ready for a table of contents | [ADR 0049](../adr/0049-scroll-anchors.md), `scroll_anchor.rs` (desktop) |
