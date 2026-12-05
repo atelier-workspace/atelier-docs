@@ -61,3 +61,4 @@ Consequences.
 | 0045 | [Secondary text reads at body-text contrast](0045-secondary-text-reads-at-body-text-contrast.md) | 2026-12-04 | accepted |
 | 0046 | [The "System" tint follows the system's accent colour](0046-the-system-tint-follows-the-accent-colour.md) | 2026-12-05 | accepted |
 | 0047 | [Moving rows in a sorted view](0047-moving-rows-in-a-sorted-view.md) | 2026-12-05 | accepted |
+| 0048 | [Two panes in one editor](0048-two-panes-in-one-editor.md) | 2026-12-05 | accepted |

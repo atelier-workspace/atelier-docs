@@ -318,15 +318,19 @@ viendront ensuite.
   le board, appuyer sur une valeur puis
   bouger déplace toujours la carte. En lecture seule, un clic sur une
   valeur ouvre la page.
-- La flèche **retour**, après avoir ouvert une page depuis un bloc de vue,
-  revient sur la page qui contient le bloc, pas sur la base.
+- ✅ La flèche **retour**, après avoir ouvert une page depuis un bloc de vue,
+  revient sur la page qui contient le bloc, pas sur la base : c'était
+  déjà le cas, un test le garde (5 décembre 2026).
 - **Verrouiller la base** (« Lock database ») : vaut pour la base entière
   et toutes ses vues, partout. On peut encore ajouter et supprimer des
   pages, mais plus changer les filtres, les tris, les propriétés, ni les
   valeurs dans les vues (elles restent modifiables dans la page).
 
 **Ouvrir une page de base**, au choix dans les réglages de chaque vue
-(réglage de la vue, pas de la base) :
+(réglage de la vue, pas de la base ; il vient avec la montée de format
+groupée). D'ici là, une fois prêt, le panneau à droite est le
+comportement de toutes les vues. Un seul éditeur montre alors deux
+**volets**, la page et le panneau (ADR 0048) :
 
 - **Panneau à droite** : la page s'ouvre dans un panneau flottant, la
   moitié de l'app au départ, entièrement modifiable (propriétés, contenu)
