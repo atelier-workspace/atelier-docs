@@ -289,22 +289,30 @@ viendront ensuite.
 **Communs à toutes les vues**
 
 - ✅ Recliquer sur une propriété dont le menu est ouvert ferme le menu.
-- Créer une vue demande tout de suite son type (tableau, galerie, board)
-  et son nom.
+- ✅ Créer une vue demande tout de suite son type (tableau, galerie, board)
+  et son nom : le « + » après les onglets ouvre un petit menu, un champ
+  de nom (vide, la vue prend le nom de son type) puis Table, Board et
+  Gallery. On tape le nom tout de suite ; Haut et Bas choisissent la
+  mise en page (Table au départ), Entrée crée la vue, un clic aussi.
 - ✅ **Déplacer une ligne** en la prenant n'importe où : un appui suivi d'un
   mouvement la déplace, un clic sans mouvement édite la cellule. Si la vue
   est triée, l'ordre affiché devient l'ordre manuel, le tri est retiré
   et une carte le dit, avec ⌘Z pour revenir
   ([ADR 0047](../../adr/0047-moving-rows-in-a-sorted-view.md)).
-- Déplacer les **colonnes** d'un tableau par glisser-déposer.
+- Déplacer les **colonnes** d'un tableau par glisser-déposer. L'ordre
+  est **propre à chaque vue** : il change le format enregistré, il vient
+  donc avec les autres réglages de vue (un seul changement de format).
 - **Changer la source** d'un bloc de vue : le brancher sur une autre base.
 - Un bloc de vue montre le **nom de la base en grand** (taille titre 1 ou
   2) au lieu du petit lien ; un clic ouvre la base. Un réglage de la vue
   le cache.
-- Changer l'**icône** d'une page depuis le tableau (à côté du titre) et
-  depuis les cartes, sans ouvrir la page.
+- ✅ Changer l'**icône** d'une page depuis le tableau (à côté du titre) et
+  depuis les cartes, sans ouvrir la page : un clic sur l'icône ouvre le
+  sélecteur d'icônes ; il n'ouvre pas la page et ne déplace pas la ligne.
 - Sur les cartes (galerie, board), **chaque valeur affichée s'édite** d'un
-  clic dessus ; un clic ailleurs sur la carte ouvre la page.
+  clic dessus ; un clic ailleurs sur la carte ouvre la page. Au survol de
+  la carte, les propriétés vides apparaissent en gris discret (leur nom),
+  cliquables pour les remplir ; au repos, la carte ne les montre pas.
 - La flèche **retour**, après avoir ouvert une page depuis un bloc de vue,
   revient sur la page qui contient le bloc, pas sur la base.
 - **Verrouiller la base** (« Lock database ») : vaut pour la base entière

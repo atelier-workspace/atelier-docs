@@ -17,6 +17,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-05 | Database views, editing in place: a row's icon changes from the table and the cards without opening the page; "+" after the view tabs asks the new view's name and layout | `icon_picker.rs`, `view_menu.rs` (desktop) |
 | 2026-12-05 | Database views, cards: gallery and board cards resting in the menus' neutral colour with the Paper's grain, lifting under the pointer (150 ms, 3 px, a small shadow, a hint of tint); the gallery fills its width, cards stretched to line up with "New"; board groups on their option's colour | `card_lift.rs`, `gallery.rs`, `board.rs` (desktop) |
 | 2026-12-05 | Database views, Shift in the table: Shift+click on the row boxes selects a range (previewed while Shift is held over a box), Shift+click on a checkbox cell gives its value to the range and to the selected rows | `row_selection.rs` (desktop) |
 | 2026-12-05 | Database views, first batch: a second click on a column header closes its menu, which opens centred under the column; a row is dragged by any of its cells; moving a row in a sorted view takes the shown order, removes the sort and says so; a double click on a column's edge fits it to its content | [ADR 0047](../adr/0047-moving-rows-in-a-sorted-view.md) |

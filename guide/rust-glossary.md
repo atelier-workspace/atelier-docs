@@ -1073,3 +1073,19 @@ In Atelier: `values.zip(database)` in `render_row_card`
 (`editor/gallery.rs`): a card's value needs both the row's values and
 its database. Like `a && b && f(a, b)` in JavaScript, with the types
 checked.
+
+## An `Option` inside an `Option`: `.flatten()`
+
+`condition.then(|| make())` gives `Some(make())` when the condition
+holds, `None` otherwise, calling `make` only when needed (unlike
+`then_some`, which builds its value first)
+([`bool::then`](https://doc.rust-lang.org/std/primitive.bool.html#method.then)).
+When `make` itself returns an `Option`, the result is an
+`Option<Option<T>>`; `.flatten()` folds it into one `Option<T>`, `None`
+if either is `None`
+([`Option::flatten`](https://doc.rust-lang.org/std/option/enum.Option.html#method.flatten)).
+
+In Atelier: `self.is_new_view_menu_open(owner).then(|| self.render_view_menu(cx)).flatten()`
+in `render_view_tabs` (`editor/table.rs`): the menu is drawn under "+"
+only when it is open there, and drawing it can itself give nothing.
+Like `open ? renderMenu() ?? null : null` in JavaScript.
