@@ -17,6 +17,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-05 | Back and forward return to where a page was left: the item at the top, named by what it shows (a block, a database row), and the tables' sideways scroll; ready for a table of contents | [ADR 0049](../adr/0049-scroll-anchors.md), `scroll_anchor.rs` (desktop) |
 | 2026-12-05 | The side panel: a page opened from a database view opens in a panel on the right, half of the window, editable like the main page; its buttons on the left: × or Escape closes it, as does any page change, and ⌘O or its button (its tooltip gives the shortcut) opens it in full page; a press on either side gives that side the keyboard; a row page's options wrap onto more lines; fixed: a menu opened over a page with a cover crashed the app | [ADR 0048](../adr/0048-two-panes-in-one-editor.md), `side_panel.rs` (desktop) |
 | 2026-12-05 | Database views, card values edited in place: a click on a card's value edits it as in the table, a click elsewhere opens the page; an empty value is filled in on the page | `gallery.rs`, `card_drag.rs` (desktop) |
 | 2026-12-05 | Database views, editing in place: a row's icon changes from the table and the cards without opening the page; "+" after the view tabs asks the new view's name and layout | `icon_picker.rs`, `view_menu.rs` (desktop) |

@@ -321,6 +321,11 @@ viendront ensuite.
 - ✅ La flèche **retour**, après avoir ouvert une page depuis un bloc de vue,
   revient sur la page qui contient le bloc, pas sur la base : c'était
   déjà le cas, un test le garde (5 décembre 2026).
+- ✅ En revenant en arrière (ou en avant) sur une base, on retrouve
+  l'endroit où on l'avait quittée : la ligne ouverte en pleine page est
+  là où on l'avait laissée, même si un tri l'a déplacée entre-temps
+  (ADR 0049, 5 décembre 2026). La même ancre servira aux futures tables
+  des matières.
 - **Verrouiller la base** (« Lock database ») : vaut pour la base entière
   et toutes ses vues, partout. On peut encore ajouter et supprimer des
   pages, mais plus changer les filtres, les tris, les propriétés, ni les

@@ -1095,3 +1095,30 @@ In Atelier: `self.is_new_view_menu_open(owner).then(|| self.render_view_menu(cx)
 in `render_view_tabs` (`editor/table.rs`): the menu is drawn under "+"
 only when it is open there, and drawing it can itself give nothing.
 Like `open ? renderMenu() ?? null : null` in JavaScript.
+
+## The same work on two lists: `for list in [&mut a, &mut b]`
+
+An array can hold mutable borrows of two different fields; a `for` loop
+over it runs the same code on each, one after the other. The Book's
+[ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)
+explains why this is allowed: the two borrows are of different fields,
+so they don't overlap. Inside, `steps.dedup_by(|later, earlier| …)`
+removes an item equal to the one just before it, by a test we choose
+([`Vec::dedup_by`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.dedup_by)).
+
+In Atelier: `NavigationHistory::retain_pages` (`navigation.rs`) cleans
+the back and the forward steps the same way. Like
+`for (const steps of [back, forward]) { … }` in JavaScript.
+
+## Subtracting without going below zero: `checked_sub`
+
+`len.checked_sub(1)` is `Some(len - 1)`, or `None` when `len` is 0,
+where a plain `len - 1` would panic in a debug build
+([`usize::checked_sub`](https://doc.rust-lang.org/std/primitive.usize.html#method.checked_sub);
+the Book's [ch. 3.2](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow)
+explains integer overflow). With `let … else`, an empty list stops the
+function early.
+
+In Atelier: `scroll_to_anchor` (`editor/scroll_anchor.rs`) finds the last
+item of the page's list, and does nothing for an empty list. Like
+`if (items.length === 0) return;` in JavaScript, enforced by the type.

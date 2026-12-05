@@ -133,6 +133,7 @@ atelier-desktop/
 │   ├── editor/             the window (one Editor, one module per feature)
 │   │   ├── mod.rs          Editor: input, the page's blocks, saving, render()
 │   │   ├── pane.rs         Pane: the page on screen (caret, selections, block list, drags; ADR 0048)
+│   │   ├── scroll_anchor.rs  places in a page: the anchor at the top, scrolling back to it (ADR 0049)
 │   │   ├── side_panel.rs   the side panel: the parked pane, opening, closing, drawing it (ADR 0048)
 │   │   ├── text and blocks: caret_motion, code_edges, text_styles, link_editor,
 │   │   │   inline_objects, mentions, equation_editor, equation_render,
@@ -153,7 +154,7 @@ atelier-desktop/
 │   │   ├── backups, export_screen, import_screen
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
 │   │   └── test_support    UI tests in GPUI's test window
-│   ├── navigation.rs       back and forward between documents
+│   ├── navigation.rs       back and forward between documents, the place each step returns to (ADR 0049)
 │   ├── haptics.rs          the trackpad's haptic clicks (ADR 0034)
 │   ├── system_accent.rs    the system's accent colour, for the "System" tint (ADR 0046)
 │   ├── theme/              design tokens (ADR 0044)
