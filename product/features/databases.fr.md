@@ -311,10 +311,12 @@ viendront ensuite.
 - ✅ Dans une base dans une page, les onglets des vues, les paramètres et
   le bouton « New » restent en place ; seul le tableau (ou le board)
   défile de côté (5 décembre 2026).
-- ✅ Une base dans une page montre **25 lignes**, puis 25 de plus chaque
-  fois qu'on fait défiler vers le bas avec le bas du bloc à l'écran (être
-  visible ne suffit pas : un bloc court chargerait tout d'un coup) ; le nombre (10, 25, 50, 100) se règle
-  dans la vue (« Rows shown »). Le format des pages passe à 15, avec les
+- ✅ Une base dans une page montre **25 lignes**, puis un bouton
+  **« Load N more »** en bas en montre autant de plus ; le nombre (10, 25,
+  50, 100) se règle dans la vue (« Rows shown »), pour le tableau, la
+  galerie et chaque colonne d'un board. Changer ce réglage revient à ce
+  nombre. Défiler ne charge rien (un premier essai chargeait au
+  défilement : un coup de trackpad chargeait presque tout). Le format des pages passe à 15, avec les
   autres réglages de vue en attente
   ([ADR 0051](../../adr/0051-view-settings-in-page-format-15.md),
   5 décembre 2026).

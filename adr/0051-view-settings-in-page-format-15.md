@@ -5,6 +5,9 @@
   core; the rows shown in `inline_database.rs` and `view_menu.rs` of the
   desktop app)
 - **Deciders**: Alexandre, Claude
+- **Revised** (2026-12-05, Alexandre): the next rows load with a "Load
+  more" button, not when the block's last row comes into view, and in
+  each column of a board.
 
 ## Context
 
