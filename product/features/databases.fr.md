@@ -139,7 +139,10 @@ trouvera si la page ressort puis revient.
   depuis la même base (grisé sinon) ; Delete les met à la corbeille.
   Dans une base dans une page, un clic droit ne sélectionne plus tout le
   bloc ; sur l'en-tête d'une colonne, il ouvre le menu de la propriété
-  (5 décembre 2026).
+  (5 décembre 2026). Les mêmes actions passent par le clavier sur les
+  lignes sélectionnées : ⌘C, ⌘V (après la dernière ligne sélectionnée),
+  ⌘D, Delete ou Retour arrière. Un clic dans le texte de la page oublie
+  les lignes sélectionnées, pour que ces touches reviennent au texte.
 - Recliquer sur l'en-tête d'une colonne dont le menu est ouvert le ferme ;
   le menu s'ouvre centré sous la colonne, à 4 pixels d'elle (5 décembre
   2026).
