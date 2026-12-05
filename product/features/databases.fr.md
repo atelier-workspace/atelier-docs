@@ -302,10 +302,26 @@ viendront ensuite.
 - Déplacer les **colonnes** d'un tableau par glisser-déposer. L'ordre
   est **propre à chaque vue** : il change le format enregistré, il vient
   donc avec les autres réglages de vue (un seul changement de format).
-- **Changer la source** d'un bloc de vue : le brancher sur une autre base.
-- Un bloc de vue montre le **nom de la base en grand** (taille titre 1 ou
-  2) au lieu du petit lien ; un clic ouvre la base. Un réglage de la vue
-  le cache.
+- ✅ **Changer la source** d'un bloc de vue : le brancher sur une autre
+  base (« Data Source » dans les paramètres de la vue, ou « Change
+  source » dans le menu du clic droit sur un onglet du bloc). La palette
+  propose la base, puis la vue à importer (ou « New view ») : le bloc ne
+  garde que la copie de cette vue, ses anciens tris et filtres n'ayant
+  plus de sens ; ⌘Z rend l'ancienne base et ses vues (5 décembre 2026).
+- ✅ Dans une base dans une page, les onglets des vues, les paramètres et
+  le bouton « New » restent en place ; seul le tableau (ou le board)
+  défile de côté (5 décembre 2026).
+- ✅ Une base dans une page montre **25 lignes**, puis 25 de plus chaque
+  fois qu'on fait défiler vers le bas avec le bas du bloc à l'écran (être
+  visible ne suffit pas : un bloc court chargerait tout d'un coup) ; le nombre (10, 25, 50, 100) se règle
+  dans la vue (« Rows shown »). Le format des pages passe à 15, avec les
+  autres réglages de vue en attente
+  ([ADR 0051](../../adr/0051-view-settings-in-page-format-15.md),
+  5 décembre 2026).
+- ✅ Un bloc de vue montre le **nom de la base en grand** (taille titre 2,
+  avec son icône) au lieu du petit lien ; un clic ouvre la base
+  (5 décembre 2026). À venir, avec la montée de format groupée : un
+  réglage de la vue qui le cache.
 - ✅ Changer l'**icône** d'une page depuis le tableau (à côté du titre) et
   depuis les cartes, sans ouvrir la page : un clic sur l'icône ouvre le
   sélecteur d'icônes ; il n'ouvre pas la page et ne déplace pas la ligne.

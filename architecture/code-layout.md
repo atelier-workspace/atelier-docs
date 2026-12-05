@@ -137,6 +137,7 @@ atelier-desktop/
 │   │   ├── panel_motion.rs the side panel sliding in and out, growing into the page on ⌘O
 │   │   ├── panel_resize.rs the side panel's edge dragged in dot-grid steps, its width kept
 │   │   ├── scroll_anchor.rs  places in a page: the anchor at the top, scrolling back to it (ADR 0049)
+│   │   ├── scroll_axis.rs  one scroll gesture moves pages and databases along one axis
 │   │   ├── side_panel.rs   the side panel: the parked pane, opening, closing, drawing it (ADR 0048)
 │   │   ├── text and blocks: caret_motion, code_edges, text_styles, link_editor,
 │   │   │   inline_objects, mentions, equation_editor, equation_render,

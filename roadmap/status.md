@@ -25,7 +25,7 @@ when, is in [the history](history.md); the words are defined in the
 
   | What | Version | Where |
   |---|---|---|
-  | Page | 14 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
+  | Page | 15 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
   | Whiteboard | 1 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 2 | `PROPERTY_VALUES_FORMAT_VERSION` |
   | Database layout | 10 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
@@ -82,7 +82,7 @@ Decided on 2026-11-29: **a task is a page**, with no object of its own;
   date has no reminder yet. `WorkspaceSettings` already holds the default
   reminder time;
 - the proposal: a reminder carried by the date in the text (page format
-  15), a `dates` column in the index (database layout 11) copied from
+  16, since format 15 holds the view settings of ADR 0051), a `dates` column in the index (database layout 11) copied from
   the way mentions are indexed, a "last checked" mark per device, a timer
   in the app with a catch-up at launch, and the "Upcoming" view;
 - system notifications on macOS need a bundled `.app` (`cargo run` runs
