@@ -143,6 +143,11 @@ trouvera si la page ressort puis revient.
   lignes sélectionnées : ⌘C, ⌘V (après la dernière ligne sélectionnée),
   ⌘D, Delete ou Retour arrière. Un clic dans le texte de la page oublie
   les lignes sélectionnées, pour que ces touches reviennent au texte.
+  Quand les bases sous les lignes copiées ont plus de 100 lignes en
+  tout, Duplicate et Paste demandent d'abord « Copy everything » ou
+  « Properties and views only », comme la barre latérale. Une base
+  seulement affichée dans la ligne n'est pas copiée : la copie l'affiche
+  aussi (ADR 0023).
 - Recliquer sur l'en-tête d'une colonne dont le menu est ouvert le ferme ;
   le menu s'ouvre centré sous la colonne, à 4 pixels d'elle (5 décembre
   2026).
