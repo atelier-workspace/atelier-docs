@@ -5,7 +5,8 @@
   core; the rows shown in `inline_database.rs` and `view_menu.rs` of the
   desktop app; the card size in `gallery.rs` and `view_menu.rs`: 160,
   240 and 360 px at least, covers 96, 132 and 200 px tall; "Show
-  database name" and "Colour columns" in `view_menu.rs`)
+  database name" and "Colour columns" in `view_menu.rs`; "Open pages
+  in", side panel or full page, in `side_panel.rs` and `view_menu.rs`)
 - **Deciders**: Alexandre, Claude
 - **Revised** (2026-12-05, Alexandre): the next rows load with a "Load
   more" button, not when the block's last row comes into view, and in

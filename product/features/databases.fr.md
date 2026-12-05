@@ -391,9 +391,9 @@ viendront ensuite.
   valeurs dans les vues (elles restent modifiables dans la page).
 
 **Ouvrir une page de base**, au choix dans les réglages de chaque vue
-(réglage de la vue, pas de la base ; il vient avec la montée de format
-groupée). D'ici là, le panneau à droite est le comportement de toutes
-les vues. Un seul éditeur montre alors deux
+(réglage de la vue, pas de la base) : « Open pages in » dans le menu de
+la vue, Side panel par défaut ou Full page ✅ (5 décembre 2026) ; Centre
+vient avec son panneau. Le panneau à droite montre deux
 **volets**, la page et le panneau (ADR 0048) :
 
 - ✅ **Panneau à droite** : la page s'ouvre dans un panneau flottant, la
@@ -417,7 +417,8 @@ les vues. Un seul éditeur montre alors deux
   boutons des couvertures (des deux volets) ne s'affichent pas pendant
   ce temps.
 - **Au centre**, par-dessus la vue ;
-- **Pleine page**, comme aujourd'hui.
+- ✅ **Pleine page** : la page de la ligne remplace la vue, comme un lien ;
+  « Retour » ramène à la vue (5 décembre 2026).
 
 **Tableau**
 
