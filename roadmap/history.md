@@ -17,6 +17,8 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-05 | Covers fade between pages: going to another page (in full page or in the side panel), its cover fades in over the cover left (220 ms); the side panel keeps its cover's frame when it changes row | `page_cover.rs` (desktop) |
+| 2026-12-05 | The side panel moves: it slides in from the page's right edge and out again (closed at once, out of reach while it leaves); on ⌘O it grows over the page it covers and becomes the page, keeping its caret and scroll, the page's content fading in | [ADR 0048](../adr/0048-two-panes-in-one-editor.md), `panel_motion.rs`, `motion.rs` (desktop) |
 | 2026-12-05 | Back and forward return to where a page was left: the item at the top, named by what it shows (a block, a database row), and the tables' sideways scroll; ready for a table of contents | [ADR 0049](../adr/0049-scroll-anchors.md), `scroll_anchor.rs` (desktop) |
 | 2026-12-05 | The side panel: a page opened from a database view opens in a panel on the right, half of the window, editable like the main page; its buttons on the left: × or Escape closes it, as does any page change, and ⌘O or its button (its tooltip gives the shortcut) opens it in full page; a press on either side gives that side the keyboard; a row page's options wrap onto more lines; fixed: a menu opened over a page with a cover crashed the app | [ADR 0048](../adr/0048-two-panes-in-one-editor.md), `side_panel.rs` (desktop) |
 | 2026-12-05 | Database views, card values edited in place: a click on a card's value edits it as in the table, a click elsewhere opens the page; an empty value is filled in on the page | `gallery.rs`, `card_drag.rs` (desktop) |

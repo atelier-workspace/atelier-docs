@@ -132,7 +132,9 @@ atelier-desktop/
 │   │   └── linux_layouts.rs  French, Belgian and German tables on Linux
 │   ├── editor/             the window (one Editor, one module per feature)
 │   │   ├── mod.rs          Editor: input, the page's blocks, saving, render()
+│   │   ├── motion.rs       the sidebar's spring, the easing curves of the side panel
 │   │   ├── pane.rs         Pane: the page on screen (caret, selections, block list, drags; ADR 0048)
+│   │   ├── panel_motion.rs the side panel sliding in and out, growing into the page on ⌘O
 │   │   ├── scroll_anchor.rs  places in a page: the anchor at the top, scrolling back to it (ADR 0049)
 │   │   ├── side_panel.rs   the side panel: the parked pane, opening, closing, drawing it (ADR 0048)
 │   │   ├── text and blocks: caret_motion, code_edges, text_styles, link_editor,

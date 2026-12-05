@@ -344,7 +344,10 @@ les vues. Un seul éditeur montre alors deux
   ferment, comme tout changement de page ; un lien
   dans le panneau ouvre sa page en pleine page. Un clic dans la page
   garde le panneau ouvert et rend le clavier à la page (5 décembre
-  2026). À venir : On le redimensionne par crans, calés sur l'écart de la grille de
+  2026). Il glisse depuis le bord droit de la page à l'ouverture (260 ms)
+  et y repart à la fermeture (210 ms) ; avec ⌘O, il s'agrandit par-dessus la page
+  jusqu'à la remplacer (330 ms), en gardant son curseur et son défilement, le
+  contenu de la page apparaissant en fondu. À venir : On le redimensionne par crans, calés sur l'écart de la grille de
   points du fond, avec un retour haptique à chaque cran ; la largeur est
   retenue pour toute l'app.
 - **Au centre**, par-dessus la vue ;

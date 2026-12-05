@@ -4,7 +4,8 @@
 - **Deciders**: Alexandre, Claude
 - **Implementation**: step 1 on 2026-12-05 (`editor/pane.rs`, branch
   `refactor/pane` of the desktop app); step 2 on 2026-12-05
-  (`editor/side_panel.rs`, branch `feat/side-panel`).
+  (`editor/side_panel.rs`, branch `feat/side-panel`); its motion on
+  2026-12-05 (`editor/panel_motion.rs`, branch `feat/panel-motion`).
 
 ## Context
 
