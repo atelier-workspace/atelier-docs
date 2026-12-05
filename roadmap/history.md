@@ -17,6 +17,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-05 | Database views, card values edited in place: a click on a card's value edits it as in the table, a click elsewhere opens the page; an empty value is filled in on the page | `gallery.rs`, `card_drag.rs` (desktop) |
 | 2026-12-05 | Database views, editing in place: a row's icon changes from the table and the cards without opening the page; "+" after the view tabs asks the new view's name and layout | `icon_picker.rs`, `view_menu.rs` (desktop) |
 | 2026-12-05 | Database views, cards: gallery and board cards resting in the menus' neutral colour with the Paper's grain, lifting under the pointer (150 ms, 3 px, a small shadow, a hint of tint); the gallery fills its width, cards stretched to line up with "New"; board groups on their option's colour | `card_lift.rs`, `gallery.rs`, `board.rs` (desktop) |
 | 2026-12-05 | Database views, Shift in the table: Shift+click on the row boxes selects a range (previewed while Shift is held over a box), Shift+click on a checkbox cell gives its value to the range and to the selected rows | `row_selection.rs` (desktop) |

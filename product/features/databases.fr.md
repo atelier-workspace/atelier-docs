@@ -309,10 +309,15 @@ viendront ensuite.
 - ✅ Changer l'**icône** d'une page depuis le tableau (à côté du titre) et
   depuis les cartes, sans ouvrir la page : un clic sur l'icône ouvre le
   sélecteur d'icônes ; il n'ouvre pas la page et ne déplace pas la ligne.
-- Sur les cartes (galerie, board), **chaque valeur affichée s'édite** d'un
-  clic dessus ; un clic ailleurs sur la carte ouvre la page. Au survol de
-  la carte, les propriétés vides apparaissent en gris discret (leur nom),
-  cliquables pour les remplir ; au repos, la carte ne les montre pas.
+- ✅ Sur les cartes (galerie, board), **chaque valeur affichée s'édite** d'un
+  clic dessus, comme dans le tableau (champ de texte, menu d'options,
+  date ; une case se coche tout de suite) ; un clic ailleurs sur la carte
+  ouvre la page. Une propriété vide ne se remplit que dans la page :
+  l'essai de les montrer au survol (5 décembre 2026) a été abandonné, la
+  carte grandissait et poussait toute la ligne de cartes du dessous. Sur
+  le board, appuyer sur une valeur puis
+  bouger déplace toujours la carte. En lecture seule, un clic sur une
+  valeur ouvre la page.
 - La flèche **retour**, après avoir ouvert une page depuis un bloc de vue,
   revient sur la page qui contient le bloc, pas sur la base.
 - **Verrouiller la base** (« Lock database ») : vaut pour la base entière
