@@ -362,8 +362,9 @@ viendront ensuite.
   (5 décembre 2026).
 - ✅ Un bloc de vue montre le **nom de la base en grand** (taille titre 2,
   avec son icône) au lieu du petit lien ; un clic ouvre la base
-  (5 décembre 2026). À venir, avec la montée de format groupée : un
-  réglage de la vue qui le cache.
+  (5 décembre 2026). « Show database name » dans le menu de la vue le
+  cache ou le remontre (coché : affiché) ; les onglets remontent alors
+  (5 décembre 2026).
 - ✅ Changer l'**icône** d'une page depuis le tableau (à côté du titre) et
   depuis les cartes, sans ouvrir la page : un clic sur l'icône ouvre le
   sélecteur d'icônes ; il n'ouvre pas la page et ne déplace pas la ligne.
@@ -455,9 +456,9 @@ cartes.
 
 **Board** : le fond de chaque groupe prend la couleur de son option, bien
 plus claire que sa pastille (un gris pour les lignes sans valeur) ✅ (5
-décembre 2026). Le réglage qui l'enlève viendra avec les autres réglages
-de vue (un seul changement de format, qui ferait sinon refuser les
-workspaces actuels).
+décembre 2026). « Colour columns » dans le menu de la vue l'enlève : toutes
+les colonnes prennent le gris des lignes sans valeur, les pastilles gardent
+leur couleur (5 décembre 2026).
 
 ## Où apparaissent les bases
 
