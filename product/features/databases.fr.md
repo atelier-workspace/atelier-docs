@@ -129,6 +129,17 @@ trouvera si la page ressort puis revient.
   bouge, c'est un déplacement ; un clic sans bouger garde son effet
   (éditer la cellule, ouvrir la page). La cellule en cours d'édition
   garde ses clics, pour sélectionner son texte.
+- ✅ Un **clic droit sur une ligne** (ou une carte de galerie ou de
+  board), ou un clic sur sa poignée ⋮⋮ sans la tirer, ouvre le **menu de
+  la ligne** : Copy, Paste, Duplicate, Delete, comme le menu d'une page.
+  La ligne est sélectionnée d'abord, sauf si elle l'est déjà : le menu
+  agit alors sur toute la sélection. Duplicate et Paste placent les
+  copies juste après (titre « … (copy) », avec leurs valeurs, leur
+  contenu et leurs sous-pages) ; Paste ne colle que des lignes copiées
+  depuis la même base (grisé sinon) ; Delete les met à la corbeille.
+  Dans une base dans une page, un clic droit ne sélectionne plus tout le
+  bloc ; sur l'en-tête d'une colonne, il ouvre le menu de la propriété
+  (5 décembre 2026).
 - Recliquer sur l'en-tête d'une colonne dont le menu est ouvert le ferme ;
   le menu s'ouvre centré sous la colonne, à 4 pixels d'elle (5 décembre
   2026).

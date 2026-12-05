@@ -74,6 +74,7 @@ atelier-core/
 │   │   ├── history.rs      undo and redo (ADR 0005)
 │   │   ├── links.rs        how a parent lists a child: page block, card, row, top level
 │   │   ├── moving.rs       moving and copying documents in the tree
+│   │   ├── row_copies.rs   copying database rows after a row (Duplicate, Paste)
 │   │   ├── placing.rs      placing a document at a spot (page, whiteboard, database)
 │   │   ├── collapsing.rs   "Collapse to page" (ADR 0028)
 │   │   ├── trash.rs        the Bin (ADR 0011)
@@ -136,6 +137,7 @@ atelier-desktop/
 │   │   ├── pane.rs         Pane: the page on screen (caret, selections, block list, drags; ADR 0048)
 │   │   ├── panel_motion.rs the side panel sliding in and out, growing into the page on ⌘O
 │   │   ├── panel_resize.rs the side panel's edge dragged in dot-grid steps, its width kept
+│   │   ├── row_menu.rs     the row menu: Copy, Paste, Duplicate, Delete on rows and cards
 │   │   ├── scroll_anchor.rs  places in a page: the anchor at the top, scrolling back to it (ADR 0049)
 │   │   ├── scroll_axis.rs  one scroll gesture moves pages and databases along one axis
 │   │   ├── side_panel.rs   the side panel: the parked pane, opening, closing, drawing it (ADR 0048)
