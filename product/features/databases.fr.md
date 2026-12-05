@@ -215,7 +215,11 @@ largeur), tris et filtres. Ordre de développement :
    carte la plus remplie : les valeurs longues (texte, plusieurs
    options) passent à la ligne, et l'app mesure leur texte sans le
    dessiner. La galerie d'un bloc de vue sait ainsi où est chaque ligne
-   de cartes, et ne dessine elle aussi que celles proches de l'écran ;
+   de cartes, et ne dessine elle aussi que celles proches de l'écran.
+   « Card size » dans le menu de la vue choisit **Small, Medium ou
+   Large** : des cartes d'au moins 160, 240 ou 360 px de large (4, 2 ou 1
+   par ligne dans une page), avec une couverture de 96, 132 ou 200 px
+   (5 décembre 2026) ;
 
    Le **board** est dans l'app depuis le 27 novembre 2026 : « Layout
    type » › « Board ». Chaque colonne montre la pastille de son option (ou

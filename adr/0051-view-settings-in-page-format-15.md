@@ -3,7 +3,8 @@
 - **Status**: accepted (2026-12-05)
 - **Implementation**: 2026-12-05 (`database/view.rs`, `storage/format.rs` in the
   core; the rows shown in `inline_database.rs` and `view_menu.rs` of the
-  desktop app)
+  desktop app; the card size in `gallery.rs` and `view_menu.rs`: 160,
+  240 and 360 px at least, covers 96, 132 and 200 px tall)
 - **Deciders**: Alexandre, Claude
 - **Revised** (2026-12-05, Alexandre): the next rows load with a "Load
   more" button, not when the block's last row comes into view, and in
