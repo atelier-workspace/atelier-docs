@@ -4,7 +4,7 @@
   the page, and a page entering a database is matched to its properties;
   first views 2026-11-26. Databases shown in pages: see
   [ADR 0023](0023-data-sources-and-view-blocks.md).
-- **Revised by**: [ADR 0009](0009-no-migrations-before-first-release.md) (no migrations), [ADR 0023](0023-data-sources-and-view-blocks.md) (data sources and view blocks).
+- **Revised by**: [ADR 0009](0009-no-migrations-before-first-release.md) (no migrations), [ADR 0023](0023-data-sources-and-view-blocks.md) (data sources and view blocks), [ADR 0047](0047-moving-rows-in-a-sorted-view.md) (moving rows in a sorted view).
 - **Deciders**: Alexandre, Claude
 
 ## Context

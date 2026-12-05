@@ -124,11 +124,21 @@ trouvera si la page ressort puis revient.
   **Delete** (les pages vont à la corbeille ; Cmd+Z les ramène) ; tirer la
   poignée d'une ligne sélectionnée déplace toute la sélection (un
   micro-clic haptique à chaque nouvelle place de la ligne bleue, 30 novembre
-  2026). Échap vide la sélection.
+  2026). Échap vide la sélection. Depuis le 5 décembre 2026, on prend
+  aussi une ligne par **n'importe quelle cellule** : dès que la souris
+  bouge, c'est un déplacement ; un clic sans bouger garde son effet
+  (éditer la cellule, ouvrir la page). La cellule en cours d'édition
+  garde ses clics, pour sélectionner son texte.
+- Recliquer sur l'en-tête d'une colonne dont le menu est ouvert le ferme ;
+  le menu s'ouvre centré sous la colonne, à 4 pixels d'elle (5 décembre
+  2026).
 - Une page sans icône montre l'icône « page » de Lucide.
 - On **redimensionne une colonne** en tirant le bord droit de son en-tête,
   entre 80 et 800 pixels. Chaque vue garde ses propres largeurs (Cmd+Z
-  annule, Échap pendant le geste aussi).
+  annule, Échap pendant le geste aussi). Un **double clic** sur ce bord
+  ajuste la colonne à son contenu (5 décembre 2026) : la plus large de
+  son en-tête et de ses cellules, dans toutes les lignes que la vue
+  montre (pas seulement celles à l'écran), plus 12 pixels.
 - Le bouton réglages ouvre le **menu de la vue** : son nom, puis « View
   settings » (**Layout type** : tableau, galerie ou board ;
   **Property visibility** : afficher ou masquer chaque propriété ;
@@ -220,9 +230,12 @@ Dans l'interface : le menu d'une propriété propose « Sort ascending » et
 nouveau retire le tri). La page « Sort » du menu de vue liste les tris :
 un clic inverse le sens, « × » retire le tri, et « Add a sort » ajoute
 une propriété. Sous les onglets, une pastille par tri (flèche et nom de
-la propriété) ouvre cette page. Tant qu'une vue est triée, la poignée
-⋮⋮ des lignes disparaît : l'ordre manuel ne se verrait pas. Chaque
-changement s'annule avec ⌘Z.
+la propriété) ouvre cette page. Depuis le 5 décembre 2026
+([ADR 0047](../../adr/0047-moving-rows-in-a-sorted-view.md)), on peut
+aussi déplacer une ligne dans une vue triée : l'ordre manuel prend
+d'abord l'ordre affiché, la vue perd ses tris, puis la ligne bouge ; une
+carte « Sort removed » le dit, et ⌘Z ramène le tri (avant, la poignée
+disparaissait). Chaque changement s'annule avec ⌘Z.
 
 **Filtres** (27 novembre 2026) : une
 vue n'affiche que les lignes qui passent **tous** ses filtres (les « ou »
@@ -267,6 +280,66 @@ seule étape d'annulation). Sous les onglets, une pastille par filtre le
 résume (« Status: Done, In progress ») et ouvre sa page, à côté des
 pastilles des tris. Les filtres et les couleurs conditionnelles
 viendront ensuite.
+
+## Chantier « vues » (décidé le 5 décembre 2026)
+
+> 🚧 À faire. Décisions prises avec Alexandre avant le code ; les points
+> qui changent le format enregistré auront leur ADR.
+
+**Communs à toutes les vues**
+
+- ✅ Recliquer sur une propriété dont le menu est ouvert ferme le menu.
+- Créer une vue demande tout de suite son type (tableau, galerie, board)
+  et son nom.
+- ✅ **Déplacer une ligne** en la prenant n'importe où : un appui suivi d'un
+  mouvement la déplace, un clic sans mouvement édite la cellule. Si la vue
+  est triée, l'ordre affiché devient l'ordre manuel, le tri est retiré
+  et une carte le dit, avec ⌘Z pour revenir
+  ([ADR 0047](../../adr/0047-moving-rows-in-a-sorted-view.md)).
+- Déplacer les **colonnes** d'un tableau par glisser-déposer.
+- **Changer la source** d'un bloc de vue : le brancher sur une autre base.
+- Un bloc de vue montre le **nom de la base en grand** (taille titre 1 ou
+  2) au lieu du petit lien ; un clic ouvre la base. Un réglage de la vue
+  le cache.
+- Changer l'**icône** d'une page depuis le tableau (à côté du titre) et
+  depuis les cartes, sans ouvrir la page.
+- Sur les cartes (galerie, board), **chaque valeur affichée s'édite** d'un
+  clic dessus ; un clic ailleurs sur la carte ouvre la page.
+- La flèche **retour**, après avoir ouvert une page depuis un bloc de vue,
+  revient sur la page qui contient le bloc, pas sur la base.
+- **Verrouiller la base** (« Lock database ») : vaut pour la base entière
+  et toutes ses vues, partout. On peut encore ajouter et supprimer des
+  pages, mais plus changer les filtres, les tris, les propriétés, ni les
+  valeurs dans les vues (elles restent modifiables dans la page).
+
+**Ouvrir une page de base**, au choix dans les réglages de chaque vue
+(réglage de la vue, pas de la base) :
+
+- **Panneau à droite** : la page s'ouvre dans un panneau flottant, la
+  moitié de l'app au départ, entièrement modifiable (propriétés, contenu)
+  comme dans la fenêtre principale. Un bouton (et ⌘O) l'ouvre en pleine
+  page. On le redimensionne par crans, calés sur l'écart de la grille de
+  points du fond, avec un retour haptique à chaque cran ; la largeur est
+  retenue pour toute l'app.
+- **Au centre**, par-dessus la vue ;
+- **Pleine page**, comme aujourd'hui.
+
+**Tableau**
+
+- Shift+clic sur les cases de gauche sélectionne toutes les lignes entre
+  le dernier clic et celui-ci ; en tenant Shift, le survol montre cette
+  plage avant le clic.
+- Shift+clic sur une case à cocher d'une propriété l'applique aux lignes
+  sélectionnées et à la plage depuis le dernier clic : si elle était
+  décochée, toutes sont cochées, et inversement.
+- ✅ Le menu de l'en-tête d'une colonne s'ouvre centré sous elle.
+
+**Galerie** : cartes en Papier, posées dans la vue et qui se soulèvent au
+survol comme une feuille de calque ; la galerie prend toute la largeur,
+alignée sur le bouton « New ».
+
+**Board** : le fond des groupes est coloré par défaut ; un réglage
+l'enlève.
 
 ## Où apparaissent les bases
 

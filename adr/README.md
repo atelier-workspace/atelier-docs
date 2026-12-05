@@ -21,7 +21,7 @@ Consequences.
 | 0005 | [Undo and redo with page snapshots](0005-undo-with-page-snapshots.md) | 2026-10-30 | accepted; revised by [0011](0011-trash.md), [0025](0025-whiteboard-skeleton.md) |
 | 0006 | [GPUI from Zed's repository, pinned to one commit](0006-gpui-from-zed-repository.md) | 2026-10-31 | accepted; revised on 2026-11-23 (fonts) |
 | 0007 | [Saving pages automatically to the encrypted database, and its keys](0007-saving-pages.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0017](0017-page-icons-and-covers.md), [0022](0022-tidying-up-when-the-app-quits.md), [0025](0025-whiteboard-skeleton.md), [0026](0026-crash-safety.md), [0032](0032-never-lose-anything.md), [0037](0037-data-migrations-from-the-first-release.md) |
-| 0008 | [Databases](0008-databases.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0023](0023-data-sources-and-view-blocks.md) |
+| 0008 | [Databases](0008-databases.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0023](0023-data-sources-and-view-blocks.md), [0047](0047-moving-rows-in-a-sorted-view.md) |
 | 0009 | [No data migrations before the first release](0009-no-migrations-before-first-release.md) | 2026-11-19 | accepted; revised by [0037](0037-data-migrations-from-the-first-release.md) |
 | 0010 | [Selecting, moving and dragging whole blocks](0010-block-selection.md) | 2026-11-19 | accepted; extended by [0031](0031-selecting-cards-on-a-whiteboard.md) |
 | 0011 | [The trash](0011-trash.md) | 2026-11-20 | accepted (the app says "Bin"); extended by [0025](0025-whiteboard-skeleton.md) |
@@ -60,3 +60,4 @@ Consequences.
 | 0044 | [A flat visual system, with tints and a dark mode](0044-a-flat-visual-system-with-tints-and-dark-mode.md) | 2026-12-04 | accepted; revised by [0045](0045-secondary-text-reads-at-body-text-contrast.md), [0046](0046-the-system-tint-follows-the-accent-colour.md) |
 | 0045 | [Secondary text reads at body-text contrast](0045-secondary-text-reads-at-body-text-contrast.md) | 2026-12-04 | accepted |
 | 0046 | [The "System" tint follows the system's accent colour](0046-the-system-tint-follows-the-accent-colour.md) | 2026-12-05 | accepted |
+| 0047 | [Moving rows in a sorted view](0047-moving-rows-in-a-sorted-view.md) | 2026-12-05 | accepted |
