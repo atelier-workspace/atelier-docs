@@ -63,3 +63,4 @@ Consequences.
 | 0047 | [Moving rows in a sorted view](0047-moving-rows-in-a-sorted-view.md) | 2026-12-05 | accepted |
 | 0048 | [Two panes in one editor](0048-two-panes-in-one-editor.md) | 2026-12-05 | accepted |
 | 0049 | [Scroll anchors](0049-scroll-anchors.md) | 2026-12-05 | accepted |
+| 0050 | [Release notes](0050-release-notes.md) | 2026-12-05 | accepted |
