@@ -3,7 +3,8 @@
 - **Status**: accepted (2026-12-05)
 - **Deciders**: Alexandre, Claude
 - **Implementation**: step 1 on 2026-12-05 (`editor/pane.rs`, branch
-  `refactor/pane` of the desktop app).
+  `refactor/pane` of the desktop app); step 2 on 2026-12-05
+  (`editor/side_panel.rs`, branch `feat/side-panel`).
 
 ## Context
 

@@ -133,6 +133,7 @@ atelier-desktop/
 │   ├── editor/             the window (one Editor, one module per feature)
 │   │   ├── mod.rs          Editor: input, the page's blocks, saving, render()
 │   │   ├── pane.rs         Pane: the page on screen (caret, selections, block list, drags; ADR 0048)
+│   │   ├── side_panel.rs   the side panel: the parked pane, opening, closing, drawing it (ADR 0048)
 │   │   ├── text and blocks: caret_motion, code_edges, text_styles, link_editor,
 │   │   │   inline_objects, mentions, equation_editor, equation_render,
 │   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images

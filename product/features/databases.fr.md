@@ -328,14 +328,18 @@ viendront ensuite.
 
 **Ouvrir une page de base**, au choix dans les réglages de chaque vue
 (réglage de la vue, pas de la base ; il vient avec la montée de format
-groupée). D'ici là, une fois prêt, le panneau à droite est le
-comportement de toutes les vues. Un seul éditeur montre alors deux
+groupée). D'ici là, le panneau à droite est le comportement de toutes
+les vues. Un seul éditeur montre alors deux
 **volets**, la page et le panneau (ADR 0048) :
 
-- **Panneau à droite** : la page s'ouvre dans un panneau flottant, la
+- ✅ **Panneau à droite** : la page s'ouvre dans un panneau flottant, la
   moitié de l'app au départ, entièrement modifiable (propriétés, contenu)
-  comme dans la fenêtre principale. Un bouton (et ⌘O) l'ouvre en pleine
-  page. On le redimensionne par crans, calés sur l'écart de la grille de
+  comme dans la fenêtre principale. Ses boutons sont à gauche : un bouton
+  (et ⌘O, rappelé dans sa bulle) l'ouvre en pleine page ; × ou Échap le
+  ferment, comme tout changement de page ; un lien
+  dans le panneau ouvre sa page en pleine page. Un clic dans la page
+  garde le panneau ouvert et rend le clavier à la page (5 décembre
+  2026). À venir : On le redimensionne par crans, calés sur l'écart de la grille de
   points du fond, avec un retour haptique à chaque cran ; la largeur est
   retenue pour toute l'app.
 - **Au centre**, par-dessus la vue ;
