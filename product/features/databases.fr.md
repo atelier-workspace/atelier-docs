@@ -143,9 +143,11 @@ trouvera si la page ressort puis revient.
   lignes sélectionnées : ⌘C, ⌘V (après la dernière ligne sélectionnée),
   ⌘D, Delete ou Retour arrière. Un clic dans le texte de la page oublie
   les lignes sélectionnées, pour que ces touches reviennent au texte.
-  Quand les bases sous les lignes copiées ont plus de 100 lignes en
-  tout, Duplicate et Paste demandent d'abord « Copy everything » ou
-  « Properties and views only », comme la barre latérale. Une base
+  Au-delà de 100 lignes copiées, Duplicate et Paste demandent d'abord
+  (« Copy these 150 rows? »). Quand ce sont les bases sous les lignes
+  copiées qui ont plus de 100 lignes en tout, la question propose
+  « Copy everything » ou « Properties and views only », comme la barre
+  latérale. Une base
   seulement affichée dans la ligne n'est pas copiée : la copie l'affiche
   aussi (ADR 0023).
 - Recliquer sur l'en-tête d'une colonne dont le menu est ouvert le ferme ;
@@ -344,7 +346,10 @@ viendront ensuite.
   ou quand un tri ou un filtre la placerait ailleurs ; une ligne « … »
   la sépare des lignes affichées quand d'autres sont cachées entre les
   deux. Entrée sur son titre ajoute la suivante. Elle reprend sa place
-  quand la page s'ouvre à nouveau (5 décembre 2026).
+  quand la page s'ouvre à nouveau (5 décembre 2026). Pareil pour
+  « New » en haut du bloc, et pour les cartes : la galerie garde la
+  nouvelle carte à la fin, après une case « … », et le board la garde en
+  bas de sa colonne, après un « … » (5 décembre 2026).
 - ✅ Un bloc de vue montre le **nom de la base en grand** (taille titre 2,
   avec son icône) au lieu du petit lien ; un clic ouvre la base
   (5 décembre 2026). À venir, avec la montée de format groupée : un
