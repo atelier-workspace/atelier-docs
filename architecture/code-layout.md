@@ -133,6 +133,7 @@ atelier-desktop/
 │   │   └── linux_layouts.rs  French, Belgian and German tables on Linux
 │   ├── editor/             the window (one Editor, one module per feature)
 │   │   ├── mod.rs          Editor: input, the page's blocks, saving, render()
+│   │   ├── card_heights.rs the height of a gallery's cards, measured without drawing them
 │   │   ├── motion.rs       the sidebar's spring, the easing curves of the side panel
 │   │   ├── pane.rs         Pane: the page on screen (caret, selections, block list, drags; ADR 0048)
 │   │   ├── panel_motion.rs the side panel sliding in and out, growing into the page on ⌘O

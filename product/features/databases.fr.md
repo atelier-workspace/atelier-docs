@@ -210,7 +210,12 @@ largeur), tris et filtres. Ordre de développement :
    (image) de sa page ; dès qu'une carte de la galerie en a une, les
    autres ont une bande vide, pour rester alignées. En pleine page, la
    galerie ne dessine que les lignes de cartes à l'écran et montre 100
-   cartes, puis « Load more » en ajoute 100 ;
+   cartes, puis « Load more » en ajoute 100. Depuis le 5 décembre 2026,
+   toutes les cartes d'une galerie ont **la même hauteur**, celle de sa
+   carte la plus remplie : les valeurs longues (texte, plusieurs
+   options) passent à la ligne, et l'app mesure leur texte sans le
+   dessiner. La galerie d'un bloc de vue sait ainsi où est chaque ligne
+   de cartes, et ne dessine elle aussi que celles proches de l'écran ;
 
    Le **board** est dans l'app depuis le 27 novembre 2026 : « Layout
    type » › « Board ». Chaque colonne montre la pastille de son option (ou
@@ -348,8 +353,9 @@ viendront ensuite.
   deux. Entrée sur son titre ajoute la suivante. Elle reprend sa place
   quand la page s'ouvre à nouveau (5 décembre 2026). Pareil pour
   « New » en haut du bloc, et pour les cartes : la galerie garde la
-  nouvelle carte à la fin, après une case « … », et le board la garde en
-  bas de sa colonne, après un « … » (5 décembre 2026).
+  nouvelle carte à la fin (sans « … » : elle s'ouvre dans le panneau
+  latéral), et le board la garde en bas de sa colonne, après un « … »
+  (5 décembre 2026).
 - ✅ Un bloc de vue montre le **nom de la base en grand** (taille titre 2,
   avec son icône) au lieu du petit lien ; un clic ouvre la base
   (5 décembre 2026). À venir, avec la montée de format groupée : un
