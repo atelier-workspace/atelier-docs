@@ -1042,3 +1042,34 @@ In Atelier: `render_cell(cell, place, property, value, cx)` in
 `editor/table.rs`, with `CellPlace`. Like `const { number, owner, row } =
 place;` in JavaScript, or "Break Struct" in Blueprints, which gives one
 output pin per field.
+
+## A small shared value: `Rc<Cell<T>>`, and the `RefCell` panic
+
+`Cell<T>` lets you change a value through a shared reference, like
+`RefCell`, but only by copying it in and out (`get`, `set`): there is
+never a reference into it, so nothing to check at runtime and nothing
+that can panic. It suits small `Copy` values; `RefCell` is for the rest
+([Book ch. 15.5, Interior Mutability](https://doc.rust-lang.org/book/ch15-05-interior-mutability.html)).
+
+`RefCell` checks its borrows **at runtime**: borrowing it for writing
+while someone else holds it panics with "already mutably borrowed". We
+hit it on 2026-12-05: drawing a line of the page's list read the list's
+own width, while the list was borrowed to draw that line. The fix was
+not a cleverer borrow but a better design: the width is measured while
+drawing, kept in an `Rc<Cell<Option<Pixels>>>`, and read at the next
+frame.
+
+In Atelier: `Editor::gallery_width` (`editor/gallery.rs`). Like a
+variable shared between a Blueprint and the widget that sets it each
+frame.
+
+## Two `Option`s at once: `first.zip(second)`
+
+`Some(a).zip(Some(b))` is `Some((a, b))`; if either is `None`, the
+result is `None` ([`Option::zip`](https://doc.rust-lang.org/std/option/enum.Option.html#method.zip)).
+It saves nesting two `if let`s when a value needs both.
+
+In Atelier: `values.zip(database)` in `render_row_card`
+(`editor/gallery.rs`): a card's value needs both the row's values and
+its database. Like `a && b && f(a, b)` in JavaScript, with the types
+checked.

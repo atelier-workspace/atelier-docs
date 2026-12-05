@@ -341,12 +341,29 @@ viendront ensuite.
   sélectionnées.
 - ✅ Le menu de l'en-tête d'une colonne s'ouvre centré sous elle.
 
-**Galerie** : cartes en Papier, posées dans la vue et qui se soulèvent au
-survol comme une feuille de calque ; la galerie prend toute la largeur,
-alignée sur le bouton « New ».
+**Cartes (galerie et board)** ✅ (5 décembre 2026) : posées à plat, de
+la couleur neutre des menus, avec le grain du Papier et son liseré clair
+en haut ; les couvertures suivent leurs coins arrondis. Au survol, la
+carte se soulève en 150 ms : elle monte de 3 pixels, une petite ombre
+apparaît sous elle (assez petite pour tenir dans l'écart entre les
+cartes, sinon les voisines la coupent) et elle prend une légère teinte
+du Papier ; elle reste opaque, pour ne pas laisser voir sa propre ombre.
+Elle se repose quand la souris part. Une carte qu'on
+glisse reste soulevée. La carte « + New page » garde un simple contour.
 
-**Board** : le fond des groupes est coloré par défaut ; un réglage
-l'enlève.
+**Galerie** ✅ (5 décembre 2026) : elle prend toute la largeur, son bord
+droit aligné sur le bouton « New » : autant de colonnes que possible avec
+au moins 240 pixels par carte, puis les cartes s'élargissent pour remplir
+la ligne. Une dernière ligne incomplète garde la même largeur de cartes.
+Plus tard, avec les autres réglages de vue (un seul changement de
+format) : un réglage de **densité** dans la vue, 3 ou 4 tailles de
+cartes.
+
+**Board** : le fond de chaque groupe prend la couleur de son option, bien
+plus claire que sa pastille (un gris pour les lignes sans valeur) ✅ (5
+décembre 2026). Le réglage qui l'enlève viendra avec les autres réglages
+de vue (un seul changement de format, qui ferait sinon refuser les
+workspaces actuels).
 
 ## Où apparaissent les bases
 
