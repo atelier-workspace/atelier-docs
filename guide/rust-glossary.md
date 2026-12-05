@@ -630,6 +630,12 @@ both borrows (`<'a>`), and the same editor works on a block's views with
 its database's source: `ViewsEditor::new(&source, &mut block.views)`. In
 Blueprint terms: a node that gets two references for one call, one it may
 change and one it may only read.
+
+The same rule lets the editor keep the page on screen in a field of its
+own, `self.pane` (ADR 0048): `self.pane.caret` can change while
+`self.workspace` is read, two fields again. A *method* that borrows all
+of `&mut self` would block both: that is why the editor's state is split
+along fields, not hidden behind getters.
 → [Book ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html),
 [ch. 10.3](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html#lifetime-annotations-in-struct-definitions)
 

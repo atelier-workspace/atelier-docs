@@ -2,7 +2,8 @@
 
 - **Status**: accepted (2026-12-05)
 - **Deciders**: Alexandre, Claude
-- **Implementation**: not started.
+- **Implementation**: step 1 on 2026-12-05 (`editor/pane.rs`, branch
+  `refactor/pane` of the desktop app).
 
 ## Context
 
