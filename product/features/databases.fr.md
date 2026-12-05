@@ -326,12 +326,19 @@ viendront ensuite.
 
 **Tableau**
 
-- Shift+clic sur les cases de gauche sélectionne toutes les lignes entre
-  le dernier clic et celui-ci ; en tenant Shift, le survol montre cette
-  plage avant le clic.
-- Shift+clic sur une case à cocher d'une propriété l'applique aux lignes
-  sélectionnées et à la plage depuis le dernier clic : si elle était
-  décochée, toutes sont cochées, et inversement.
+- ✅ Shift+clic sur les cases de gauche sélectionne toutes les lignes
+  entre le dernier clic et celui-ci ; en tenant Shift, le survol montre
+  cette plage avant le clic (cases à demi cochées, fond plus léger).
+- ✅ Shift+clic sur une case à cocher d'une propriété l'applique aux
+  lignes sélectionnées et à la plage depuis le dernier clic : si elle
+  était décochée, toutes sont cochées, et inversement (une seule étape
+  d'annulation).
+
+  « Le dernier clic » est le dernier clic sur une case de gauche **ou**
+  sur une case à cocher du même tableau : les Shift+clics s'enchaînent
+  depuis lui. Échap, ou une autre page, l'oublie. Un clic simple sur une
+  case à cocher ne coche que sa ligne, même avec des lignes
+  sélectionnées.
 - ✅ Le menu de l'en-tête d'une colonne s'ouvre centré sous elle.
 
 **Galerie** : cartes en Papier, posées dans la vue et qui se soulèvent au

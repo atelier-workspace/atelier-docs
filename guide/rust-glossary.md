@@ -1020,3 +1020,25 @@ In Atelier: `let drop_target = theme::palette(cx).drop_target();` then
 A canvas's paint closure gets its own `cx` and reads the palette there.
 Like copying a value into a JavaScript closure instead of keeping a
 reference to an object that may be gone when it runs.
+
+## Taking a struct apart: `let CellPlace { number, owner, row } = place;`
+
+The Book shows that a pattern can **destructure** a struct: on the left
+of `let`, the struct's name and its fields bind each field to a variable
+in one line ([Destructuring Structs](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html#destructuring-structs)).
+`number: cell_number` gives a field another name; `..` skips the fields
+you don't need. The compiler checks that every field is named (or
+skipped with `..`), so adding a field later points at every place that
+takes the struct apart.
+
+A small `Copy` struct like this one is also a way to keep a function
+under Clippy's limit of seven parameters: values that travel together
+(a cell's number, its table, its row) become one parameter with a name.
+`#[derive(Clone, Copy)]` lets it be copied like a number instead of
+moved ([Stack-Only Data: Copy](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#stack-only-data-copy));
+it is only allowed when every field is `Copy` too.
+
+In Atelier: `render_cell(cell, place, property, value, cx)` in
+`editor/table.rs`, with `CellPlace`. Like `const { number, owner, row } =
+place;` in JavaScript, or "Break Struct" in Blueprints, which gives one
+output pin per field.
