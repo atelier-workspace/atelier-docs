@@ -392,8 +392,8 @@ viendront ensuite.
 
 **Ouvrir une page de base**, au choix dans les réglages de chaque vue
 (réglage de la vue, pas de la base) : « Open pages in » dans le menu de
-la vue, Side panel par défaut ou Full page ✅ (5 décembre 2026) ; Centre
-vient avec son panneau. Le panneau à droite montre deux
+la vue, Side panel par défaut, Centre ou Full page ✅ (5 décembre 2026).
+Le panneau à droite montre deux
 **volets**, la page et le panneau (ADR 0048) :
 
 - ✅ **Panneau à droite** : la page s'ouvre dans un panneau flottant, la
@@ -416,7 +416,11 @@ vient avec son panneau. Le panneau à droite montre deux
   bord lâché, elle revient nette en fondu, à la nouvelle largeur. Les
   boutons des couvertures (des deux volets) ne s'affichent pas pendant
   ce temps.
-- **Au centre**, par-dessus la vue ;
+- ✅ **Au centre** : le même panneau, au milieu de la page, sur un voile
+  sombre (900 px de large au plus, 48 px de marge autour). Il apparaît en
+  fondu en remontant un peu ; un clic sur le voile, × ou Échap le
+  ferment ; ⌘O ouvre sa page en pleine page d'un coup. Il ne se
+  redimensionne pas (5 décembre 2026) ;
 - ✅ **Pleine page** : la page de la ligne remplace la vue, comme un lien ;
   « Retour » ramène à la vue (5 décembre 2026).
 
