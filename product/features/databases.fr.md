@@ -320,6 +320,12 @@ viendront ensuite.
   autres réglages de vue en attente
   ([ADR 0051](../../adr/0051-view-settings-in-page-format-15.md),
   5 décembre 2026).
+- ✅ « + New page » sous un bloc de vue garde la nouvelle ligne **en bas
+  du bloc**, prête à recevoir son titre, même au-delà de « Rows shown »
+  ou quand un tri ou un filtre la placerait ailleurs ; une ligne « … »
+  la sépare des lignes affichées quand d'autres sont cachées entre les
+  deux. Entrée sur son titre ajoute la suivante. Elle reprend sa place
+  quand la page s'ouvre à nouveau (5 décembre 2026).
 - ✅ Un bloc de vue montre le **nom de la base en grand** (taille titre 2,
   avec son icône) au lieu du petit lien ; un clic ouvre la base
   (5 décembre 2026). À venir, avec la montée de format groupée : un
