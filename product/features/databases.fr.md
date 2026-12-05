@@ -419,8 +419,12 @@ Le panneau à droite montre deux
 - ✅ **Au centre** : le même panneau, au milieu de la page, sur un voile
   sombre (900 px de large au plus, 48 px de marge autour). Il apparaît en
   fondu en remontant un peu ; un clic sur le voile, × ou Échap le
-  ferment ; ⌘O ouvre sa page en pleine page d'un coup. Il ne se
-  redimensionne pas (5 décembre 2026) ;
+  ferment. Avec ⌘O, en trois temps : son contenu s'efface en fondu
+  (120 ms), puis le panneau vide s'agrandit depuis le centre jusqu'à
+  remplir la page (330 ms), ses coins s'arrondissant de moins en moins,
+  pendant que la vue et son voile s'effacent ; enfin le contenu de la
+  page réapparaît en fondu (200 ms). Il ne se redimensionne pas
+  (5 décembre 2026) ;
 - ✅ **Pleine page** : la page de la ligne remplace la vue, comme un lien ;
   « Retour » ramène à la vue (5 décembre 2026).
 
