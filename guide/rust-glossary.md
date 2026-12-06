@@ -272,6 +272,14 @@ Chains like `blocks.iter().rev().take_while(…).count()` process sequences
 lazily and are as fast as hand-written loops.
 → [Book ch. 13.2](https://doc.rust-lang.org/book/ch13-02-iterators.html)
 
+### Joining iterators: `chain`, `filter_map`, `skip`
+`a.chain(b)` walks `a`, then `b`, as one iterator; `filter_map` keeps only
+the `Some` results of a closure (here, the properties that still exist);
+`skip(1)` drops the first item. `DataSource::ordered_properties` chains
+the title, the view's saved order, then the properties it left out, and
+returns the whole as `impl Iterator`: nothing is copied until the caller
+loops. Like a Python generator pipeline.
+
 ## `Rc<RefCell<T>>`
 `Rc` = several owners of one value. `RefCell` = permission to modify it
 through a shared reference, checked at runtime. Used once, for the layouts

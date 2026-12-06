@@ -7,7 +7,9 @@
   240 and 360 px at least, covers 96, 132 and 200 px tall; "Show
   database name" and "Colour columns" in `view_menu.rs`; "Open pages
   in", side panel, centre or full page, in `side_panel.rs` and
-  `view_menu.rs`)
+  `view_menu.rs`; the column order, 2026-12-06: `move_property` and
+  `ordered_properties` in `database/view.rs` of the core, dragging a
+  header or a handle of the view menu in `column_drag.rs`)
 - **Deciders**: Alexandre, Claude
 - **Revised** (2026-12-05, Alexandre): the next rows load with a "Load
   more" button, not when the block's last row comes into view, and in

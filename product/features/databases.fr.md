@@ -329,9 +329,14 @@ viendront ensuite.
   est triée, l'ordre affiché devient l'ordre manuel, le tri est retiré
   et une carte le dit, avec ⌘Z pour revenir
   ([ADR 0047](../../adr/0047-moving-rows-in-a-sorted-view.md)).
-- Déplacer les **colonnes** d'un tableau par glisser-déposer. L'ordre
-  est **propre à chaque vue** : il change le format enregistré, il vient
-  donc avec les autres réglages de vue (un seul changement de format).
+- ✅ Déplacer les **colonnes** d'un tableau par glisser-déposer : un appui
+  sur l'en-tête suivi d'un mouvement la déplace (un trait montre où elle
+  tombera, Échap annule, ⌘Z revient), un clic sans mouvement ouvre
+  toujours le menu de la propriété. L'ordre est **propre à chaque vue**
+  (ADR 0051). Le titre reste la première colonne. Le menu de la vue, page
+  « Property visibility », montre le même ordre, avec une poignée ⋮⋮ à
+  gauche de chaque propriété pour la déplacer ; les cartes d'une galerie
+  et d'un board suivent aussi cet ordre (décembre 2026).
 - ✅ **Changer la source** d'un bloc de vue : le brancher sur une autre
   base (« Data Source » dans les paramètres de la vue, ou « Change
   source » dans le menu du clic droit sur un onglet du bloc). La palette
