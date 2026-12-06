@@ -9,7 +9,8 @@
   in", side panel, centre or full page, in `side_panel.rs` and
   `view_menu.rs`; the column order, 2026-12-06: `move_property` and
   `ordered_properties` in `database/view.rs` of the core, dragging a
-  header or a handle of the view menu in `column_drag.rs`)
+  header or a handle of the view menu in `column_drag.rs`; the lock,
+  2026-12-06, see [ADR 0052](0052-locking-a-database.md))
 - **Deciders**: Alexandre, Claude
 - **Revised** (2026-12-05, Alexandre): the next rows load with a "Load
   more" button, not when the block's last row comes into view, and in

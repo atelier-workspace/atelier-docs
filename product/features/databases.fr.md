@@ -164,8 +164,8 @@ trouvera si la page ressort puis revient.
   settings » (**Layout type** : tableau, galerie ou board ;
   **Property visibility** : afficher ou masquer chaque propriété ;
   **Filter** et **Sort** ; Conditional Colour pas encore), puis « Data source » (**Edit
-  properties** : ouvre le menu d'une propriété ; Data Source et Lock
-  Database pas encore), et **Delete view** en bas (grisé pour la dernière
+  properties** : ouvre le menu d'une propriété ; Data Source pas encore ; Lock
+  Database ✅), et **Delete view** en bas (grisé pour la dernière
   vue de la base, qui ne peut pas être supprimée).
 - Un **clic droit sur un onglet** de vue ouvre un petit menu avec
   **Delete view** (même règle).
@@ -390,10 +390,17 @@ viendront ensuite.
   là où on l'avait laissée, même si un tri l'a déplacée entre-temps
   (ADR 0049, 5 décembre 2026). La même ancre servira aux futures tables
   des matières.
-- **Verrouiller la base** (« Lock database ») : vaut pour la base entière
-  et toutes ses vues, partout. On peut encore ajouter et supprimer des
-  pages, mais plus changer les filtres, les tris, les propriétés, ni les
-  valeurs dans les vues (elles restent modifiables dans la page).
+- ✅ **Verrouiller la base** (« Lock database », 6 décembre 2026,
+  [ADR 0052](../../adr/0052-locking-a-database.md)) : vaut pour la base
+  entière et toutes ses vues, partout, y compris celles des blocs de vue.
+  On peut encore ajouter, copier et supprimer des pages, et changer les
+  valeurs et le contenu dans la page d'une ligne, mais plus les filtres,
+  les tris, les propriétés, leurs options, les vues, l'ordre des lignes, ni
+  les valeurs dans les vues. Le cœur refuse (`DatabaseLocked`) ; l'app
+  n'offre plus les boutons concernés. Un bouton cadenas en haut à droite de
+  la page d'une base, et « Lock database » / « Unlock database » dans le
+  menu de la vue (qui ne garde alors que « Unlock database »), verrouillent
+  et déverrouillent, annulable.
 
 **Ouvrir une page de base**, au choix dans les réglages de chaque vue
 (réglage de la vue, pas de la base) : « Open pages in » dans le menu de
