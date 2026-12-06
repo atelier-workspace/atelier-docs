@@ -82,10 +82,14 @@ database and restoring a row from the Bin already use it.
   dragging a page into it.
 - A paste can create options in the target and leave hidden values in the
   rows. Both are in the one undo step.
-- Today "Duplicate" and "Paste" **in the same locked database** are refused
-  by the core (`copy_rows` goes through `edit_database`), although
-  ADR 0052 says copies stay allowed. It is a separate bug, to be fixed with
-  its own failing test.
+- "Duplicate" and "Paste" **in the same locked database** were refused by
+  the core (`copy_rows` went through `edit_database`), against ADR 0052,
+  which keeps copies allowed. Found while writing this paste, fixed the
+  same day with its own failing test: they work in a locked database.
+  Only a paste of rows from **another** database is refused there.
+- Measured with `cargo bench --bench row_copies` (in memory, 1 000 rows
+  of three values each): copying them inside their database takes about
+  47 ms, pasting them into another database about 96 ms.
 - Cmd+V with no row selected, on the page of a database, pastes the rows
   at its end (added the same day). It is not offered for a view block in a
   page, which has no obvious target, and not while text or blocks are
