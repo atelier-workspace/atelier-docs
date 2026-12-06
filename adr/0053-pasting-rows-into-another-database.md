@@ -86,5 +86,7 @@ database and restoring a row from the Bin already use it.
   by the core (`copy_rows` goes through `edit_database`), although
   ADR 0052 says copies stay allowed. It is a separate bug, to be fixed with
   its own failing test.
-- "Paste" with no row selected (to the end of the database) is not offered
-  yet.
+- Cmd+V with no row selected, on the page of a database, pastes the rows
+  at its end (added the same day). It is not offered for a view block in a
+  page, which has no obvious target, and not while text or blocks are
+  selected, so a paste of text keeps working.

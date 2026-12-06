@@ -144,7 +144,9 @@ trouvera si la page ressort puis revient.
   même type d'abord, puis type convertible, options manquantes créées. Ce
   qui ne correspond à rien reste caché dans la ligne, et une notice le dit
   (« Not matched: Author (kept hidden in the pasted rows) ») ; si tout
-  correspond, pas de notice. Un seul ⌘Z annule tout
+  correspond, pas de notice. ⌘V sans ligne sélectionnée, sur la page d'une
+  base, colle les lignes à la fin (pas dans un bloc de vue, et pas quand du
+  texte ou des blocs sont sélectionnés). Un seul ⌘Z annule tout
   ([ADR 0053](../../adr/0053-pasting-rows-into-another-database.md),
   6 décembre 2026).
   Dans une base dans une page, un clic droit ne sélectionne plus tout le
