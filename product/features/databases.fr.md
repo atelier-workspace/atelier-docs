@@ -135,8 +135,18 @@ trouvera si la page ressort puis revient.
   La ligne est sélectionnée d'abord, sauf si elle l'est déjà : le menu
   agit alors sur toute la sélection. Duplicate et Paste placent les
   copies juste après (titre « … (copy) », avec leurs valeurs, leur
-  contenu et leurs sous-pages) ; Paste ne colle que des lignes copiées
-  depuis la même base (grisé sinon) ; Delete les met à la corbeille.
+  contenu et leurs sous-pages) ; Paste colle des lignes copiées depuis
+  cette base **ou une autre** (grisé s'il n'y a rien à coller, ou dans une
+  base verrouillée quand les lignes viennent d'une autre) ; Delete les met
+  à la corbeille. Collées dans une autre base, les lignes gardent leur
+  titre (sans « (copy) ») et leurs valeurs sont adaptées à la base comme
+  celles d'une page qui y entre (ADR 0008) : même identifiant ou même nom,
+  même type d'abord, puis type convertible, options manquantes créées. Ce
+  qui ne correspond à rien reste caché dans la ligne, et une notice le dit
+  (« Not matched: Author (kept hidden in the pasted rows) ») ; si tout
+  correspond, pas de notice. Un seul ⌘Z annule tout
+  ([ADR 0053](../../adr/0053-pasting-rows-into-another-database.md),
+  6 décembre 2026).
   Dans une base dans une page, un clic droit ne sélectionne plus tout le
   bloc ; sur l'en-tête d'une colonne, il ouvre le menu de la propriété
   (5 décembre 2026). Les mêmes actions passent par le clavier sur les

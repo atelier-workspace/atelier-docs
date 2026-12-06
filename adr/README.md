@@ -66,3 +66,4 @@ Consequences.
 | 0050 | [Release notes](0050-release-notes.md) | 2026-12-05 | accepted |
 | 0051 | [The view settings, in page format 15](0051-view-settings-in-page-format-15.md) | 2026-12-05 | accepted |
 | 0052 | [Locking a database](0052-locking-a-database.md) | 2026-12-06 | accepted |
+| 0053 | [Pasting rows into another database](0053-pasting-rows-into-another-database.md) | 2026-12-06 | accepted |
