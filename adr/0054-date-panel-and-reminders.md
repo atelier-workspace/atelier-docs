@@ -3,8 +3,10 @@
 - **Status**: accepted (2026-12-08)
 - **Implementation**: step 1 (the date panel) on 2026-12-08
   (`dates/month.rs` in the core, `editor/date_editor.rs` in the desktop
-  app). To come: step 2 (end dates and reminders in the core), step 3
-  (`@remind` and system notifications).
+  app). Step 2 (end dates and reminders) on 2026-12-08: `TextDate` and
+  `Reminder` in the core, `Workspace::upcoming_reminders`, page format 16,
+  database layout 11; "End date" and "Remind" in the panel, colours in the
+  page. To come: step 3 (`@remind` and system notifications).
 - **Deciders**: Alexandre, Claude
 - **Revises**: [ADR 0014](0014-dates-and-reminders.md) (the date panel was
   a text field only; reminders were paused).
@@ -55,7 +57,10 @@ cursor in the middle of a word.
 
 - A date can have an **end date**, to make a period; `dec 12 to dec 15`
   fills both. A reminder rings relative to the start.
-- Reminder choices are those of ADR 0014.
+- Reminder choices are those of ADR 0014. Tab reaches "Remind", where Up
+  and Down choose. A date with a reminder takes the accent colour, red once
+  it has rung, unless its to-do is ticked.
+- While the end field has the keyboard, a day of the calendar sets the end.
 - `@remind` lists ready-made reminders ("This evening", "Tomorrow", "Next
   Monday", "Custom…"): Enter takes one, **Tab** opens the panel on it.
 - On macOS the reminders are scheduled with the system (option 2). Linux is
@@ -71,4 +76,4 @@ cursor in the middle of a word.
 ## Consequences
 
 - Step 1 changes no saved format.
-- Steps 2 and 3 will need the current workspace to be created again.
+- From step 2 on, an older workspace is refused: it must be created again.
