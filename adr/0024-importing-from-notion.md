@@ -315,8 +315,12 @@ Licences are checked again when each crate is added.
    - the report says once that the export describes neither views (names,
      layouts) nor hidden columns.
 
-   No saved-format change. Not read yet: the table a page shows of a
-   database exported without its own page.
+   A database exported without its own page takes its columns' order and
+   widths from the table of a page showing it (the rows still come from
+   the CSV, as that view may be filtered). Comments on a database's page
+   are reported.
+
+   No saved-format change.
 
 ## Consequences
 
