@@ -297,6 +297,27 @@ Licences are checked again when each crate is added.
    refine with a mock-up. Later: reading the HTML on another thread (the
    heaviest part), if big imports need it.
 
+6. **More of a database's table view** (core). Done 2026-12-08, from the
+   HTML export alone:
+   - the sorts listed in "Metadata: Filters & Sorts" go to the table view
+     (view blocks copy it). Its filters come with an empty condition:
+     each is reported, not imported;
+   - when the columns come from a CSV (alphabetical), they take the order
+     of the row pages' tables of properties, the title staying first. A
+     page export's table keeps its own order;
+   - a database's description is reported as left out: Atelier's
+     databases have none;
+   - a page export gives each column's width as a share of the table.
+     The most frequent share (the title aside) counts as the app's default
+     width (200 px) and the others are scaled from it, within a view's
+     bounds (80 to 800 px). An approximation, accepted as one; no width is
+     taken when no share repeats;
+   - the report says once that the export describes neither views (names,
+     layouts) nor hidden columns.
+
+   No saved-format change. Not read yet: the table a page shows of a
+   database exported without its own page.
+
 ## Consequences
 
 - People coming from Notion keep their pages, databases and files, with
