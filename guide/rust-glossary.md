@@ -1130,3 +1130,19 @@ function early.
 In Atelier: `scroll_to_anchor` (`editor/scroll_anchor.rs`) finds the last
 item of the page's list, and does nothing for an empty list. Like
 `if (items.length === 0) return;` in JavaScript, enforced by the type.
+
+## Enum variants that carry data
+The Book (ch. 6.1) shows that each variant of an enum can hold its own
+values: `PanelFocus::Calendar(day)` says the keyboard is in the calendar
+**and** on which day, while `PanelFocus::DateField` holds nothing. A day
+can't exist without the calendar having the keyboard. In Blueprint terms:
+an enum where one entry brings its own pin.
+→ [Book ch. 6.1](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html)
+
+## `let` chains: `if let … && …`
+`if let Some(editor) = &mut self.date_editor && matches!(…)` runs the block
+only if the pattern matches **and** the condition is true, without nesting
+two `if`s. Like `if (editor && editor.inCalendar)` in JavaScript, with the
+value unpacked on the way.
+→ [Book ch. 6.3 (`if let`)](https://doc.rust-lang.org/book/ch06-03-if-let.html)
+
