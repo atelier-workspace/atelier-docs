@@ -107,6 +107,12 @@ importing and exporting settings, the two-finger swipe on Linux.
   but no test reproduces it.
 - An image replaced or removed stays in the database until the app quits
   (ADR 0022).
+- The Notion import drops a cover that is a web address (the images of
+  Notion's own gallery, `https://app.notion.com/images/page-cover/…`), and
+  doesn't say so in the report. Covers uploaded in Notion are files of
+  the export and are not affected (to check on a real export). To fix
+  later: at least report it; downloading would need a decision about
+  network access in the core (ADR 0024).
 - The page re-lays out during the sidebar's pin animation: not measured on
   very long pages yet.
 - Every frame walks every document for the open page's backlinks and the

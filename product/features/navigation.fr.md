@@ -82,7 +82,9 @@
   une copie avec ses sous-pages, les autres apps reçoivent son texte en
   Markdown), **Duplicate**, **Rename** (ouvre la page, son titre entier sélectionné),
   **Move to** (une recherche de la page de destination, ou « Private » pour
-  le premier niveau), **Move to Bin** (en rouge au survol). Menu ouvert,
+  le premier niveau), **Import** (le menu se change, dans le même panneau, en
+  liste des services d'où importer, Notion pour l'instant : elle glisse depuis
+  la droite, et la ligne de retour la ramène vers la gauche), **Move to Bin** (en rouge au survol). Menu ouvert,
   **Suppr** ou Retour arrière met sa page à la corbeille, même si le curseur
   était dans le texte de la page. Les favoris et l'ouverture dans un nouvel
   onglet ou une nouvelle fenêtre sont cachés en attendant d'exister
