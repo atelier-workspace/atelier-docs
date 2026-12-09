@@ -49,15 +49,15 @@ French and English pages change together.
 
 ## The repositories
 
-All in the [Atelier-BrainHelper](https://github.com/Atelier-BrainHelper)
+All in the [atelier-workspace](https://github.com/atelier-workspace)
 GitHub organization:
 
 | Repository | Content |
 |---|---|
-| [atelier-core](https://github.com/Atelier-BrainHelper/atelier-core) | The Rust library: the data, the editing rules, storage, search; no UI |
-| [atelier-desktop](https://github.com/Atelier-BrainHelper/atelier-desktop) | The desktop app (macOS, Linux) |
-| [atelier-docs](https://github.com/Atelier-BrainHelper/atelier-docs) | This documentation |
-| [atelier-website](https://github.com/Atelier-BrainHelper/atelier-website) | The public website, served by GitHub Pages ([ADR 0040](adr/0040-public-website.md)) |
+| [atelier-core](https://github.com/atelier-workspace/atelier-core) | The Rust library: the data, the editing rules, storage, search; no UI |
+| [atelier-desktop](https://github.com/atelier-workspace/atelier-desktop) | The desktop app (macOS, Linux) |
+| [atelier-docs](https://github.com/atelier-workspace/atelier-docs) | This documentation |
+| [atelier-website](https://github.com/atelier-workspace/atelier-website) | The public website, served by GitHub Pages ([ADR 0040](adr/0040-public-website.md)) |
 
 ## Setting up a workspace
 
@@ -67,10 +67,10 @@ shared rules:
 
 ```bash
 mkdir Atelier && cd Atelier
-git clone git@github.com:Atelier-BrainHelper/atelier-core.git
-git clone git@github.com:Atelier-BrainHelper/atelier-desktop.git
-git clone git@github.com:Atelier-BrainHelper/atelier-docs.git
-git clone git@github.com:Atelier-BrainHelper/atelier-website.git
+git clone git@github.com:atelier-workspace/atelier-core.git
+git clone git@github.com:atelier-workspace/atelier-desktop.git
+git clone git@github.com:atelier-workspace/atelier-docs.git
+git clone git@github.com:atelier-workspace/atelier-website.git
 for repository in atelier-core atelier-desktop atelier-docs atelier-website; do git -C $repository switch proto; done
 echo "@atelier-docs/CLAUDE.md" > CLAUDE.md
 ```

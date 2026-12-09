@@ -19,7 +19,7 @@
 
 - ✅ **Plusieurs dépôts git** (décidé le 25 octobre 2026), sur le modèle de
   l'organisation GitHub de Zen Browser. Notre organisation :
-  [Atelier-BrainHelper](https://github.com/Atelier-BrainHelper), avec `atelier-core` (la logique), `atelier-desktop` (l'app),
+  [atelier-workspace](https://github.com/atelier-workspace), avec `atelier-core` (la logique), `atelier-desktop` (l'app),
   `atelier-docs` (la documentation), puis plus tard les apps mobiles. Voir
   l'[ADR 0002](../adr/0002-multiple-repositories.md), qui remplace
   l'[ADR 0001](../adr/0001-single-repository.md).
