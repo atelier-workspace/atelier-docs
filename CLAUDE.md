@@ -168,6 +168,15 @@ We test extensively, at every level, to build something solid.
     old subtle bug, waits for the next window. No saved-format change.
     Each fix gives a new `-rc.N`, installed the same way, and is merged
     back into `proto`.
+  - **release notes**, during the freeze
+    ([ADR 0050](adr/0050-release-notes.md)):
+    `python3 scripts/release-notes.py draft X.Y.Z` (desktop) drafts
+    `release-notes/X.Y.Z.md` from the commits since the last release;
+    each item is rewritten for the people who use the app (British
+    English, one sentence, no module or ADR names), then the draft's
+    marker line is removed. The file goes on the release branch like
+    docs. `release.sh` refuses to publish without it; the GitHub Release
+    and the website's release notes page show it as written.
   - a candidate becomes the release once Alexandre has used it every day
     for a week with no new fix: `scripts/release.sh X.Y.0` publishes it.
     **Official versions are plain numbers** (`0.0.4`, never `-alpha` or

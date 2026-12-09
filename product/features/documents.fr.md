@@ -36,6 +36,10 @@ Chaque page a des propriétés :
   taille de la fenêtre ou de l'écran) ; **Local** est une zone où déposer
   une image, ou cliquer pour en choisir une ; **Link** viendra avec la
   lecture d'images sur le web. « Reposition » n'existe que pour une image
+- ✅ en passant d'une page à une autre (en pleine page ou dans le panneau
+  latéral), la **cover de la nouvelle page apparaît en fondu** (220 ms)
+  par-dessus celle de la page quittée, ou par-dessus la page si elle n'en
+  avait pas ; une page sans cover la perd d'un coup (5 décembre 2026)
 - des tags, comme dans Craft. Ils servent à retrouver les pages, et sont
   propres au workspace, pas à toute l'app 🔥
 - une date et heure de création (➕ après la V0)

@@ -29,10 +29,11 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
 ## Ce qui reste pour la v0
 
 1. **Les favoris** dans la barre latérale (gardés par le cœur).
-2. **Les rappels et les tâches** : en pause depuis le 30 novembre 2026,
-   avec une proposition prête (voir [Where we are](../roadmap/status.md#the-paused-project-reminders-and-tasks)).
-   Décidé : une tâche est une page, un rappel est une notification envoyée
-   par l'app.
+2. **Les tâches** : en pause (décidé : une tâche est une page). Les
+   rappels sont faits sur la branche `feat/date-reminders` (menu de date,
+   `@remind`, notifications macOS,
+   [ADR 0054](../adr/0054-date-panel-and-reminders.md)), à essayer dans
+   l'app installée ; rien ne sonne encore sous Linux.
 3. **Livrer la v0** : une app macOS signée et notariée (ce qui permettra
    Touch ID), le build Linux vérifié sur une vraie machine, un journal des
    changements, et les formats d'enregistrement figés. À partir de la

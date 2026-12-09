@@ -82,12 +82,20 @@
   une copie avec ses sous-pages, les autres apps reçoivent son texte en
   Markdown), **Duplicate**, **Rename** (ouvre la page, son titre entier sélectionné),
   **Move to** (une recherche de la page de destination, ou « Private » pour
-  le premier niveau), **Move to Bin** (en rouge au survol). Menu ouvert,
+  le premier niveau), **Import** (le menu se change, dans le même panneau, en
+  liste des services d'où importer, Notion pour l'instant : elle glisse depuis
+  la droite, et la ligne de retour la ramène vers la gauche), **Move to Bin** (en rouge au survol). Menu ouvert,
   **Suppr** ou Retour arrière met sa page à la corbeille, même si le curseur
   était dans le texte de la page. Les favoris et l'ouverture dans un nouvel
   onglet ou une nouvelle fenêtre sont cachés en attendant d'exister
   (25 novembre 2026, [ADR 0018](../../adr/0018-search-palette-and-workspace-name.md)). « Change icon » quitte ce menu : l'icône se change
   depuis la page elle-même.
+- ✅ **Pastille de recherche** (9 décembre 2026) : la pastille de la
+  recherche Cmd+K ne dit plus « In » devant le nom (« Emma » au lieu de « In
+  Emma ») et prend la couleur du type de document cherché : bleu pour les
+  pages, vert pour les bases de données, violet pour les whiteboards (que le
+  filtre soit « Pages first », « Databases », « Whiteboards », ou qu'on
+  cherche dans un document)
 - ✅ **Traînée au survol** (24 novembre 2026) : le survol d'une page de la
   barre latérale s'allume tout de suite et s'éteint en 160 ms quand la souris
   part. Balayer vite une liste laisse une petite traînée de deux ou trois

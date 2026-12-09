@@ -39,6 +39,9 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Row** | A page that belongs to a database. It can be opened and written in like any page. | | ligne |
 | **Property** | A column of a database (text, number, select, status, date…). A page's **values** are its answers to those properties. | `Property`, `PropertyValue` | propriété, valeur |
 | **View** | One way of showing a database: its layout, its shown properties, sorts and filters. | `View` | vue |
+| **Rows shown** | How many rows a view block shows at a time (10, 25, 50 or 100), a setting of each view; "Load more" under the block (under each column of a board) shows as many again. | `RowLimit` | lignes affichées |
+| **Card size** | How big a gallery's cards are: small, medium (the default) or large, a setting of each view. It sets the narrowest a card gets (160, 240 or 360 px) and the height of its cover band. | `CardSize` | taille des cartes |
+| **Locked** | A database setting: its properties and views, in every view that shows it, can't be changed until it is unlocked. Pages can still be added and removed and edited in themselves. | `Database::is_locked`, `Workspace::set_database_locked` | verrouillée |
 | **Layout** | A view's shape: **table**, **gallery** (a grid of cards) or **board** (cards in columns, one per option). | `ViewLayout` | disposition : tableau, galerie, board |
 | **Push** | Copying a view block's view back to its database, as a new view. | | « Push » |
 

@@ -184,7 +184,7 @@ flowchart LR
   builds that aren't official accept `--update-feed`.
 - **After an update** (however it happened), a notification card says
   "Atelier was updated", "0.1.0 → 0.2.0", with "What's new" (the
-  release notes); it goes after 30 seconds unless the pointer came on
+  release notes, below); it goes after 30 seconds unless the pointer came on
   it. The app compares its version with the last one that ran here
   (`last-version.txt`, `src/last_version.rs`). Built.
 - **Settings › About** shows the app's version, the workspace's format,
@@ -192,6 +192,44 @@ flowchart LR
   (`Workspace::versions()`, from `meta` rows). Built.
 - Automatic by default; "Update automatically" off means no request at
   all. Off outside an official build and in package-manager builds.
+
+## Release notes
+
+Each release says what is new in a file written for the people who use
+the app, `atelier-desktop/release-notes/X.Y.Z.md`
+([ADR 0050](../adr/0050-release-notes.md)). One text, shown in three
+places:
+
+1. **Written during the freeze**: `scripts/release-notes.py draft X.Y.Z`
+   drafts it from the commits of the core and the app since the last
+   release (`feat` → Added, `perf` and `style` → Improved, `fix` →
+   Fixed); each item is rewritten for users, then the draft's marker is
+   removed. Its format is small and fixed: a title, an optional
+   paragraph, then the sections Added, Improved, Fixed, Known issues,
+   each a list of one-sentence items.
+2. **Required by the release**: `scripts/release.sh` runs
+   `release-notes.py check` and stops if the file is missing, still a
+   draft, or outside the format.
+3. **Shown everywhere**:
+   - the release workflow puts the notes at the top of the **GitHub
+     Release**, above the install instructions; the update feed's
+     `notes` points to that release, so "What's new" in the app opens
+     them;
+   - the workflow's "app-released" signal makes the **website**'s "App
+     release" workflow fetch the file at the release's tag, store it
+     with its date in `atelier-website/src/release-notes/`, and open a
+     pull request to `proto`; once merged and published, the
+     **release notes page** (`release-notes.html`) shows it, newest
+     version first.
+
+```mermaid
+flowchart LR
+    commits["Commits since<br/>the last release"] -->|draft| file["release-notes/X.Y.Z.md<br/>rewritten for users"]
+    file -->|check| release["release.sh<br/>tag vX.Y.Z"]
+    release --> gh["GitHub Release<br/>(What's new in the app)"]
+    release -->|app-released| site["Website pull request<br/>src/release-notes/"]
+    site -->|merged into main| page["release-notes.html"]
+```
 
 ## Sync, later
 

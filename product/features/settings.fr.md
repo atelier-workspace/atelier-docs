@@ -66,6 +66,14 @@
   tous les raccourcis, par groupe, tels qu'on les tape sur son clavier
   (⌘: en AZERTY, Ctrl+: sous Linux). En lecture seule pour l'instant ;
   les raccourcis personnalisés (et leur import/export) viendront ensuite
+- ✅ **Recherche dans les paramètres et dans les raccourcis** (9 décembre
+  2026) : un champ en haut de Settings et de la liste des raccourcis ; chaque
+  mot tapé doit commencer un mot du nom (ou du groupe), comme dans la palette
+  Cmd+K. Dans Settings, chaque section se trouve aussi par d'autres mots
+  (« dark », « notion », « remind »…). La liste des raccourcis a maintenant
+  des sections « Writing », « Moving », « Selecting » et « Deleting », puis
+  « Typing shortcuts » (les raccourcis Markdown, `/` et `@`) et « Mouse and
+  trackpad » (les gestes de retour et d'avance)
 - Notifications (son, mode silencieux…)
 
 ## Où vivent les paramètres

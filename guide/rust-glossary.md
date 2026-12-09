@@ -272,6 +272,14 @@ Chains like `blocks.iter().rev().take_while(…).count()` process sequences
 lazily and are as fast as hand-written loops.
 → [Book ch. 13.2](https://doc.rust-lang.org/book/ch13-02-iterators.html)
 
+### Joining iterators: `chain`, `filter_map`, `skip`
+`a.chain(b)` walks `a`, then `b`, as one iterator; `filter_map` keeps only
+the `Some` results of a closure (here, the properties that still exist);
+`skip(1)` drops the first item. `DataSource::ordered_properties` chains
+the title, the view's saved order, then the properties it left out, and
+returns the whole as `impl Iterator`: nothing is copied until the caller
+loops. Like a Python generator pipeline.
+
 ## `Rc<RefCell<T>>`
 `Rc` = several owners of one value. `RefCell` = permission to modify it
 through a shared reference, checked at runtime. Used once, for the layouts
@@ -630,6 +638,12 @@ both borrows (`<'a>`), and the same editor works on a block's views with
 its database's source: `ViewsEditor::new(&source, &mut block.views)`. In
 Blueprint terms: a node that gets two references for one call, one it may
 change and one it may only read.
+
+The same rule lets the editor keep the page on screen in a field of its
+own, `self.pane` (ADR 0048): `self.pane.caret` can change while
+`self.workspace` is read, two fields again. A *method* that borrows all
+of `&mut self` would block both: that is why the editor's state is split
+along fields, not hidden behind getters.
 → [Book ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html),
 [ch. 10.3](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html#lifetime-annotations-in-struct-definitions)
 
@@ -1020,3 +1034,134 @@ In Atelier: `let drop_target = theme::palette(cx).drop_target();` then
 A canvas's paint closure gets its own `cx` and reads the palette there.
 Like copying a value into a JavaScript closure instead of keeping a
 reference to an object that may be gone when it runs.
+
+## Taking a struct apart: `let CellPlace { number, owner, row } = place;`
+
+The Book shows that a pattern can **destructure** a struct: on the left
+of `let`, the struct's name and its fields bind each field to a variable
+in one line ([Destructuring Structs](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html#destructuring-structs)).
+`number: cell_number` gives a field another name; `..` skips the fields
+you don't need. The compiler checks that every field is named (or
+skipped with `..`), so adding a field later points at every place that
+takes the struct apart.
+
+A small `Copy` struct like this one is also a way to keep a function
+under Clippy's limit of seven parameters: values that travel together
+(a cell's number, its table, its row) become one parameter with a name.
+`#[derive(Clone, Copy)]` lets it be copied like a number instead of
+moved ([Stack-Only Data: Copy](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#stack-only-data-copy));
+it is only allowed when every field is `Copy` too.
+
+In Atelier: `render_cell(cell, place, property, value, cx)` in
+`editor/table.rs`, with `CellPlace`. Like `const { number, owner, row } =
+place;` in JavaScript, or "Break Struct" in Blueprints, which gives one
+output pin per field.
+
+## A small shared value: `Rc<Cell<T>>`, and the `RefCell` panic
+
+`Cell<T>` lets you change a value through a shared reference, like
+`RefCell`, but only by copying it in and out (`get`, `set`): there is
+never a reference into it, so nothing to check at runtime and nothing
+that can panic. It suits small `Copy` values; `RefCell` is for the rest
+([Book ch. 15.5, Interior Mutability](https://doc.rust-lang.org/book/ch15-05-interior-mutability.html)).
+
+`RefCell` checks its borrows **at runtime**: borrowing it for writing
+while someone else holds it panics with "already mutably borrowed". We
+hit it on 2026-12-05: drawing a line of the page's list read the list's
+own width, while the list was borrowed to draw that line. The fix was
+not a cleverer borrow but a better design: the width is measured while
+drawing, kept in an `Rc<Cell<Option<Pixels>>>`, and read at the next
+frame.
+
+In Atelier: `Editor::gallery_width` (`editor/gallery.rs`). Like a
+variable shared between a Blueprint and the widget that sets it each
+frame.
+
+## Two `Option`s at once: `first.zip(second)`
+
+`Some(a).zip(Some(b))` is `Some((a, b))`; if either is `None`, the
+result is `None` ([`Option::zip`](https://doc.rust-lang.org/std/option/enum.Option.html#method.zip)).
+It saves nesting two `if let`s when a value needs both.
+
+In Atelier: `values.zip(database)` in `render_row_card`
+(`editor/gallery.rs`): a card's value needs both the row's values and
+its database. Like `a && b && f(a, b)` in JavaScript, with the types
+checked.
+
+## An `Option` inside an `Option`: `.flatten()`
+
+`condition.then(|| make())` gives `Some(make())` when the condition
+holds, `None` otherwise, calling `make` only when needed (unlike
+`then_some`, which builds its value first)
+([`bool::then`](https://doc.rust-lang.org/std/primitive.bool.html#method.then)).
+When `make` itself returns an `Option`, the result is an
+`Option<Option<T>>`; `.flatten()` folds it into one `Option<T>`, `None`
+if either is `None`
+([`Option::flatten`](https://doc.rust-lang.org/std/option/enum.Option.html#method.flatten)).
+
+In Atelier: `self.is_new_view_menu_open(owner).then(|| self.render_view_menu(cx)).flatten()`
+in `render_view_tabs` (`editor/table.rs`): the menu is drawn under "+"
+only when it is open there, and drawing it can itself give nothing.
+Like `open ? renderMenu() ?? null : null` in JavaScript.
+
+## The same work on two lists: `for list in [&mut a, &mut b]`
+
+An array can hold mutable borrows of two different fields; a `for` loop
+over it runs the same code on each, one after the other. The Book's
+[ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)
+explains why this is allowed: the two borrows are of different fields,
+so they don't overlap. Inside, `steps.dedup_by(|later, earlier| …)`
+removes an item equal to the one just before it, by a test we choose
+([`Vec::dedup_by`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.dedup_by)).
+
+In Atelier: `NavigationHistory::retain_pages` (`navigation.rs`) cleans
+the back and the forward steps the same way. Like
+`for (const steps of [back, forward]) { … }` in JavaScript.
+
+## Subtracting without going below zero: `checked_sub`
+
+`len.checked_sub(1)` is `Some(len - 1)`, or `None` when `len` is 0,
+where a plain `len - 1` would panic in a debug build
+([`usize::checked_sub`](https://doc.rust-lang.org/std/primitive.usize.html#method.checked_sub);
+the Book's [ch. 3.2](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow)
+explains integer overflow). With `let … else`, an empty list stops the
+function early.
+
+In Atelier: `scroll_to_anchor` (`editor/scroll_anchor.rs`) finds the last
+item of the page's list, and does nothing for an empty list. Like
+`if (items.length === 0) return;` in JavaScript, enforced by the type.
+
+## Enum variants that carry data
+The Book (ch. 6.1) shows that each variant of an enum can hold its own
+values: `PanelFocus::Calendar(day)` says the keyboard is in the calendar
+**and** on which day, while `PanelFocus::DateField` holds nothing. A day
+can't exist without the calendar having the keyboard. In Blueprint terms:
+an enum where one entry brings its own pin.
+→ [Book ch. 6.1](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html)
+
+## `let` chains: `if let … && …`
+`if let Some(editor) = &mut self.date_editor && matches!(…)` runs the block
+only if the pattern matches **and** the condition is true, without nesting
+two `if`s. Like `if (editor && editor.inCalendar)` in JavaScript, with the
+value unpacked on the way.
+→ [Book ch. 6.3 (`if let`)](https://doc.rust-lang.org/book/ch06-03-if-let.html)
+
+
+## One shared trait object: `Rc<dyn Trait>`
+
+Like `Box<dyn Trait>` (a value known only by what it can do), but with
+several owners: the editor holds the reminder scheduler, and a test keeps
+its own handle on the recorder to read what it received.
+`recorder.clone()` copies the handle, not the value, as two JS variables
+pointing at one object.
+([Book 15.4](https://doc.rust-lang.org/book/ch15-04-rc.html),
+[18.2](https://doc.rust-lang.org/book/ch18-02-trait-objects.html))
+
+## A closure the system calls later: `RcBlock`
+
+macOS answers some requests later, through a "block", its own kind of
+callback. `RcBlock::new(move |…| …)` wraps a Rust closure as one; `move`
+gives the closure its own copy of what it uses, since it runs after the
+function has returned. Close to a JS callback, or the "Completed" pin of a
+latent Blueprint node.
+([Book 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html))

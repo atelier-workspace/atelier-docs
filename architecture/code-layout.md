@@ -74,6 +74,7 @@ atelier-core/
 │   │   ├── history.rs      undo and redo (ADR 0005)
 │   │   ├── links.rs        how a parent lists a child: page block, card, row, top level
 │   │   ├── moving.rs       moving and copying documents in the tree
+│   │   ├── row_copies.rs   copying database rows after a row (Duplicate, Paste)
 │   │   ├── placing.rs      placing a document at a spot (page, whiteboard, database)
 │   │   ├── collapsing.rs   "Collapse to page" (ADR 0028)
 │   │   ├── trash.rs        the Bin (ADR 0011)
@@ -132,6 +133,15 @@ atelier-desktop/
 │   │   └── linux_layouts.rs  French, Belgian and German tables on Linux
 │   ├── editor/             the window (one Editor, one module per feature)
 │   │   ├── mod.rs          Editor: input, the page's blocks, saving, render()
+│   │   ├── card_heights.rs the height of a gallery's cards, measured without drawing them
+│   │   ├── motion.rs       the sidebar's spring, the easing curves of the side panel
+│   │   ├── pane.rs         Pane: the page on screen (caret, selections, block list, drags; ADR 0048)
+│   │   ├── panel_motion.rs the side panel sliding in and out, growing into the page on ⌘O
+│   │   ├── panel_resize.rs the side panel's edge dragged in dot-grid steps, its width kept
+│   │   ├── row_menu.rs     the row menu: Copy, Paste, Duplicate, Delete on rows and cards
+│   │   ├── scroll_anchor.rs  places in a page: the anchor at the top, scrolling back to it (ADR 0049)
+│   │   ├── scroll_axis.rs  one scroll gesture moves pages and databases along one axis
+│   │   ├── side_panel.rs   the side panel: the parked pane, opening, closing, drawing it (ADR 0048)
 │   │   ├── text and blocks: caret_motion, code_edges, text_styles, link_editor,
 │   │   │   inline_objects, mentions, equation_editor, equation_render,
 │   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images
@@ -151,7 +161,7 @@ atelier-desktop/
 │   │   ├── backups, export_screen, import_screen
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
 │   │   └── test_support    UI tests in GPUI's test window
-│   ├── navigation.rs       back and forward between documents
+│   ├── navigation.rs       back and forward between documents, the place each step returns to (ADR 0049)
 │   ├── haptics.rs          the trackpad's haptic clicks (ADR 0034)
 │   ├── system_accent.rs    the system's accent colour, for the "System" tint (ADR 0046)
 │   ├── theme/              design tokens (ADR 0044)
