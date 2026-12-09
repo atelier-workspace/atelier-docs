@@ -1146,3 +1146,22 @@ two `if`s. Like `if (editor && editor.inCalendar)` in JavaScript, with the
 value unpacked on the way.
 → [Book ch. 6.3 (`if let`)](https://doc.rust-lang.org/book/ch06-03-if-let.html)
 
+
+## One shared trait object: `Rc<dyn Trait>`
+
+Like `Box<dyn Trait>` (a value known only by what it can do), but with
+several owners: the editor holds the reminder scheduler, and a test keeps
+its own handle on the recorder to read what it received.
+`recorder.clone()` copies the handle, not the value, as two JS variables
+pointing at one object.
+([Book 15.4](https://doc.rust-lang.org/book/ch15-04-rc.html),
+[18.2](https://doc.rust-lang.org/book/ch18-02-trait-objects.html))
+
+## A closure the system calls later: `RcBlock`
+
+macOS answers some requests later, through a "block", its own kind of
+callback. `RcBlock::new(move |…| …)` wraps a Rust closure as one; `move`
+gives the closure its own copy of what it uses, since it runs after the
+function has returned. Close to a JS callback, or the "Completed" pin of a
+latent Blueprint node.
+([Book 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html))

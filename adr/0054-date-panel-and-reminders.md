@@ -6,7 +6,9 @@
   app). Step 2 (end dates and reminders) on 2026-12-08: `TextDate` and
   `Reminder` in the core, `Workspace::upcoming_reminders`, page format 16,
   database layout 11; "End date" and "Remind" in the panel, colours in the
-  page. To come: step 3 (`@remind` and system notifications).
+  page. Step 3 on 2026-12-08: `@remind` in the `@`
+  menu, and the reminders scheduled with macOS (`reminders.rs`, desktop).
+  Not yet seen ringing from an installed app.
 - **Deciders**: Alexandre, Claude
 - **Revises**: [ADR 0014](0014-dates-and-reminders.md) (the date panel was
   a text field only; reminders were paused).
@@ -63,10 +65,15 @@ cursor in the middle of a word.
 - While the end field has the keyboard, a day of the calendar sets the end.
 - `@remind` lists ready-made reminders ("This evening", "Tomorrow", "Next
   Monday", "Custom…"): Enter takes one, **Tab** opens the panel on it.
+  `@remind me friday` gives that day at the default time; Enter then goes on
+  to the time in the panel, and Cmd+Enter takes it as it is.
 - On macOS the reminders are scheduled with the system (option 2). Linux is
   decided later; a list of reminders inside the app is one way.
 - A notification shows **the page's title only**: the system keeps it
   outside the encrypted workspace.
+- After each save the app replaces every pending notification with the 64
+  soonest of the **open** workspace. A click opens the page. Reminders set
+  just before quitting may be lost if macOS answers after the app is gone.
 - **No migration** (Alexandre's choice): the database layout changes, and
   older workspaces are refused
   ([ADR 0009](0009-no-migrations-before-first-release.md)).

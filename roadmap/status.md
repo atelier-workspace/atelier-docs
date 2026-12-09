@@ -57,7 +57,7 @@ alpha used every day, with every "essential" feature of the
 | 2 | Media: image and file blocks, equations drawn as formulas | ✅ Done (2026-11-27) |
 | 3 | Omnisearch (titles, content, commands) | ✅ Done (2026-11-29, 2026-11-30) |
 | 4 | **Favourites** in the core (their row in the sidebar shows empty tiles until then, [ADR 0042](../adr/0042-the-window-on-the-dot-grid.md)) | To do |
-| 5 | **Reminders and tasks** (ADR 0014) | Reminders resumed on 2026-12-08 ([ADR 0054](../adr/0054-date-panel-and-reminders.md)): the date panel, end dates and reminders are done on `feat/date-reminders`, `@remind` and notifications to come. Tasks still paused |
+| 5 | **Reminders and tasks** (ADR 0014) | Reminders resumed on 2026-12-08 ([ADR 0054](../adr/0054-date-panel-and-reminders.md)): the date panel, end dates and reminders `@remind` and macOS notifications are done on `feat/date-reminders`, not yet seen ringing from an installed app; nothing rings on Linux. Tasks still paused |
 | 6 | Never lose anything: crash safety, backups, exports | ✅ Done (2026-11-29). Left for later: opening a backup at the first launch on a new computer, choosing the backups' folder, PDF export |
 | 7 | Comfort: command registry, tooltips, multi-block selection | ✅ Done (2026-11-30). Left: trying the Linux keyboard tables on a real keyboard |
 | 8 | **Shipping the v0** | 🚧 Test releases exist (the last one `v0.0.4`: a disk image signed ad hoc and an AppImage, built by GitHub, and the update feed the installed apps follow). Left: a macOS app signed and notarised (which opens the way to Touch ID), a check of the Linux build on a real machine, a changelog, the saved formats settled for good, the end of the migration skeleton (built: the registry, the before-upgrade backups, opening that upgrades; the short screen and the failure screen, the notification card after an update, Settings › About with the workspace's versions, the crash test, the golden workspaces' test, their generator, and `scripts/release.sh` refusing a version without its golden workspace) and the first golden workspace, made at `v0.1.0` ([ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)), the read-only mode (built: the separate "Atelier Dev" data folder for builds that aren't official, the newer-workspace screen with "Restore the backup from before the update", the read-only mode itself with its bar, the controls that edit hidden in a read-only workspace) ([ADR 0039](../adr/0039-several-versions-of-atelier-and-one-workspace.md)), the built-in updater and its signed feeds (built: the network module, the feed and its signatures, the swap of the app when it quits, Settings › Updates, the feeds in the release workflow, `scripts/serve-test-update.sh`; the official minisign keys, with the secret one in GitHub, the "Restart to update" card, "Update Atelier" on the newer-workspace screen and the read-only bar through the updater; left: the Linux path tried on a real AppImage) ([ADR 0038](../adr/0038-updating-the-app.md)); one update channel, plain official versions and local release candidates (`scripts/install-candidate.sh`, a third kind of build) ([ADR 0043](../adr/0043-official-versions-and-local-release-candidates.md)), then a freeze with release candidates (ADR 0036) |
@@ -72,23 +72,12 @@ alpha used every day, with every "essential" feature of the
 What is left for the v0, in short: **favourites, reminders and tasks,
 and shipping** (signing, changelog, formats settled).
 
-### The paused project: reminders and tasks
+### The paused project: tasks
 
-Decided on 2026-11-29: **a task is a page**, with no object of its own;
-**a reminder is a notification the app sends**. A design was proposed on
-2026-11-30, then paused by Alexandre; nothing is coded. What was found:
-
-- the Date property and dates in the text (`TextStyle::Date`) exist; a
-  date has no reminder yet. `WorkspaceSettings` already holds the default
-  reminder time;
-- the proposal: a reminder carried by the date in the text (page format
-  16, since format 15 holds the view settings of ADR 0051), a `dates` column in the index (database layout 11) copied from
-  the way mentions are indexed, a "last checked" mark per device, a timer
-  in the app with a catch-up at launch, and the "Upcoming" view;
-- system notifications on macOS need a bundled `.app` (`cargo run` runs
-  a bare program). Crates looked at: `notify-rust` (MIT/Apache, Linux),
-  `objc2-user-notifications` (Zlib/Apache/MIT), `mac-notification-sys`
-  (MIT/Apache); `user-notify` rejected (LGPL-3.0). None is approved yet.
+Decided on 2026-11-29: **a task is a page**, with no object of its own.
+Reminders were taken up again on 2026-12-08
+([ADR 0054](../adr/0054-date-panel-and-reminders.md)); tasks and the
+"Upcoming" view are not designed in code yet.
 
 ## Outside the v0
 
