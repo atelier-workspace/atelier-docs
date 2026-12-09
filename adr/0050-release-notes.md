@@ -94,3 +94,15 @@ is under a topic; a topic has at least one item and appears once per
 section. The check (`release-notes.py`) and the website's reader
 (`release_notes.py`) enforce it, and the page shows a small heading per
 topic. Sections without topics stay as they were.
+
+## Update (2026-12-09): the site reads the notes itself
+
+The website no longer stores a copy of each version's notes. Its build
+reads `release-notes/X.Y.Z.md` from `atelier-desktop` at each official
+release's tag, with the date of the GitHub Release, and the website
+workflow builds the site again when the app is released. A release whose
+tag has no such file is left out; a file in the website's
+`src/release-notes/` still wins, for versions written before this change
+(0.0.5). A build without the network stops, unless
+`RELEASE_NOTES_OFFLINE=1` says to use the local files only. The "App
+release" pull request now only updates `release.json` and the checklist.
