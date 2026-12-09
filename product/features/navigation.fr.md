@@ -88,6 +88,12 @@
   onglet ou une nouvelle fenêtre sont cachés en attendant d'exister
   (25 novembre 2026, [ADR 0018](../../adr/0018-search-palette-and-workspace-name.md)). « Change icon » quitte ce menu : l'icône se change
   depuis la page elle-même.
+- ✅ **Pastille de recherche** (9 décembre 2026) : la pastille de la
+  recherche Cmd+K ne dit plus « In » devant le nom (« Emma » au lieu de « In
+  Emma ») et prend la couleur du type de document cherché : bleu pour les
+  pages, vert pour les bases de données, violet pour les whiteboards (que le
+  filtre soit « Pages first », « Databases », « Whiteboards », ou qu'on
+  cherche dans un document)
 - ✅ **Traînée au survol** (24 novembre 2026) : le survol d'une page de la
   barre latérale s'allume tout de suite et s'éteint en 160 ms quand la souris
   part. Balayer vite une liste laisse une petite traînée de deux ou trois
