@@ -86,3 +86,11 @@ Option 4.
   0.0.6 have none unless written by hand.
 - A change of the format changes `release-notes.py` (desktop) and
   `build.py` (website) together.
+
+## Update (2026-12-09): topics inside a section
+
+A section may be split into topics with `### Dates` lines. Then every item
+is under a topic; a topic has at least one item and appears once per
+section. The check (`release-notes.py`) and the website's reader
+(`release_notes.py`) enforce it, and the page shows a small heading per
+topic. Sections without topics stay as they were.
