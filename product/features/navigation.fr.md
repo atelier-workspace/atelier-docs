@@ -49,7 +49,7 @@
   n'est pas supprimée. Elle reste dans la barre latérale et dans sa page
   parente, affichée « Untitled », comme dans Notion. Seule l'action
   « Delete » (ou ⌘Z juste après la création) la fait disparaître.
-- **Onglets** (en cours, 10 décembre 2026,
+- **Onglets** (faits le 10 décembre 2026,
   [ADR 0056](../../adr/0056-tabs.md)) : une barre au-dessus de la page,
   cachée avec un seul onglet et révélée en pointant le haut de la fenêtre :
   elle apparaît et pousse la page. **+** et ⌘T ouvrent une page « New tab » :
@@ -59,6 +59,9 @@
   réordonne les onglets en les glissant (un trait montre où l’onglet tombera, Échap annule), et ils reviennent au
   redémarrage, chacun sur son document (son historique et sa position ne
   sont pas gardés).
+- **Sélection dans la barre latérale** : ⇧+clic sélectionne les pages
+  listées entre la ligne active et la ligne cliquée ; Suppr les envoie toutes
+  dans la Bin (un seul ⌘Z les ramène), Échap ou un clic annule la sélection.
 - C'est la façon normale de garder plusieurs pages ouvertes, dans
   une seule fenêtre (plus tard, plusieurs fenêtres de la même app). Ouvrir le
   même workspace dans une deuxième copie de l'app est refusé avec un message

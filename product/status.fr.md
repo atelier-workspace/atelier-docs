@@ -39,6 +39,10 @@ des tâches et canvas (en whiteboards). « Import… » dans les Paramètres, ou
 ([ADR 0057](../adr/0057-importing-a-folder-of-markdown-notes.md)). À
 reprendre quand les whiteboards auront du texte et des flèches.
 
+Il y a aussi des **onglets** (⌘T et une page « New tab », ⌘+clic, glisser
+pour réordonner, retrouvés au redémarrage), sur `proto`, pas encore dans une
+version ([ADR 0056](../adr/0056-tabs.md)).
+
 ## Ce qui reste pour la v0
 
 1. **Les favoris** dans la barre latérale (gardés par le cœur).

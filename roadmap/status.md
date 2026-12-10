@@ -69,6 +69,7 @@ alpha used every day, with every "essential" feature of the
 | 13 | The app's icon (not final) | ✅ Done (2026-11-29) |
 | 14 | Selecting cards on a whiteboard ([ADR 0031](../adr/0031-selecting-cards-on-a-whiteboard.md)) | ✅ Done (2026-11-29) |
 | 15 | Trackpad gestures and haptic feedback ([ADR 0034](../adr/0034-trackpad-gestures-and-haptic-feedback.md), [ADR 0035](../adr/0035-a-softer-swipe.md)) | ✅ Done (2026-11-30). Left: the swipe on Linux (needs a small change to GPUI, see the big pluses); not yet felt on a real Force Touch trackpad |
+| 16 | Tabs ([ADR 0056](../adr/0056-tabs.md)) | ✅ Done (2026-12-10), on `proto`, not yet in a release. Left: moving the window by the side panel's bar and the full-window screens on macOS; a check of the window buttons' room on Linux |
 
 What is left for the v0, in short: **favourites, reminders and tasks,
 and shipping** (signing, changelog, formats settled).

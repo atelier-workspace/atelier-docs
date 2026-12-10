@@ -17,6 +17,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-10 | Tabs: Cmd+T and a New tab page, Cmd+click, drag to reorder, found again at the next start; page, tabs and search field on the dot grid; the app moves its windows itself on macOS | [ADR 0056](../adr/0056-tabs.md) |
 | 2026-12-10 | Importing an Obsidian vault (folder or `.zip`): notes, folders, links, attachments, properties, boards (as databases), task dates and reminders, canvases (as whiteboards). One import window, from Settings or `/import`, with a tab per app and an area to drop on. A click opens a link, mentions show their page's icon | [ADR 0057](../adr/0057-importing-a-folder-of-markdown-notes.md); `import/markdown_folder/` (core), `import_dialog.rs` (desktop) |
 | 2026-12-10 | Rename a view from its tab; drag select, multi-select and status options into another order; the date panel and reminders on Date properties (first workspace upgrade, layout 12); a way back from "Edit properties" and from a view choice to the databases | [ADR 0055](../adr/0055-reminders-on-date-properties.md) |
 | 2026-12-09 | The page menu's "Import" (new icon) turns the menu into a list of services to import from (Notion for now), in the same panel: the list slides in from the right, the back line brings the menu back from the left (a slide any menu can reuse) | [ADR 0024](../adr/0024-importing-from-notion.md) |
