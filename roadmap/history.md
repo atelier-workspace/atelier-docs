@@ -19,6 +19,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-10 | Importing an AppFlowy workspace backup (`.zip` or unpacked folder): spaces, pages, blocks, images and files, databases with every view, their sorts and filters; an "AppFlowy" tab in the import window and a line in the page menu. Imported databases now carry all their views | [ADR 0059](../adr/0059-importing-a-workspace-backup.md); `import/workspace_backup/` (core), `import_dialog.rs` (desktop) |
 | 2026-12-10 | The roadmap in three versions (v0, v1, v2) instead of seven phases; no tasks | [ADR 0058](../adr/0058-the-roadmap-in-three-versions.md) |
 | 2026-12-10 | The website: a tagline, a favicon, link previews, a sitemap, and the site verified in Google Search Console | `atelier-website` |
 | 2026-12-10 | 0.0.7 prepared on `proto`: version raised, its release notes written (tabs, the Obsidian import, the database menus); not released yet | `atelier-desktop/release-notes/0.0.7.md` |

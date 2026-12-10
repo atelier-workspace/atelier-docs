@@ -29,7 +29,7 @@ date, est dans [l'historique](../roadmap/history.md).
 - **Le look** : un style plat, des teintes, le mode sombre.
 - **La sécurité** : tout chiffré, résistant aux plantages, sauvegardé
   chaque jour, exportable en Markdown, CSV et HTML.
-- **L'import** depuis Notion et Obsidian.
+- **L'import** depuis Notion, Obsidian et AppFlowy.
 
 ## La suite
 
