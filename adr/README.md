@@ -67,4 +67,5 @@ Consequences.
 | 0051 | [The view settings, in page format 15](0051-view-settings-in-page-format-15.md) | 2026-12-05 | accepted |
 | 0052 | [Locking a database](0052-locking-a-database.md) | 2026-12-06 | accepted |
 | 0053 | [Pasting rows into another database](0053-pasting-rows-into-another-database.md) | 2026-12-06 | accepted |
-| 0054 | [The date panel, end dates and reminders](0054-date-panel-and-reminders.md) | 2026-12-08 | accepted |
+| 0054 | [The date panel, end dates and reminders](0054-date-panel-and-reminders.md) | 2026-12-08 | accepted; revised by [0055](0055-reminders-on-date-properties.md) |
+| 0055 | [Reminders on Date properties, and the first workspace upgrade](0055-reminders-on-date-properties.md) | 2026-12-10 | accepted |

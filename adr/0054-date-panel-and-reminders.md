@@ -1,6 +1,8 @@
 # ADR 0054: The date panel, end dates and reminders
 
 - **Status**: accepted (2026-12-08)
+- **Revised by**: [ADR 0055](0055-reminders-on-date-properties.md) (reminders
+  on Date properties; layout 11 is upgraded).
 - **Implementation**: step 1 (the date panel) on 2026-12-08
   (`dates/month.rs` in the core, `editor/date_editor.rs` in the desktop
   app). Step 2 (end dates and reminders) on 2026-12-08: `TextDate` and

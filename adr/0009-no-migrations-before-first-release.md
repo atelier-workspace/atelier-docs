@@ -1,7 +1,8 @@
 # ADR 0009: No data migrations before the first release
 
 - **Status**: accepted (2026-11-19)
-- **Revised by**: [ADR 0037](0037-data-migrations-from-the-first-release.md) (how migrations work from the first release on).
+- **Revised by**: [ADR 0037](0037-data-migrations-from-the-first-release.md) (how migrations work from the first release on),
+  [ADR 0055](0055-reminders-on-date-properties.md) (layout 11 is upgraded).
 - **Deciders**: Alexandre, Claude
 - **Revises**: [ADR 0007](0007-saving-pages.md) ("the app reads the old
   version and converts it") and [ADR 0008](0008-databases.md) (page format 2

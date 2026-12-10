@@ -2,7 +2,7 @@
 
 > [Accueil](../README.md) › [Produit](README.fr.md)
 
-Mis à jour le **4 décembre 2026**. La version détaillée et à jour, en
+Mis à jour le **10 décembre 2026**. La version détaillée et à jour, en
 anglais, est [Where we are](../roadmap/status.md) ; tout ce qui a été fait,
 date par date, est dans [l'historique](../roadmap/history.md). Les mots
 de l'app sont expliqués dans le [glossaire](../glossary.md).
@@ -25,6 +25,12 @@ de l'app sont expliqués dans le [glossaire](../glossary.md).
   entre l'arbre et le document ouvert, le registre des raccourcis, les
   gestes du trackpad (balayer à deux doigts pour revenir ou avancer, sur
   macOS) et les retours haptiques ([ADR 0034](../adr/0034-trackpad-gestures-and-haptic-feedback.md)).
+
+Depuis le 10 décembre : on renomme une vue depuis son onglet, on réordonne
+les options d'un multi-select ou d'un status en les glissant, et la
+propriété « Date » a le même panneau que les dates des pages, rappels
+compris. Les workspaces de la 0.0.6 sont mis à niveau à l'ouverture, après
+une sauvegarde ([ADR 0055](../adr/0055-reminders-on-date-properties.md)).
 
 ## Ce qui reste pour la v0
 

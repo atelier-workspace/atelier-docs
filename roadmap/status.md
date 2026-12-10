@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-12-04**. Read this first to pick the work up again, in
+Last updated **2026-12-10**. Read this first to pick the work up again, in
 a new conversation or on another computer. What was already built, and
 when, is in [the history](history.md); the words are defined in the
 [glossary](../glossary.md).
@@ -20,15 +20,16 @@ when, is in [the history](history.md); the words are defined in the
   Without `--workspace`, a build that isn't official uses "Atelier Dev",
   never the installed app's folder (ADR 0039).
 - **Saved formats** (ADR 0009: no migrations before the first release,
-  older workspaces are refused, create a new one; from `v0.1.0-rc.1` on,
-  older versions are upgraded when the workspace opens, ADR 0037):
+  layouts before 11 are refused, create a new one; from layout 11 (0.0.6)
+  on, older versions are upgraded when the workspace opens, ADR 0037 and
+  0055):
 
   | What | Version | Where |
   |---|---|---|
   | Page | 16 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
   | Whiteboard | 1 | `WHITEBOARD_FORMAT_VERSION` |
-  | Property values | 2 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 11 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
+  | Database layout | 12 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
 - **Last release**: `v0.0.4` (2026-12-04), made with `scripts/release.sh`
