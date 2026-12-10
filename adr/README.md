@@ -55,7 +55,7 @@ Consequences.
 | 0039 | [Several versions of Atelier and one workspace](0039-several-versions-of-atelier-and-one-workspace.md) | 2026-12-03 | accepted; revised by [0043](0043-official-versions-and-local-release-candidates.md) |
 | 0040 | [A public website, in its own repository](0040-public-website.md) | 2026-12-03 | accepted |
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
-| 0042 | [The window on the dot grid](0042-the-window-on-the-dot-grid.md) | 2026-12-04 | accepted; revised by [0044](0044-a-flat-visual-system-with-tints-and-dark-mode.md) |
+| 0042 | [The window on the dot grid](0042-the-window-on-the-dot-grid.md) | 2026-12-04 | accepted; revised by [0044](0044-a-flat-visual-system-with-tints-and-dark-mode.md), [0056](0056-tabs.md) |
 | 0043 | [Official versions, local release candidates, one update channel](0043-official-versions-and-local-release-candidates.md) | 2026-12-04 | accepted |
 | 0044 | [A flat visual system, with tints and a dark mode](0044-a-flat-visual-system-with-tints-and-dark-mode.md) | 2026-12-04 | accepted; revised by [0045](0045-secondary-text-reads-at-body-text-contrast.md), [0046](0046-the-system-tint-follows-the-accent-colour.md) |
 | 0045 | [Secondary text reads at body-text contrast](0045-secondary-text-reads-at-body-text-contrast.md) | 2026-12-04 | accepted |
@@ -69,3 +69,4 @@ Consequences.
 | 0053 | [Pasting rows into another database](0053-pasting-rows-into-another-database.md) | 2026-12-06 | accepted |
 | 0054 | [The date panel, end dates and reminders](0054-date-panel-and-reminders.md) | 2026-12-08 | accepted; revised by [0055](0055-reminders-on-date-properties.md) |
 | 0055 | [Reminders on Date properties, and the first workspace upgrade](0055-reminders-on-date-properties.md) | 2026-12-10 | accepted |
+| 0056 | [Tabs](0056-tabs.md) | 2026-12-10 | accepted |
