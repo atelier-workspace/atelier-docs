@@ -32,6 +32,13 @@ propriété « Date » a le même panneau que les dates des pages, rappels
 compris. Les workspaces de la 0.0.6 sont mis à niveau à l'ouverture, après
 une sauvegarde ([ADR 0055](../adr/0055-reminders-on-date-properties.md)).
 
+On importe aussi un **coffre Obsidian** (dossier ou `.zip`) : notes,
+dossiers, liens, fichiers, tableaux Kanban (en bases de données), dates
+des tâches et canvas (en whiteboards). « Import… » dans les Paramètres, ou
+`/import`, ouvre une fenêtre avec un onglet par application
+([ADR 0057](../adr/0057-importing-a-folder-of-markdown-notes.md)). À
+reprendre quand les whiteboards auront du texte et des flèches.
+
 ## Ce qui reste pour la v0
 
 1. **Les favoris** dans la barre latérale (gardés par le cœur).

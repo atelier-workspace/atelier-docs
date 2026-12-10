@@ -114,6 +114,10 @@ importing and exporting settings, the two-finger swipe on Linux.
   the export and are not affected (to check on a real export). To fix
   later: at least report it; downloading would need a decision about
   network access in the core (ADR 0024).
+- The import of a folder of notes ([ADR 0057](../adr/0057-importing-a-folder-of-markdown-notes.md))
+  loses canvases' arrows and groups, and turns tables into lists; it was
+  not measured on a very large vault. The page menu's two import lines
+  open the file dialog directly, not the import window.
 - The page re-lays out during the sidebar's pin animation: not measured on
   very long pages yet.
 - Every frame walks every document for the open page's backlinks and the

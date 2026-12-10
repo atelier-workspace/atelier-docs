@@ -33,3 +33,14 @@ Comment fonctionnent les blocs et les bases de données dans Notion et Craft :
 
 Ce qu'on peut en apprendre et en réutiliser (rendu vectoriel, stylet,
 performances) : voir [l'étude](../research/figcraft-vectorcraft.md).
+
+## Canvas et dessin (plugins d'Obsidian)
+
+À étudier pour les whiteboards :
+
+- [Advanced Canvas](https://github.com/developer-mike/obsidian-advanced-canvas)
+  (**canvas** ; GPL-3.0, TypeScript) : formes des cartes, styles et tracés des
+  flèches, groupes repliables, mode présentation, « portails ».
+- [Excalidraw pour Obsidian](https://github.com/zsviczian/obsidian-excalidraw-plugin)
+  (**dessin et stylet** ; AGPL-3.0, TypeScript) : dessins inclus dans les
+  notes, liens et images dans un dessin, stylos personnalisés.
