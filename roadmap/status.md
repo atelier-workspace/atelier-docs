@@ -31,7 +31,8 @@ when, is in [the history](history.md); the words are defined in the
   | Page | 16 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
   | Whiteboard | 1 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 12 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Database layout | 13 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
 - **Last release**: `v0.0.6` (2026-12-09), made with `scripts/release.sh`
@@ -61,9 +62,14 @@ when, is in [the history](history.md); the words are defined in the
 
 ## Now
 
-- **Next piece of work: favourite pages**, then whiteboard basics and a
-  basic table block, then the first freeze: the rest of the
-  [v0](v0.md). What follows is in the [v1](v1.md) and the [v2](v2.md).
+- **Next piece of work: whiteboard basics**, then a basic table block,
+  then the first freeze: the rest of the [v0](v0.md). Favourites are
+  built ([ADR 0061](../adr/0061-favourite-documents.md)). What follows is
+  in the [v1](v1.md) and the [v2](v2.md).
+- The crash test of upgrades
+  (`a_process_killed_while_upgrading_leaves_the_workspace_old_or_new`)
+  fails now and then, also without any change: its kills don't always
+  fall both before and after the commit.
 - Loose ends of what is built (signing, Linux checks, conditional
   colours…) are gathered in the v1's first focus, "finishing what exists".
 

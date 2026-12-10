@@ -36,9 +36,10 @@ date, est dans [l'historique](../roadmap/history.md).
 La [feuille de route](../roadmap/README.md) tient en trois versions
 ([ADR 0058](../adr/0058-the-roadmap-in-three-versions.md)) :
 
-- **v0**, presque finie : **les favoris** (le prochain chantier), les
-  bases des whiteboards (cartes de texte et d'image, flèches), un bloc
-  tableau simple, puis le premier gel et la `0.1.0`.
+- **v0**, presque finie : les favoris sont faits
+  ([ADR 0061](../adr/0061-favourite-documents.md)) ; restent **les bases
+  des whiteboards** (le prochain chantier : cartes de texte et d'image,
+  flèches), un bloc tableau simple, puis le premier gel et la `0.1.0`.
 - **v1** : les finitions (dont l'app macOS signée), la synchro (au moins
   deux méthodes), les whiteboards complets, les couvertures par lien,
   l'historique des pages, de nouveaux blocs, les notifications sous Linux,

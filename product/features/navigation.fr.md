@@ -94,13 +94,15 @@
   type du document, puis **Copy** (toute la page : Atelier la recolle comme
   une copie avec ses sous-pages, les autres apps reçoivent son texte en
   Markdown), **Duplicate**, **Rename** (ouvre la page, son titre entier sélectionné),
-  **Move to** (une recherche de la page de destination, ou « Private » pour
-  le premier niveau), **Import** (le menu se change, dans le même panneau, en
+  **Move to** (une recherche de la page de destination, ou « Documents »
+  pour le premier niveau), **Import** (le menu se change, dans le même panneau, en
   liste des services d'où importer, Notion pour l'instant : elle glisse depuis
   la droite, et la ligne de retour la ramène vers la gauche), **Move to Bin** (en rouge au survol). Menu ouvert,
   **Suppr** ou Retour arrière met sa page à la corbeille, même si le curseur
-  était dans le texte de la page. Les favoris et l'ouverture dans un nouvel
-  onglet ou une nouvelle fenêtre sont cachés en attendant d'exister
+  était dans le texte de la page. « Add to favourites » / « Remove from
+  favourites » met le document dans les favoris ou l'en retire (depuis le
+  10 décembre 2026). L'ouverture dans une nouvelle fenêtre est cachée en
+  attendant d'exister
   (25 novembre 2026, [ADR 0018](../../adr/0018-search-palette-and-workspace-name.md)). « Change icon » quitte ce menu : l'icône se change
   depuis la page elle-même.
 - ✅ **Pastille de recherche** (9 décembre 2026) : la pastille de la
@@ -123,7 +125,20 @@
   étroite, barre d'onglets cachée par défaut et visible au survol du haut
   (option pour désactiver), passage rapide d'un workspace à l'autre comme
   dans Arc et Zen.
-- ➕ Pages favorites et pages récentes dans la barre latérale
+- ✅ **Favoris** (10 décembre 2026, [ADR 0061](../../adr/0061-favourite-documents.md)) :
+  une étoile en haut à gauche d'un document (avant son chemin) le met dans
+  les favoris ; pleine, elle l'en retire. La barre latérale montre, sous la
+  recherche, la liste **« Favourites »** puis la liste **« Documents »**
+  (l'ancienne « Private »). Chaque titre replie sa liste ; sans favori, le
+  titre « Favourites » n'a pas de chevron. On glisse n'importe quel
+  document depuis « Documents », un bloc-page depuis une page ou une carte
+  depuis un whiteboard sur la liste : il devient un favori là où on le
+  lâche, et reste à sa place. Un favori se déplace dans la liste en le
+  glissant. Un favori mis à la corbeille disparaît de la liste et revient
+  à sa place quand on le restaure. Pas d'annulation (⌘Z) pour les favoris.
+  La rangée de tuiles vides (ADR 0042) disparaît ; elle pourra revenir sous
+  le nom **« Essentials »**.
+- ➕ Pages récentes dans la barre latérale
 - ✅ **Recherche ⌘K** (25 novembre 2026) : ⌘K, ou un clic sur « Search »
   dans la barre latérale, ouvre une recherche par titre ; ↑/↓, Entrée pour
   ouvrir, Échap pour fermer. Sur du texte sélectionné ou un lien, ⌘K édite
