@@ -11,7 +11,6 @@ Comment fonctionnent les blocs et les bases de données dans Notion et Craft :
 - [Notion : vues de bases de données](https://www.notion.com/help/category/database-views)
 - [Craft : écrire et éditer](https://support.craft.do/en/write-and-edit)
 - [Craft : cards](https://support.craft.do/en/write-and-edit/styling/cards)
-- [Craft : tâches (Plan and do)](https://support.craft.do/en/plan-and-do)
 
 ## GPUI et Zed
 

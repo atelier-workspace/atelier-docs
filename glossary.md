@@ -100,6 +100,6 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Atelier** | The app's name, since 2026-10-25 (formerly "Brain2"). | Atelier |
 | **Core** | `atelier-core`: the rules and the data, no interface. | le cœur |
 | **Desktop app** | `atelier-desktop`: the app for macOS and Linux. Windows is a "big plus" for later. | l'app desktop |
-| **v0** | The first version used every day: the [phase 3](roadmap/phase-3-mvp.md) milestone. | v0 |
-| **Essentials, big pluses, v2** | The three tiers of the [product spec](product/features/README.fr.md). | essentielles, gros plus, v2 |
+| **v0, v1, v2** | The three versions of the [roadmap](roadmap/README.md): the app used every day ([v0](roadmap/v0.md)); finishing, sync and whiteboards ([v1](roadmap/v1.md)); the iPad ([v2](roadmap/v2.md)). | v0, v1, v2 |
+| **Big pluses** | The [product spec](product/features/README.fr.md)'s list of features beyond the v0; the roadmap places some in the v1, the rest is not scheduled. | gros plus |
 | **ADR** | A record of one decision, in [`adr/`](adr/README.md). | ADR |

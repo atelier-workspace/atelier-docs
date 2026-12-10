@@ -34,7 +34,7 @@ qui **appartient à ses utilisateurs**.
 
 | Principe | Ce que ça veut dire concrètement |
 |---|---|
-| ✅ **100 % open source** | Tout le code est public. Licence à choisir (❓ AGPL ou plus permissive). |
+| ✅ **100 % open source** | Tout le code est public. Licence AGPL (`AGPL-3.0-or-later`). |
 | ✅ **Natif** | Pas d'Électron, pas de page web déguisée. Démarrage instantané, peu de mémoire. |
 | ✅ **Local-first** | L'app est complète sans compte ni serveur. La synchro est une option en plus. |
 | ✅ **Chiffré** | Tout est chiffré sur l'appareil, y compris pendant la synchro. |

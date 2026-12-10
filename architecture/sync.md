@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Architecture](README.md)
 
-> **Not built yet** ([phase 4](../roadmap/phase-4-sync.md)). Today each
+> **Not built yet** ([v1](../roadmap/v1.md)). Today each
 > device saves whole documents in its own encrypted database
 > ([how the core works](core.md)); the change log and the CRDT come with
 > sync.

@@ -27,7 +27,7 @@ Consequences.
 | 0011 | [The trash](0011-trash.md) | 2026-11-20 | accepted (the app says "Bin"); extended by [0025](0025-whiteboard-skeleton.md) |
 | 0012 | [Block menu, copying blocks, Markdown and code blocks](0012-block-menu-clipboard-code.md) | 2026-11-20 | accepted; extended by [0028](0028-collapse-to-page.md), [0030](0030-block-menu-from-the-keyboard.md) |
 | 0013 | [Text styles, mentions and backlinks](0013-text-styles-mentions.md) | 2026-11-20 | accepted; revised by [0019](0019-rendering-equations.md), [0057](0057-importing-a-folder-of-markdown-notes.md) |
-| 0014 | [Dates and reminders](0014-dates-and-reminders.md) | 2026-11-22 | accepted; reminders paused |
+| 0014 | [Dates and reminders](0014-dates-and-reminders.md) | 2026-11-22 | accepted; revised by [0054](0054-date-panel-and-reminders.md), [0058](0058-the-roadmap-in-three-versions.md) |
 | 0015 | [A sidebar that hides, floats and pins](0015-sidebar-hidden-floating-pinned.md) | 2026-11-23 | accepted; extended by [0029](0029-dragging-documents-to-and-from-the-tree.md), revised by [0042](0042-the-window-on-the-dot-grid.md) |
 | 0016 | [Device preferences for the app's look](0016-device-preferences.md) | 2026-11-23 | accepted; revised by [0044](0044-a-flat-visual-system-with-tints-and-dark-mode.md), [0046](0046-the-system-tint-follows-the-accent-colour.md) |
 | 0017 | [Page icons and covers](0017-page-icons-and-covers.md) | 2026-11-23 | accepted; revised by [0022](0022-tidying-up-when-the-app-quits.md) |
@@ -71,3 +71,4 @@ Consequences.
 | 0055 | [Reminders on Date properties, and the first workspace upgrade](0055-reminders-on-date-properties.md) | 2026-12-10 | accepted |
 | 0056 | [Tabs](0056-tabs.md) | 2026-12-10 | accepted |
 | 0057 | [Importing a folder of Markdown notes (Obsidian)](0057-importing-a-folder-of-markdown-notes.md) | 2026-12-10 | accepted |
+| 0058 | [The roadmap in three versions, and no tasks](0058-the-roadmap-in-three-versions.md) | 2026-12-10 | accepted |
