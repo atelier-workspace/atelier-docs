@@ -6,6 +6,8 @@
 Comme dans Notion, un workspace est une couche au-dessus de tout le reste : il
 regroupe des **documents** : pages, bases de données et whiteboards.
 Chaque workspace a un nom et une couleur, et ses propres tags.
+Aujourd'hui l'app a un seul workspace ; en avoir **plusieurs** (en créer,
+passer de l'un à l'autre) est prévu dans la [v1](../../roadmap/v1.md).
 
 **Page** ✅
 Chaque page a des propriétés :

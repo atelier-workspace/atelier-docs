@@ -41,7 +41,8 @@ La [feuille de route](../roadmap/README.md) tient en trois versions
   tableau simple, puis le premier gel et la `0.1.0`.
 - **v1** : les finitions (dont l'app macOS signée), la synchro (au moins
   deux méthodes), les whiteboards complets, les couvertures par lien,
-  l'historique des pages, de nouveaux blocs, les notifications sous Linux.
+  l'historique des pages, de nouveaux blocs, les notifications sous Linux,
+  plusieurs workspaces.
 - **v2** : la version iPad.
 
 Pas de tâches : un rappel sur une date suffit.
