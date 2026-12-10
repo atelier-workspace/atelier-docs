@@ -12,3 +12,9 @@ what we could reuse. Decisions themselves go in [ADRs](../adr/README.md).
 - [Is GPUI right for Atelier's interface?](gpui-evaluation.md) (2026-10-31):
   text quality, whiteboard, stability, native look, transforms, VoiceOver,
   measured with GPUI from Zed's repository.
+- [Importing from Obsidian](import-obsidian.fr.md) (2026-12-10, in French):
+  what a vault holds and how to read it.
+- [Importing from Anytype](import-anytype.fr.md) (2026-12-10, in French):
+  export formats and what each one keeps.
+- [Importing from AppFlowy](import-appflowy.fr.md) (2026-12-10, in French):
+  the workspace backup against the Markdown and CSV exports.

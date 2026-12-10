@@ -16,6 +16,16 @@ A pages-and-databases tool **like Notion**, with **Craft's polish**, that
 Atelier was called "Brain2" until 2026-10-25. It is a prototype: the
 first test release, `v0.0.1-alpha`, came out on 2026-11-29.
 
+## Made by a human, with Claude's help
+
+Atelier is developed with the help of Claude, Anthropic's AI, on the
+technical side (the Rust code): to get the most out of the technology and
+keep development moving. The concept and the design stay human-made as far
+as possible.
+
+Alexandre, who designs the project and its architecture, is always glad to
+talk about the app: its direction, its problems and what comes next.
+
 ## Where to start
 
 | You want to… | Read |
