@@ -192,7 +192,8 @@ found only with the `bin` filter.
   workspace step by step ([ADR 0024](../adr/0024-importing-from-notion.md)).
   Each format has its own `ImportReader` (HTML exports; folders of
   Markdown notes, [ADR 0057](../adr/0057-importing-a-folder-of-markdown-notes.md);
-  workspace backups, [ADR 0059](../adr/0059-importing-a-workspace-backup.md));
+  workspace backups, [ADR 0059](../adr/0059-importing-a-workspace-backup.md);
+  bundles of objects, [ADR 0060](../adr/0060-importing-a-bundle-of-objects.md));
   the writer alone changes the workspace.
 
 ## Opening a workspace folder

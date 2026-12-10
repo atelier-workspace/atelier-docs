@@ -1176,3 +1176,14 @@ compiled.
 
 In Atelier: `ImportSource::ALL` lists the tabs of the import window. Like
 a `static` list on a JavaScript class, or a class attribute in Python.
+
+## A map that stays sorted: `BTreeMap`
+
+The Book, [Hash maps](https://doc.rust-lang.org/book/ch08-03-hash-maps.html),
+presents `HashMap`, which visits its entries in no particular order.
+[`BTreeMap`](https://doc.rust-lang.org/std/collections/struct.BTreeMap.html)
+has the same operations and always visits them in the order of their keys.
+
+In Atelier: the importer of object bundles groups objects by type in a
+`BTreeMap`, so two imports of the same export give the same result. A JS
+`Map` and a Python `dict` keep the order of insertion, which is neither.
