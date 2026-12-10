@@ -109,6 +109,22 @@ trouvera si la page ressort puis revient.
   (masque la colonne dans la vue affichée), **Duplicate** (avec ses
   valeurs), **Copy** (copie son nom) et **Delete property**. Le titre peut
   seulement être renommé et copié.
+- Le menu d'une propriété **reste ouvert** après une action (10 décembre
+  2026) : « Hide » devient « Show » ; « Filter » ouvre le filtre, dont le
+  retour ramène à la propriété. Seul « Delete property » le quitte, pour la
+  liste des propriétés.
+- Une propriété dupliquée prend un numéro (« Date 1 », puis « Date 2 »).
+- Un **toast** en bas de la fenêtre, pendant 5 secondes, dit ce qui vient
+  d'être fait (dupliquée, copiée, collée, triée, filtrée). Seul celui
+  d'une duplication a un bouton, **Edit property**, qui ouvre la copie. Il
+  dit aussi « Undone » et « Redone » après Cmd+Z et Cmd+Shift+Z.
+- **Copy** retient la propriété, et **Paste** (dans le menu d'une
+  propriété) l'ajoute après celle-ci. Dans la même base, avec ses valeurs ;
+  dans une autre, son type et ses options seulement. Le nom est numéroté
+  s'il est déjà pris. Le titre ne se colle pas.
+  Les deux boutons nomment la propriété (« Copy Release date »). Le menu
+  du **+** propose aussi, tout en haut, « Paste … » quand une propriété est
+  copiée : elle est ajoutée en dernier.
 - Le **+** au bout de l'en-tête ajoute une propriété : on choisit son type,
   puis on tape son nom.
 - Chaque type a son icône (Lucide, comme le reste de l'app).
@@ -180,7 +196,8 @@ trouvera si la page ressort puis revient.
   Database ✅), et **Delete view** en bas (grisé pour la dernière
   vue de la base, qui ne peut pas être supprimée).
 - Un **clic droit sur un onglet** de vue ouvre un petit menu avec
-  **Delete view** (même règle).
+  **Delete view** (même règle). Son « Rename » affiche cette vue et ouvre
+  le menu de la vue, le nom sélectionné.
 - Une propriété et une vue peuvent avoir leur **icône** (emoji ou symbole,
   comme une page) : un clic sur l'icône à gauche du nom, dans leur menu,
   ouvre le sélecteur d'icônes. Sans icône choisie, on voit celle du type

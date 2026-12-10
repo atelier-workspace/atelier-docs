@@ -6,7 +6,8 @@
   pinned sidebar's sizes), [ADR 0018](0018-search-palette-and-workspace-name.md)
   (the favourites row, shown as a placeholder).
 - **Revised by**: [ADR 0044](0044-a-flat-visual-system-with-tints-and-dark-mode.md)
-  (the colour of the sheet, of the dots and of the page's outline).
+  (the colour of the sheet, of the dots and of the page's outline),
+  [ADR 0056](0056-tabs.md) (the search field's place and height).
 - **Implementation**: 2026-12-04, `theme.rs`, `editor/material.rs`,
   `editor/sidebar.rs`, `editor/sidebar_motion.rs` and
   `editor/workspace_name.rs` in the desktop app.

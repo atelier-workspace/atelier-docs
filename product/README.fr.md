@@ -42,6 +42,16 @@ qui **appartient à ses utilisateurs**.
 | ✅ **La performance fait partie du design** | Une interaction qui rame est un bug d'interface. |
 | ✅ **Livrée en anglais d'abord** | L'interface est en anglais ; le français et les autres langues viendront ensuite. |
 
+## Fait par un humain, avec l'aide de Claude
+
+✅ Atelier est développé avec l'aide de Claude, l'IA d'Anthropic, pour la
+partie technique (le code Rust) : pour tirer le meilleur parti de la
+technologie et garder un développement vif. La conception et le design
+restent faits par un humain autant que possible.
+
+Alexandre, concepteur et architecte du projet, reste toujours disponible
+pour discuter de l'app : sa direction, ses problèmes et ses évolutions.
+
 ## Plateformes
 
 1. ✅ macOS

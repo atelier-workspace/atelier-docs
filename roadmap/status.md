@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-12-04**. Read this first to pick the work up again, in
+Last updated **2026-12-10**. Read this first to pick the work up again, in
 a new conversation or on another computer. What was already built, and
 when, is in [the history](history.md); the words are defined in the
 [glossary](../glossary.md).
@@ -20,15 +20,16 @@ when, is in [the history](history.md); the words are defined in the
   Without `--workspace`, a build that isn't official uses "Atelier Dev",
   never the installed app's folder (ADR 0039).
 - **Saved formats** (ADR 0009: no migrations before the first release,
-  older workspaces are refused, create a new one; from `v0.1.0-rc.1` on,
-  older versions are upgraded when the workspace opens, ADR 0037):
+  layouts before 11 are refused, create a new one; from layout 11 (0.0.6)
+  on, older versions are upgraded when the workspace opens, ADR 0037 and
+  0055):
 
   | What | Version | Where |
   |---|---|---|
   | Page | 16 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
   | Whiteboard | 1 | `WHITEBOARD_FORMAT_VERSION` |
-  | Property values | 2 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 11 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
+  | Database layout | 12 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
 - **Last release**: `v0.0.4` (2026-12-04), made with `scripts/release.sh`
@@ -68,6 +69,7 @@ alpha used every day, with every "essential" feature of the
 | 13 | The app's icon (not final) | ✅ Done (2026-11-29) |
 | 14 | Selecting cards on a whiteboard ([ADR 0031](../adr/0031-selecting-cards-on-a-whiteboard.md)) | ✅ Done (2026-11-29) |
 | 15 | Trackpad gestures and haptic feedback ([ADR 0034](../adr/0034-trackpad-gestures-and-haptic-feedback.md), [ADR 0035](../adr/0035-a-softer-swipe.md)) | ✅ Done (2026-11-30). Left: the swipe on Linux (needs a small change to GPUI, see the big pluses); not yet felt on a real Force Touch trackpad |
+| 16 | Tabs ([ADR 0056](../adr/0056-tabs.md)) | ✅ Done (2026-12-10), on `proto`, not yet in a release. Left: moving the window by the side panel's bar and the full-window screens on macOS; a check of the window buttons' room on Linux |
 
 What is left for the v0, in short: **favourites, reminders and tasks,
 and shipping** (signing, changelog, formats settled).
@@ -113,6 +115,10 @@ importing and exporting settings, the two-finger swipe on Linux.
   the export and are not affected (to check on a real export). To fix
   later: at least report it; downloading would need a decision about
   network access in the core (ADR 0024).
+- The import of a folder of notes ([ADR 0057](../adr/0057-importing-a-folder-of-markdown-notes.md))
+  loses canvases' arrows and groups, and turns tables into lists; it was
+  not measured on a very large vault. The page menu's two import lines
+  open the file dialog directly, not the import window.
 - The page re-lays out during the sidebar's pin animation: not measured on
   very long pages yet.
 - Every frame walks every document for the open page's backlinks and the

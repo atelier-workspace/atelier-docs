@@ -149,7 +149,9 @@ We test extensively, at every level, to build something solid.
 
 ## Git workflow
 
-- Every repository has the same branches.
+- Every repository has the same branches, except `atelier-thoughts`
+  (private notes): all its work happens directly on `main`, with no
+  `proto`. The rules on branches below don't apply to it.
 - **`proto`** is our working branch. All work happens on it, or on
   short-lived branches cut from it and merged back (`feat/…`, `test/…`).
 - **`main`** is for releases only. It only receives merges from a release

@@ -29,6 +29,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Mention** | A link to a document written in the text (`@Page`). | `TextStyle::Mention` | mention |
 | **Backlinks** | The pages that mention the open page, listed under its last block. | `Workspace::backlinks` | rétroliens (« Backlinks ») |
 | **Icon**, **cover** | A document's emoji or symbol; a page's image or pattern above its title. | `PageIcon`, `PageCover` | icône, couverture |
+| **Toast** | A short message at the bottom of the window saying what was just done, which leaves by itself. Errors go to the notice bar. | `Toast` | toast |
 | **Asset** | An image or file kept, encrypted, inside the workspace's database. | `AssetId`, table `assets` | fichier joint |
 
 ## Databases
@@ -58,6 +59,8 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Backup** | An encrypted copy of the whole workspace, made automatically every day, that the recovery phrase opens anywhere. | `BackupFolder` | sauvegarde |
 | **Export** | A copy of documents as Markdown, CSV or HTML, **not encrypted**, to read them elsewhere. | `ExportJob` | export |
 | **Import** | Reading another app's export into the workspace. | `ImportJob` | import |
+| **Import window** | The window of "Import…" and `/import`: a tab per app, each with an area to drop its export on. | `ImportDialog` | fenêtre d'import |
+| **Import reader** | The part of an import that reads one export format; every format has its own, and one writer is shared. | `ImportReader` | lecteur d'import |
 | **Upgrade** (of a workspace) | Converting a workspace saved by an older release to the current version, once, when it opens: a backup first, then one transaction. Never "update", which is for the app. | `storage/migrations/` | mise à niveau |
 | **Before-upgrade backup** | The backup made just before an upgrade, never pruned by the app: the way back if a newer workspace must be opened by an older app. | `BackupKind::BeforeUpgrade` | sauvegarde d'avant mise à niveau |
 | **Update** (of the app) | Replacing the app with a newer version, downloaded and checked by the app itself. The data is untouched; the new version upgrades it when it opens. | `src/updates/` (desktop) | mise à jour |

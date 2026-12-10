@@ -16,6 +16,16 @@ A pages-and-databases tool **like Notion**, with **Craft's polish**, that
 Atelier was called "Brain2" until 2026-10-25. It is a prototype: the
 first test release, `v0.0.1-alpha`, came out on 2026-11-29.
 
+## Made by a human, with Claude's help
+
+Atelier is developed with the help of Claude, Anthropic's AI, on the
+technical side (the Rust code): to get the most out of the technology and
+keep development moving. The concept and the design stay human-made as far
+as possible.
+
+Alexandre, who designs the project and its architecture, is always glad to
+talk about the app: its direction, its problems and what comes next.
+
 ## Where to start
 
 | You want to… | Read |
@@ -49,15 +59,15 @@ French and English pages change together.
 
 ## The repositories
 
-All in the [Atelier-BrainHelper](https://github.com/Atelier-BrainHelper)
+All in the [atelier-workspace](https://github.com/atelier-workspace)
 GitHub organization:
 
 | Repository | Content |
 |---|---|
-| [atelier-core](https://github.com/Atelier-BrainHelper/atelier-core) | The Rust library: the data, the editing rules, storage, search; no UI |
-| [atelier-desktop](https://github.com/Atelier-BrainHelper/atelier-desktop) | The desktop app (macOS, Linux) |
-| [atelier-docs](https://github.com/Atelier-BrainHelper/atelier-docs) | This documentation |
-| [atelier-website](https://github.com/Atelier-BrainHelper/atelier-website) | The public website, served by GitHub Pages ([ADR 0040](adr/0040-public-website.md)) |
+| [atelier-core](https://github.com/atelier-workspace/atelier-core) | The Rust library: the data, the editing rules, storage, search; no UI |
+| [atelier-desktop](https://github.com/atelier-workspace/atelier-desktop) | The desktop app (macOS, Linux) |
+| [atelier-docs](https://github.com/atelier-workspace/atelier-docs) | This documentation |
+| [atelier-website](https://github.com/atelier-workspace/atelier-website) | The public website, served by GitHub Pages ([ADR 0040](adr/0040-public-website.md)) |
 
 ## Setting up a workspace
 
@@ -67,10 +77,10 @@ shared rules:
 
 ```bash
 mkdir Atelier && cd Atelier
-git clone git@github.com:Atelier-BrainHelper/atelier-core.git
-git clone git@github.com:Atelier-BrainHelper/atelier-desktop.git
-git clone git@github.com:Atelier-BrainHelper/atelier-docs.git
-git clone git@github.com:Atelier-BrainHelper/atelier-website.git
+git clone git@github.com:atelier-workspace/atelier-core.git
+git clone git@github.com:atelier-workspace/atelier-desktop.git
+git clone git@github.com:atelier-workspace/atelier-docs.git
+git clone git@github.com:atelier-workspace/atelier-website.git
 for repository in atelier-core atelier-desktop atelier-docs atelier-website; do git -C $repository switch proto; done
 echo "@atelier-docs/CLAUDE.md" > CLAUDE.md
 ```

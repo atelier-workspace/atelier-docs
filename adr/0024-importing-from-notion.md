@@ -3,6 +3,8 @@
 - **Status**: accepted (2026-11-29). Alexandre validated the proposed
   conversions and the two dependencies; the HTTP client is decided
   later, on its own.
+- **Revised by**: [ADR 0057](0057-importing-a-folder-of-markdown-notes.md)
+  (one import window; a reader per format).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0023](0023-data-sources-and-view-blocks.md) (data
   sources and view blocks), [ADR 0008](0008-databases.md) (databases).

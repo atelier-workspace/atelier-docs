@@ -26,7 +26,7 @@ Consequences.
 | 0010 | [Selecting, moving and dragging whole blocks](0010-block-selection.md) | 2026-11-19 | accepted; extended by [0031](0031-selecting-cards-on-a-whiteboard.md) |
 | 0011 | [The trash](0011-trash.md) | 2026-11-20 | accepted (the app says "Bin"); extended by [0025](0025-whiteboard-skeleton.md) |
 | 0012 | [Block menu, copying blocks, Markdown and code blocks](0012-block-menu-clipboard-code.md) | 2026-11-20 | accepted; extended by [0028](0028-collapse-to-page.md), [0030](0030-block-menu-from-the-keyboard.md) |
-| 0013 | [Text styles, mentions and backlinks](0013-text-styles-mentions.md) | 2026-11-20 | accepted; revised by [0019](0019-rendering-equations.md) |
+| 0013 | [Text styles, mentions and backlinks](0013-text-styles-mentions.md) | 2026-11-20 | accepted; revised by [0019](0019-rendering-equations.md), [0057](0057-importing-a-folder-of-markdown-notes.md) |
 | 0014 | [Dates and reminders](0014-dates-and-reminders.md) | 2026-11-22 | accepted; reminders paused |
 | 0015 | [A sidebar that hides, floats and pins](0015-sidebar-hidden-floating-pinned.md) | 2026-11-23 | accepted; extended by [0029](0029-dragging-documents-to-and-from-the-tree.md), revised by [0042](0042-the-window-on-the-dot-grid.md) |
 | 0016 | [Device preferences for the app's look](0016-device-preferences.md) | 2026-11-23 | accepted; revised by [0044](0044-a-flat-visual-system-with-tints-and-dark-mode.md), [0046](0046-the-system-tint-follows-the-accent-colour.md) |
@@ -37,7 +37,7 @@ Consequences.
 | 0021 | [Reading images off the interface's thread](0021-reading-images-off-the-interface-thread.md) | 2026-11-28 | accepted |
 | 0022 | [Tidying the workspace up when the app quits](0022-tidying-up-when-the-app-quits.md) | 2026-11-28 | accepted |
 | 0023 | [Data sources and view blocks](0023-data-sources-and-view-blocks.md) | 2026-11-29 | accepted |
-| 0024 | [Importing from Notion](0024-importing-from-notion.md) | 2026-11-29 | accepted |
+| 0024 | [Importing from Notion](0024-importing-from-notion.md) | 2026-11-29 | accepted; revised by [0057](0057-importing-a-folder-of-markdown-notes.md) |
 | 0025 | [A whiteboard skeleton before the v0](0025-whiteboard-skeleton.md) | 2026-11-29 | accepted |
 | 0026 | [Crash safety](0026-crash-safety.md) | 2026-11-29 | accepted |
 | 0027 | [Searching the pages' content (omnisearch)](0027-searching-content.md) | 2026-11-29 | accepted |
@@ -55,7 +55,7 @@ Consequences.
 | 0039 | [Several versions of Atelier and one workspace](0039-several-versions-of-atelier-and-one-workspace.md) | 2026-12-03 | accepted; revised by [0043](0043-official-versions-and-local-release-candidates.md) |
 | 0040 | [A public website, in its own repository](0040-public-website.md) | 2026-12-03 | accepted |
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
-| 0042 | [The window on the dot grid](0042-the-window-on-the-dot-grid.md) | 2026-12-04 | accepted; revised by [0044](0044-a-flat-visual-system-with-tints-and-dark-mode.md) |
+| 0042 | [The window on the dot grid](0042-the-window-on-the-dot-grid.md) | 2026-12-04 | accepted; revised by [0044](0044-a-flat-visual-system-with-tints-and-dark-mode.md), [0056](0056-tabs.md) |
 | 0043 | [Official versions, local release candidates, one update channel](0043-official-versions-and-local-release-candidates.md) | 2026-12-04 | accepted |
 | 0044 | [A flat visual system, with tints and a dark mode](0044-a-flat-visual-system-with-tints-and-dark-mode.md) | 2026-12-04 | accepted; revised by [0045](0045-secondary-text-reads-at-body-text-contrast.md), [0046](0046-the-system-tint-follows-the-accent-colour.md) |
 | 0045 | [Secondary text reads at body-text contrast](0045-secondary-text-reads-at-body-text-contrast.md) | 2026-12-04 | accepted |
@@ -67,4 +67,7 @@ Consequences.
 | 0051 | [The view settings, in page format 15](0051-view-settings-in-page-format-15.md) | 2026-12-05 | accepted |
 | 0052 | [Locking a database](0052-locking-a-database.md) | 2026-12-06 | accepted |
 | 0053 | [Pasting rows into another database](0053-pasting-rows-into-another-database.md) | 2026-12-06 | accepted |
-| 0054 | [The date panel, end dates and reminders](0054-date-panel-and-reminders.md) | 2026-12-08 | accepted |
+| 0054 | [The date panel, end dates and reminders](0054-date-panel-and-reminders.md) | 2026-12-08 | accepted; revised by [0055](0055-reminders-on-date-properties.md) |
+| 0055 | [Reminders on Date properties, and the first workspace upgrade](0055-reminders-on-date-properties.md) | 2026-12-10 | accepted |
+| 0056 | [Tabs](0056-tabs.md) | 2026-12-10 | accepted |
+| 0057 | [Importing a folder of Markdown notes (Obsidian)](0057-importing-a-folder-of-markdown-notes.md) | 2026-12-10 | accepted |

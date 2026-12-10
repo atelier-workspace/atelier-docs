@@ -27,7 +27,7 @@ Later: `atelier-mailbox` (self-hosted sync server), `atelier-ios`,
 `atelier-android`, `atelier-website`.
 
 They live in the GitHub organization
-[Atelier-BrainHelper](https://github.com/Atelier-BrainHelper).
+[atelier-workspace](https://github.com/atelier-workspace).
 
 ### Local layout
 
@@ -48,7 +48,7 @@ repository itself):
   to it, `atelier-core = { path = "../atelier-core" }`. A change in the core is immediately
   usable in the app, without publishing anything.
 - **Once we release**: the app points to a tagged version of the core,
-  `atelier-core = { git = "https://github.com/Atelier-BrainHelper/atelier-core", tag = "v0.1.0" }`, so each app
+  `atelier-core = { git = "https://github.com/atelier-workspace/atelier-core", tag = "v0.1.0" }`, so each app
   release says exactly which core it was built with.
 - The crates are never published on crates.io (`publish = false`): the name
   `atelier` is already heavily used there, and we don't need it.
