@@ -1176,3 +1176,45 @@ compiled.
 
 In Atelier: `ImportSource::ALL` lists the tabs of the import window. Like
 a `static` list on a JavaScript class, or a class attribute in Python.
+
+## Fixed-size pieces of a slice: `split_first_chunk` and `as_chunks`
+
+The Book, [The slice type](https://doc.rust-lang.org/book/ch04-03-slices.html),
+shows how a slice (`&[u8]`) borrows part of a list without copying it.
+[`split_first_chunk::<2>()`](https://doc.rust-lang.org/std/primitive.slice.html#method.split_first_chunk)
+cuts off its first 2 items as an array `&[u8; 2]` (or `None` if the slice
+is shorter), and [`as_chunks::<16>()`](https://doc.rust-lang.org/std/primitive.slice.html#method.as_chunks)
+cuts it into arrays of 16, plus what is left over. Since the size is part
+of the type, no length check is needed afterwards.
+
+In Atelier: the saved favourites are 2 bytes of format version, then 16
+bytes per document id (`decode_favourites`). In Python it would be
+`data[:2]` and `[data[i:i+16] for i in range(0, len(data), 16)]`, with
+the lengths checked by hand.
+
+## A shared value you replace whole: `Rc<Cell<T>>`
+
+The Book, [`RefCell<T>` and interior mutability](https://doc.rust-lang.org/book/ch15-05-interior-mutability.html),
+explains how a value can change behind a shared reference. For a small
+value that is copied in and out (`Copy`), [`Cell<T>`](https://doc.rust-lang.org/std/cell/struct.Cell.html)
+is simpler than `RefCell`: `get()` gives a copy, `set()` replaces it, and
+nothing is ever borrowed, so nothing can panic. `Rc` lets several owners
+hold the same `Cell`.
+
+In Atelier: the editor and the drawing code of the "Favourites" list share
+`favourites_section_bounds`; the list writes where it was drawn, the drag
+reads it. Like a Blueprint variable that two actors read and set by
+reference.
+
+## Tests from random actions: `prop_oneof!`
+
+[proptest](https://docs.rs/proptest) (see "Tests" above) builds random
+inputs from a *strategy*. `prop_oneof![…]` picks one of several
+strategies, so an `enum` of user actions can be generated at random, and a
+`collection::vec(action(), 0..40)` gives a whole sequence of them. When a
+test fails, proptest shrinks the sequence to the shortest one that still
+fails.
+
+In Atelier: `favourites_stay_a_list_of_shown_documents` adds, moves,
+removes, bins, restores and deletes documents at random, and checks after
+each step that the favourites hold no duplicate and no document in the Bin.
