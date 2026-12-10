@@ -1165,3 +1165,14 @@ gives the closure its own copy of what it uses, since it runs after the
 function has returned. Close to a JS callback, or the "Completed" pin of a
 latent Blueprint node.
 ([Book 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html))
+
+## A list that belongs to a type: associated constants (`const ALL`)
+
+The Book, [Method syntax](https://doc.rust-lang.org/book/ch05-03-method-syntax.html#associated-functions)
+and [Constants](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#constants):
+an `impl` block can hold items that belong to the type itself rather than
+to one value, read with `::`. A constant there is fixed when the app is
+compiled.
+
+In Atelier: `ImportSource::ALL` lists the tabs of the import window. Like
+a `static` list on a JavaScript class, or a class attribute in Python.

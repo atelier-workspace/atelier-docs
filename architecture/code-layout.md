@@ -105,10 +105,14 @@ atelier-core/
 │   │   ├── markdown_files.rs, html_files.rs, values.rs
 │   │   └── tests.rs
 │   ├── import/             reading other apps' exports (ADR 0024)
-│   │   ├── archive.rs      the .zip files
+│   │   ├── reader.rs       ImportReader: what a format's reader provides
+│   │   ├── archive.rs      the .zip files, or a folder
+│   │   ├── html_export.rs  the reader of HTML exports
 │   │   ├── page_export.rs  the tree of documents
 │   │   ├── page_content.rs, database_content.rs
-│   │   └── icons.rs        other apps' symbols matched to Atelier's
+│   │   ├── icons.rs        other apps' symbols matched to Atelier's
+│   │   └── markdown_folder/  the reader of folders of notes (ADR 0057):
+│   │                       index, frontmatter, blocks, inline, board, canvas
 │   └── test_support.rs     helpers for unit tests
 ├── tests/                  integration, property and crash tests (see the testing guide)
 │   ├── golden.rs           every golden workspace opens with all it held (ADR 0037)
@@ -158,7 +162,7 @@ atelier-desktop/
 │   │   │   settings, shortcuts_screen, tooltip, notice, trash (the Bin),
 │   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail,
 │   │   │   text_field
-│   │   ├── backups, export_screen, import_screen
+│   │   ├── backups, export_screen, import_screen, import_dialog
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
 │   │   └── test_support    UI tests in GPUI's test window
 │   ├── navigation.rs       back and forward between documents, the place each step returns to (ADR 0049)

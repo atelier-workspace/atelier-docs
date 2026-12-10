@@ -2,6 +2,8 @@
 
 - **Status**: accepted (2026-11-20)
 - **Revised by**: [ADR 0019](0019-rendering-equations.md) (equations drawn as formulas, no longer as their source).
+- **Revised by**: [ADR 0057](0057-importing-a-folder-of-markdown-notes.md)
+  (a click opens a link; mentions show their page's icon).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: step 1a (bold, italic, underline, strikethrough,
   inline code), step 1b (Markdown shortcuts while typing, web links),
