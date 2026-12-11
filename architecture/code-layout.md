@@ -152,7 +152,7 @@ atelier-desktop/
 │   │   │   inline_objects, mentions, equation_editor, equation_render,
 │   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images
 │   │   ├── selecting and moving: block_selection, block_drag, block_flash,
-│   │   │   block_menu, text_menu, drag_label
+│   │   │   block_menu, text_menu, drag_label, edge_scroll
 │   │   ├── databases: table, cell_editing, property_menu, column_resize,
 │   │   │   row_selection, view_menu, view_sorts, view_filters, view_cache,
 │   │   │   gallery, board, card_drag, inline_database

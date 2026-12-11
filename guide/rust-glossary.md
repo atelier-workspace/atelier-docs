@@ -515,6 +515,11 @@ dropped, it is cancelled. The sidebar's drag keeps one in `unfold_timer`:
 moving to another row replaces it, so the old timer simply stops, with no
 "cancel" call to forget. In JavaScript you would keep a `setTimeout` id and
 call `clearTimeout`; in Blueprints, clear a timer handle.
+
+`edge_scroll` does the same with a `Task` that loops (wait 16 ms, take one
+step): releasing the mouse button sets the field to `None`, which drops the
+task and so stops the loop, like a Blueprint Timer cleared by its handle.
+
 → [Book ch. 17 (async)](https://doc.rust-lang.org/book/ch17-00-async-await.html), [Book ch. 15.3 (`Drop`)](https://doc.rust-lang.org/book/ch15-03-drop.html)
 
 ## Sharing read-only data cheaply: `Arc<[u8]>`
