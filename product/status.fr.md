@@ -30,8 +30,8 @@ date, est dans [l'historique](../roadmap/history.md).
 - **La sécurité** : tout chiffré, résistant aux plantages, sauvegardé
   chaque jour, exportable en Markdown, CSV et HTML.
 - **L'import** depuis Notion, Obsidian et AppFlowy. Le rapport d'import est
-  une page qu'on garde ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)) ;
-  les liens vers les blocs concernés restent à faire.
+  une page qu'on garde ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)), avec des
+  liens vers les blocs concernés.
 
 ## La suite
 

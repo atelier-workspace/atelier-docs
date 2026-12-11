@@ -65,8 +65,8 @@ when, is in [the history](history.md); the words are defined in the
 - **Next piece of work: whiteboard basics**, then a basic table block,
   then the first freeze: the rest of the [v0](v0.md). Favourites are
   built ([ADR 0061](../adr/0061-favourite-documents.md)). The import report
-  is now a page ([ADR 0062](../adr/0062-the-import-report-as-a-page.md));
-  links to the blocks concerned are still to come. What follows is
+  is now a page, with links to the blocks concerned
+  ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)). What follows is
   in the [v1](v1.md) and the [v2](v2.md).
 - The crash test of upgrades
   (`a_process_killed_while_upgrading_leaves_the_workspace_old_or_new`)
