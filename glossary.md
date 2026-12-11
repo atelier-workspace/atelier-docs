@@ -77,6 +77,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 |---|---|---|---|
 | **Sidebar** | The panel with the tree, hidden, floating or pinned: search, then the "Favourites" and "Documents" lists. | `sidebar.rs` | barre latérale |
 | **Favourite** | A document the user keeps at hand: marked with the star of the top bar, the page menu, or dropped on the "Favourites" list. A favourite in the Bin is hidden until restored ([ADR 0061](adr/0061-favourite-documents.md)). | `Workspace::favourites`, `favourites.rs` | favori |
+| **Import report** | The page an import writes about what it converted or left out ([ADR 0062](adr/0062-the-import-report-as-a-page.md)). | `workspace/import_report.rs` | rapport d'import |
 | **"Favourites"** / **"Documents"** | The two lists of the sidebar: the favourites in the user's order, then the tree of documents (called "Private" before ADR 0061). Each heading folds its list. | `favourites_section_open`, `documents_section_open` | « Favourites » / « Documents » |
 | **Essentials** | Kept for later: a row of a few documents shown as tiles, above the lists (the empty tiles of ADR 0042, removed by ADR 0061). Not built. | | « Essentials » |
 | **Top bar** | The bar above the document: back, forward, the favourite star, the path to it, its menu. | | barre du haut |
