@@ -29,7 +29,9 @@ date, est dans [l'historique](../roadmap/history.md).
 - **Le look** : un style plat, des teintes, le mode sombre.
 - **La sécurité** : tout chiffré, résistant aux plantages, sauvegardé
   chaque jour, exportable en Markdown, CSV et HTML.
-- **L'import** depuis Notion, Obsidian et AppFlowy.
+- **L'import** depuis Notion, Obsidian et AppFlowy. Le rapport d'import est
+  une page qu'on garde ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)) ;
+  les liens vers les blocs concernés restent à faire.
 
 ## La suite
 
