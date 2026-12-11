@@ -111,8 +111,10 @@ atelier-core/
 │   │   ├── page_export.rs  the tree of documents
 │   │   ├── page_content.rs, database_content.rs
 │   │   ├── icons.rs        other apps' symbols matched to Atelier's
-│   │   └── markdown_folder/  the reader of folders of notes (ADR 0057):
-│   │                       index, frontmatter, blocks, inline, board, canvas
+│   │   ├── markdown_folder/  the reader of folders of notes (ADR 0057):
+│   │   │                   index, frontmatter, blocks, inline, board, canvas
+│   │   └── workspace_backup/  the reader of workspace backups (ADR 0059):
+│   │                       blocks, text, database
 │   └── test_support.rs     helpers for unit tests
 ├── tests/                  integration, property and crash tests (see the testing guide)
 │   ├── golden.rs           every golden workspace opens with all it held (ADR 0037)
@@ -150,7 +152,7 @@ atelier-desktop/
 │   │   │   inline_objects, mentions, equation_editor, equation_render,
 │   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images
 │   │   ├── selecting and moving: block_selection, block_drag, block_flash,
-│   │   │   block_menu, text_menu, drag_label
+│   │   │   block_menu, text_menu, drag_label, edge_scroll
 │   │   ├── databases: table, cell_editing, property_menu, column_resize,
 │   │   │   row_selection, view_menu, view_sorts, view_filters, view_cache,
 │   │   │   gallery, board, card_drag, inline_database

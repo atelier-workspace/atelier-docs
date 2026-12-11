@@ -39,8 +39,8 @@ flowchart TB
     class M,SYN,AI later
 ```
 
-Dashed: not built yet (sync in [phase 4](../roadmap/phase-4-sync.md), mobile
-and AI in [v2](../roadmap/phase-6-v2.md)).
+Dashed: not built yet (sync in the [v1](../roadmap/v1.md), the iPad in the
+[v2](../roadmap/v2.md), AI not scheduled).
 
 **Golden rule:** the UI never touches storage or the network directly.
 Everything goes through the core's API; the app's own network needs

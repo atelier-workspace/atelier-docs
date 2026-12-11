@@ -47,7 +47,7 @@ l'esprit d'Atelier, ou trop coûteux pour ce qu'il apporte).
 | **Police par page** | Sans, Serif, Mono pour toute la page | Absent (on l'a par bloc) | Oui : réutilise la police par bloc |
 | **Verrouiller une page** | Empêcher les modifications par erreur | Absent | Oui |
 | Modèles de pages | Créer une page à partir d'un modèle | Prévu ([gros plus](big-pluses.fr.md)) | Oui |
-| Favoris, pages récentes | Dans la barre latérale | Prévu | Oui |
+| Favoris, pages récentes | Dans la barre latérale | Favoris faits ([ADR 0061](../../adr/0061-favourite-documents.md)) ; pages récentes prévues | Oui |
 | Export PDF | Une page en PDF | Absent (seuls Markdown et HTML sont prévus) | Plus tard |
 | **Publier sur le web** | Une page publique en ligne | Prévu sous forme d'export HTML | Non pour un site hébergé : contraire au local-first |
 

@@ -75,8 +75,12 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 
 | Term | Meaning | In the code | Français |
 |---|---|---|---|
-| **Sidebar** | The panel with the tree, hidden, floating or pinned. | `sidebar.rs` | barre latérale |
-| **Top bar** | The bar above the document: back, forward, the path to it, its menu. | | barre du haut |
+| **Sidebar** | The panel with the tree, hidden, floating or pinned: search, then the "Favourites" and "Documents" lists. | `sidebar.rs` | barre latérale |
+| **Favourite** | A document the user keeps at hand: marked with the star of the top bar, the page menu, or dropped on the "Favourites" list. A favourite in the Bin is hidden until restored ([ADR 0061](adr/0061-favourite-documents.md)). | `Workspace::favourites`, `favourites.rs` | favori |
+| **Import report** | The page an import writes about what it converted or left out ([ADR 0062](adr/0062-the-import-report-as-a-page.md)). | `workspace/import_report.rs` | rapport d'import |
+| **"Favourites"** / **"Documents"** | The two lists of the sidebar: the favourites in the user's order, then the tree of documents (called "Private" before ADR 0061). Each heading folds its list. | `favourites_section_open`, `documents_section_open` | « Favourites » / « Documents » |
+| **Essentials** | Kept for later: a row of a few documents shown as tiles, above the lists (the empty tiles of ADR 0042, removed by ADR 0061). Not built. | | « Essentials » |
+| **Top bar** | The bar above the document: back, forward, the favourite star, the path to it, its menu. | | barre du haut |
 | **Omnisearch** (Cmd+K) | The palette that finds documents by title and content, and commands. | `omnisearch.rs` | recherche (Cmd+K) |
 | **Command** | An action with a name and maybe a shortcut, listed in the command registry. | `commands::COMMANDS` | commande |
 | **Block menu** | The menu of selected blocks (⋮⋮ handle, or Cmd+/): turn into, colour, duplicate, "Collapse to page"… | `block_menu.rs` | menu du bloc |
@@ -100,6 +104,6 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Atelier** | The app's name, since 2026-10-25 (formerly "Brain2"). | Atelier |
 | **Core** | `atelier-core`: the rules and the data, no interface. | le cœur |
 | **Desktop app** | `atelier-desktop`: the app for macOS and Linux. Windows is a "big plus" for later. | l'app desktop |
-| **v0** | The first version used every day: the [phase 3](roadmap/phase-3-mvp.md) milestone. | v0 |
-| **Essentials, big pluses, v2** | The three tiers of the [product spec](product/features/README.fr.md). | essentielles, gros plus, v2 |
+| **v0, v1, v2** | The three versions of the [roadmap](roadmap/README.md): the app used every day ([v0](roadmap/v0.md)); finishing, sync and whiteboards ([v1](roadmap/v1.md)); the iPad ([v2](roadmap/v2.md)). | v0, v1, v2 |
+| **Big pluses** | The [product spec](product/features/README.fr.md)'s list of features beyond the v0; the roadmap places some in the v1, the rest is not scheduled. | gros plus |
 | **ADR** | A record of one decision, in [`adr/`](adr/README.md). | ADR |

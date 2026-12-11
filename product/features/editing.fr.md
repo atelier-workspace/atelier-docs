@@ -44,6 +44,11 @@
   Glisser depuis le titre reste dans le texte du titre, jusqu'à sa fin si
   la souris descend dessous : le titre n'est jamais un bloc sélectionné
   (24 novembre 2026).
+  Près du haut ou du bas de la page, **elle défile toute seule** (11
+  décembre 2026) pendant qu'on sélectionne du texte ou des blocs, qu'on
+  dessine le rectangle ou qu'on glisse des blocs ou une page de l'arbre,
+  même souris immobile, d'autant plus vite qu'on est près du bord ; la
+  sélection suit ce qui apparaît, et le rectangle reste accroché au contenu.
   Ensuite : Suppr, Tab/⇧Tab, ⌘D, ⌘⌥0…7, ⌘C/⌘X (le texte, une ligne par
   bloc), Entrée pour revenir au texte. **Glisser-déposer** : la poignée ⋮⋮
   apparaît au survol ; on la glisse, une ligne bleue montre où les blocs

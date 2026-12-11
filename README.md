@@ -13,8 +13,8 @@ A pages-and-databases tool **like Notion**, with **Craft's polish**, that
 - **macOS and Linux** first; Windows is a "big plus" for later.
 - **Ships in English first** (British English); translations come later.
 
-Atelier was called "Brain2" until 2026-10-25. It is a prototype: the
-first test release, `v0.0.1-alpha`, came out on 2026-11-29.
+Atelier was called "Brain2" until 2026-10-25. It is an early alpha: test
+releases since 2026-11-29, the last one `v0.0.6` (2026-12-09).
 
 ## Made by a human, with Claude's help
 
@@ -45,7 +45,7 @@ every page links back up at the top.
 | Section | What's inside | Language |
 |---|---|---|
 | [Product](product/README.fr.md) | Vision, features, design, decisions, open questions: the product spec | French |
-| [Roadmap](roadmap/README.md) | Where we are, the history, the phases | English |
+| [Roadmap](roadmap/README.md) | Where we are, the history, the versions (v0, v1, v2) | English |
 | [Architecture](architecture/README.md) | How the core and the app work, data model, storage, sync, performance | English |
 | [Guide](guide/README.md) | Developer guide: start here if you are new to Rust | English |
 | [Research](research/README.md) | Studies of other projects and libraries | English |

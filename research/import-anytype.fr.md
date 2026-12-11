@@ -1,22 +1,25 @@
 # Importer depuis Anytype : ce qu'il nous faut
 
-> Recherche du 10 décembre 2026. Aucun code écrit. Base :
+> Recherche du 10 décembre 2026. Les choix faits ensuite sont dans
+> [ADR 0060](../adr/0060-importing-a-bundle-of-objects.md). Base :
 > [ADR 0024](../adr/0024-importing-from-notion.md) (un lecteur par app qui
 > produit un `ImportedTree`, un seul écrivain partagé).
 >
 > Versions regardées : application `anytype-ts` (dernière version sans
 > suffixe : v0.57.7 ; bêta v0.57.13), moteur `anytype-heart` (branche
-> `develop`), format `any-block`. **Rien n'a été essayé dans l'application** :
-> tout vient de la documentation et du code source. Les points non vérifiés
-> sont listés à la fin.
+> `develop`), format `any-block`. La première analyse vient de la
+> documentation et du code source ; la section 6 porte sur un premier export
+> réel.
 
 ## L'essentiel
 
 - Anytype exporte en **Markdown**, **Any-Block v1** (JSON ou Protobuf) et
   **Any-Block v2 (Preview)** ; PDF existe pour un objet seul mais ne sert
   pas à importer.
-- **Recommandation (provisoire) : Any-Block v1 en JSON.** C'est le format
-  complet et non expérimental. À confirmer sur de vrais exports.
+- **Format retenu par Alexandre (10 décembre 2026) : Any-Block v2.** Il est
+  documenté et lisible, mais marqué « Preview » : il peut encore changer. Le
+  lecteur vérifiera `formatVersion` (`2.0`) et refusera clairement une
+  version plus récente.
 - **Le Markdown perd trop** pour être notre format.
 - La grande différence avec Notion : Anytype n'a **pas d'arbre de pages**.
   Tout est un objet typé, relié aux autres par des liens. Comment ranger
@@ -142,13 +145,10 @@ Ne pas versionner ces fichiers bruts : on en fera des fixtures nettoyées
 | Templates | non | oui | oui |
 | Texte | Markdown | texte + « marques » à positions | Markdown + balises (`<u>`, `<font>`, `<mention>`) |
 
-**Pourquoi v1 plutôt que v2.** v2 est bien plus agréable à lire et
-documenté, mais il est marqué « Preview », se décrit comme une version
-candidate et peut encore changer. v1 est le format que l'application
-importe depuis des années. Si v2 sort de sa préversion avant qu'on code, on
-reprend la question : un lecteur v2 serait plus simple. La version Protobuf
-de v1 contient la même chose que sa version JSON ; le JSON évite une
-dépendance et se lit à l'œil.
+**Choix : v2** (Alexandre, 10 décembre 2026). Il se décrit comme une
+version candidate, d'où deux précautions : vérifier la version du format, et
+garder de petits exports réels comme fichiers de test pour voir les
+changements. v1 reste la solution de repli.
 
 ### 2.2 Ce que le Markdown perd
 
@@ -221,8 +221,9 @@ styling » : la réalité est plus large.
 | Anytype | Atelier |
 |---|---|
 | paragraphe, titres 1 à 3 (et l'ancien titre 4), listes, case, citation, callout, toggle, titres repliables, séparateur, code | Le même bloc (l'icône du callout est signalée tant qu'Atelier n'en a pas) |
-| embed LaTeX | Equation |
-| autres embeds (Mermaid, YouTube…) | Bloc de code ou lien (signalé) |
+| embed LaTeX (sans `processor`, ou `latex`) | Equation |
+| embed d'une app (YouTube, Spotify, Figma…) | **Un lien**, pour le moment (décidé, signalé). Si le texte est une `<iframe>`, on en tire l'adresse `src` |
+| embed écrit en texte source (Mermaid, Graphviz, chart…) | Bloc de code (proposition, signalé) |
 | tableau simple | Une liste à puces par ligne, comme Notion (signalé) |
 | colonnes | Blocs à la suite (signalé) |
 | table des matières, bloc « propriété » | Retirés (signalés) |
@@ -288,13 +289,11 @@ Notion ne donnait pas. Les filtres seront à traduire un par un.
 
 | Crate | Pour | Licence | Alternative |
 |---|---|---|---|
-| `serde_json` (1.0) | Lire les `.pb.json` | MIT OU Apache-2.0 | un lecteur écrit à la main (non). Déjà dans `Cargo.lock`, mais pas en dépendance directe |
+| `serde_json` (1.0) | Lire les fichiers JSON de l'export | MIT OU Apache-2.0 | un lecteur écrit à la main (non). Déjà dans `Cargo.lock`, mais pas en dépendance directe |
 
-`zip` est déjà là. Rien d'autre pour la voie recommandée. Selon les choix :
-`prost` (Apache-2.0) pour le Protobuf ; `pulldown-cmark` (MIT) et un lecteur
-YAML (`yaml-rust2`, MIT OU Apache-2.0) pour le Markdown ; pour v2,
-`serde_json` plus un petit analyseur à nous (son texte n'est pas du
-CommonMark standard). Les licences seront revérifiées à l'ajout.
+`zip` est déjà là. Avec v2 il faut aussi un petit analyseur à nous pour le
+texte (ce n'est pas du CommonMark standard). Les licences seront revérifiées
+à l'ajout.
 
 Le format `any-block` est sous licence MIT. `anytype-heart` et `anytype-ts`
 sont sous une licence maison (non standard) : on peut les lire pour
@@ -320,32 +319,60 @@ comprendre le format, **sans en recopier de code**.
   reprendre.
 - Icônes Anytype à ajouter à la table de `import/icons.rs`.
 
-### 4.3 Pièges du lecteur v1
+### 4.3 Pièges du lecteur v2
 
-- Les positions des styles sont comptées en **unités UTF-16** : un emoji
-  compte pour 2. À convertir, avec un test dédié (et un test `proptest`).
-- Les styles peuvent se chevaucher.
-- Titres, descriptions et icônes sont des **détails** de l'objet, pas des
-  blocs.
-- Les liens et les valeurs désignent des identifiants ; certains ne pointent
-  sur rien (objet non exporté, propriété supprimée) : toujours signaler,
-  jamais planter.
-- Les noms de fichiers peuvent se répéter : se fier aux identifiants.
+- Les blocs sont une liste à plat ; l'imbrication vient du champ `indent`.
+- Le texte porte ses styles en ligne (`**`, `<u>`, `<font>`, `<mention>`),
+  avec ses propres règles d'échappement. Un test `proptest` s'impose.
+- Les propriétés sont désignées par leur nom : passer par
+  `property_internal_keys` puis `properties.json`.
+- `manifest.files` fait foi pour savoir quels fichiers sont des pièces
+  jointes (certaines sont elles-mêmes en `.json`).
+- Les liens désignent des identifiants ; certains ne pointent sur rien :
+  signaler, ne jamais planter.
 - Gros espaces : lire les objets un par un, comme pour Notion.
 
 ## 5. Ce qui n'a pas pu être vérifié
 
-- Aucun export réel n'a été produit : les noms de dossiers, le contenu exact
-  des `.pb.json` et le comportement des options sont déduits du code.
 - Le code lu est celui de la branche de développement ; la version stable
   installée peut différer.
-- Les libellés exacts des menus de la version d'Alexandre (« Space » ou
-  « Channel »).
-- Le contenu exact d'un export v1 d'un objet seul (types et propriétés
-  inclus ou non avec les options choisies).
-- La façon dont les widgets, la page d'accueil et les images d'icône ou
-  couvertures « prébâties » ou Unsplash apparaissent dans un export v1.
-- L'existence du mode « local only » dans la version installée.
+- Le contenu exact d'un export d'un objet seul.
+- Comment les widgets et la page d'accueil se comportent sur un vrai espace.
+
+## 6. Exports reçus (10 décembre 2026, Anytype 0.57.7)
+
+Un espace entier en v2 : l'exemple « Get Started » d'Anytype, complété par
+Alexandre. Le second export (21 h 38) remplace le premier : 34 pages,
+16 types, 4 templates, 62 fichiers dont les contenus sont tous présents.
+
+**Ce qu'il couvre** : audio, vidéo, PDF et fichiers ; embeds YouTube,
+Spotify et LaTeX ; couleurs de fond ; type « Livre » ; vues kanban,
+calendrier, liste et graphe ; noms identiques, vides, ou avec ponctuation et
+accents ; collections ; objets archivés.
+
+**Ce qu'il a montré** : un objet de la corbeille est exporté avec la
+propriété `"Archived": true` (si « Include archived objects » est coché). Le
+lecteur doit donc la tester.
+
+**Ce qui manque encore** (utile, pas bloquant pour commencer)
+
+- [ ] des propriétés **remplies** sur les « Livre » : select et multi-select
+      avec options, date avec heure, nombre, case, URL, e-mail, téléphone,
+      fichiers, et la propriété « Object » vers un autre objet ;
+- [ ] une **requête** (un objet de type Query) : toujours aucune ;
+- [ ] une vue avec un filtre et un tri à nous (les seuls filtres sont ceux
+      des tâches) ;
+- [ ] une collection de 3 objets dans un ordre choisi (une seule entrée
+      aujourd'hui) ;
+- [ ] un diagramme Mermaid ;
+- [ ] un export d'**un seul objet**.
+
+Dans « All blocks », une image et un PDF restent vides (restes d'un collage) ;
+c'est un bon cas à signaler dans le rapport.
+
+**Avant d'en faire un fichier de test** : retirer le signet vers un workflow
+GitHub du dépôt dans « All blocks », et les fichiers de l'exemple dont on n'a
+pas les droits (images Unsplash, captures d'Anytype).
 
 ## Sources
 

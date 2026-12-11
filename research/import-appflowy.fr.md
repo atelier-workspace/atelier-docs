@@ -11,8 +11,9 @@
   bases en **JSON**, donc presque tout.
 - Les exports **Markdown** (une page) et **CSV** (une base) perdent beaucoup,
   dont du texte entier dans certains paragraphes.
-- **Rien de cela n'est vérifié sur un vrai fichier.** La première chose à
-  faire est ta sauvegarde de test.
+- **Format vérifié le 10 décembre 2026** sur une vraie sauvegarde d'un espace
+  cloud (voir [plus bas](#vérifié-sur-une-vraie-sauvegarde)). Les exports
+  Markdown et CSV n'ont pas été essayés.
 - Attention : le code public de l'app s'arrête à la version **0.11.4**
   ([pubspec](https://github.com/AppFlowy-IO/AppFlowy/blob/main/frontend/appflowy_flutter/pubspec.yaml)),
   alors que la version publiée est la **0.15.2** du 7 décembre 2026
@@ -20,6 +21,87 @@
   serveur est
   [archivé](https://github.com/AppFlowy-IO/AppFlowy-Cloud), remplacé par une
   version commerciale. Ce que j'ai lu dans le code peut donc avoir changé.
+
+## Vérifié sur une vraie sauvegarde
+
+Espace de test créé dans l'app web (compte cloud gratuit), sauvegarde du 10
+décembre 2026, gardée hors des dépôts dans `Exports Examples/AppFlowy/`.
+
+**Structure** (`metadata.json` : version d'archive `1.0`, `integrity`,
+`omitted_item_count`) :
+
+```text
+metadata.json
+relation_map.json                    views, collab_objects, dependencies,
+                                     workspace_database_meta
+collab_jsons/documents/<id>.json     page_id, blocks, meta (children_map,
+                                     text_map)
+collab_jsons/databases/<vue>.json    database_id, views, fields, rows, row_metas
+collab_jsons/databases/<vue>/row_documents/<id>.json
+collab_objects/…                     les mêmes objets en binaire (à ignorer)
+```
+
+Tout est lisible en JSON : **`serde_json` suffit**, rien à décoder du binaire.
+
+**Pièges pour le lecteur**
+
+- Une base est **recopiée en entier pour chacune de ses vues** (7 fichiers
+  identiques ici) : la reconnaître à son `database_id`.
+- Dans `views`, une base est une vue « conteneur » (`is_database_container`)
+  dont les enfants sont ses vues. Une vue intégrée dans une page (`embedded`)
+  apparaît comme sous-page : ne pas en faire une page.
+- Le contenu d'une ligne est un document à part ; sa vue porte
+  `extra.row_document.source` (base et `row_id`).
+- Les dispositions n'ont pas les mêmes numéros dans l'arbre (grille 1, board 2,
+  calendrier 3, graphique 5, liste 6, galerie 7) et dans la base (0 à 5, dans
+  le même ordre).
+- Un espace est une vue avec `extra.is_space`. Le favori est
+  `extra.is_pinned`. Une page sans titre a un nom vide.
+- La page mise à la corbeille **n'est pas dans la sauvegarde** (D14 est réglée).
+
+**Blocs** : `ty` + `data`, le texte étant dans `meta.text_map` (liste de
+`insert` avec `attributes` : `bold`, `italic`, `underline`, `strikethrough`,
+`code`, `mention`). Une mention est un `@` qui porte la page (`page_id`) ou la
+date : la phrase autour est intacte. Un titre repliable est un `toggle_list`
+avec `level` ; Mermaid est un `code` de langage `mermaid` ; la base intégrée
+est un bloc `grid` (`view_id`, `database_id`).
+
+**Champs** (`field_type`) : texte 0, nombre 1, date 2, sélection 3,
+multi-sélection 4, case 5, URL 6, checklist 7, modifié le 8, créé le 9,
+relation 10, temps 13, fichiers 14, rollup 16, créé par 17.
+
+**Valeurs** : dates en secondes Unix (`data`, `end_timestamp`, `is_range`,
+`include_time`) ; case `"Yes"` ; sélection par identifiant d'option (égal à son
+nom ici), plusieurs séparées par des virgules (un nom contenant une virgule
+reste à tester) ; relation en liste d'identifiants de lignes ; checklist en
+JSON avec les éléments cochés. Les vues gardent filtres, tris, groupes,
+colonnes (ordre, largeur, visibilité) et réglages de disposition.
+
+**Données personnelles** : ni nom ni adresse e-mail trouvés dans l'archive.
+Il reste des identifiants numériques de compte (`created_by`) et d'espace.
+
+**Images** (seconde sauvegarde, avec une image envoyée et une par lien) :
+
+- Une image **envoyée** est dans `local_files/<empreinte>=.<uuid>`, **sans
+  extension**. Le bloc `image` la désigne par
+  `url: "<id de la page>/<même nom>"`, avec `source: "upload"` et son nom
+  d'origine dans `name`. `dependencies` la liste en `FileAttachment`, et
+  `metadata.json` la compte dans `total_local_files`. Le type se reconnaît au
+  contenu (PNG ici) ou à `name`.
+- Une image **par lien** (`source: "network"`) reste une adresse : elle n'est
+  pas dans l'archive.
+- Les pages d'exemple fournies par AppFlowy pointent vers GitHub ou vers leur
+  cloud : absentes aussi (D13).
+- Un bloc `multi_image` (galerie) porte une liste `images` d'adresses.
+
+**Fichiers joints** (troisième sauvegarde) : un bloc `file` suit la même règle
+qu'une image envoyée (`url: "<id de la page>/<nom dans local_files>"`,
+`url_type: 2`, `name` pour le nom d'origine, `uploaded_at`). Chaque fichier est
+listé en `FileAttachment`.
+
+**Pas encore vérifié** : le champ *Media* rempli, la vidéo, l'audio, le PDF, le
+bloc Google Drive, les colonnes, les commentaires, les champs Personne, Formula et IA, les couvertures
+image.
 
 ## 1. Ce qu'Alexandre doit fournir ou faire
 
@@ -176,7 +258,7 @@ ci-dessus (je le déconseille).
 
 ## 3. Décisions de produit
 
-« Proposé » est mon avis ; rien n'est décidé.
+« Proposé » est mon avis ; seule D15 est décidée.
 
 | N° | Question | Proposé |
 |---|---|---|
@@ -194,6 +276,7 @@ ci-dessus (je le déconseille).
 | D12 | Couvertures de couleur ou dégradé | Le motif d'Atelier le plus proche, sinon aucune |
 | D13 | Fichiers absents de la sauvegarde (stockés dans leur cloud) | Garder le lien et le signaler (il demandera sans doute leur compte) |
 | D14 | Corbeille | Ne pas l'importer |
+| D15 | Bloc Google Drive | **Décidé (Alexandre, 10/12/2026)** : un texte portant le lien |
 
 AppFlowy n'a pas de champ **Statut** : ses sélections deviennent des
 *Select*. Les périodes, heures et rappels des dates seront à comparer aux
@@ -241,20 +324,12 @@ l'import en arrière-plan.
 
 ## 5. Non vérifié
 
-- Le contenu réel d'une sauvegarde 0.15 (structure, fichiers joints, corbeille,
-  commentaires, noms des personnes).
-- Le bouton *Backup* sur un espace local de la version actuelle (le
-  [guide](https://appflowy.com/guide/back-up-your-data) le dit ; il n'est pas
-  dans le code public de bureau).
-- Les menus exacts de la 0.15 : ceux ci-dessus viennent du guide et du code
-  0.11.4
-  ([onglet Export](https://github.com/AppFlowy-IO/AppFlowy/blob/main/frontend/appflowy_flutter/lib/plugins/shared/share/export_tab.dart)).
-- L'export HTML, et le texte CSV des relations et fichiers.
-- Que le plan gratuit permette la sauvegarde (la page des tarifs ne le dit
-  pas).
+- Le champ *Media*, la vidéo, l'audio, le PDF, Google Drive et les commentaires.
+- Le bouton *Backup* sur un espace local.
+- Les exports Markdown, HTML et CSV (décrits d'après le code 0.11.4).
 
 ## Pour la suite
 
-1. Toi : l'espace de test et les exports.
-2. Nous : comparer la sauvegarde à ce document, trancher D1 à D14.
-3. Écrire l'ADR, puis la frontière « lecteur », puis le lecteur AppFlowy.
+Le lecteur est écrit, essayé et intégré dans `proto`
+([ADR 0059](../adr/0059-importing-a-workspace-backup.md)). Il reste à vérifier
+les points de la section « Non vérifié ».

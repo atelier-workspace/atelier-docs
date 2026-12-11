@@ -10,8 +10,9 @@
   stocker des propriétés par bloc : à concevoir.
 
 - ✅ ~~Une tâche est-elle une page particulière, ou un objet à part entière ?~~
-  → **une page**, sans objet spécifique ; un rappel est une notification
-  envoyée par l'app (29 novembre 2026)
+  → **une page** (29 novembre 2026), puis **pas de tâches du tout**
+  (10 décembre 2026, [ADR 0058](../adr/0058-the-roadmap-in-three-versions.md)) ;
+  un rappel est une notification envoyée par l'app
 - ❓ Le bloc « Fichier » : lien vers un fichier local, ou copie chiffrée dans
   l'app ?
 - ❓ Mises à jour de l'app : intégrées, ou via un gestionnaire de paquets ?
