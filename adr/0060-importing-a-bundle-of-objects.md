@@ -1,7 +1,7 @@
 # ADR 0060: Importing a bundle of objects (Anytype)
 
-- **Status**: proposed (2026-12-10). Tested on a real export by the code;
-  Alexandre hasn't tried it in the app yet.
+- **Status**: accepted (2026-12-11). Alexandre tried the import on a real
+  export.
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0024](0024-importing-from-notion.md) (importing),
   [ADR 0059](0059-importing-a-workspace-backup.md) (databases with their
@@ -32,6 +32,8 @@ names no product.
 | Page, note, collection, query | Top-level page |
 | Any other type (bookmark, task, custom) | A database named after it, its objects as rows |
 | Property holding other objects | Text, their names |
+| Date of creation and author, when the type's listing shows them | Date and text properties |
+| Formula between dollars in a text | Inline equation |
 | Property holding files | The files at the top of the row's page |
 | Task status | Status property |
 | View of a type | View of its database |
@@ -56,6 +58,9 @@ them out of their own.
 
 ## Consequences
 
+- An import under a whiteboard puts its documents on it, as cards, for
+  every format. A database offers no import: it holds rows only.
+- The task views of the export hide most columns: the imported views do too.
 - Properties of pages and notes are lost.
 - A list of all pages, or on several types, is left out: pages aren't a
   database.

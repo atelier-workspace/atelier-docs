@@ -120,5 +120,5 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0024 | [Importing from Notion](0024-importing-from-notion.md) | 2026-11-29 | accepted; revised by [0057](0057-importing-a-folder-of-markdown-notes.md) |
 | 0057 | [Importing a folder of Markdown notes (Obsidian)](0057-importing-a-folder-of-markdown-notes.md) | 2026-12-10 | accepted |
 | 0059 | [Importing a workspace backup (AppFlowy)](0059-importing-a-workspace-backup.md) | 2026-12-10 | accepted |
-| 0060 | [Importing a bundle of objects (Anytype)](0060-importing-a-bundle-of-objects.md) | 2026-12-10 | proposed |
+| 0060 | [Importing a bundle of objects (Anytype)](0060-importing-a-bundle-of-objects.md) | 2026-12-10 | accepted |
 | 0062 | [The import report is a page](0062-the-import-report-as-a-page.md) | 2026-12-11 | accepted |
