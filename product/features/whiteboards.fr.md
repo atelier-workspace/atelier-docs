@@ -216,6 +216,8 @@ jusqu'à Échap ou V.
 | ⌘C, ⌘X, ⌘V | copie, aussi d'un board à l'autre |
 | Flèches, Shift+flèches | déplace de 4, de 18 (un pas de grille) |
 | Double-clic ou Entrée | écrit dans l'élément, ouvre un document |
+| En écrivant : Entrée, Shift+Entrée | termine le texte, va à la ligne |
+| Survoler un élément | montre les points d'où tirer une flèche |
 | ⌘⇧↑, ⌘⇧↓ | premier plan, arrière-plan |
 | **F** | cadre la sélection, ou revient au centre du board |
 | V T R O A L S P H E | pointeur, texte, carré, cercle, flèche, ligne, section, crayon, surligneur, gomme |
@@ -230,7 +232,9 @@ whiteboard.
 
 **Autour du board** ([ADR 0070](../../adr/0070-what-floats-over-a-whiteboard.md)) :
 le chemin, le titre et l'étoile sont dans une capsule opaque ; un clic sur le
-titre le renomme. Épinglée, la barre latérale flotte au-dessus du board.
+titre le renomme. Épinglée, la barre latérale reste à plat, et un
+fond apparaît derrière elle seulement quand un élément passe dessous
+([ADR 0072](../../adr/0072-flat-sidebar-over-a-whiteboard.md)).
 Masquée, ses flèches et les boutons de la fenêtre passent dans la capsule.
 Une page du board (double-clic, ou tout juste posée) s'ouvre à droite, dans un
 panneau flottant, et sa carte glisse au milieu de la zone restée visible.

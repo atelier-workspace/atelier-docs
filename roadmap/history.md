@@ -19,6 +19,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-14 | Whiteboards: a flat sidebar with a ground when needed, rounder shapes, dots on hover, Enter ends a text; `@db`, `@page` and `@whiteboard` filter the documents | [ADR 0072](../adr/0072-flat-sidebar-over-a-whiteboard.md); `outline.rs`, `DocumentKind::named_by` (core), `whiteboard_marks.rs` (desktop) |
 | 2026-12-14 | The pages of a whiteboard open in a floating side panel, their card centred beside it; options of the whiteboards | [ADR 0071](../adr/0071-whiteboard-options-and-floating-panel.md); `whiteboard_options.rs`, `side_panel.rs` (desktop) |
 | 2026-12-14 | Over a whiteboard, the path and the title are in an opaque capsule, and a pinned sidebar floats; a page placed on a board glides between the sidebar and the side panel | [ADR 0070](../adr/0070-what-floats-over-a-whiteboard.md); `whiteboard_top_bar.rs`, `sidebar_motion.rs` (desktop) |
 | 2026-12-14 | Whiteboards, after a first evening of use: `/scene` links a page to a scene, scenes listed on hover and outlined, three fonts for texts, curved arrows by default, round elbows, "Auto snap", outlines of what a section holds while it is resized, Shift keeps proportions everywhere (whiteboard format 3, database layout 15) | [ADR 0069](../adr/0069-scenes-in-pages-and-arrows-that-snap.md); `whiteboard_marks.rs`, `growth.rs` (desktop) |

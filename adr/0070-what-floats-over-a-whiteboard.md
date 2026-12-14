@@ -5,6 +5,8 @@
 - **Builds on**: [ADR 0015](0015-sidebar-hidden-floating-pinned.md) (the floating
   sidebar), [ADR 0025](0025-whiteboard-skeleton.md) (a board fills the
   window), [ADR 0048](0048-two-panes-in-one-editor.md) (the side panel).
+- **Revised by**: [ADR 0072](0072-flat-sidebar-over-a-whiteboard.md) (a
+  pinned sidebar stays flat)
 - **Implementation**: built on 2026-12-14, on `feat/whiteboard-elements`.
   `atelier-desktop`: `editor/whiteboard_top_bar.rs`,
   `editor/sidebar_motion.rs`, `editor/whiteboard_zoom.rs`.

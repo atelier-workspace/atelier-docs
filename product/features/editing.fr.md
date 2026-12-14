@@ -113,6 +113,9 @@
   « today », et Entrée remplace le texte sélectionné par la date tapée. Un
   bouton allumé (bleu) indique que tout le texte sélectionné a ce style. Le
   menu disparaît avec la sélection
+- ✅ **Filtre par type dans les menus de documents** : `@db`, `@page` ou
+  `@whiteboard` liste d'abord les documents de ce type, et `@db voyage` y
+  cherche « voyage ».
 - ✅ **Mentions `@` et backlinks** (20 novembre 2026) : taper `@` en début
   de mot ouvre la liste des pages (filtrée par ce qu'on tape après) ;
   Entrée ou un clic insère la mention, affichée `@Titre`. Renommer la page
