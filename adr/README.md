@@ -32,6 +32,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0043 | [Official versions, local release candidates, one update channel](0043-official-versions-and-local-release-candidates.md) | 2026-12-04 | accepted |
 | 0050 | [Release notes](0050-release-notes.md) | 2026-12-05 | accepted |
 | 0058 | [The roadmap in three versions, and no tasks](0058-the-roadmap-in-three-versions.md) | 2026-12-10 | accepted |
+| 0066 | [Installing from a terminal](0066-installing-from-a-terminal.md) | 2026-12-14 | accepted |
 
 ## Storage, safety and saving
 
