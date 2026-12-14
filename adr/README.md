@@ -46,6 +46,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0032 | [Never lose anything: backups and exports](0032-never-lose-anything.md) | 2026-11-29 | accepted; revised by [0064](0064-exporting-databases-for-obsidian-bases.md) |
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
 | 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
+| 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 
 ## Pages and the editor
 

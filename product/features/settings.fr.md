@@ -42,6 +42,13 @@
     installed when you quit. » (et, si elle prépare le workspace, que les
     versions plus anciennes ne pourront plus le modifier), avec le bouton
     « Restart to update ». Mêmes règles que la carte d'après mise à jour.
+- 🚧 **Accueil au premier lancement** (14 décembre 2026,
+  [ADR 0065](../../adr/0065-first-launch-onboarding.md)) : une petite
+  fenêtre (960 × 600) qui reste au-dessus des autres, un écran à la fois.
+  Étape 1 faite : bienvenue puis phrase de récupération. À venir :
+  apparence, nouvel écran de phrase (explication et vérification), import,
+  mises à jour. La maquette est `design-protos/onboarding-proto.html`. La
+  langue n'y sera qu'avec les traductions.
 - Langue de l'interface
 - Nom d'utilisateur (sert d'auteur des pages)
 - ✅ **Teinte et apparence** (4 décembre 2026,
