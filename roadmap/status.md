@@ -35,12 +35,12 @@ when, is in [the history](history.md); the words are defined in the
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
-- **Last release**: `v0.0.6` (2026-12-09), made with `scripts/release.sh`
+- **Last release**: `v0.0.8` (2026-12-11), made with `scripts/release.sh`
   in `atelier-desktop`; the installed apps update themselves to it.
-  `proto` is at `0.0.7`, with its release notes written
-  (`release-notes/0.0.7.md`: tabs, the Obsidian import), not released yet.
-  The test releases so far (`v0.0.4` to `v0.0.6`) were made from `proto`,
-  without a freeze.
+  `proto` is at `0.0.9`, with its release notes written
+  (`release-notes/0.0.9.md`: the onboarding, the settings header, `.base`
+  files in the export, reporting a bug), not released yet. The test releases
+  so far (`v0.0.4` to `v0.0.8`) were made from `proto`, without a freeze.
 - **Release notes**
   ([ADR 0050](../adr/0050-release-notes.md)): one file per version in
   `atelier-desktop/release-notes/`, drafted by

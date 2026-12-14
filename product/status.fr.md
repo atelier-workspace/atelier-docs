@@ -8,9 +8,10 @@ date, est dans [l'historique](../roadmap/history.md).
 
 ## La version actuelle
 
-- **`0.0.6`**, publiée le 9 décembre 2026 : une image disque pour macOS et
+- **`0.0.8`**, publiée le 11 décembre 2026 : une image disque pour macOS et
   une AppImage pour Linux. L'app installée se met à jour toute seule.
-- **`0.0.7`** est prête sur `proto` (onglets, import Obsidian), pas encore
+- **`0.0.9`** est prête sur `proto` (accueil au premier lancement, en-tête
+  des réglages, fichiers `.base` de l'export, signalement de bug), pas encore
   publiée.
 - Chaque version a ses notes, affichées sur le
   [site web](https://atelier-workspace.github.io/atelier-website/)
