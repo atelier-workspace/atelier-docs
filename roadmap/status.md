@@ -53,7 +53,7 @@ when, is in [the history](history.md); the words are defined in the
   request that updates it. Verified in Google Search Console (2026-12-10).
   It also serves `install.sh`, to install from a terminal with `curl`
   ([ADR 0066](../adr/0066-installing-from-a-terminal.md), built
-  2026-12-14): it is live once the site's `proto` is merged into `main`.
+  and published 2026-12-14, with `v0.0.8`).
 - **Releases** follow [ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md):
   an open window on `proto`, then a freeze on a `release/vX.Y` branch with
   release candidates (`-rc.N`) and a week of daily use before the release.

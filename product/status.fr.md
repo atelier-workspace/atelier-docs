@@ -15,8 +15,8 @@ date, est dans [l'historique](../roadmap/history.md).
 - Chaque version a ses notes, affichées sur le
   [site web](https://atelier-workspace.github.io/atelier-website/)
   ([ADR 0050](../adr/0050-release-notes.md)).
-- Une **installation par `curl`** est prête (elle sera en ligne avec la
-  prochaine publication du site) : sur Mac, l'app s'ouvre alors sans
+- Une **installation par `curl`** est en ligne sur le site depuis le
+  14 décembre 2026 : sur Mac, l'app s'ouvre alors sans
   l'avertissement « Ouvrir quand même »
   ([ADR 0066](../adr/0066-installing-from-a-terminal.md)).
 
