@@ -25,6 +25,12 @@
     peut pas se mettre à jour (lancée depuis l'image disque, par exemple)
     le dit et propose « Download… ». Hors version officielle : « Updates
     are off in development builds. »
+  - ✅ **En-tête des réglages** (14 décembre 2026) : en haut, le logo en
+    grand, la version, l'état des mises à jour, « Check for updates » (ou
+    « Restart to update », « Download… ») et « What's new », qui ouvre la
+    page des notes de version du site. La section « Updates » ne garde que
+    « Update automatically ». Un bouton « What's new » hors des réglages
+    viendra plus tard.
   - ✅ **Section « About »** (3 décembre 2026,
     [ADR 0039](../../adr/0039-several-versions-of-atelier-and-one-workspace.md)) :
     la version de l'app (« · development build » hors version officielle),
