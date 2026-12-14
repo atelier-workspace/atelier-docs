@@ -122,3 +122,22 @@ table follows, for every other reader, who see the embed line as text.
 Left out when the path holds `[`, `]`, `#`, `^` or `|`, which a wikilink
 can't. HTML pages have no embed.
 
+## Second correction (2026-12-14, the same day)
+
+Two more things came out of using it:
+
+- With 250 rows, the `.base` file was hard to find: it sat inside the rows'
+  folder. It is back **beside its page**: `Books.base` next to `Books.md`.
+- Reading the documentation again showed that the previous filter
+  (`file.folder == this.file.folder`) would have been wrong for the page's
+  embed: in an embedded base, `this` is the *page*, so it would have listed
+  the notes next to the page, not the rows.
+
+The filter is now: the notes whose folder is the folder named like the base,
+in the base's own folder (`file.folder == if(…root…) + this.file.basename`).
+The page and the base have the same name and folder, so it gives the same
+rows opened on its own and embedded. A base at the root of a vault has a
+folder the documentation doesn't describe (`/` or empty): both are handled.
+Still to check in Obsidian: this filter on a base opened on its own, embedded
+in its page, and at the root of a vault.
+
