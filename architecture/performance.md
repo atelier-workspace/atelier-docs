@@ -175,3 +175,17 @@ background.
 added.) An image block now takes its real height once its image is read,
 a moment after it first appears; the editor then remembers that size for
 the session.
+
+## Whiteboards with thousands of strokes (2026-12-14)
+
+Measured with `--stress-whiteboard 20000 --scroll-test` (release, one of
+every element, 100 joined shapes, 20,000 strokes): 600 frames at 60 Hz,
+none late, worst 18.1 ms; the board opens in 178 ms.
+
+The board centre was worked out at each frame, over every stroke. Kept
+until the board changes, one step of a drag went from 7.9 to 4.3 ms and one
+step of a drawn line from 5.9 to 2.3 ms (in a test window).
+
+Opening is mostly spent making the strokes' triangles: making them as they
+come on screen is the next gain, if it is felt. The core's own figures are
+in [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md#measures).

@@ -18,7 +18,7 @@ jours), la **v1** (finitions, synchro, whiteboards…), la **v2** (l'iPad et l'I
 - [Ne jamais rien perdre](history-and-safety.fr.md) : historique, corbeille, sauvegardes
 - [Paramètres](settings.fr.md), et le fichier de configuration
 - [La qualité de l'app](quality.fr.md) : versions, accessibilité, plantages
-- [Les whiteboards](whiteboards.fr.md) : les bases en v0, le reste en v1
+- [Les whiteboards](whiteboards.fr.md) : formes, flèches, dessin et scènes en v0, le reste en v1
 
 ## Plus tard
 

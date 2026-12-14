@@ -50,7 +50,7 @@ Dans les blocs d'une page : un bloc peut afficher un whiteboard.
 | | iPad, puis tablette Android | Ordinateur (app desktop) |
 |---|---|---|
 | Créer un whiteboard | ✅ | ✅ |
-| Dessiner, écrire à la main | ✅ (Apple Pencil, stylet) | ❌ pas pour l'instant : pas de tablette graphique sur ordinateur |
+| Dessiner, écrire à la main | ✅ (Apple Pencil, stylet) | ✅ à la souris et au trackpad (revu le 14 décembre 2026) |
 | Voir un whiteboard et s'y déplacer (défiler, zoomer) | ✅ | ✅, y compris les dessins faits sur iPad |
 | Ajouter des blocs, du texte, des liens `@`, des pages | ✅ | ✅ par glisser-déposer |
 | Blocs manuscrits venus de l'iPad | ✅ modifiables | **Contenu non modifiable**, mais on peut les **sélectionner, déplacer, supprimer**, et les **convertir en page de texte** |
@@ -74,7 +74,9 @@ voir l'[étude GPUI](../../research/gpui-evaluation.md).
 **Enregistrement (décidé le 17 novembre 2026) :** un whiteboard est
 enregistré dans la même base chiffrée que les pages, en octets, **découpé en
 tuiles** (des carrés du canevas). Ajouter un trait ne réécrit que la tuile
-touchée, et l'app ne charge que les tuiles visibles : un whiteboard de
+touchée. (Revu le 14 décembre 2026 : toutes les tuiles sont lues à
+l'ouverture, 12 ms pour 20 000 traits, voir
+l'[ADR 0068](../../adr/0068-strokes-on-a-whiteboard.md).) Un whiteboard de
 20 000 traits reste rapide à ouvrir et à enregistrer. Voir le
 [stockage](../storage-and-sync.fr.md) et l'[ADR 0007](../../adr/0007-saving-pages.md).
 
@@ -186,5 +188,54 @@ to »), les supprimer, etc.
   et garde la sélection
   ([ADR 0030](../../adr/0030-block-menu-from-the-keyboard.md)).
 
-Plus tard : ⌘A pour sélectionner toutes les cartes, Espace + glisser pour
-déplacer le canevas à la souris.
+Plus tard : Espace + glisser pour déplacer le canevas à la souris.
+
+## Les whiteboards de la 0.0.10
+
+✅ **Fait le 14 décembre 2026**, à essayer
+([ADR 0067](../../adr/0067-elements-on-a-whiteboard.md),
+[ADR 0068](../../adr/0068-strokes-on-a-whiteboard.md)).
+
+**Ce qu'on pose** : formes avec du texte dedans (carré, cercle, losange,
+triangles, pilule, cylindre), texte libre, sections, flèches et lignes
+(coudées, courbes, droites), tableaux simples, images, fichiers, pages,
+bases, whiteboards, et liens vers des documents rangés ailleurs.
+
+**La barre d'outils** : un clic prend l'outil « en main », un clic sur le
+board pose l'élément, un glisser dessine sa taille. On peut aussi glisser
+l'outil depuis la barre. Le crayon, le surligneur et la gomme restent en main
+jusqu'à Échap ou V.
+
+| Geste | Effet |
+|---|---|
+| Clic, Shift+clic | sélectionne, ajoute ou retire |
+| Glisser | déplace, accroché à la grille ; **⌘** maintenu = libre |
+| **Option** + glisser, ⌘D | duplique |
+| ⌘C, ⌘X, ⌘V | copie, aussi d'un board à l'autre |
+| Flèches, Shift+flèches | déplace de 4, de 18 (un pas de grille) |
+| Double-clic ou Entrée | écrit dans l'élément, ouvre un document |
+| ⌘⇧↑, ⌘⇧↓ | premier plan, arrière-plan |
+| **F** | cadre la sélection, ou revient au centre du board |
+| V T R O A L S P H E | pointeur, texte, carré, cercle, flèche, ligne, section, crayon, surligneur, gomme |
+
+**Pages et bases** : une carte, ou leur contenu, à lire et à faire défiler
+une fois sélectionnées. Un double-clic ouvre la page ou la ligne dans le
+panneau latéral. Rien ne se modifie directement sur le board.
+
+**Pages liées** : une page reliée par une flèche à un autre document
+l'affiche en bas, dans « Linked pages » ; un clic montre la flèche sur son
+whiteboard.
+
+**Scènes** : clic droit sur une sélection, « Create a scene ». La liste, à
+côté du zoom, cadre la scène d'un clic ; on peut la renommer.
+
+**Images** : celles données par une adresse sont téléchargées une fois et
+gardées dans le workspace.
+
+**Écriture** : chaque point garde son moment et, plus tard sur tablette, la
+pression et l'inclinaison. C'est ce qu'il faudra pour copier de l'écriture
+en texte : rien d'autre n'est à prévoir maintenant.
+
+**Pas fait** : carte mentale (abandonnée), post-it (pas pour le moment),
+modifier une page sur le board, voir le contenu des fichiers autres que les
+images.

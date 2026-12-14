@@ -136,14 +136,29 @@ page's sheet ([ADR 0025](../adr/0025-whiteboard-skeleton.md)).
 
 ```mermaid
 flowchart LR
-    WV["WhiteboardView<br/>id · camera · selected_cards"] -->|"reads"| WB["Workspace::whiteboard(id)<br/>cards and their places"]
-    WV -->|"drag a card"| MV["move_whiteboard_card(s)"]
-    WV -->|"toolbar: new page,<br/>database, whiteboard"| NEW["create the document<br/>+ its card"]
-    WV -->|"cards' menu"| ACT["Collapse to page · Move to ·<br/>Move to Bin"]
-    MV --> EW["Workspace::edit_whiteboard"]
-    NEW --> EW
-    ACT --> CORE["collapsing.rs · moving.rs · trash.rs"]
+    P["a press on the canvas"] --> G["whiteboard_gestures"]
+    G -->|"element_at"| WB["Whiteboard (core)"]
+    G -->|"while dragging"| PV["preview: a changed copy"]
+    G -->|"on release, one undo step"| EW["Workspace::edit_whiteboard"]
+    T["whiteboard_tools<br/>the tool in hand"] --> G
+    WB --> D["DrawnBoard<br/>order and strokes' triangles,<br/>kept between frames"]
+    PV --> D
+    D --> DR["whiteboard_elements · documents ·<br/>text · strokes"]
 ```
+
+Elements hear no press themselves: the canvas asks the core what is under
+the pointer, so what is drawn in front is what is taken. While a gesture
+runs, the window draws a copy of the board with the change applied; strokes
+are shared, so the copy costs little. Escape forgets the copy
+([ADR 0067](../adr/0067-elements-on-a-whiteboard.md)).
+
+A text being typed lives in a field and is written on the board when the
+field is left: a press elsewhere, Escape, another document, quitting.
+
+Whatever goes over every stroke is kept until the board changes (the
+drawing order, the triangles, the board centre): a frame must not cost more
+on a big board. `--stress-whiteboard [strokes]` opens a generated one
+([performance](performance.md)).
 
 The camera (where the view is, and its zoom) is remembered per board for
 the session (`whiteboard_cameras`), not saved.

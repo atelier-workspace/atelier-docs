@@ -67,7 +67,14 @@ atelier-core/
 │   │   ├── rows.rs         the manual order of rows
 │   │   └── invariants.rs   DatabaseError and validate
 │   ├── whiteboard/
-│   │   └── mod.rs          Whiteboard, WhiteboardCard, the canvas (ADR 0025)
+│   │   ├── mod.rs          Whiteboard, its centre (ADR 0025)
+│   │   ├── element.rs      WhiteboardElement and its kinds (ADR 0067)
+│   │   ├── connector.rs    arrows, and the path they take
+│   │   ├── outline.rs      the lines shapes and arrowheads are drawn with
+│   │   ├── editing.rs      moving, resizing, layers, copies, scenes
+│   │   ├── strokes.rs      what is drawn by hand, in tiles (ADR 0068)
+│   │   ├── table.rs        simple tables
+│   │   └── geometry.rs     points, sizes and rectangles of the canvas
 │   ├── workspace/
 │   │   ├── mod.rs          Workspace: the index, loaded documents, edit_page, save_changes
 │   │   ├── store.rs        PageStore trait, StoreError, MemoryPageStore
@@ -79,6 +86,7 @@ atelier-core/
 │   │   ├── collapsing.rs   "Collapse to page" (ADR 0028)
 │   │   ├── trash.rs        the Bin (ADR 0011)
 │   │   ├── whiteboards.rs  creating, opening and changing whiteboards
+│   │   ├── board_elements.rs  links, removing and pasting cards, linked pages
 │   │   ├── databases.rs    databases in the workspace: rows, cells, open_database
 │   │   ├── database_views.rs  view blocks (ADR 0023)
 │   │   ├── assets.rs       images and files; closing and tidying up (ADR 0022)
@@ -156,7 +164,10 @@ atelier-desktop/
 │   │   ├── databases: table, cell_editing, property_menu, column_resize,
 │   │   │   row_selection, view_menu, view_sorts, view_filters, view_cache,
 │   │   │   gallery, board, card_drag, inline_database
-│   │   ├── whiteboard_view  a whiteboard: canvas, cards, selection (ADR 0025)
+│   │   ├── whiteboard_view  a whiteboard: its state, its camera, its layers on screen
+│   │   ├── whiteboard_*    gestures, tools, elements, documents, text, strokes,
+│   │   │   menu, style_bar, clipboard, scenes (ADR 0067, ADR 0068)
+│   │   ├── linked_pages    "Linked pages" under a page
 │   │   ├── whiteboard_zoom  a whiteboard's zoom menu, board centre and its cross
 │   │   ├── sidebar, sidebar_motion, sidebar_folds, sidebar_drag,
 │   │   │   sidebar_keyboard, document_drop, workspace_name, material, emoji_colors

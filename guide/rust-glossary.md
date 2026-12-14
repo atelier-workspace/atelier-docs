@@ -1255,3 +1255,14 @@ lock). Its `create` method returns the real `Workspace`, so code can't write
 a page in a workspace that doesn't exist: there is no method for it. In
 Blueprint terms, the settings you hold before "Spawn Actor".
 → [Book ch. 5](https://doc.rust-lang.org/book/ch05-00-structs.html)
+
+## Copying only when changing: `Arc::make_mut`
+`Arc<T>` shares one value between several owners (Book ch. 16.3); being
+shared, it can't be changed. `Arc::make_mut(&mut shared)` gives a `&mut T`
+anyway: if someone else holds the value, it is copied first; if nobody
+does, it is changed in place. Like a JS `{...object}` done only when
+another variable still needs the old object.
+
+In Atelier: a whiteboard and its undo steps share their tiles of strokes.
+Drawing one line copies one tile, not 20,000 strokes.
+→ [Book ch. 16.3](https://doc.rust-lang.org/book/ch16-03-shared-state.html)

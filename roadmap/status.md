@@ -29,9 +29,9 @@ when, is in [the history](history.md); the words are defined in the
   | What | Version | Where |
   |---|---|---|
   | Page | 16 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
-  | Whiteboard | 1 | `WHITEBOARD_FORMAT_VERSION` |
+  | Whiteboard | 2 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 13 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Database layout | 14 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
@@ -41,6 +41,10 @@ when, is in [the history](history.md); the words are defined in the
   (`release-notes/0.0.9.md`: the onboarding, the settings header, `.base`
   files in the export, reporting a bug), not released yet. The test releases
   so far (`v0.0.4` to `v0.0.8`) were made from `proto`, without a freeze.
+- **`0.0.10`, whiteboards**: built on the branch `feat/whiteboard-elements`
+  (core, desktop and docs), not merged: Alexandre tries it first. It raises
+  the database layout to 14: a workspace opened with it can't go back to
+  `0.0.9`.
 - **Release notes**
   ([ADR 0050](../adr/0050-release-notes.md)): one file per version in
   `atelier-desktop/release-notes/`, drafted by
@@ -65,8 +69,10 @@ when, is in [the history](history.md); the words are defined in the
 
 ## Now
 
-- **Next piece of work: whiteboard basics**, then a basic table block,
-  then the first freeze: the rest of the [v0](v0.md). Favourites are
+- **Whiteboards are built** ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md),
+  [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md)), to be tried and
+  merged. **Next: a basic table block**, then the first freeze: the rest of
+  the [v0](v0.md). Favourites are
   built ([ADR 0061](../adr/0061-favourite-documents.md)). The import report
   is now a page, with links to the blocks concerned
   ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)). What follows is
@@ -87,6 +93,12 @@ when, is in [the history](history.md); the words are defined in the
 
 ## To watch
 
+- Opening a board makes the triangles of all its strokes (178 ms for
+  20,000): to do as they come on screen if it is felt.
+- Importing a canvas still leaves out its arrows and groups, though a board
+  can now hold them.
+- A page shown on a board shows its first 200 blocks, a gallery or a board
+  its first 60 cards.
 - Backups take the workspace's size each (images included), up to 17 of
   them: watch the space they take (ADR 0032).
 - A restore that fails while the app quits leaves the workspace as it
