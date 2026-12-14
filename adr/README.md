@@ -97,6 +97,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0070 | [What floats over a whiteboard](0070-what-floats-over-a-whiteboard.md) | 2026-12-14 | accepted |
 | 0071 | [The options of the whiteboards, and a floating side panel](0071-whiteboard-options-and-floating-panel.md) | 2026-12-14 | accepted |
 | 0072 | [A flat sidebar over a whiteboard, with a ground when needed](0072-flat-sidebar-over-a-whiteboard.md) | 2026-12-14 | accepted |
+| 0073 | [What goes at the end of an arrow, and boxes that follow their text](0073-the-end-of-an-arrow-and-texts-that-fit.md) | 2026-12-14 | accepted |
 
 ## Navigation, search and the window
 

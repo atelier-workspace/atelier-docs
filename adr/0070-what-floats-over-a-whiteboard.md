@@ -6,7 +6,9 @@
   sidebar), [ADR 0025](0025-whiteboard-skeleton.md) (a board fills the
   window), [ADR 0048](0048-two-panes-in-one-editor.md) (the side panel).
 - **Revised by**: [ADR 0072](0072-flat-sidebar-over-a-whiteboard.md) (a
-  pinned sidebar stays flat)
+  pinned sidebar stays flat),
+  [ADR 0073](0073-the-end-of-an-arrow-and-texts-that-fit.md) (the window
+  buttons stay in the sidebar)
 - **Implementation**: built on 2026-12-14, on `feat/whiteboard-elements`.
   `atelier-desktop`: `editor/whiteboard_top_bar.rs`,
   `editor/sidebar_motion.rs`, `editor/whiteboard_zoom.rs`.

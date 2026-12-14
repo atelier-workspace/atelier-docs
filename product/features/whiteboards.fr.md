@@ -218,6 +218,7 @@ jusqu'à Échap ou V.
 | Double-clic ou Entrée | écrit dans l'élément, ouvre un document |
 | En écrivant : Entrée, Shift+Entrée | termine le texte, va à la ligne |
 | Survoler un élément | montre les points d'où tirer une flèche |
+| Lâcher dans le vide une flèche tirée d'un élément | cherche quoi poser au bout ([ADR 0073](../../adr/0073-the-end-of-an-arrow-and-texts-that-fit.md)) |
 | Approcher une flèche d'un point | l'accroche, avec un retour haptique sur le trackpad |
 | ⌘⇧↑, ⌘⇧↓ | premier plan, arrière-plan |
 | **F** | cadre la sélection, ou revient au centre du board |
@@ -236,7 +237,8 @@ le chemin, le titre et l'étoile sont dans une capsule opaque ; un clic sur le
 titre le renomme. Épinglée, la barre latérale reste à plat, et un
 fond apparaît derrière elle seulement quand un élément s'approche ou passe dessous
 ([ADR 0072](../../adr/0072-flat-sidebar-over-a-whiteboard.md)).
-Masquée, ses flèches et les boutons de la fenêtre passent dans la capsule.
+Masquée, ses flèches passent dans la capsule, et les boutons de la fenêtre
+partent avec elle.
 Une page du board (double-clic, ou tout juste posée) s'ouvre à droite, dans un
 panneau flottant, et sa carte glisse au milieu de la zone restée visible.
 
@@ -247,7 +249,8 @@ les whiteboards de cet ordinateur.
 
 **Textes** : les trois polices des blocs (sans, serif, mono), dans une forme
 comme dans un texte libre, qui a aussi quatre tailles (S, M, L, XL). Le cadre
-d'un texte libre suit ce qu'on tape.
+d'un texte libre suit ce qu'on tape, en largeur comme en hauteur ; rétréci par
+un côté, il garde sa largeur et va à la ligne.
 
 **Aimantation des flèches** : près d'un élément, ses points d'accroche
 poussent autour du pointeur ; relâcher la flèche l'accroche au plus proche.
