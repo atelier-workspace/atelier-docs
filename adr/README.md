@@ -43,8 +43,9 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0021 | [Reading images off the interface's thread](0021-reading-images-off-the-interface-thread.md) | 2026-11-28 | accepted |
 | 0022 | [Tidying the workspace up when the app quits](0022-tidying-up-when-the-app-quits.md) | 2026-11-28 | accepted |
 | 0026 | [Crash safety](0026-crash-safety.md) | 2026-11-29 | accepted |
-| 0032 | [Never lose anything: backups and exports](0032-never-lose-anything.md) | 2026-11-29 | accepted |
+| 0032 | [Never lose anything: backups and exports](0032-never-lose-anything.md) | 2026-11-29 | accepted; revised by [0064](0064-exporting-databases-for-obsidian-bases.md) |
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
+| 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
 
 ## Pages and the editor
 
