@@ -91,3 +91,34 @@ follows, and Atelier's folder must stay readable without Obsidian.
 - The importer still keeps a `.base` file as code (ADR 0057): turning one
   into a database again stays for later.
 - No saved format changes.
+
+## Correction (2026-12-14, the same day)
+
+Opening a first export in Obsidian showed a base with the right columns and
+**no rows**. The export had been put in a folder of an existing vault
+(`Reading list (Markdown)/`), so `file.inFolder("Reading list")`, a path from
+the vault's root, matched nothing. Two decisions above are replaced:
+
+- **Where**: the `.base` file now sits **in the folder of its rows**, named
+  like the database (`Books/Books.base`), not beside its page.
+- **Which rows**: the filter is `file.folder == this.file.folder`: the notes
+  next to the `.base` file. No path is written, so the exported folder works
+  wherever it is put in a vault, and a note inside a row's own folder
+  (`Books/Dune/Notes.md`) is no longer taken for a row.
+
+`this` is the base file itself when it is opened on its own, as Obsidian's
+documentation describes it; to check in Obsidian. "The export folder must be
+opened as the vault" no longer applies. The rest of the decision stands.
+
+## Addition (2026-12-14, the same day)
+
+In a vault the export showed three things for one database: the folder of
+its rows with the `.base` file, and the page with a frozen table. The page
+stays (links and mentions land on it, it holds the icon, other readers
+need its table), but it now shows the live views to Obsidian: under its
+title it embeds the base, `![[Books/Books.base]]` (the path from the
+export's root, so two bases of the same name in a vault don't clash). The
+table follows, for every other reader, who see the embed line as text.
+Left out when the path holds `[`, `]`, `#`, `^` or `|`, which a wikilink
+can't. HTML pages have no embed.
+
