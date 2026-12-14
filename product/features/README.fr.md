@@ -4,7 +4,7 @@
 
 Ce qu'Atelier fait ou fera, par thème. L'ordre de construction est dans la
 [feuille de route](../../roadmap/README.md) : la **v0** (l'app de tous les
-jours), la **v1** (finitions, synchro, whiteboards…), la **v2** (l'iPad)
+jours), la **v1** (finitions, synchro, whiteboards…), la **v2** (l'iPad et l'IA)
 ([ADR 0058](../../adr/0058-the-roadmap-in-three-versions.md)).
 
 ## Le cœur de l'app (v0)

@@ -50,6 +50,6 @@ La [feuille de route](../roadmap/README.md) tient en trois versions
   deux méthodes), les whiteboards complets, les couvertures par lien,
   l'historique des pages, de nouveaux blocs, les notifications sous Linux,
   plusieurs workspaces.
-- **v2** : la version iPad.
+- **v2** : la version iPad et l'IA cloisonnée par page.
 
 Pas de tâches : un rappel sur une date suffit.

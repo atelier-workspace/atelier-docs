@@ -1,7 +1,7 @@
 # ADR 0007: Saving pages automatically to the encrypted database, and its keys
 
 - **Status**: accepted (2026-11-17)
-- **Revised by**: [ADR 0009](0009-no-migrations-before-first-release.md) (no migrations before the first release), [ADR 0017](0017-page-icons-and-covers.md) (images and files in the database's `assets` table, not in `media/`), [ADR 0022](0022-tidying-up-when-the-app-quits.md) (tidying up when quitting), [ADR 0025](0025-whiteboard-skeleton.md) (whiteboards saved whole in their own format; tiles come with strokes), [ADR 0026](0026-crash-safety.md) (crash safety), [ADR 0032](0032-never-lose-anything.md) (backups), [ADR 0037](0037-data-migrations-from-the-first-release.md) (older versions converted once, when the workspace opens).
+- **Revised by**: [ADR 0009](0009-no-migrations-before-first-release.md) (no migrations before the first release), [ADR 0017](0017-page-icons-and-covers.md) (images and files in the database's `assets` table, not in `media/`), [ADR 0022](0022-tidying-up-when-the-app-quits.md) (tidying up when quitting), [ADR 0025](0025-whiteboard-skeleton.md) (whiteboards saved whole in their own format; tiles come with strokes), [ADR 0026](0026-crash-safety.md) (crash safety), [ADR 0032](0032-never-lose-anything.md) (backups), [ADR 0037](0037-data-migrations-from-the-first-release.md) (older versions converted once, when the workspace opens), [ADR 0065](0065-first-launch-onboarding.md) (a new workspace is written only once its phrase is confirmed).
 - **Deciders**: Alexandre, Claude
 - **Implementation**: steps 1 to 4 done on 2026-11-17 (format, database,
   autosave, encryption); "Show in Finder", Touch ID and passkeys to come. Builds on

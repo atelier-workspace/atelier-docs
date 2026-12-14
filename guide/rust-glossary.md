@@ -1247,3 +1247,11 @@ fails.
 In Atelier: `favourites_stay_a_list_of_shown_documents` adds, moves,
 removes, bins, restores and deletes documents at random, and checks after
 each step that the favourites hold no duplicate and no document in the Bin.
+
+## A type for "not made yet": `NewWorkspace`
+Rather than a `Workspace` with an `is_created` flag, the core gives another
+type, which holds only what exists before creation (the phrase, the folder's
+lock). Its `create` method returns the real `Workspace`, so code can't write
+a page in a workspace that doesn't exist: there is no method for it. In
+Blueprint terms, the settings you hold before "Spawn Actor".
+→ [Book ch. 5](https://doc.rust-lang.org/book/ch05-00-structs.html)

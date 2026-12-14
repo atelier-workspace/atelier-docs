@@ -25,6 +25,12 @@
     peut pas se mettre à jour (lancée depuis l'image disque, par exemple)
     le dit et propose « Download… ». Hors version officielle : « Updates
     are off in development builds. »
+  - ✅ **En-tête des réglages** (14 décembre 2026) : en haut, le logo en
+    grand, la version, l'état des mises à jour, « Check for updates » (ou
+    « Restart to update », « Download… ») et « What's new », qui ouvre la
+    page des notes de version du site. La section « Updates » ne garde que
+    « Update automatically ». Un bouton « What's new » hors des réglages
+    viendra plus tard.
   - ✅ **Section « About »** (3 décembre 2026,
     [ADR 0039](../../adr/0039-several-versions-of-atelier-and-one-workspace.md)) :
     la version de l'app (« · development build » hors version officielle),
@@ -42,6 +48,19 @@
     installed when you quit. » (et, si elle prépare le workspace, que les
     versions plus anciennes ne pourront plus le modifier), avec le bouton
     « Restart to update ». Mêmes règles que la carte d'après mise à jour.
+- 🚧 **Accueil au premier lancement** (14 décembre 2026,
+  [ADR 0065](../../adr/0065-first-launch-onboarding.md)) : une petite
+  fenêtre de taille fixe (960 × 600), au-dessus des autres au lancement puis normale dès
+  qu'on s'en sert, déplaçable par son bord supérieur, un écran à la fois.
+  Faits : bienvenue, apparence (System/Light/Dark et teinte, appliqués en
+  direct sur un aperçu et mémorisés), import (« Start fresh », Notion,
+  Obsidian, AppFlowy ou Anytype : les fichiers sont vérifiés tout de suite,
+  l'import démarre à l'ouverture de l'éditeur), puis la phrase de récupération en
+  trois écrans : à quoi elle sert, les 24 mots (copie effacée du
+  presse-papiers après 60 s, impression possible sous macOS), et 3 mots à retaper. Le workspace n'est créé
+  qu'après cette vérification. À venir : mises à jour.
+  La maquette est `design-protos/onboarding-proto.html`. La
+  langue n'y sera qu'avec les traductions.
 - Langue de l'interface
 - Nom d'utilisateur (sert d'auteur des pages)
 - ✅ **Teinte et apparence** (4 décembre 2026,
