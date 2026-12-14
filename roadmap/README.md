@@ -17,7 +17,7 @@ by date, with its decision.
 |---|---|---|
 | [v0](v0.md) | The app used every day, on one computer | 🚧 Most of it built; left: favourite pages (next), whiteboard basics, a basic table block, the first freeze |
 | [v1](v1.md) | Finishing, sync, whiteboards, web covers, page history, new blocks, Linux notifications, several workspaces | Not started |
-| [v2](v2.md) | The iPad | Not started |
+| [v2](v2.md) | The iPad, per-page sandboxed AI | Not started |
 
 Pace: solo, part-time, deliberately slow; no dates are promised. The
 first five weeks (2026-10-25 to 2026-11-30) built most of the v0; test
