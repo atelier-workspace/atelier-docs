@@ -96,7 +96,7 @@ whiteboard » en bas de la barre latérale (à côté de « nouvelle base ») et
 pincement ou ⌘ + molette zoome autour du pointeur ; un clic sur le titre le
 renomme ; une barre d'outils en bas (« Page », « Database »,
 « Whiteboard ») crée le document au centre de la vue et l'ouvre ; on glisse
-une carte pour la déplacer (⌘Z la remet), un double-clic l'ouvre, et ← (⌘[)
+une carte pour la déplacer (⌘Z la remet), un double-clic l'ouvre (une page, à côté du board), et ← (⌘[)
 ramène au board, cadré comme on l'avait laissé. Glissée jusqu'à l'arbre de
 la barre latérale, une carte quitte le board pour s'y ranger ; une ligne de
 l'arbre lâchée sur le board y devient une carte, à l'endroit du lâcher
@@ -232,8 +232,13 @@ whiteboard.
 le chemin, le titre et l'étoile sont dans une capsule opaque ; un clic sur le
 titre le renomme. Épinglée, la barre latérale flotte au-dessus du board.
 Masquée, ses flèches et les boutons de la fenêtre passent dans la capsule.
-Une page posée depuis la barre d'outils s'ouvre à droite, et sa carte glisse
-au milieu de la zone restée visible.
+Une page du board (double-clic, ou tout juste posée) s'ouvre à droite, dans un
+panneau flottant, et sa carte glisse au milieu de la zone restée visible.
+
+**Options** ([ADR 0071](../../adr/0071-whiteboard-options-and-floating-panel.md)) :
+le bouton de la capsule règle où s'ouvrent les pages (panneau, centre, pleine
+page), la forme des nouvelles flèches et l'aimantation. Elles valent pour tous
+les whiteboards de cet ordinateur.
 
 **Textes** : les trois polices des blocs (sans, serif, mono), dans une forme
 comme dans un texte libre, qui a aussi quatre tailles (S, M, L, XL). Le cadre
