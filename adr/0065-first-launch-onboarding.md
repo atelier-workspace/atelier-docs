@@ -36,6 +36,11 @@ phrase screen.
 - The window is only above the others **until the first click or key**: it
   must be seen at launch, not be in the way afterwards. The app declares the
   strip along its top edge that moves it.
+- The import screen only **records** what was chosen, after checking that the
+  files are an export of that app. The editor runs the import once open, so
+  the onboarding writes nothing and the import keeps its usual progress,
+  report and undo. Rejected: asking only for the app, then opening the import
+  window in the editor (the user would choose the files afterwards).
 - The workspace is created **only after the phrase is confirmed**: opening
   an empty folder gives a `NewWorkspace`, which holds the phrase in memory
   and writes nothing until `create`. Quitting before the end leaves no

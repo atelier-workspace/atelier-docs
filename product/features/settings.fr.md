@@ -47,10 +47,12 @@
   fenêtre de taille fixe (960 × 600), au-dessus des autres au lancement puis normale dès
   qu'on s'en sert, déplaçable par son bord supérieur, un écran à la fois.
   Faits : bienvenue, apparence (System/Light/Dark et teinte, appliqués en
-  direct sur un aperçu et mémorisés), puis la phrase de récupération en
+  direct sur un aperçu et mémorisés), import (« Start fresh », Notion,
+  Obsidian, AppFlowy ou Anytype : les fichiers sont vérifiés tout de suite,
+  l'import démarre à l'ouverture de l'éditeur), puis la phrase de récupération en
   trois écrans : à quoi elle sert, les 24 mots (copie effacée du
   presse-papiers après 60 s, impression possible sous macOS), et 3 mots à retaper. Le workspace n'est créé
-  qu'après cette vérification. À venir : import, mises à jour.
+  qu'après cette vérification. À venir : mises à jour.
   La maquette est `design-protos/onboarding-proto.html`. La
   langue n'y sera qu'avec les traductions.
 - Langue de l'interface
