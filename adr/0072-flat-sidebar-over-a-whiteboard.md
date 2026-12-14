@@ -17,7 +17,8 @@ mean flat: the sidebar changed shape from a page to a board.
 
 A pinned sidebar stays where it is beside a page. Behind it, a ground of the
 app's background, with a thin line on its right, fades in while something of
-the board is under it, and fades out when nothing is. What it hides can't be
+the board is under it or within 48 points of it, and fades out when nothing
+is. What it hides can't be
 pressed. The capsule and the side panel still float.
 
 Rejected: a ground always there (it cuts an empty board in two for nothing),
