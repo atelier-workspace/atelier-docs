@@ -38,7 +38,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | # | Decision | Date | Status |
 |---|---|---|---|
 | 0003 | [One encrypted local database per workspace](0003-encrypted-local-database.md) | 2026-10-25 | accepted; revised by [0017](0017-page-icons-and-covers.md), [0027](0027-searching-content.md), [0032](0032-never-lose-anything.md) |
-| 0007 | [Saving pages automatically to the encrypted database, and its keys](0007-saving-pages.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0017](0017-page-icons-and-covers.md), [0022](0022-tidying-up-when-the-app-quits.md), [0025](0025-whiteboard-skeleton.md), [0026](0026-crash-safety.md), [0032](0032-never-lose-anything.md), [0037](0037-data-migrations-from-the-first-release.md) |
+| 0007 | [Saving pages automatically to the encrypted database, and its keys](0007-saving-pages.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0017](0017-page-icons-and-covers.md), [0022](0022-tidying-up-when-the-app-quits.md), [0025](0025-whiteboard-skeleton.md), [0026](0026-crash-safety.md), [0032](0032-never-lose-anything.md), [0037](0037-data-migrations-from-the-first-release.md), [0065](0065-first-launch-onboarding.md) |
 | 0020 | [A log file, and what a crash leaves behind](0020-app-log.md) | 2026-11-27 | accepted |
 | 0021 | [Reading images off the interface's thread](0021-reading-images-off-the-interface-thread.md) | 2026-11-28 | accepted |
 | 0022 | [Tidying the workspace up when the app quits](0022-tidying-up-when-the-app-quits.md) | 2026-11-28 | accepted |

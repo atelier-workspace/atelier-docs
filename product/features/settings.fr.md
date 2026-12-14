@@ -46,7 +46,8 @@
   [ADR 0065](../../adr/0065-first-launch-onboarding.md)) : une petite
   fenêtre (960 × 600) qui reste au-dessus des autres, un écran à la fois.
   Faits : bienvenue, apparence (System/Light/Dark et teinte, appliqués en
-  direct sur un aperçu et mémorisés), puis phrase de récupération. À venir :
+  direct sur un aperçu et mémorisés), puis phrase de récupération. Le
+  workspace n'est créé qu'une fois la phrase confirmée. À venir :
   nouvel écran de phrase (explication et vérification), import, mises à
   jour. La maquette est `design-protos/onboarding-proto.html`. La
   langue n'y sera qu'avec les traductions.

@@ -31,7 +31,10 @@ phrase screen.
   turns that off, so the window stays while the user is in their password
   manager.
 - On Linux, nothing guarantees the window stays above the others.
-- **Open point**: the workspace is created before the first screen, and the
-  phrase can't be computed again. Quitting before the phrase screen loses it
-  for good, and each screen added before it makes that easier. To be solved
-  before the onboarding is released.
+- The workspace is created **only after the phrase is confirmed**: opening
+  an empty folder gives a `NewWorkspace`, which holds the phrase in memory
+  and writes nothing until `create`. Quitting before the end leaves no
+  workspace, and the next launch makes another phrase. Rejected: deleting
+  and recreating an unconfirmed workspace (the app would delete files by
+  itself), and keeping the phrase in the keychain until confirmed (the
+  phrase is stored nowhere). The saved format doesn't change.

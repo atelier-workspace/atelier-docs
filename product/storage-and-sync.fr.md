@@ -49,7 +49,8 @@
     rien n'est touché.
 - ✅ **En place depuis le 17 novembre 2026** : le fichier du workspace est
   illisible sans la clé. Au premier lancement, l'app affiche la phrase une
-  seule fois ; sur un autre ordinateur, elle la demande. Un workspace
+  seule fois (depuis le 14 décembre 2026, le workspace n'est écrit qu'une
+  fois la phrase confirmée, [ADR 0065](../adr/0065-first-launch-onboarding.md)) ; sur un autre ordinateur, elle la demande. Un workspace
   enregistré avant le chiffrement est chiffré automatiquement, sans rien
   perdre. Pendant le développement, macOS peut demander le mot de passe du
   Mac pour le Trousseau après chaque recompilation (l'app n'est pas encore
