@@ -32,26 +32,29 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0043 | [Official versions, local release candidates, one update channel](0043-official-versions-and-local-release-candidates.md) | 2026-12-04 | accepted |
 | 0050 | [Release notes](0050-release-notes.md) | 2026-12-05 | accepted |
 | 0058 | [The roadmap in three versions, and no tasks](0058-the-roadmap-in-three-versions.md) | 2026-12-10 | accepted |
+| 0066 | [Installing from a terminal](0066-installing-from-a-terminal.md) | 2026-12-14 | accepted |
 
 ## Storage, safety and saving
 
 | # | Decision | Date | Status |
 |---|---|---|---|
 | 0003 | [One encrypted local database per workspace](0003-encrypted-local-database.md) | 2026-10-25 | accepted; revised by [0017](0017-page-icons-and-covers.md), [0027](0027-searching-content.md), [0032](0032-never-lose-anything.md) |
-| 0007 | [Saving pages automatically to the encrypted database, and its keys](0007-saving-pages.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0017](0017-page-icons-and-covers.md), [0022](0022-tidying-up-when-the-app-quits.md), [0025](0025-whiteboard-skeleton.md), [0026](0026-crash-safety.md), [0032](0032-never-lose-anything.md), [0037](0037-data-migrations-from-the-first-release.md) |
+| 0007 | [Saving pages automatically to the encrypted database, and its keys](0007-saving-pages.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0017](0017-page-icons-and-covers.md), [0022](0022-tidying-up-when-the-app-quits.md), [0025](0025-whiteboard-skeleton.md), [0026](0026-crash-safety.md), [0032](0032-never-lose-anything.md), [0037](0037-data-migrations-from-the-first-release.md), [0065](0065-first-launch-onboarding.md) |
 | 0020 | [A log file, and what a crash leaves behind](0020-app-log.md) | 2026-11-27 | accepted |
 | 0021 | [Reading images off the interface's thread](0021-reading-images-off-the-interface-thread.md) | 2026-11-28 | accepted |
 | 0022 | [Tidying the workspace up when the app quits](0022-tidying-up-when-the-app-quits.md) | 2026-11-28 | accepted |
 | 0026 | [Crash safety](0026-crash-safety.md) | 2026-11-29 | accepted |
-| 0032 | [Never lose anything: backups and exports](0032-never-lose-anything.md) | 2026-11-29 | accepted |
+| 0032 | [Never lose anything: backups and exports](0032-never-lose-anything.md) | 2026-11-29 | accepted; revised by [0064](0064-exporting-databases-for-obsidian-bases.md) |
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
+| 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
+| 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 
 ## Pages and the editor
 
 | # | Decision | Date | Status |
 |---|---|---|---|
 | 0004 | [Pages in a workspace, and blocks as a tree](0004-pages-and-block-tree.md) | 2026-10-25 | accepted; revised by [0025](0025-whiteboard-skeleton.md), [0023](0023-data-sources-and-view-blocks.md) |
-| 0005 | [Undo and redo with page snapshots](0005-undo-with-page-snapshots.md) | 2026-10-30 | accepted; revised by [0011](0011-trash.md), [0025](0025-whiteboard-skeleton.md) |
+| 0005 | [Undo and redo with page snapshots](0005-undo-with-page-snapshots.md) | 2026-10-30 | accepted; revised by [0011](0011-trash.md), [0025](0025-whiteboard-skeleton.md), [0063](0063-who-made-a-change.md) |
 | 0010 | [Selecting, moving and dragging whole blocks](0010-block-selection.md) | 2026-11-19 | accepted; extended by [0031](0031-selecting-cards-on-a-whiteboard.md) |
 | 0011 | [The trash](0011-trash.md) | 2026-11-20 | accepted (the app says "Bin"); extended by [0025](0025-whiteboard-skeleton.md) |
 | 0012 | [Block menu, copying blocks, Markdown and code blocks](0012-block-menu-clipboard-code.md) | 2026-11-20 | accepted; extended by [0028](0028-collapse-to-page.md), [0030](0030-block-menu-from-the-keyboard.md) |
@@ -61,6 +64,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0028 | ["Collapse to page"](0028-collapse-to-page.md) | 2026-11-29 | accepted |
 | 0030 | [The block menu from the keyboard](0030-block-menu-from-the-keyboard.md) | 2026-11-29 | accepted |
 | 0049 | [Scroll anchors](0049-scroll-anchors.md) | 2026-12-05 | accepted |
+| 0063 | [Who made a change: an actor on every undo step](0063-who-made-a-change.md) | 2026-12-14 | accepted |
 
 ## Dates and reminders
 

@@ -2,19 +2,24 @@
 
 > [Accueil](../README.md) › [Produit](README.fr.md)
 
-Mis à jour le **10 décembre 2026**. Le détail, en anglais, est dans
+Mis à jour le **14 décembre 2026**. Le détail, en anglais, est dans
 [Where we are](../roadmap/status.md) ; tout ce qui a été fait, date par
 date, est dans [l'historique](../roadmap/history.md).
 
 ## La version actuelle
 
-- **`0.0.6`**, publiée le 9 décembre 2026 : une image disque pour macOS et
+- **`0.0.8`**, publiée le 11 décembre 2026 : une image disque pour macOS et
   une AppImage pour Linux. L'app installée se met à jour toute seule.
-- **`0.0.7`** est prête sur `proto` (onglets, import Obsidian), pas encore
+- **`0.0.9`** est prête sur `proto` (accueil au premier lancement, en-tête
+  des réglages, fichiers `.base` de l'export, signalement de bug), pas encore
   publiée.
 - Chaque version a ses notes, affichées sur le
   [site web](https://atelier-workspace.github.io/atelier-website/)
   ([ADR 0050](../adr/0050-release-notes.md)).
+- Une **installation par `curl`** est en ligne sur le site depuis le
+  14 décembre 2026 : sur Mac, l'app s'ouvre alors sans
+  l'avertissement « Ouvrir quand même »
+  ([ADR 0066](../adr/0066-installing-from-a-terminal.md)).
 
 ## Ce que l'app sait faire
 
@@ -46,6 +51,6 @@ La [feuille de route](../roadmap/README.md) tient en trois versions
   deux méthodes), les whiteboards complets, les couvertures par lien,
   l'historique des pages, de nouveaux blocs, les notifications sous Linux,
   plusieurs workspaces.
-- **v2** : la version iPad.
+- **v2** : la version iPad et l'IA cloisonnée par page.
 
 Pas de tâches : un rappel sur une date suffit.

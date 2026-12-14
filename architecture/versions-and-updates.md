@@ -9,9 +9,11 @@ migrations before the first release),
 [ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md) (the
 release cycle),
 [ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)
-(migrations), [ADR 0038](../adr/0038-updating-the-app.md) (updates) and
+(migrations), [ADR 0038](../adr/0038-updating-the-app.md) (updates),
 [ADR 0039](../adr/0039-several-versions-of-atelier-and-one-workspace.md)
-(several versions of Atelier and one workspace).
+(several versions of Atelier and one workspace), and
+[ADR 0066](../adr/0066-installing-from-a-terminal.md) (installing from a
+terminal).
 
 > **Partly built** (2026-12-03): the core has the registry of steps and
 > the upgrade transaction (`storage/migrations/`), with no step yet, the
@@ -192,6 +194,22 @@ flowchart LR
   (`Workspace::versions()`, from `meta` rows). Built.
 - Automatic by default; "Update automatically" off means no request at
   all. Off outside an official build and in package-manager builds.
+
+## Installing
+
+Two ways in, both from the website: the `.dmg` (macOS) or the AppImage
+(Linux), and a command for the terminal
+([ADR 0066](../adr/0066-installing-from-a-terminal.md)):
+
+```bash
+curl -fsSL https://atelier-workspace.github.io/atelier-website/install.sh | sh
+```
+
+The script (`atelier-website/src/install.sh`) installs the version the
+website shows, after comparing the file's SHA-256 with the one recorded in
+`src/release.json`. A file fetched by `curl` carries no quarantine mark,
+so macOS opens the app without "Open Anyway", though it isn't notarised.
+From then on, the updater takes over.
 
 ## Release notes
 

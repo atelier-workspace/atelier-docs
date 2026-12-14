@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-12-10**. Read this first to pick the work up again, in
+Last updated **2026-12-14**. Read this first to pick the work up again, in
 a new conversation or on another computer. What was already built, and
 when, is in [the history](history.md); the words are defined in the
 [glossary](../glossary.md).
@@ -35,12 +35,12 @@ when, is in [the history](history.md); the words are defined in the
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
-- **Last release**: `v0.0.6` (2026-12-09), made with `scripts/release.sh`
+- **Last release**: `v0.0.8` (2026-12-11), made with `scripts/release.sh`
   in `atelier-desktop`; the installed apps update themselves to it.
-  `proto` is at `0.0.7`, with its release notes written
-  (`release-notes/0.0.7.md`: tabs, the Obsidian import), not released yet.
-  The test releases so far (`v0.0.4` to `v0.0.6`) were made from `proto`,
-  without a freeze.
+  `proto` is at `0.0.9`, with its release notes written
+  (`release-notes/0.0.9.md`: the onboarding, the settings header, `.base`
+  files in the export, reporting a bug), not released yet. The test releases
+  so far (`v0.0.4` to `v0.0.8`) were made from `proto`, without a freeze.
 - **Release notes**
   ([ADR 0050](../adr/0050-release-notes.md)): one file per version in
   `atelier-desktop/release-notes/`, drafted by
@@ -51,6 +51,9 @@ when, is in [the history](history.md); the words are defined in the
   `atelier-workspace.github.io/atelier-website`, with a release notes page
   read from `atelier-desktop` at build time; each release opens a pull
   request that updates it. Verified in Google Search Console (2026-12-10).
+  It also serves `install.sh`, to install from a terminal with `curl`
+  ([ADR 0066](../adr/0066-installing-from-a-terminal.md), built
+  and published 2026-12-14, with `v0.0.8`).
 - **Releases** follow [ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md):
   an open window on `proto`, then a freeze on a `release/vX.Y` branch with
   release candidates (`-rc.N`) and a week of daily use before the release.

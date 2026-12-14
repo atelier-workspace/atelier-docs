@@ -16,6 +16,10 @@ what we could reuse. Decisions themselves go in [ADRs](../adr/README.md).
 - [Is GPUI right for Atelier's interface?](gpui-evaluation.md) (2026-10-31):
   text quality, whiteboard, stability, native look, transforms, VoiceOver,
   measured with GPUI from Zed's repository.
+- [Fibery, Lydie and Grape](fibery-lydie-grape.md) (2026-12-14): three apps
+  close to Atelier; what to learn and reuse.
+- [Lydie, in depth](lydie-deep-dive.md) (2026-12-14): its developer docs
+  and source; operations contract, folder format, undo for agents, CI.
 - [Importing from Obsidian](import-obsidian.fr.md) (2026-12-10, in French):
   what a vault holds and how to read it.
 - [Importing from Anytype](import-anytype.fr.md) (2026-12-10, in French):

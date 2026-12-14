@@ -80,6 +80,15 @@ we agree on a new rule.
   Atelier's own behavior instead ("the default options are…", not "Notion's
   default options"). Comparisons with other products belong in the docs
   repository (`product/`, `research/`, ADRs).
+- **Never write secrets or personal information in the repositories.**
+  Not in code, tests, fixtures, scripts, docs, ADRs, commit messages or
+  examples: no password, token, API key, private key, recovery phrase or
+  deploy key (CI reads them from the repository's secrets); no real name,
+  email address or phone number; no path from a personal machine
+  (`/Users/<name>/…`, `/home/<name>/…`: use a relative path or a
+  placeholder like `/tmp/atelier-test`); no real workspace content. Test
+  data is invented. If one slips in, say so right away: removing it from the
+  latest commit is not enough, it stays in the history.
 - **Document the app, not the language.** Comments explain what the code does
   for Atelier and why (behavior, rules, decisions). They don't explain Rust
   itself (what an enum, a trait or `Option` is): that belongs in

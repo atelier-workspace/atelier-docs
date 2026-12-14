@@ -49,6 +49,25 @@ These use a store whose chosen pages fail to load
 (`workspace_with_old_pages` in `editor/test_support.rs`). Nothing visual is checked
 (colors, spacing): that stays a look in the app.
 
+## Module boundaries
+
+`atelier-core` is one crate, so Cargo cannot stop a module from using
+another one. `scripts/check-boundaries.py` (run by `scripts/check.sh`) does
+it: it reads the code, finds which top-level module uses which, and compares
+with the table `scripts/module-boundaries.txt`. It fails in two cases:
+
+- **a new dependency** (`text` starts using `export`): avoid it, or add the
+  module to the line in the table and say why in the commit;
+- **a dependency that disappeared**: delete the name from the table, so the
+  table always tells the truth.
+
+The table was written from the code of 2026-12-14. It forbids new
+dependencies without asking to fix the old ones first (a *ratchet*): the
+cycles that already exist are listed at its top, and untangling one is
+removing a name. Limits: it reads text, not a Rust parser; tests (from the
+first `#[cfg(test)]` of a file, and `*tests.rs` files) and comments are
+ignored. Its own tests are in `scripts/test-check-boundaries.py`.
+
 ## Property tests, in short
 
 Instead of "splitting `Bonjour` at 3 gives `Bon` + `jour`", a property says

@@ -55,6 +55,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 |---|---|---|---|
 | **Bin** | Where deleted documents wait until restored or deleted for good. "Move to Bin", "Empty Bin". | `move_to_trash`, `empty_trash` | corbeille (« Bin ») |
 | **Undo step** | What one Cmd+Z takes back. | `EditKind`, `history.rs` | étape d'annulation |
+| **Actor** | Who made a change: the user, an import, or a named agent. Every undo step has one ([ADR 0063](adr/0063-who-made-a-change.md)). | `Actor` | acteur |
 | **Saving** | Writing the changed documents to the database, alone: a second after the last change (five at most while typing), and when quitting. | `Workspace::save_changes` | enregistrement |
 | **Backup** | An encrypted copy of the whole workspace, made automatically every day, that the recovery phrase opens anywhere. | `BackupFolder` | sauvegarde |
 | **Export** | A copy of documents as Markdown, CSV or HTML, **not encrypted**, to read them elsewhere. | `ExportJob` | export |
@@ -95,6 +96,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Notice bar** | The bar at the top of the page area that says something went wrong; it stays until its ✕. | `notice.rs` | barre de message |
 | **Toast** | Very short, discreet feedback that goes in a second or two, with no button: "Copied". Not built yet. | | toast |
 | **Notification card** | A card in the window's corner that tells about something new, with a title, a line of text and maybe a button: "Atelier was updated · 0.1.0 → 0.2.0 · What's new". It goes after 30 seconds unless the pointer came on it, then stays until closed. Not for problems, which go in the notice bar. | `notification_card.rs` | carte de notification |
+| **Onboarding** | The screens of a new workspace's first launch, in a small window, above the others until first used: welcome, appearance, import, then the recovery phrase explained, shown and checked (updates to come). It ends by opening the editor. | `onboarding.rs` | accueil au premier lancement |
 | **Haptic feedback** | The small click a Force Touch trackpad plays under the finger: when a drop line moves, when a swipe is armed. | `haptics.rs` | retour haptique |
 
 ## Project words
