@@ -27,10 +27,15 @@ phrase screen.
 
 ## Consequences
 
-- On macOS, a floating window is hidden when its app isn't in front. Atelier
-  turns that off, so the window stays while the user is in their password
-  manager.
+- On macOS the window is an ordinary one raised above the others, not a
+  floating panel: a panel is hidden when its app isn't in front, and can't
+  come back from the app's Dock icon once minimised there.
 - On Linux, nothing guarantees the window stays above the others.
+- On macOS the words can be printed through the system's print panel. Atelier
+  writes no file; a printed page or a saved PDF is the user's to look after.
+- The window is only above the others **until the first click or key**: it
+  must be seen at launch, not be in the way afterwards. The app declares the
+  strip along its top edge that moves it.
 - The workspace is created **only after the phrase is confirmed**: opening
   an empty folder gives a `NewWorkspace`, which holds the phrase in memory
   and writes nothing until `create`. Quitting before the end leaves no

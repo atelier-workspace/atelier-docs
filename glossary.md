@@ -96,7 +96,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Notice bar** | The bar at the top of the page area that says something went wrong; it stays until its ✕. | `notice.rs` | barre de message |
 | **Toast** | Very short, discreet feedback that goes in a second or two, with no button: "Copied". Not built yet. | | toast |
 | **Notification card** | A card in the window's corner that tells about something new, with a title, a line of text and maybe a button: "Atelier was updated · 0.1.0 → 0.2.0 · What's new". It goes after 30 seconds unless the pointer came on it, then stays until closed. Not for problems, which go in the notice bar. | `notification_card.rs` | carte de notification |
-| **Onboarding** | The screens of a new workspace's first launch, in a small window that stays above the others: welcome, appearance, then the recovery phrase (more to come). It ends by opening the editor. | `onboarding.rs` | accueil au premier lancement |
+| **Onboarding** | The screens of a new workspace's first launch, in a small window, above the others until first used: welcome, appearance, then the recovery phrase explained, shown and checked (import and updates to come). It ends by opening the editor. | `onboarding.rs` | accueil au premier lancement |
 | **Haptic feedback** | The small click a Force Touch trackpad plays under the finger: when a drop line moves, when a swipe is armed. | `haptics.rs` | retour haptique |
 
 ## Project words

@@ -44,12 +44,14 @@
     « Restart to update ». Mêmes règles que la carte d'après mise à jour.
 - 🚧 **Accueil au premier lancement** (14 décembre 2026,
   [ADR 0065](../../adr/0065-first-launch-onboarding.md)) : une petite
-  fenêtre (960 × 600) qui reste au-dessus des autres, un écran à la fois.
+  fenêtre de taille fixe (960 × 600), au-dessus des autres au lancement puis normale dès
+  qu'on s'en sert, déplaçable par son bord supérieur, un écran à la fois.
   Faits : bienvenue, apparence (System/Light/Dark et teinte, appliqués en
-  direct sur un aperçu et mémorisés), puis phrase de récupération. Le
-  workspace n'est créé qu'une fois la phrase confirmée. À venir :
-  nouvel écran de phrase (explication et vérification), import, mises à
-  jour. La maquette est `design-protos/onboarding-proto.html`. La
+  direct sur un aperçu et mémorisés), puis la phrase de récupération en
+  trois écrans : à quoi elle sert, les 24 mots (copie effacée du
+  presse-papiers après 60 s, impression possible sous macOS), et 3 mots à retaper. Le workspace n'est créé
+  qu'après cette vérification. À venir : import, mises à jour.
+  La maquette est `design-protos/onboarding-proto.html`. La
   langue n'y sera qu'avec les traductions.
 - Langue de l'interface
 - Nom d'utilisateur (sert d'auteur des pages)
