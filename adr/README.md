@@ -51,7 +51,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | # | Decision | Date | Status |
 |---|---|---|---|
 | 0004 | [Pages in a workspace, and blocks as a tree](0004-pages-and-block-tree.md) | 2026-10-25 | accepted; revised by [0025](0025-whiteboard-skeleton.md), [0023](0023-data-sources-and-view-blocks.md) |
-| 0005 | [Undo and redo with page snapshots](0005-undo-with-page-snapshots.md) | 2026-10-30 | accepted; revised by [0011](0011-trash.md), [0025](0025-whiteboard-skeleton.md) |
+| 0005 | [Undo and redo with page snapshots](0005-undo-with-page-snapshots.md) | 2026-10-30 | accepted; revised by [0011](0011-trash.md), [0025](0025-whiteboard-skeleton.md), [0063](0063-who-made-a-change.md) |
 | 0010 | [Selecting, moving and dragging whole blocks](0010-block-selection.md) | 2026-11-19 | accepted; extended by [0031](0031-selecting-cards-on-a-whiteboard.md) |
 | 0011 | [The trash](0011-trash.md) | 2026-11-20 | accepted (the app says "Bin"); extended by [0025](0025-whiteboard-skeleton.md) |
 | 0012 | [Block menu, copying blocks, Markdown and code blocks](0012-block-menu-clipboard-code.md) | 2026-11-20 | accepted; extended by [0028](0028-collapse-to-page.md), [0030](0030-block-menu-from-the-keyboard.md) |
@@ -61,6 +61,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0028 | ["Collapse to page"](0028-collapse-to-page.md) | 2026-11-29 | accepted |
 | 0030 | [The block menu from the keyboard](0030-block-menu-from-the-keyboard.md) | 2026-11-29 | accepted |
 | 0049 | [Scroll anchors](0049-scroll-anchors.md) | 2026-12-05 | accepted |
+| 0063 | [Who made a change: an actor on every undo step](0063-who-made-a-change.md) | 2026-12-14 | accepted |
 
 ## Dates and reminders
 

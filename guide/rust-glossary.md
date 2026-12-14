@@ -450,6 +450,19 @@ time. JavaScript's `{ ...date, time }`; Python's
 `dataclasses.replace(date, time=time)`.
 → [Book ch. 5.1 (struct update syntax)](https://doc.rust-lang.org/book/ch05-01-defining-structs.html#creating-instances-from-other-instances-with-struct-update-syntax)
 
+## An enum with a default value: `#[default]` and named fields
+`Actor` (who made a change) is an enum whose variants differ: `User` and
+`Import` carry nothing, `Agent { name: String }` carries a named field. The
+Book (ch. 6) shows variants holding data; the named-field form reads like a
+small struct inside the variant. Because `User` is what we want almost
+everywhere, `#[derive(Default)]` plus `#[default]` on that variant makes
+`Actor::default()` return it, with no `impl` to write (this works on an enum
+only when it marks exactly one unit variant). Like a Blueprint enum
+variable whose default entry is already selected. A value holding a `String`
+is not `Copy`: it is cloned (`.clone()`) when a second owner needs it, as in
+`step.actor.clone()`.
+→ [Book ch. 6.1](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html), [`derive(Default)` on enums](https://doc.rust-lang.org/std/default/trait.Default.html#derivable)
+
 ## A starting value: `impl Default`
 The `Default` trait gives a type its starting value, through
 `Type::default()`. `WorkspaceSettings` implements it by hand (reminders at
