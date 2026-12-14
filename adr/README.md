@@ -91,8 +91,9 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 |---|---|---|---|
 | 0025 | [A whiteboard skeleton before the v0](0025-whiteboard-skeleton.md) | 2026-11-29 | accepted; extended by [0067](0067-elements-on-a-whiteboard.md), [0068](0068-strokes-on-a-whiteboard.md) |
 | 0031 | [Selecting cards on a whiteboard with a rectangle](0031-selecting-cards-on-a-whiteboard.md) | 2026-11-29 | accepted; extended by [0067](0067-elements-on-a-whiteboard.md) |
-| 0067 | [Elements on a whiteboard](0067-elements-on-a-whiteboard.md) | 2026-12-14 | accepted |
+| 0067 | [Elements on a whiteboard](0067-elements-on-a-whiteboard.md) | 2026-12-14 | accepted; extended by [0069](0069-scenes-in-pages-and-arrows-that-snap.md) |
 | 0068 | [Strokes on a whiteboard](0068-strokes-on-a-whiteboard.md) | 2026-12-14 | accepted |
+| 0069 | [Scenes in pages, fonts and arrows that snap](0069-scenes-in-pages-and-arrows-that-snap.md) | 2026-12-14 | accepted |
 
 ## Navigation, search and the window
 

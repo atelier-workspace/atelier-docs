@@ -8,6 +8,8 @@
   [ADR 0031](0031-selecting-cards-on-a-whiteboard.md) (the selection),
   [ADR 0037](0037-data-migrations-from-the-first-release.md) (upgrading a
   workspace), [ADR 0048](0048-two-panes-in-one-editor.md) (the side panel).
+- **Extended by**: [ADR 0069](0069-scenes-in-pages-and-arrows-that-snap.md)
+  (scenes in pages, fonts, arrows that snap; format 3, layout 15).
 - **Goes with**: [ADR 0068](0068-strokes-on-a-whiteboard.md) (what is drawn
   by hand).
 - **Implementation**: built on 2026-12-14, on `feat/whiteboard-elements`.

@@ -1266,3 +1266,14 @@ another variable still needs the old object.
 In Atelier: a whiteboard and its undo steps share their tiles of strokes.
 Drawing one line copies one tile, not 20,000 strokes.
 → [Book ch. 16.3](https://doc.rust-lang.org/book/ch16-03-shared-state.html)
+
+## A generic type with bounds: `Growths<Key>`
+A type can be written once for any `Key`: `Growths<Key>` keeps things that
+grow and shrink, whatever names them (a dot, an outline, nothing at all
+with `()`). The *bounds* say what it needs from a key:
+`Key: Copy + Eq + Hash`, because keys are compared and stored in a
+`HashMap`. The compiler writes one version per type used, so it costs
+nothing when running. Like a Blueprint macro with a wildcard pin, but
+checked when compiling.
+→ [Book ch. 10.1](https://doc.rust-lang.org/book/ch10-01-syntax.html),
+[ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html)

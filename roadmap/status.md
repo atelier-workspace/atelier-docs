@@ -70,8 +70,10 @@ when, is in [the history](history.md); the words are defined in the
 ## Now
 
 - **Whiteboards are built** ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md),
-  [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md)), to be tried and
-  merged. **Next: a basic table block**, then the first freeze: the rest of
+  [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md),
+  [ADR 0069](../adr/0069-scenes-in-pages-and-arrows-that-snap.md)), tried
+  once and improved, to be merged. Left to choose: how the path and the
+  title stay readable over a board. **Next: a basic table block**, then the first freeze: the rest of
   the [v0](v0.md). Favourites are
   built ([ADR 0061](../adr/0061-favourite-documents.md)). The import report
   is now a page, with links to the blocks concerned

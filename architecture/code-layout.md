@@ -173,7 +173,7 @@ atelier-desktop/
 │   │   │   sidebar_keyboard, document_drop, workspace_name, material, emoji_colors
 │   │   ├── menus and panels: menu, page_menu, page_palette, omnisearch,
 │   │   │   settings, shortcuts_screen, tooltip, notice, trash (the Bin),
-│   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail,
+│   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail, growth,
 │   │   │   text_field
 │   │   ├── backups, export_screen, import_screen, import_dialog
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
@@ -190,7 +190,7 @@ atelier-desktop/
 │   │   ├── paper           how the sheet and the Paper are drawn
 │   │   └── fonts, layout, blocks, menus, whiteboard  the sizes
 │   ├── fonts.rs            the fonts shipped with the app
-│   ├── preferences.rs      this device's preferences (tint, appearance, window buttons)
+│   ├── preferences.rs      this device's preferences (tint, appearance, window buttons, auto snap)
 │   ├── page_icons.rs, icon_search.rs  the icon catalogue and its search
 │   ├── window_frame.rs     the window's frame on Linux
 │   ├── app_log.rs          the log file and the crash mark (ADR 0020)

@@ -194,11 +194,12 @@ Plus tard : Espace + glisser pour déplacer le canevas à la souris.
 
 ✅ **Fait le 14 décembre 2026**, à essayer
 ([ADR 0067](../../adr/0067-elements-on-a-whiteboard.md),
-[ADR 0068](../../adr/0068-strokes-on-a-whiteboard.md)).
+[ADR 0068](../../adr/0068-strokes-on-a-whiteboard.md),
+[ADR 0069](../../adr/0069-scenes-in-pages-and-arrows-that-snap.md)).
 
 **Ce qu'on pose** : formes avec du texte dedans (carré, cercle, losange,
 triangles, pilule, cylindre), texte libre, sections, flèches et lignes
-(coudées, courbes, droites), tableaux simples, images, fichiers, pages,
+(courbes par défaut, coudées aux coins arrondis, droites), tableaux simples, images, fichiers, pages,
 bases, whiteboards, et liens vers des documents rangés ailleurs.
 
 **La barre d'outils** : un clic prend l'outil « en main », un clic sur le
@@ -210,6 +211,7 @@ jusqu'à Échap ou V.
 |---|---|
 | Clic, Shift+clic | sélectionne, ajoute ou retire |
 | Glisser | déplace, accroché à la grille ; **⌘** maintenu = libre |
+| **Shift** en dessinant ou en redimensionnant, coin ou côté | garde les proportions |
 | **Option** + glisser, ⌘D | duplique |
 | ⌘C, ⌘X, ⌘V | copie, aussi d'un board à l'autre |
 | Flèches, Shift+flèches | déplace de 4, de 18 (un pas de grille) |
@@ -226,8 +228,23 @@ panneau latéral. Rien ne se modifie directement sur le board.
 l'affiche en bas, dans « Linked pages » ; un clic montre la flèche sur son
 whiteboard.
 
-**Scènes** : clic droit sur une sélection, « Create a scene ». La liste, à
-côté du zoom, cadre la scène d'un clic ; on peut la renommer.
+**Textes** : les trois polices des blocs (sans, serif, mono), dans une forme
+comme dans un texte libre, qui a aussi quatre tailles (S, M, L, XL). Le cadre
+d'un texte libre suit ce qu'on tape.
+
+**Aimantation des flèches** : près d'un élément, ses points d'accroche
+poussent autour du pointeur ; relâcher la flèche l'accroche au plus proche.
+« Auto snap » coupe ce comportement (liste des flèches, ou barre de style
+d'une flèche) ; ⌘ maintenu le coupe le temps d'un geste.
+
+**Sections** : pendant qu'on en redimensionne une, ce qu'elle contiendra est
+entouré.
+
+**Scènes** : clic droit sur une sélection, « Create a scene ». La liste
+s'ouvre au survol du bouton, au-dessus du zoom. Survoler une scène l'entoure
+sur le board, un clic la cadre ; on peut la renommer. Dans une page,
+`/scene` écrit un lien vers une scène (« Board - Scène ») : un clic ouvre le
+board et y glisse.
 
 **Images** : celles données par une adresse sont téléchargées une fois et
 gardées dans le workspace.

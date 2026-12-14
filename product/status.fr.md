@@ -32,7 +32,7 @@ date, est dans [l'historique](../roadmap/history.md).
 - **Des dates et des rappels**, avec notifications sur macOS.
 - **Des whiteboards** : formes avec du texte, flèches, sections, tableaux,
   images, fichiers, pages et bases montrées par leur contenu, dessin à la
-  main, scènes.
+  main, scènes (qu'une page peut citer avec `/scene`).
 - **La navigation** : barre latérale, onglets, panneau latéral, recherche
   (⌘K), gestes du trackpad, raccourcis qui suivent le clavier.
 - **Le look** : un style plat, des teintes, le mode sombre.
