@@ -218,6 +218,7 @@ jusqu'à Échap ou V.
 | Double-clic ou Entrée | écrit dans l'élément, ouvre un document |
 | En écrivant : Entrée, Shift+Entrée | termine le texte, va à la ligne |
 | Survoler un élément | montre les points d'où tirer une flèche |
+| Approcher une flèche d'un point | l'accroche, avec un retour haptique sur le trackpad |
 | ⌘⇧↑, ⌘⇧↓ | premier plan, arrière-plan |
 | **F** | cadre la sélection, ou revient au centre du board |
 | V T R O A L S P H E | pointeur, texte, carré, cercle, flèche, ligne, section, crayon, surligneur, gomme |
