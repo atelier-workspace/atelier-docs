@@ -228,6 +228,13 @@ panneau latéral. Rien ne se modifie directement sur le board.
 l'affiche en bas, dans « Linked pages » ; un clic montre la flèche sur son
 whiteboard.
 
+**Autour du board** ([ADR 0070](../../adr/0070-what-floats-over-a-whiteboard.md)) :
+le chemin, le titre et l'étoile sont dans une capsule opaque ; un clic sur le
+titre le renomme. Épinglée, la barre latérale flotte au-dessus du board.
+Masquée, ses flèches et les boutons de la fenêtre passent dans la capsule.
+Une page posée depuis la barre d'outils s'ouvre à droite, et sa carte glisse
+au milieu de la zone restée visible.
+
 **Textes** : les trois polices des blocs (sans, serif, mono), dans une forme
 comme dans un texte libre, qui a aussi quatre tailles (S, M, L, XL). Le cadre
 d'un texte libre suit ce qu'on tape.
