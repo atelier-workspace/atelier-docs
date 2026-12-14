@@ -28,6 +28,7 @@ atelier-core/
 │   ├── ids.rs              BlockId, DocumentId, WorkspaceId, PropertyId, AssetId, ViewId…
 │   ├── caret.rs            Caret: the cursor position in a page
 │   ├── text.rs             cursor movement inside text (graphemes, words)
+│   ├── text_table.rs       TextTable: the cells of a simple table, in a page or on a whiteboard (ADR 0074)
 │   ├── dates.rs            CalendarDate, TimeOfDay: dates in the text, reading typed dates
 │   ├── markdown.rs         blocks as Markdown, and back (clipboard, export)
 │   ├── clipboard.rs        copied blocks: Markdown for other apps, exact blocks for Atelier
@@ -46,6 +47,7 @@ atelier-core/
 │   │   ├── equations.rs    inline equations
 │   │   ├── dates.rs        dates in the text (@tomorrow)
 │   │   ├── images.rs       image and file blocks
+│   │   ├── tables.rs       simple tables: placing one, changing its cells
 │   │   ├── appearance.rs   PageIcon, PageCover
 │   │   ├── database_views.rs  the databases a page shows through view blocks
 │   │   └── invariants.rs   the rules every page respects (validate)
@@ -73,7 +75,6 @@ atelier-core/
 │   │   ├── outline.rs      the lines shapes and arrowheads are drawn with
 │   │   ├── editing.rs      moving, resizing, layers, copies, scenes
 │   │   ├── strokes.rs      what is drawn by hand, in tiles (ADR 0068)
-│   │   ├── table.rs        simple tables
 │   │   └── geometry.rs     points, sizes and rectangles of the canvas
 │   ├── workspace/
 │   │   ├── mod.rs          Workspace: the index, loaded documents, edit_page, save_changes
@@ -158,7 +159,8 @@ atelier-desktop/
 │   │   ├── side_panel.rs   the side panel: the parked pane, opening, closing, drawing it (ADR 0048)
 │   │   ├── text and blocks: caret_motion, code_edges, text_styles, link_editor,
 │   │   │   inline_objects, mentions, equation_editor, equation_render,
-│   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images
+│   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images,
+│   │   │   table_blocks
 │   │   ├── selecting and moving: block_selection, block_drag, block_flash,
 │   │   │   block_menu, text_menu, drag_label, edge_scroll
 │   │   ├── databases: table, cell_editing, property_menu, column_resize,

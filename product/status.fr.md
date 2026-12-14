@@ -50,8 +50,9 @@ La [feuille de route](../roadmap/README.md) tient en trois versions
 - **v0**, presque finie : les favoris sont faits
   ([ADR 0061](../adr/0061-favourite-documents.md)) ; les whiteboards sont
   construits, à essayer
-  ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md)) ; restent **un bloc
-  tableau simple** (le prochain chantier), puis le premier gel et la `0.1.0`.
+  ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md)) ; **les tableaux
+  simples** aussi ([ADR 0074](../adr/0074-simple-tables-in-a-page.md)) ;
+  reste le premier gel, puis la `0.1.0`.
 - **v1** : les finitions (dont l'app macOS signée), la synchro (au moins
   deux méthodes), la fin des whiteboards (dans une page, transitions), les couvertures par lien,
   l'historique des pages, de nouveaux blocs, les notifications sous Linux,

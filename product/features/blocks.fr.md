@@ -21,7 +21,7 @@
 | Image | | ✅ 27 novembre 2026 : `/image` choisit un fichier, ou on glisse des images depuis le Finder sur un bloc (elles vont dessous). Gardées chiffrées dans le workspace comme les couvertures (photo HEIC convertie). Affichées à leur largeur, au plus celle du texte, jamais recadrées. Plus tard : redimensionner, légende, coller depuis le presse-papiers |
 | Vidéo | | |
 | Audio | | |
-| Tableau simple | | |
+| Tableau simple | | ✅ 15 décembre 2026 ([ADR 0074](../../adr/0074-simple-tables-in-a-page.md)) : `/table` pose une grille de 3 × 3 cases de texte, avec une ligne d'en-tête. Un clic écrit dans une case ; Entrée descend, Tab avance, ⇧Entrée va à la ligne. Les barres « + » ajoutent une ligne ou une colonne ; le menu d'une case (clic droit, ou l'onglet au-dessus de la case) en ajoute et en retire autour d'elle, et règle l'en-tête. 50 lignes et 50 colonnes au plus. Gardé par les exports et les imports. Plus tard : largeur des colonnes, texte mis en forme, glisser des lignes |
 | Séparateur | | Déjà dans le prototype |
 | Lien web (signet avec aperçu) | | |
 | Titres dépliables 1 à 4 | | ✅ 29 novembre 2026 : `/toggle h1` à `/toggle h4`, ou « Turn into » depuis un titre (les enfants restent). Le style du titre de même niveau, avec un chevron à gauche (couleur du texte, même taille à tous les niveaux) qui plie et déplie les enfants (ou ⌘Entrée) ; l'état est enregistré. Entrée sur un titre ouvert écrit un paragraphe dedans ; sur un titre fermé, un paragraphe après ses enfants. Pas de raccourci Markdown pour l'instant ; en Markdown, écrit comme un titre |

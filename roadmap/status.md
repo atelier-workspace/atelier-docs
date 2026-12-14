@@ -28,10 +28,10 @@ when, is in [the history](history.md); the words are defined in the
 
   | What | Version | Where |
   |---|---|---|
-  | Page | 16 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
-  | Whiteboard | 2 | `WHITEBOARD_FORMAT_VERSION` |
+  | Page | 17 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
+  | Whiteboard | 3 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 14 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Database layout | 16 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
@@ -72,8 +72,10 @@ when, is in [the history](history.md); the words are defined in the
 - **Whiteboards are built** ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md),
   [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md),
   [ADR 0069](../adr/0069-scenes-in-pages-and-arrows-that-snap.md)), tried
-  once and improved, to be merged. **Next: a basic table block**, then the first freeze: the rest of
-  the [v0](v0.md). Favourites are
+  once and improved, and so are **simple tables in pages**
+  ([ADR 0074](../adr/0074-simple-tables-in-a-page.md), on
+  `feat/table-block`). Both are to be tried and merged. **Next: the first
+  freeze**, the rest of the [v0](v0.md). Favourites are
   built ([ADR 0061](../adr/0061-favourite-documents.md)). The import report
   is now a page, with links to the blocks concerned
   ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)). What follows is

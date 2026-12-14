@@ -20,7 +20,7 @@ l'esprit d'Atelier, ou trop coûteux pour ce qu'il apporte).
 
 | Fonctionnalité | Ce que c'est | Statut | Ma suggestion |
 |---|---|---|---|
-| Tableau simple | Un petit tableau de cellules de texte, sans base de données | Prévu ([blocs](blocks.fr.md)) | Oui (décidé le 28 novembre 2026) |
+| Tableau simple | Un petit tableau de cellules de texte, sans base de données | ✅ Fait (15 décembre 2026, [blocs](blocks.fr.md)) | Oui (décidé le 28 novembre 2026) |
 | Colonnes | Mettre des blocs côte à côte | Prévu | Oui |
 | Titres dépliables | Un titre qui se replie comme un toggle | ✅ Fait (29 novembre 2026, [blocs](blocks.fr.md)) | Oui : peu coûteux, on a déjà le toggle |
 | Bloc d'équation | Une formule sur sa propre ligne | Prévu | Oui |

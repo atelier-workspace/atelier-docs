@@ -65,6 +65,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0030 | [The block menu from the keyboard](0030-block-menu-from-the-keyboard.md) | 2026-11-29 | accepted |
 | 0049 | [Scroll anchors](0049-scroll-anchors.md) | 2026-12-05 | accepted |
 | 0063 | [Who made a change: an actor on every undo step](0063-who-made-a-change.md) | 2026-12-14 | accepted |
+| 0074 | [Simple tables in a page](0074-simple-tables-in-a-page.md) | 2026-12-15 | accepted |
 
 ## Dates and reminders
 
@@ -128,8 +129,8 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 
 | # | Decision | Date | Status |
 |---|---|---|---|
-| 0024 | [Importing from Notion](0024-importing-from-notion.md) | 2026-11-29 | accepted; revised by [0057](0057-importing-a-folder-of-markdown-notes.md) |
-| 0057 | [Importing a folder of Markdown notes (Obsidian)](0057-importing-a-folder-of-markdown-notes.md) | 2026-12-10 | accepted |
-| 0059 | [Importing a workspace backup (AppFlowy)](0059-importing-a-workspace-backup.md) | 2026-12-10 | accepted |
-| 0060 | [Importing a bundle of objects (Anytype)](0060-importing-a-bundle-of-objects.md) | 2026-12-10 | accepted |
+| 0024 | [Importing from Notion](0024-importing-from-notion.md) | 2026-11-29 | accepted; revised by [0057](0057-importing-a-folder-of-markdown-notes.md), [0074](0074-simple-tables-in-a-page.md) |
+| 0057 | [Importing a folder of Markdown notes (Obsidian)](0057-importing-a-folder-of-markdown-notes.md) | 2026-12-10 | accepted; revised by [0074](0074-simple-tables-in-a-page.md) |
+| 0059 | [Importing a workspace backup (AppFlowy)](0059-importing-a-workspace-backup.md) | 2026-12-10 | accepted; revised by [0074](0074-simple-tables-in-a-page.md) |
+| 0060 | [Importing a bundle of objects (Anytype)](0060-importing-a-bundle-of-objects.md) | 2026-12-10 | accepted; revised by [0074](0074-simple-tables-in-a-page.md) |
 | 0062 | [The import report is a page](0062-the-import-report-as-a-page.md) | 2026-12-11 | accepted |
