@@ -178,14 +178,32 @@ the session.
 
 ## Whiteboards with thousands of strokes (2026-12-14)
 
-Measured with `--stress-whiteboard 20000 --scroll-test` (release, one of
-every element, 100 joined shapes, 20,000 strokes): 600 frames at 60 Hz,
-none late, worst 18.1 ms; the board opens in 178 ms.
+`--stress-whiteboard <strokes> --scroll-test` goes down the board, zooms
+all the way out, back in, and up again (release; one of every element, 100
+joined shapes, then the strokes).
 
-The board centre was worked out at each frame, over every stroke. Kept
-until the board changes, one step of a drag went from 7.9 to 4.3 ms and one
-step of a drawn line from 5.9 to 2.3 ms (in a test window).
+The first version drew every stroke with all its points at any zoom, about
+155 vertices each. Panning at 100 % was smooth, but seen from afar a frame
+needed up to 345 MB, above the 256 MB the renderer takes: **the frame was
+not drawn at all**. A scroll test that only pans doesn't see it. What
+changed:
 
-Opening is mostly spent making the strokes' triangles: making them as they
-come on screen is the next gain, if it is felt. The core's own figures are
-in [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md#measures).
+- strokes are drawn at five **levels of detail**, never more than half a
+  pixel away from the real line, and their triangles are made the first
+  time they are seen at a level;
+- opaque strokes of one colour that follow each other are one path;
+- the board centre and the drawing order are kept until **the board**
+  changes, not the workspace: typing in the side panel recomputed both at
+  each key.
+
+| | Before | After |
+|---|---|---|
+| Frames refused by the renderer, 20,000 strokes | 95 | 0 |
+| Late frames out of 600 | 245 | 1 (33 ms, when the farthest level is first made) |
+| Opening the board | 125 ms | 107 ms |
+| A key typed beside the board, at 100 % (test window) | 8.0 ms | 2.8 ms |
+| A key typed beside the board, all zoomed out (test window) | 34.8 ms | 5.6 ms |
+
+With 100,000 strokes: no frame refused, 1 late, opening in 394 ms. The
+core's own figures are in
+[ADR 0068](../adr/0068-strokes-on-a-whiteboard.md#measures).

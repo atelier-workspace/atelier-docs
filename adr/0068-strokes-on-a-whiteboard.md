@@ -45,8 +45,11 @@ format allows it later without a change.
 
 ### Drawing
 
-The triangles of a stroke are made once and kept; moving, zooming and
-recolouring reuse them. Only the strokes on screen are drawn.
+The triangles of a stroke are made when it is first seen, and kept;
+moving and recolouring reuse them. Only the strokes on screen are drawn.
+Seen from afar, they are drawn with fewer points, never more than half a
+pixel away from the real line: with all of them, a whole board needs more
+memory than the renderer takes ([performance](../architecture/performance.md)).
 
 ### Erasing
 
@@ -70,13 +73,13 @@ On a Mac, release build, 20,000 strokes (about 40 pages of handwriting):
 | Reading every stroke (core) | 11.8 ms |
 | Adding a stroke and saving it (core) | 5.4 ms |
 | Finding what is under the pointer (core) | 4.3 ms |
-| Panning for 600 frames at 60 Hz | no late frame |
+| Panning and zooming for 600 frames at 60 Hz | 1 late frame (33 ms) |
 | One step of dragging an element, in a test window | 4.3 ms |
 | One step of drawing a line, in a test window | 2.3 ms |
-| Opening the board in the app | 178 ms |
+| Opening the board in the app | 107 ms |
 
-Opening is mostly spent making the triangles of every stroke: making them
-as they come on screen is the first thing to do if it is felt.
+Opening is above the app's 50 ms budget for a page: 20,000 strokes is a
+very full board, so it is left as it is until it is felt.
 
 ## Consequences
 

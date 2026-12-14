@@ -93,8 +93,7 @@ when, is in [the history](history.md); the words are defined in the
 
 ## To watch
 
-- Opening a board makes the triangles of all its strokes (178 ms for
-  20,000): to do as they come on screen if it is felt.
+- Opening a board of 20,000 strokes takes 107 ms, above the 50 ms budget.
 - Importing a canvas still leaves out its arrows and groups, though a board
   can now hold them.
 - A page shown on a board shows its first 200 blocks, a gallery or a board
