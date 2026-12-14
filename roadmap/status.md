@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-12-10**. Read this first to pick the work up again, in
+Last updated **2026-12-14**. Read this first to pick the work up again, in
 a new conversation or on another computer. What was already built, and
 when, is in [the history](history.md); the words are defined in the
 [glossary](../glossary.md).
@@ -51,6 +51,9 @@ when, is in [the history](history.md); the words are defined in the
   `atelier-workspace.github.io/atelier-website`, with a release notes page
   read from `atelier-desktop` at build time; each release opens a pull
   request that updates it. Verified in Google Search Console (2026-12-10).
+  It also serves `install.sh`, to install from a terminal with `curl`
+  ([ADR 0066](../adr/0066-installing-from-a-terminal.md), built
+  2026-12-14): it is live once the site's `proto` is merged into `main`.
 - **Releases** follow [ADR 0036](../adr/0036-release-cycle-open-window-and-freeze.md):
   an open window on `proto`, then a freeze on a `release/vX.Y` branch with
   release candidates (`-rc.N`) and a week of daily use before the release.
