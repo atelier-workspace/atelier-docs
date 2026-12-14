@@ -139,6 +139,12 @@
   La rangée de tuiles vides (ADR 0042) disparaît ; elle pourra revenir sous
   le nom **« Essentials »**.
 - ➕ Pages récentes dans la barre latérale
+- ✅ **Retours** (14 décembre 2026) : un bouton en bas de la barre latérale,
+  à côté de la corbeille, propose « Report a bug » et « Suggest an idea »
+  (aussi dans ⌘K). Chacun ouvre le navigateur sur une nouvelle issue GitHub
+  d'`atelier-desktop`, avec un texte à compléter. L'app n'envoie rien
+  elle-même ; seul un signalement de bug indique la version et le système.
+  Il faut un compte GitHub, et l'issue est publique.
 - ✅ **Recherche ⌘K** (25 novembre 2026) : ⌘K, ou un clic sur « Search »
   dans la barre latérale, ouvre une recherche par titre ; ↑/↓, Entrée pour
   ouvrir, Échap pour fermer. Sur du texte sélectionné ou un lien, ⌘K édite
