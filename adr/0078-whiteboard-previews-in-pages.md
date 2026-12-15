@@ -17,7 +17,14 @@
   `editor/page_palette.rs`. Step 2c (the pill: alignment, source, and
   open, copy, duplicate, delete), 2026-12-15: `editor/whiteboard_previews.rs`,
   `editor/page_palette.rs`, three alignment icons. Resizing the frame by
-  dragging and the zoom into the board come in the next steps.
+  dragging come in the next steps. Step 3 (the opening), 2026-12-15:
+  `editor/whiteboard_opening.rs`, `editor/whiteboard_previews.rs`. A click
+  on a preview works in two moves: its frame grows over the page to the
+  edges of the page card (the page stays as it is, and waits); then the
+  board opens from those edges to the window's, the card's corners
+  flattening while the camera goes to the framing of what the preview
+  showed. Reduced motion, an empty board, or a preview not drawn yet skip
+  it.
 
 ## Context
 
