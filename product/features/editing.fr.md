@@ -125,6 +125,11 @@
   Retour arrière passent une mention d'un coup. En bas de chaque page, la
   liste des pages qui la mentionnent (sans celles de la corbeille). Pas de
   mention dans un titre ni dans un bloc de code
+- ✅ **Scènes dans le menu `@`** (15 décembre 2026,
+  [ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)) :
+  après les documents, les scènes des whiteboards dont le titre du board et
+  le nom contiennent les mots tapés (quatre au plus) ; en choisir une écrit
+  un lien vers elle. `/scene` n'existe plus.
 - ✅ **Dates dans le texte `@`** (22 novembre 2026,
   [ADR 0014](../../adr/0014-dates-and-reminders.md)) : le menu `@` propose,
   après les pages, Today, Tomorrow et Yesterday, et la date que l'on tape

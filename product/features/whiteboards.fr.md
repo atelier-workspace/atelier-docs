@@ -235,9 +235,13 @@ whiteboard.
 
 **Autour du board** ([ADR 0070](../../adr/0070-what-floats-over-a-whiteboard.md)) :
 le chemin, le titre et l'étoile sont dans une capsule opaque ; un clic sur le
-titre le renomme. Épinglée, la barre latérale reste à plat, et un
-fond apparaît derrière elle seulement quand un élément s'approche ou passe dessous
-([ADR 0072](../../adr/0072-flat-sidebar-over-a-whiteboard.md)).
+titre le renomme ; à côté de la barre latérale épinglée, elle commence
+au même endroit que les onglets. Épinglée, la barre latérale se range en
+trois pastilles posées sur le board : la recherche ; les favoris et les
+documents ; les icônes du bas avec l'espace de travail. Entre elles, le
+board reste visible et cliquable
+([ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md),
+qui remplace le fond de l'[ADR 0072](../../adr/0072-flat-sidebar-over-a-whiteboard.md)).
 Masquée, ses flèches passent dans la capsule, et les boutons de la fenêtre
 partent avec elle.
 Une page du board (double-clic, ou tout juste posée) s'ouvre à droite, dans un
@@ -264,8 +268,11 @@ entouré.
 **Scènes** : clic droit sur une sélection, « Create a scene ». La liste
 s'ouvre au survol du bouton, au-dessus du zoom. Survoler une scène l'entoure
 sur le board, un clic la cadre ; on peut la renommer. Dans une page,
-`/scene` écrit un lien vers une scène (« Board - Scène ») : un clic ouvre le
-board et y glisse.
+le menu `@` liste aussi les scènes, par le titre de leur board et leur nom
+(`@voyage dernier jour`, quatre au plus) : en choisir une écrit un lien
+(« Board - Scène »), et un clic ouvre le board et y glisse
+([ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)).
+`/` montrera plus tard une scène dans la page, en aperçu.
 
 **Images** : celles données par une adresse sont téléchargées une fois et
 gardées dans le workspace.

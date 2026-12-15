@@ -1,6 +1,8 @@
 # ADR 0069: Scenes in pages, fonts and arrows that snap
 
 - **Status**: accepted (2026-12-14)
+- **Revised by**: [ADR 0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)
+  (scenes are linked from the `@` menu, not `/scene`).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0067](0067-elements-on-a-whiteboard.md) (elements,
   arrows, scenes), [ADR 0013](0013-text-styles-mentions.md) (mentions),

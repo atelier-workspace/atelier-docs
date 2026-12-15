@@ -31,7 +31,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Section** | A titled frame on a whiteboard, always under the rest. What lies inside moves with it. | `ElementKind::Section` | section |
 | **Arrow**, **line** | What joins two elements or two points of a whiteboard, with a label. Its ends follow the elements that hold them. | `Connector` | flèche, ligne |
 | **Stroke** | One line drawn by hand with the pen or the highlighter. Strokes are saved by **tile**, a square of the canvas. | `Stroke`, `Tile` | trait, tuile |
-| **Scene** | A named group of things on a whiteboard, invisible on it. A click in the list of scenes, or on a link to it in a page (`/scene`), frames them. | `Scene`, `TextStyle::Scene` | scène |
+| **Scene** | A named group of things on a whiteboard, invisible on it. A click in the list of scenes, or on a link to it in a page (written from the `@` menu), frames them. | `Scene`, `TextStyle::Scene` | scène |
 | **Auto snap** | The end of an arrow released near a dot of an element holds on it. Can be turned off on each device. | `arrows_snap`, `Whiteboard::anchors_near` | aimantation (« Auto snap ») |
 | **Linked pages** | The documents joined to the open page by an arrow of a whiteboard, listed under its last block. | `Workspace::linked_pages` | pages liées (« Linked pages ») |
 | **Board centre** | The middle of the part of a whiteboard holding the most cards, marked by a small cross. The zoom menu's button brings the view back to it, so nobody gets lost on the canvas. It moves as the cards move. | `Whiteboard::centre` | centre du board |

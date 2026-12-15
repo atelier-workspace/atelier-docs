@@ -1,6 +1,8 @@
 # ADR 0072: A flat sidebar over a whiteboard, with a ground when needed
 
 - **Status**: accepted (2026-12-14)
+- **Revised by**: [ADR 0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)
+  (pills instead of the ground).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0070](0070-what-floats-over-a-whiteboard.md), whose
   "A pinned sidebar is lifted" it replaces.
