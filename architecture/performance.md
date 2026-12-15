@@ -247,3 +247,36 @@ displayed 370 ms after launch, of which 187 ms are the generated workspace.
 levels of detail) between the previews of one board, and between a preview
 and the open board; and draw a preview of a very big board with one level
 of detail, as it is never seen closer than its frame.
+
+### Sharing the drawing between previews (2026-12-15)
+
+Where the time went, measured with temporary timers: building the drawing
+of the big board (`DrawnBoard::refresh`, 20,199 strokes) takes 3 ms; making
+the triangles of the 9,100 strokes a preview shows at its zoom takes 18 to
+19 ms, **the first time**, and that was each late frame. Each preview kept
+its own drawing, so the second and third previews of the big board made
+the same triangles again.
+
+Previews of one board now draw with one drawing and one board version
+(`SharedDrawing`, kept by the editor while the page has a preview of that
+board). Same page and test as above, repeated until the figures were
+stable:
+
+| Previews | Late frames: before → after | Memory: before → after |
+|---|---|---|
+| 4 (one of them the big board) | 1 → 1 | not measured → 304 MB |
+| 12 (3 of them the big board) | 3 → 1 | 534 → 505 MB |
+| 40 (10 of them the big board) | 7 → 1 | 681 → 586 MB |
+
+The one late frame left is the very first sight of the big board (33 ms).
+The memory fell only a little: sharing saves the copies, but a preview of
+the big board still draws its 9,100 strokes every frame, and one of them
+alone takes about 140 MB over three ordinary previews (the memory the
+renderer asks for a frame, as in the figures above). The goal of under 300
+MB at 12 previews is **not reached**.
+
+**To look at next, in a step of its own:** draw a preview with a coarser
+level of detail than the board's farthest one (a miniature never shows what
+a tolerance of a third of a pixel keeps), or leave out lines too small to
+see in it. That also changes the open board when it is zoomed far out, so it
+needs its own measurements.
