@@ -74,7 +74,9 @@ when, is in [the history](history.md); the words are defined in the
   [ADR 0069](../adr/0069-scenes-in-pages-and-arrows-that-snap.md)), tried
   once and improved, and so are **simple tables in pages**
   ([ADR 0074](../adr/0074-simple-tables-in-a-page.md), on
-  `feat/table-block`). Both are to be tried and merged. **Next: the first
+  `feat/table-block`), and **whiteboard previews in pages**
+  ([ADR 0078](../adr/0078-whiteboard-previews-in-pages.md), with their
+  benchmark and budget). They are to be tried and merged. **Next: the first
   freeze**, the rest of the [v0](v0.md). Favourites are
   built ([ADR 0061](../adr/0061-favourite-documents.md)). The import report
   is now a page, with links to the blocks concerned

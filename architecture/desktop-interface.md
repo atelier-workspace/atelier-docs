@@ -216,3 +216,5 @@ measurements and what they changed are in [performance](performance.md).
 | Opening a page | < 50 ms |
 | Memory at rest (average workspace) | < 150 MB |
 | Cmd+K search | < 30 ms |
+| Scrolling a page with whiteboard previews (`--stress-previews 12 --scroll-test`, one preview in four of a 20,000-stroke board) | no late frame at 60 Hz; worst frame < 25 ms |
+| Memory with 12 such previews | < 250 MB (a preview of an ordinary board adds about 5 MB) |

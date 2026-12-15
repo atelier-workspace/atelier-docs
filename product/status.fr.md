@@ -52,9 +52,11 @@ La [feuille de route](../roadmap/README.md) tient en trois versions
   construits, à essayer
   ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md)) ; **les tableaux
   simples** aussi ([ADR 0074](../adr/0074-simple-tables-in-a-page.md)) ;
+  **les aperçus de whiteboard dans une page** aussi
+  ([ADR 0078](../adr/0078-whiteboard-previews-in-pages.md)) ;
   reste le premier gel, puis la `0.1.0`.
 - **v1** : les finitions (dont l'app macOS signée), la synchro (au moins
-  deux méthodes), la fin des whiteboards (dans une page, transitions), les couvertures par lien,
+  deux méthodes), la fin des whiteboards (transitions), les couvertures par lien,
   l'historique des pages, de nouveaux blocs, les notifications sous Linux,
   plusieurs workspaces.
 - **v2** : la version iPad et l'IA cloisonnée par page.
