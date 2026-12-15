@@ -39,7 +39,9 @@
   document déposé dans une page ou une base. Rien quand la marque reste au
   même endroit ou disparaît ; sur un whiteboard, la carte suit librement
   le pointeur : un seul clic en y arrivant. Un clic aussi quand un
-  balayage est armé (lever les doigts change alors de document). macOS décide s'il se sent (trackpad Force
+  balayage est armé (lever les doigts change alors de document), et un
+  clic plus léger quand le zoom d'un whiteboard change l'écart de sa
+  grille de points (15 décembre 2026). macOS décide s'il se sent (trackpad Force
   Touch, réglage « Clic forcé et retour haptique ») ; rien sous Linux.
 - ✅ **Créer une page** : depuis le menu `/` (« Page »), ce qui crée une
   sous-page à cet endroit et l'ouvre, comme Notion ; puis depuis la barre

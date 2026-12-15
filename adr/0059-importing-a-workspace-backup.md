@@ -2,6 +2,7 @@
 
 - **Status**: accepted (2026-12-10). Alexandre tried the import on a real
   backup.
+- **Revised by**: [ADR 0074](0074-simple-tables-in-a-page.md) (simple tables stay tables).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0024](0024-importing-from-notion.md) (importing),
   [ADR 0057](0057-importing-a-folder-of-markdown-notes.md) (one reader per

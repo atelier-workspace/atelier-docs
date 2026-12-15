@@ -21,6 +21,8 @@ erDiagram
     DATABASE ||--o{ VIEW : views
     WORKSPACE ||--o{ WHITEBOARD : contains
     WHITEBOARD ||--o{ CARD : "places"
+    WHITEBOARD ||--o{ ELEMENT : "shapes, texts, arrows, tables…"
+    WHITEBOARD ||--o{ STROKE : "drawn by hand, in tiles"
     CARD ||--|| PAGE : "opens (page, database or whiteboard)"
     BLOCK ||--o| WHITEBOARD : "page block / link"
     BLOCK ||--o| DATABASE : "view block (shows, not owns)"
@@ -40,9 +42,13 @@ erDiagram
   Row values are stored apart from row contents (ADR 0008).
 - **Whiteboard = a workspace document of its own, not a page** (ADR
   0025). Its children are the documents placed on it as cards (pages,
-  databases, whiteboards), in the order of the cards; each card has a
-  place on the canvas. A page links a whiteboard with a page block, like a
-  sub-page. Strokes, saved in tiles, come later.
+  databases, whiteboards), in the order of the cards. Everything placed on it is an
+  **element** with an id, a layer and a frame
+  ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md)); the **strokes**
+  drawn by hand are saved apart, by tile of the canvas, in
+  `whiteboard_strokes` ([ADR 0068](../adr/0068-strokes-on-a-whiteboard.md)).
+  The documents an arrow joins are kept in the index (`pages.connections`).
+  A page links a whiteboard with a page block, like a sub-page.
 - **View**: layout (table, gallery, board), shown properties, sorts,
   filters. A database's own views are stored in its document; a **view
   block** in a page keeps views of its own (ADR 0023).

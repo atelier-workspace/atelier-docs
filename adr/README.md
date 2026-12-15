@@ -39,7 +39,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | # | Decision | Date | Status |
 |---|---|---|---|
 | 0003 | [One encrypted local database per workspace](0003-encrypted-local-database.md) | 2026-10-25 | accepted; revised by [0017](0017-page-icons-and-covers.md), [0027](0027-searching-content.md), [0032](0032-never-lose-anything.md) |
-| 0007 | [Saving pages automatically to the encrypted database, and its keys](0007-saving-pages.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0017](0017-page-icons-and-covers.md), [0022](0022-tidying-up-when-the-app-quits.md), [0025](0025-whiteboard-skeleton.md), [0026](0026-crash-safety.md), [0032](0032-never-lose-anything.md), [0037](0037-data-migrations-from-the-first-release.md), [0065](0065-first-launch-onboarding.md) |
+| 0007 | [Saving pages automatically to the encrypted database, and its keys](0007-saving-pages.md) | 2026-11-17 | accepted; revised by [0009](0009-no-migrations-before-first-release.md), [0017](0017-page-icons-and-covers.md), [0022](0022-tidying-up-when-the-app-quits.md), [0025](0025-whiteboard-skeleton.md), [0026](0026-crash-safety.md), [0032](0032-never-lose-anything.md), [0037](0037-data-migrations-from-the-first-release.md), [0065](0065-first-launch-onboarding.md), [0068](0068-strokes-on-a-whiteboard.md) |
 | 0020 | [A log file, and what a crash leaves behind](0020-app-log.md) | 2026-11-27 | accepted |
 | 0021 | [Reading images off the interface's thread](0021-reading-images-off-the-interface-thread.md) | 2026-11-28 | accepted |
 | 0022 | [Tidying the workspace up when the app quits](0022-tidying-up-when-the-app-quits.md) | 2026-11-28 | accepted |
@@ -65,6 +65,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0030 | [The block menu from the keyboard](0030-block-menu-from-the-keyboard.md) | 2026-11-29 | accepted |
 | 0049 | [Scroll anchors](0049-scroll-anchors.md) | 2026-12-05 | accepted |
 | 0063 | [Who made a change: an actor on every undo step](0063-who-made-a-change.md) | 2026-12-14 | accepted |
+| 0074 | [Simple tables in a page](0074-simple-tables-in-a-page.md) | 2026-12-15 | accepted |
 
 ## Dates and reminders
 
@@ -89,8 +90,18 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 
 | # | Decision | Date | Status |
 |---|---|---|---|
-| 0025 | [A whiteboard skeleton before the v0](0025-whiteboard-skeleton.md) | 2026-11-29 | accepted |
-| 0031 | [Selecting cards on a whiteboard with a rectangle](0031-selecting-cards-on-a-whiteboard.md) | 2026-11-29 | accepted |
+| 0025 | [A whiteboard skeleton before the v0](0025-whiteboard-skeleton.md) | 2026-11-29 | accepted; extended by [0067](0067-elements-on-a-whiteboard.md), [0068](0068-strokes-on-a-whiteboard.md) |
+| 0031 | [Selecting cards on a whiteboard with a rectangle](0031-selecting-cards-on-a-whiteboard.md) | 2026-11-29 | accepted; extended by [0067](0067-elements-on-a-whiteboard.md) |
+| 0067 | [Elements on a whiteboard](0067-elements-on-a-whiteboard.md) | 2026-12-14 | accepted; extended by [0069](0069-scenes-in-pages-and-arrows-that-snap.md) |
+| 0068 | [Strokes on a whiteboard](0068-strokes-on-a-whiteboard.md) | 2026-12-14 | accepted |
+| 0069 | [Scenes in pages, fonts and arrows that snap](0069-scenes-in-pages-and-arrows-that-snap.md) | 2026-12-14 | accepted; revised by [0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) |
+| 0070 | [What floats over a whiteboard](0070-what-floats-over-a-whiteboard.md) | 2026-12-14 | accepted |
+| 0071 | [The options of the whiteboards, and a floating side panel](0071-whiteboard-options-and-floating-panel.md) | 2026-12-14 | accepted |
+| 0072 | [A flat sidebar over a whiteboard, with a ground when needed](0072-flat-sidebar-over-a-whiteboard.md) | 2026-12-14 | accepted; revised by [0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) |
+| 0073 | [What goes at the end of an arrow, and boxes that follow their text](0073-the-end-of-an-arrow-and-texts-that-fit.md) | 2026-12-14 | accepted |
+| 0075 | [A sidebar in pills over a whiteboard, scenes in the `@` menu](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) | 2026-12-15 | accepted; revised by [0076](0076-sidebar-pills-cut-out-of-the-whiteboard.md) |
+| 0076 | [Sidebar pills cut out of the whiteboard, in place](0076-sidebar-pills-cut-out-of-the-whiteboard.md) | 2026-12-15 | accepted; revised by [0077](0077-the-capsule-follows-the-tabs.md) |
+| 0077 | [The capsule follows the tabs, pills with room and matching corners](0077-the-capsule-follows-the-tabs.md) | 2026-12-15 | accepted |
 
 ## Navigation, search and the window
 
@@ -121,8 +132,8 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 
 | # | Decision | Date | Status |
 |---|---|---|---|
-| 0024 | [Importing from Notion](0024-importing-from-notion.md) | 2026-11-29 | accepted; revised by [0057](0057-importing-a-folder-of-markdown-notes.md) |
-| 0057 | [Importing a folder of Markdown notes (Obsidian)](0057-importing-a-folder-of-markdown-notes.md) | 2026-12-10 | accepted |
-| 0059 | [Importing a workspace backup (AppFlowy)](0059-importing-a-workspace-backup.md) | 2026-12-10 | accepted |
-| 0060 | [Importing a bundle of objects (Anytype)](0060-importing-a-bundle-of-objects.md) | 2026-12-10 | accepted |
+| 0024 | [Importing from Notion](0024-importing-from-notion.md) | 2026-11-29 | accepted; revised by [0057](0057-importing-a-folder-of-markdown-notes.md), [0074](0074-simple-tables-in-a-page.md) |
+| 0057 | [Importing a folder of Markdown notes (Obsidian)](0057-importing-a-folder-of-markdown-notes.md) | 2026-12-10 | accepted; revised by [0074](0074-simple-tables-in-a-page.md) |
+| 0059 | [Importing a workspace backup (AppFlowy)](0059-importing-a-workspace-backup.md) | 2026-12-10 | accepted; revised by [0074](0074-simple-tables-in-a-page.md) |
+| 0060 | [Importing a bundle of objects (Anytype)](0060-importing-a-bundle-of-objects.md) | 2026-12-10 | accepted; revised by [0074](0074-simple-tables-in-a-page.md) |
 | 0062 | [The import report is a page](0062-the-import-report-as-a-page.md) | 2026-12-11 | accepted |

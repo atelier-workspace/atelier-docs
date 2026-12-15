@@ -2,6 +2,8 @@
 
 - **Status**: accepted (2026-11-29)
 - **Deciders**: Alexandre, Claude
+- **Extended by**: [ADR 0067](0067-elements-on-a-whiteboard.md): a plain
+  click selects, and the selection holds any element.
 - **Builds on**: [ADR 0010](0010-block-selection.md) (the selection
   rectangle in a page), [ADR 0025](0025-whiteboard-skeleton.md) (the
   whiteboard and its cards), [ADR 0028](0028-collapse-to-page.md) (the

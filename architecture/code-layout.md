@@ -28,6 +28,7 @@ atelier-core/
 │   ├── ids.rs              BlockId, DocumentId, WorkspaceId, PropertyId, AssetId, ViewId…
 │   ├── caret.rs            Caret: the cursor position in a page
 │   ├── text.rs             cursor movement inside text (graphemes, words)
+│   ├── text_table.rs       TextTable: the cells of a simple table, in a page or on a whiteboard (ADR 0074)
 │   ├── dates.rs            CalendarDate, TimeOfDay: dates in the text, reading typed dates
 │   ├── markdown.rs         blocks as Markdown, and back (clipboard, export)
 │   ├── clipboard.rs        copied blocks: Markdown for other apps, exact blocks for Atelier
@@ -46,6 +47,7 @@ atelier-core/
 │   │   ├── equations.rs    inline equations
 │   │   ├── dates.rs        dates in the text (@tomorrow)
 │   │   ├── images.rs       image and file blocks
+│   │   ├── tables.rs       simple tables: placing one, changing its cells
 │   │   ├── appearance.rs   PageIcon, PageCover
 │   │   ├── database_views.rs  the databases a page shows through view blocks
 │   │   └── invariants.rs   the rules every page respects (validate)
@@ -67,7 +69,13 @@ atelier-core/
 │   │   ├── rows.rs         the manual order of rows
 │   │   └── invariants.rs   DatabaseError and validate
 │   ├── whiteboard/
-│   │   └── mod.rs          Whiteboard, WhiteboardCard, the canvas (ADR 0025)
+│   │   ├── mod.rs          Whiteboard, its centre (ADR 0025)
+│   │   ├── element.rs      WhiteboardElement and its kinds (ADR 0067)
+│   │   ├── connector.rs    arrows, and the path they take
+│   │   ├── outline.rs      the lines shapes and arrowheads are drawn with
+│   │   ├── editing.rs      moving, resizing, layers, copies, scenes
+│   │   ├── strokes.rs      what is drawn by hand, in tiles (ADR 0068)
+│   │   └── geometry.rs     points, sizes and rectangles of the canvas
 │   ├── workspace/
 │   │   ├── mod.rs          Workspace: the index, loaded documents, edit_page, save_changes
 │   │   ├── store.rs        PageStore trait, StoreError, MemoryPageStore
@@ -79,6 +87,7 @@ atelier-core/
 │   │   ├── collapsing.rs   "Collapse to page" (ADR 0028)
 │   │   ├── trash.rs        the Bin (ADR 0011)
 │   │   ├── whiteboards.rs  creating, opening and changing whiteboards
+│   │   ├── board_elements.rs  links, removing and pasting cards, linked pages
 │   │   ├── databases.rs    databases in the workspace: rows, cells, open_database
 │   │   ├── database_views.rs  view blocks (ADR 0023)
 │   │   ├── assets.rs       images and files; closing and tidying up (ADR 0022)
@@ -150,19 +159,23 @@ atelier-desktop/
 │   │   ├── side_panel.rs   the side panel: the parked pane, opening, closing, drawing it (ADR 0048)
 │   │   ├── text and blocks: caret_motion, code_edges, text_styles, link_editor,
 │   │   │   inline_objects, mentions, equation_editor, equation_render,
-│   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images
+│   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images,
+│   │   │   table_blocks
 │   │   ├── selecting and moving: block_selection, block_drag, block_flash,
 │   │   │   block_menu, text_menu, drag_label, edge_scroll
 │   │   ├── databases: table, cell_editing, property_menu, column_resize,
 │   │   │   row_selection, view_menu, view_sorts, view_filters, view_cache,
 │   │   │   gallery, board, card_drag, inline_database
-│   │   ├── whiteboard_view  a whiteboard: canvas, cards, selection (ADR 0025)
+│   │   ├── whiteboard_view  a whiteboard: its state, its camera, its layers on screen
+│   │   ├── whiteboard_*    gestures, tools, elements, documents, text, strokes,
+│   │   │   menu, style_bar, clipboard, scenes (ADR 0067, ADR 0068)
+│   │   ├── linked_pages    "Linked pages" under a page
 │   │   ├── whiteboard_zoom  a whiteboard's zoom menu, board centre and its cross
 │   │   ├── sidebar, sidebar_motion, sidebar_folds, sidebar_drag,
 │   │   │   sidebar_keyboard, document_drop, workspace_name, material, emoji_colors
 │   │   ├── menus and panels: menu, page_menu, page_palette, omnisearch,
 │   │   │   settings, shortcuts_screen, tooltip, notice, trash (the Bin),
-│   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail,
+│   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail, growth,
 │   │   │   text_field
 │   │   ├── backups, export_screen, import_screen, import_dialog
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
@@ -179,7 +192,7 @@ atelier-desktop/
 │   │   ├── paper           how the sheet and the Paper are drawn
 │   │   └── fonts, layout, blocks, menus, whiteboard  the sizes
 │   ├── fonts.rs            the fonts shipped with the app
-│   ├── preferences.rs      this device's preferences (tint, appearance, window buttons)
+│   ├── preferences.rs      this device's preferences (tint, appearance, window buttons, auto snap)
 │   ├── page_icons.rs, icon_search.rs  the icon catalogue and its search
 │   ├── window_frame.rs     the window's frame on Linux
 │   ├── app_log.rs          the log file and the crash mark (ADR 0020)

@@ -5,7 +5,8 @@
   later, on its own.
 - **Revised by**: [ADR 0057](0057-importing-a-folder-of-markdown-notes.md)
   (one import window; a reader per format),
-  [ADR 0062](0062-the-import-report-as-a-page.md) (the report is a page).
+  [ADR 0062](0062-the-import-report-as-a-page.md) (the report is a page),
+  [ADR 0074](0074-simple-tables-in-a-page.md) (simple tables stay tables).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0023](0023-data-sources-and-view-blocks.md) (data
   sources and view blocks), [ADR 0008](0008-databases.md) (databases).

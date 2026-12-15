@@ -24,7 +24,7 @@ flowchart TB
     subgraph MODEL["Documents (pure data and rules)"]
         PAGE["Page (page/)<br/>blocks, editing rules"]
         DB["Database + DataSource (database/)<br/>properties, views, values"]
-        WB["Whiteboard (whiteboard/)<br/>cards on a canvas"]
+        WB["Whiteboard (whiteboard/)<br/>elements and strokes on a canvas"]
     end
 
     STORE["PageStore trait (workspace/store.rs)"]
@@ -123,7 +123,7 @@ is the one place that knows all four, so moving, copying, the Bin and
 flowchart LR
     DOC["A document<br/>(page, database or whiteboard)"]
     PAGE["Parent page"] -->|"a page block<br/>(BlockKind::Page)"| DOC
-    BOARD["Parent whiteboard"] -->|"a card<br/>(WhiteboardCard)"| DOC
+    BOARD["Parent whiteboard"] -->|"a card<br/>(ElementKind::Document)"| DOC
     DBASE["Parent database"] -->|"a row<br/>(its parent is the database)"| DOC
     TOP["Top level"] -->|"root_documents list"| DOC
 

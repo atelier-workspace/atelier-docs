@@ -175,3 +175,35 @@ background.
 added.) An image block now takes its real height once its image is read,
 a moment after it first appears; the editor then remembers that size for
 the session.
+
+## Whiteboards with thousands of strokes (2026-12-14)
+
+`--stress-whiteboard <strokes> --scroll-test` goes down the board, zooms
+all the way out, back in, and up again (release; one of every element, 100
+joined shapes, then the strokes).
+
+The first version drew every stroke with all its points at any zoom, about
+155 vertices each. Panning at 100 % was smooth, but seen from afar a frame
+needed up to 345 MB, above the 256 MB the renderer takes: **the frame was
+not drawn at all**. A scroll test that only pans doesn't see it. What
+changed:
+
+- strokes are drawn at five **levels of detail**, never more than half a
+  pixel away from the real line, and their triangles are made the first
+  time they are seen at a level;
+- opaque strokes of one colour that follow each other are one path;
+- the board centre and the drawing order are kept until **the board**
+  changes, not the workspace: typing in the side panel recomputed both at
+  each key.
+
+| | Before | After |
+|---|---|---|
+| Frames refused by the renderer, 20,000 strokes | 95 | 0 |
+| Late frames out of 600 | 245 | 1 (33 ms, when the farthest level is first made) |
+| Opening the board | 125 ms | 107 ms |
+| A key typed beside the board, at 100 % (test window) | 8.0 ms | 2.8 ms |
+| A key typed beside the board, all zoomed out (test window) | 34.8 ms | 5.6 ms |
+
+With 100,000 strokes: no frame refused, 1 late, opening in 394 ms. The
+core's own figures are in
+[ADR 0068](../adr/0068-strokes-on-a-whiteboard.md#measures).

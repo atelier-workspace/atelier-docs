@@ -2,6 +2,7 @@
 
 - **Status**: accepted (2026-12-10). Alexandre tried the import on a test
   vault and validated the choices and the `serde_json` dependency.
+- **Revised by**: [ADR 0074](0074-simple-tables-in-a-page.md) (simple tables stay tables).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0024](0024-importing-from-notion.md) (importing),
   [ADR 0025](0025-whiteboard-skeleton.md) (whiteboards).

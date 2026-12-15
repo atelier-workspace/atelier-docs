@@ -13,6 +13,8 @@ date, est dans [l'historique](../roadmap/history.md).
 - **`0.0.9`** est prête sur `proto` (accueil au premier lancement, en-tête
   des réglages, fichiers `.base` de l'export, signalement de bug), pas encore
   publiée.
+- **`0.0.10`**, les whiteboards, est construite sur la branche
+  `feat/whiteboard-elements`, à essayer avant de la fusionner.
 - Chaque version a ses notes, affichées sur le
   [site web](https://atelier-workspace.github.io/atelier-website/)
   ([ADR 0050](../adr/0050-release-notes.md)).
@@ -28,7 +30,9 @@ date, est dans [l'historique](../roadmap/history.md).
 - **Des bases de données** : propriétés, vues tableau, galerie et board,
   tris, filtres, bases dans une page, verrouillage, copie de lignes.
 - **Des dates et des rappels**, avec notifications sur macOS.
-- **Des whiteboards** (le squelette : des cartes de documents).
+- **Des whiteboards** : formes avec du texte, flèches, sections, tableaux,
+  images, fichiers, pages et bases montrées par leur contenu, dessin à la
+  main, scènes (qu'une page peut citer depuis le menu `@`).
 - **La navigation** : barre latérale, onglets, panneau latéral, recherche
   (⌘K), gestes du trackpad, raccourcis qui suivent le clavier.
 - **Le look** : un style plat, des teintes, le mode sombre.
@@ -44,11 +48,13 @@ La [feuille de route](../roadmap/README.md) tient en trois versions
 ([ADR 0058](../adr/0058-the-roadmap-in-three-versions.md)) :
 
 - **v0**, presque finie : les favoris sont faits
-  ([ADR 0061](../adr/0061-favourite-documents.md)) ; restent **les bases
-  des whiteboards** (le prochain chantier : cartes de texte et d'image,
-  flèches), un bloc tableau simple, puis le premier gel et la `0.1.0`.
+  ([ADR 0061](../adr/0061-favourite-documents.md)) ; les whiteboards sont
+  construits, à essayer
+  ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md)) ; **les tableaux
+  simples** aussi ([ADR 0074](../adr/0074-simple-tables-in-a-page.md)) ;
+  reste le premier gel, puis la `0.1.0`.
 - **v1** : les finitions (dont l'app macOS signée), la synchro (au moins
-  deux méthodes), les whiteboards complets, les couvertures par lien,
+  deux méthodes), la fin des whiteboards (dans une page, transitions), les couvertures par lien,
   l'historique des pages, de nouveaux blocs, les notifications sous Linux,
   plusieurs workspaces.
 - **v2** : la version iPad et l'IA cloisonnée par page.
