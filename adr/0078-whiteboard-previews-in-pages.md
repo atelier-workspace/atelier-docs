@@ -14,8 +14,10 @@
   Step 2a (drawing), 2026-12-15: `atelier-desktop`:
   `editor/whiteboard_previews.rs`. Step 2b (inserting from the `/` menu,
   a palette that chooses the board then its scene), 2026-12-15:
-  `editor/page_palette.rs`. The pill menu (alignment, source, copy) and
-  the zoom into the board come in the next steps.
+  `editor/page_palette.rs`. Step 2c (the pill: alignment, source, and
+  open, copy, duplicate, delete), 2026-12-15: `editor/whiteboard_previews.rs`,
+  `editor/page_palette.rs`, three alignment icons. Resizing the frame by
+  dragging and the zoom into the board come in the next steps.
 
 ## Context
 
