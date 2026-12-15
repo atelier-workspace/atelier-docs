@@ -99,7 +99,8 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0071 | [The options of the whiteboards, and a floating side panel](0071-whiteboard-options-and-floating-panel.md) | 2026-12-14 | accepted |
 | 0072 | [A flat sidebar over a whiteboard, with a ground when needed](0072-flat-sidebar-over-a-whiteboard.md) | 2026-12-14 | accepted; revised by [0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) |
 | 0073 | [What goes at the end of an arrow, and boxes that follow their text](0073-the-end-of-an-arrow-and-texts-that-fit.md) | 2026-12-14 | accepted |
-| 0075 | [A sidebar in pills over a whiteboard, scenes in the `@` menu](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) | 2026-12-15 | accepted |
+| 0075 | [A sidebar in pills over a whiteboard, scenes in the `@` menu](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) | 2026-12-15 | accepted; revised by [0076](0076-sidebar-pills-cut-out-of-the-whiteboard.md) |
+| 0076 | [Sidebar pills cut out of the whiteboard, in place](0076-sidebar-pills-cut-out-of-the-whiteboard.md) | 2026-12-15 | accepted |
 
 ## Navigation, search and the window
 

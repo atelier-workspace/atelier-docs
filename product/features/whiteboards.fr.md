@@ -236,12 +236,15 @@ whiteboard.
 **Autour du board** ([ADR 0070](../../adr/0070-what-floats-over-a-whiteboard.md)) :
 le chemin, le titre et l'étoile sont dans une capsule opaque ; un clic sur le
 titre le renomme ; à côté de la barre latérale épinglée, elle commence
-au même endroit que les onglets. Épinglée, la barre latérale se range en
-trois pastilles posées sur le board : la recherche ; les favoris et les
-documents ; les icônes du bas avec l'espace de travail. Entre elles, le
-board reste visible et cliquable
+au même endroit que les onglets, à la hauteur de la recherche. Épinglée,
+la barre latérale se pose sur trois pastilles : la recherche ; les favoris
+et les documents ; les icônes du bas avec l'espace de travail. Rien ne
+bouge par rapport à une page : en arrivant sur un board, chaque pastille
+se découpe dans le papier du board puis se soulève ; en le quittant, elle
+s'aplatit dessus. Entre elles, le board reste visible et cliquable
 ([ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md),
-qui remplace le fond de l'[ADR 0072](../../adr/0072-flat-sidebar-over-a-whiteboard.md)).
+[ADR 0076](../../adr/0076-sidebar-pills-cut-out-of-the-whiteboard.md),
+qui remplacent le fond de l'[ADR 0072](../../adr/0072-flat-sidebar-over-a-whiteboard.md)).
 Masquée, ses flèches passent dans la capsule, et les boutons de la fenêtre
 partent avec elle.
 Une page du board (double-clic, ou tout juste posée) s'ouvre à droite, dans un

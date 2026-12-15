@@ -1,6 +1,9 @@
 # ADR 0075: A sidebar in pills over a whiteboard, scenes in the `@` menu
 
 - **Status**: accepted (2026-12-15)
+- **Revised by**: [ADR 0076](0076-sidebar-pills-cut-out-of-the-whiteboard.md)
+  (the pills are a layer that moves nothing, and lift; the capsule is level
+  with the search).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0070](0070-what-floats-over-a-whiteboard.md) (the
   capsule), [ADR 0013](0013-text-styles-mentions.md) (mentions). Revises
