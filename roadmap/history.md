@@ -19,6 +19,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-15 | Whiteboard previews in pages: a whole board or one scene shown in a frame (pill menu, alignment, resize by dragging), opened and closed with one continuous zoom; previews of a board share one drawing, at a coarser level of detail: 12 previews of a big board use 216 MB, down from 534, with no late frame | [ADR 0078](../adr/0078-whiteboard-previews-in-pages.md); `whiteboard_previews.rs`, `preview_resize.rs`, `whiteboard_opening.rs` (desktop), `BlockKind::WhiteboardEmbed` (core); measures in [performance](../architecture/performance.md) |
 | 2026-12-15 | Whiteboards: the capsule follows the tabs (at the top without them); the sidebar's pills settle in line, with more room and concentric corners | [ADR 0077](../adr/0077-the-capsule-follows-the-tabs.md); `whiteboard_top_bar.rs`, `sidebar_pills.rs` (desktop) |
 | 2026-12-15 | Whiteboards: the sidebar's pills are cut out of the board and lift, with nothing on them moving; the capsule is level with the search | [ADR 0076](../adr/0076-sidebar-pills-cut-out-of-the-whiteboard.md); `sidebar_pills.rs` (desktop) |
 | 2026-12-15 | Whiteboards: the pinned sidebar stands in three pills and the capsule lines up with the tabs; scenes are linked from the `@` menu instead of `/scene` | [ADR 0075](../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md); `sidebar.rs`, `whiteboard_top_bar.rs`, `mentions.rs` (desktop) |
