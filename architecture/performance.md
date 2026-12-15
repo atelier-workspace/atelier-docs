@@ -6,7 +6,7 @@ The journal of every speed and memory measurement, oldest first, with
 what each one changed. The targets are the performance budget of the
 [desktop interface](desktop-interface.md#performance-budget). Every
 benchmark option (`--bench`, `--stress`, `--stress-databases`,
-`--scroll-test`, `--typing-test`, `--timings`) is described in the
+`--stress-previews`, `--scroll-test`, `--typing-test`, `--timings`) is described in the
 `atelier-desktop` README.
 
 ## Pages: virtualization (2026-10-30 and 31)
@@ -207,3 +207,43 @@ changed:
 With 100,000 strokes: no frame refused, 1 late, opening in 394 ms. The
 core's own figures are in
 [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md#measures).
+
+## Whiteboard previews in a page (2026-12-15)
+
+`--stress-previews <n> --scroll-test` (release, Apple M4, 60 Hz screen)
+scrolls down a page of `n` previews, each followed by 30 paragraphs. Each
+preview shows the whole of its own board (100 joined shapes and 1,500
+strokes); every fourth one shows the big board of `--stress-whiteboard`
+(20,000 strokes, shared by those previews). Measured as it is first built
+([ADR 0078](../adr/0078-whiteboard-previews-in-pages.md)), nothing was
+changed afterwards.
+
+| Previews | Late frames out of 600 | Worst | Memory after the test |
+|---|---|---|---|
+| 1 (its own board) | not measured | | 153 MB |
+| 3 (its own boards) | not measured | | 164 MB |
+| 4 (one of them the big board) | 1 (#49) | 33 ms | not measured |
+| 12 (3 of them the big board) | 3 (#49, #129, #209) | 33 ms | 534 MB |
+| 40 (10 of them the big board) | 7 of the 10 reached | 33 ms | 681 MB |
+
+For comparison, the big board opened full size
+(`--stress-whiteboard 20000`) takes 755 MB. The page with 12 previews is
+displayed 370 ms after launch, of which 187 ms are the generated workspace.
+
+**What it shows:**
+
+- A preview of an ordinary board costs nothing visible: no late frame
+  while the ones with 1,500 strokes go by, and about 6 MB each.
+- Every late frame is the first sight of a preview of the **big board**,
+  one frame of 33 ms (two refreshes) each time. The three previews share one
+  board but each keeps its own drawn copy, so the second and third first
+  sights are as slow as the first.
+- The memory comes from those copies of the big board (the strokes' levels
+  of detail): the 12-previews page holds 534 MB, against 164 MB for three
+  ordinary ones. It is above the 150 MB budget at rest, for a page that is
+  not average on purpose.
+
+**To look at next, in a step of its own:** share the drawn copy (and the
+levels of detail) between the previews of one board, and between a preview
+and the open board; and draw a preview of a very big board with one level
+of detail, as it is never seen closer than its frame.
