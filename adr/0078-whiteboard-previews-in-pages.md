@@ -29,7 +29,13 @@
   corners are dragged to resize it, within the core's limits and the text's
   width; a centred frame changes twice as fast, a side of a full-width
   frame makes it left-aligned, a double click gives back the default size,
-  and Escape cancels. It is saved as one undo step on release.
+  and Escape cancels. It is saved as one undo step on release. Step 5 (the way back),
+  2026-12-15: `editor/whiteboard_previews.rs`. Back from a board opened out
+  of a preview plays the opening backwards: the board shrinks to the page
+  card, then the page shows and the board's picture shrinks into the
+  preview, with the same one zoom. It only applies to Back (button,
+  shortcut, swipe); with reduced motion, a preview gone or off the window,
+  or a board opened another way, Back is immediate.
 
 ## Context
 
