@@ -7,10 +7,15 @@
   [ADR 0023](0023-data-sources-and-view-blocks.md) (a block that shows a
   document living elsewhere), [ADR 0013](0013-text-styles-mentions.md)
   (mentions and backlinks).
-- **Implementation**: step 1 (the core) built on 2026-12-15.
-  `atelier-core`: `block/embed.rs`, `block/kind.rs`,
-  `page/whiteboard_embeds.rs`, `workspace/whiteboard_embeds.rs`. The
-  desktop part (drawing, menu, opening) comes in the next steps.
+- **Implementation**: built in steps, on `feat/whiteboard-preview`.
+  Step 1 (the core), 2026-12-15: `atelier-core`: `block/embed.rs`,
+  `block/kind.rs`, `page/whiteboard_embeds.rs`,
+  `workspace/whiteboard_embeds.rs`, `Whiteboard::content_bounds`.
+  Step 2a (drawing), 2026-12-15: `atelier-desktop`:
+  `editor/whiteboard_previews.rs`. Step 2b (inserting from the `/` menu,
+  a palette that chooses the board then its scene), 2026-12-15:
+  `editor/page_palette.rs`. The pill menu (alignment, source, copy) and
+  the zoom into the board come in the next steps.
 
 ## Context
 
