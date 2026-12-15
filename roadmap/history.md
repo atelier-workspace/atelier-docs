@@ -19,6 +19,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-15 | Whiteboards: the capsule follows the tabs (at the top without them); the sidebar's pills settle in line, with more room and concentric corners | [ADR 0077](../adr/0077-the-capsule-follows-the-tabs.md); `whiteboard_top_bar.rs`, `sidebar_pills.rs` (desktop) |
 | 2026-12-15 | Whiteboards: the sidebar's pills are cut out of the board and lift, with nothing on them moving; the capsule is level with the search | [ADR 0076](../adr/0076-sidebar-pills-cut-out-of-the-whiteboard.md); `sidebar_pills.rs` (desktop) |
 | 2026-12-15 | Whiteboards: the pinned sidebar stands in three pills and the capsule lines up with the tabs; scenes are linked from the `@` menu instead of `/scene` | [ADR 0075](../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md); `sidebar.rs`, `whiteboard_top_bar.rs`, `mentions.rs` (desktop) |
 | 2026-12-15 | Simple tables in pages (`/table`), kept by the Markdown and HTML exports and by the imports (page format 17) | [ADR 0074](../adr/0074-simple-tables-in-a-page.md); `TextTable`, `BlockKind::Table` (core), `table_blocks.rs` (desktop) |

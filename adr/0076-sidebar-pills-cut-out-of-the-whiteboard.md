@@ -1,6 +1,8 @@
 # ADR 0076: Sidebar pills cut out of the whiteboard, in place
 
 - **Status**: accepted (2026-12-15)
+- **Revised by**: [ADR 0077](0077-the-capsule-follows-the-tabs.md) (the capsule
+  follows the tabs; pills rise only while they lift; room and corners).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md),
   whose "The sidebar stands in pills" and "The capsule lines up with the
