@@ -1277,3 +1277,28 @@ nothing when running. Like a Blueprint macro with a wildcard pin, but
 checked when compiling.
 → [Book ch. 10.1](https://doc.rust-lang.org/book/ch10-01-syntax.html),
 [ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html)
+
+## An enum variant that carries data: `WhiteboardEmbed { whiteboard, scene, frame }`
+A variant of an enum can hold fields, like a small struct: each block type
+that needs data (`Page { page }`, `Image { image }`, `WhiteboardEmbed {..}`)
+carries it inside `BlockKind`. A `match` unpacks the fields it needs and
+`..` ignores the rest, so adding a field never breaks the arms that don't
+read it. If every field is `Copy`, the whole enum can be `Copy` too: that
+is why `BlockKind` is passed around without `.clone()`. Like a Blueprint
+struct with a "type" pin that decides which other pins exist.
+→ [Book ch. 6.1](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html)
+
+## Keeping only some items: `retain`
+`blocks.retain(|block| keep(block))` removes, in place, every item for
+which the closure answers `false`. It is `filter` for a `Vec` you want to
+shrink instead of rebuilding: here, previews of a deleted board go and the
+other blocks stay, in the same order.
+→ [Book ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html)
+(closures), [`Vec::retain`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.retain)
+
+## A result that must be used: `#[must_use]`
+`#[must_use]` on a function makes the compiler warn when its result is
+ignored. `EmbedFrame::clamped` returns a *new* frame and leaves the old
+one as it was; calling it without keeping the result would do nothing, and
+the warning catches that mistake.
+→ [Reference: `must_use`](https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-must_use-attribute)
