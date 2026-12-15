@@ -220,6 +220,7 @@ jusqu'à Échap ou V.
 | Survoler un élément | montre les points d'où tirer une flèche |
 | Lâcher dans le vide une flèche tirée d'un élément | cherche quoi poser au bout ([ADR 0073](../../adr/0073-the-end-of-an-arrow-and-texts-that-fit.md)) |
 | Approcher une flèche d'un point | l'accroche, avec un retour haptique sur le trackpad |
+| Zoomer au trackpad (pincer, ou ⌘ et défiler) | un clic très léger chaque fois que la grille de points change d'écart |
 | ⌘⇧↑, ⌘⇧↓ | premier plan, arrière-plan |
 | **F** | cadre la sélection, ou revient au centre du board |
 | V T R O A L S P H E | pointeur, texte, carré, cercle, flèche, ligne, section, crayon, surligneur, gomme |
