@@ -280,3 +280,23 @@ level of detail than the board's farthest one (a miniature never shows what
 a tolerance of a third of a pixel keeps), or leave out lines too small to
 see in it. That also changes the open board when it is zoomed far out, so it
 needs its own measurements.
+
+### A coarser level of detail for previews (2026-12-15)
+
+A preview shows a whole board in a small frame, so its lines can pass about
+a pixel from the real ones (a tolerance of 10 canvas units at the zooms up
+to 0.125) instead of a fraction of a pixel. Only the drawing shared by the
+previews uses it: the open board keeps its levels. Measured on the same
+page, release build, 60 Hz:
+
+| Previews | Late frames: before → after | Memory: before → after |
+|---|---|---|
+| 4 | 1 → 0 | 304 → 195 MB |
+| 12 | 1 → 0 | 505 → 216 MB |
+| 40 | 1 → 0 | 586 → 267 MB |
+
+The vertices a preview of the big board draws at zoom 0.1 fell from 163,800
+to 70,626. Tolerances of 20 and 40 gave 54,600 vertices and about 10 MB less
+at 12 previews: not worth the loss of shape. The memory budget of 150 MB at
+rest is still not met by a page with a big board, but a preview now costs
+about 5 MB.
