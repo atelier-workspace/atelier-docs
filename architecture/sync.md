@@ -61,17 +61,19 @@ their device; their favourites are not synced. A reminder handled on one
 device rings nowhere else, and a device that was off syncs before ringing
 what it missed.
 
-**Where the code is (layout 21).** The core's `crdt` module writes a
+**Where the code is (layout 22).** The core's `crdt` module writes a
 document into a Loro document and reads it back: a page merged by block,
-a whiteboard by element and by stroke, the workspace's own document by
-document in a movable tree. The store writes that **Loro copy
+a database by property and by view, a row of a database by property
+value, a whiteboard by element and by stroke, the workspace's own
+document by document in a movable tree. The store writes that **Loro copy
 next to `page_content`**, in the same transaction, at each save: a
 snapshot, then one row of changes per save (a few hundred bytes for a
 typed sentence), folded into the snapshot after 64 rows. The last eight
 copies written stay open in memory between saves; a save that fails
 closes them, so none is ahead of the database. Upgrading to layout 19
 wrote the copy of every page and database, to layout 20 of every
-whiteboard, to layout 21 the workspace's own copy. **The app still reads `page_content`**: the tests check that
+whiteboard, to layout 21 the workspace's own copy; layout 22 started
+again the copies of databases and rows in their final shape. **The app still reads `page_content`**: the tests check that
 the copy always gives back the saved document, and a later step makes the
 app read the copy and removes `page_content`. Until then:
 
@@ -124,6 +126,21 @@ Decided while writing it:
   than merge two histories of the same documents.
 - A parent or a document the copy doesn't hold (a damaged index) never
   fails a save: the document goes to the top, and the check reports it.
+
+**A database in Loro.** Its properties (column order, then one value
+each), its views (tab order, then one value each) and its settings
+(locked, made in a page) apart; a row keeps each property value apart,
+with the edit order the next one gets. A property renamed on one device
+and a view sorted on another both stay. **A database's rows are not in
+its copy: the workspace's tree holds their order**, as it holds titles,
+and reading a database gives it the rows its node lists. Reading repairs
+what a merge can leave, as the database's own edits would: views forget
+a property deleted elsewhere (sorts, filters, hidden and ordered
+columns, widths, board grouping) and options gone from their filters;
+the title property comes back first; a database whose two views were
+each deleted on a device gets a table view whose id is the database's,
+the same everywhere; a row's next edit order is above every value it
+holds.
 
 **Proving the copy on real use.** When the app quits, once hidden, it
 compares the workspace's copy with the saved index, then saved

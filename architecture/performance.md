@@ -371,3 +371,17 @@ after each row of changes it opened: that first save grew by 13 ms at
 each opening of the workspace; they are now found once. The check of
 the workspace's copy runs first, inside the 300 ms the app gives the
 check when it quits.
+
+## Databases and rows in their final shape (2026-12-17)
+
+Layout 22 writes each property, view and property value of a row as a
+value of its own. A database of 1,000 rows and 10 properties, measured
+in a test (release build):
+
+| Save of… | Before | After |
+|---|---|---|
+| the 1,000 new rows, first save | 65 ms | 88 ms |
+| one edited cell | 0.2 ms | 0.2 ms |
+| a renamed property (every row's snapshot saved) | 42 to 60 ms | 49 to 57 ms |
+
+Page saves (`--bench history`) don't change.
