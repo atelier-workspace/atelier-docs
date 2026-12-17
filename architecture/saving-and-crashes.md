@@ -59,8 +59,8 @@ sequenceDiagram
     participant W as Workspace
     participant S as SqlitePageStore
 
-    U->>E: Cmd+Q, or closes the last window
-    E->>E: on_app_quit → close_workspace()
+    U->>E: Cmd+Q, or closes the window
+    E->>E: on_app_quit or on_window_closed →<br/>run_closing_steps() (once) → close_workspace()
     E->>E: hide the app at once, erase decrypted<br/>copies of opened files
     E->>W: close(CLOSING_TIME_LIMIT = 1 s)
     W->>S: save_changes
@@ -73,6 +73,14 @@ sequenceDiagram
     Note over S: left in the folder: workspace.db,<br/>keys, workspace.lock
     E->>E: restore_after_closing() (if a restore was asked)
 ```
+
+Closing the window can't rely on `on_app_quit` alone: the window holds the
+editor, so it goes with the window, before the app quits, and the quit
+handler would find no editor. The editor also watches its own window
+closing (`on_window_closed`), which runs while the window is still in
+memory. A flag makes sure the steps run once, whichever comes first. The
+`window not found` error GPUI logs after closing the window is harmless:
+macOS calls one of the removed window's callbacks.
 
 ## Backups
 
