@@ -334,3 +334,20 @@ snapshot more or less often (every 16, 64 or 256 saves) changes almost
 nothing. A save while typing stays within its budget (3 ms); keeping the
 open copy in memory between saves would remove the opening, and is left
 for the step where the app reads the copy.
+
+## The Loro copy of each whiteboard, and open copies (2026-12-17)
+
+The whiteboards got their copy too (layout 20). Drawing a stroke on a
+board of 20,000 strokes and saving (`cargo bench --bench strokes`) went
+from 4.2 ms to 20 ms: opening that copy from its snapshot takes about
+16 ms, over the 8 ms budget. The store now keeps the last eight copies
+it wrote open between saves (a save that fails closes them):
+
+| Measure | Without copies | Copy opened at each save | Copies kept open |
+|---|---|---|---|
+| draw a stroke and save, 20,000 strokes | 4.2 ms | 20 ms | 5.1 ms |
+| save a page of 50 blocks | 0.3 ms | 0.7 ms | 0.17 ms (noise) |
+| save a page of 10,000 blocks | 14.6 ms | 22.5 ms | 15 ms |
+
+The first save of a document after opening the workspace still opens its
+copy.

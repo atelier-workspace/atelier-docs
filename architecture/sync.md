@@ -61,28 +61,47 @@ their device; their favourites are not synced. A reminder handled on one
 device rings nowhere else, and a device that was off syncs before ringing
 what it missed.
 
-**Where the code is (layout 19).** The core's `crdt` module writes a page
-into a Loro document and reads it back, merged by block. The store writes
-that **Loro copy next to `page_content`**, in the same transaction, at
-each save of a page or a database: a snapshot, then one row of changes
-per save (a few hundred bytes for a typed sentence), folded into the
-snapshot after 64 rows. Upgrading to layout 19 writes the copy of every
-existing page. **The app still reads `page_content`**: the tests check
-that the copy always gives back the saved page, and the next step makes
-the app read the copy and removes `page_content` (layout 20). Until then:
+**Where the code is (layout 20).** The core's `crdt` module writes a
+document into a Loro document and reads it back: a page merged by block,
+a whiteboard by element and by stroke. The store writes that **Loro copy
+next to `page_content`**, in the same transaction, at each save: a
+snapshot, then one row of changes per save (a few hundred bytes for a
+typed sentence), folded into the snapshot after 64 rows. The last eight
+copies written stay open in memory between saves; a save that fails
+closes them, so none is ahead of the database. Upgrading to layout 19
+wrote the copy of every page and database, to layout 20 of every
+whiteboard. **The app still reads `page_content`**: the tests check that
+the copy always gives back the saved document, and a later step makes the
+app read the copy and removes `page_content`. Until then:
 
-- a copy that can't be opened is started again from the page at its next
-  save, rather than failing the save;
+- a copy that can't be opened is started again from the document at its
+  next save, rather than failing the save;
 - the Loro peer id is drawn at random at each opening of the workspace;
   the per-device id kept in the keychain (ADR 0083) comes with sync;
-- whiteboards, the workspace's document and undo as changes are not done.
+- the workspace's document and undo as changes are not done.
+
+**A whiteboard in Loro.** A movable list of element ids, in the order of
+the model (the order of the board's sub-documents in the sidebar), one
+value per element, one per stroke, and the board's own fields (title,
+icon, scenes…) as one value. What covers what stays each element's and
+stroke's `layer`, inside its value, rather than the order of the list
+that ADR 0082 had in mind: the model already keeps it there, and two
+devices bringing cards to the front both keep theirs. Strokes have no
+order: they are read back by layer, start time and id. A save compares
+only the tiles that changed. A stroke erased on one device and changed
+on another: the later change wins (strokes have no list that a deletion
+would leave). Reading repairs what a merge can leave, as taking elements
+out of a board does: an arrow held by an element taken out elsewhere is
+freed at the centre of where that element last was (its value is kept),
+or goes if it lost both; scenes forget what is gone and an empty scene
+goes; a document placed on two devices keeps its first card.
 
 **Proving the copy on real use.** When the app quits, once hidden, it
-compares saved pages with their copy for 300 ms
-(`Workspace::check_sync_copies`), starting each time at a page drawn at
-random, and writes in its log the pages whose copy differs and in what
-(blocks, order, property values, page fields, missing, unreadable),
-never their text. The app reads the copy only once these checks have
+compares saved documents with their copy for 300 ms
+(`Workspace::check_sync_copies`), starting each time at a document drawn
+at random, and writes in its log the documents whose copy differs and in
+what (blocks, elements, order, strokes, property values, fields, missing,
+unreadable), never their text. The app reads the copy only once these checks have
 stayed silent through daily use.
 
 ## The first transport: the local network

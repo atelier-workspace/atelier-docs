@@ -79,7 +79,7 @@ atelier-core/
 │   ├── workspace/
 │   │   ├── mod.rs          Workspace: the index, loaded documents, edit_page, save_changes
 │   │   ├── store.rs        PageStore trait, StoreError, MemoryPageStore
-│   │   ├── sync_copies.rs  check_sync_copies: saved pages compared with their Loro copies
+│   │   ├── sync_copies.rs  check_sync_copies: saved documents compared with their Loro copies
 │   │   ├── history.rs      undo and redo (ADR 0005)
 │   │   ├── links.rs        how a parent lists a child: page block, card, row, top level
 │   │   ├── moving.rs       moving and copying documents in the tree
@@ -104,11 +104,13 @@ atelier-core/
 │   │   ├── folder.rs       a workspace on disk: lock, keys file, every state of the folder
 │   │   ├── backup.rs       BackupFolder, restore_backup (ADR 0032)
 │   │   ├── page_versions.rs the history of a page (ADR 0079)
-│   │   ├── page_crdts.rs   the Loro copy of each page, written at each save (ADR 0082)
+│   │   ├── crdt_copies.rs  the Loro copy of each document, written at each save (ADR 0082)
 │   │   └── migrations/     upgrading an older workspace, one file per layout (ADR 0037)
 │   ├── crdt/               documents as Loro documents, for sync (ADR 0082)
 │   │   ├── mod.rs
-│   │   └── page.rs         PageCrdt: a page written as changes, merged by block, read back
+│   │   ├── shared.rs       the Loro document, ordered ids, versioned values, errors
+│   │   ├── page.rs         PageCrdt: a page written as changes, merged by block, read back
+│   │   └── whiteboard.rs   WhiteboardCrdt: merged by element and stroke, repaired when read
 │   ├── crypto/
 │   │   ├── key.rs          WorkspaceKey
 │   │   ├── phrase.rs       RecoveryPhrase: 24 words, the key is computed from them
