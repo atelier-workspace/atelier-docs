@@ -37,7 +37,7 @@ Chaque page a des propriétés :
   du *Graph Paper*, dessinés par l'app (toujours nets, quelle que soit la
   taille de la fenêtre ou de l'écran) ; **Local** est une zone où déposer
   une image, ou cliquer pour en choisir une ; **Link** prend l'adresse d'une
-  image du web (17 décembre 2026, [ADR 0079](../../adr/0079-linked-images.md)) :
+  image du web (17 décembre 2026, [ADR 0080](../../adr/0080-linked-images.md)) :
   l'image est lue une fois, gardée comme cover en copie légère
   (1 600 px), et l'adresse est retenue. « Reposition » n'existe que pour une image
 - ✅ en passant d'une page à une autre (en pleine page ou dans le panneau

@@ -46,6 +46,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0026 | [Crash safety](0026-crash-safety.md) | 2026-11-29 | accepted |
 | 0032 | [Never lose anything: backups and exports](0032-never-lose-anything.md) | 2026-11-29 | accepted; revised by [0064](0064-exporting-databases-for-obsidian-bases.md) |
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
+| 0079 | [Page history](0079-page-history.md) | 2026-12-17 | accepted |
 | 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
 | 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 
@@ -103,7 +104,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0076 | [Sidebar pills cut out of the whiteboard, in place](0076-sidebar-pills-cut-out-of-the-whiteboard.md) | 2026-12-15 | accepted; revised by [0077](0077-the-capsule-follows-the-tabs.md) |
 | 0077 | [The capsule follows the tabs, pills with room and matching corners](0077-the-capsule-follows-the-tabs.md) | 2026-12-15 | accepted |
 | 0078 | [Whiteboard previews in pages](0078-whiteboard-previews-in-pages.md) | 2026-12-15 | accepted |
-| 0079 | [Images shown from a web address](0079-linked-images.md) | 2026-12-17 | accepted (step 1 built) |
+| 0080 | [Images shown from a web address](0080-linked-images.md) | 2026-12-17 | accepted |
 
 ## Navigation, search and the window
 

@@ -146,7 +146,8 @@ tester) :
 - **Ouvrir une page depuis un whiteboard** : dans un panneau latéral, pour
   garder le contexte. C'est la seule exception à la règle du fond neutre.
 - **Vue intégrée vers plein écran** : la vue s'agrandit jusqu'à devenir le
-  fond.
+  fond. ✅ Fait le 15 décembre 2026 pour les aperçus de whiteboard
+  ([ADR 0078](../../adr/0078-whiteboard-previews-in-pages.md)).
 - **Motif et caméra** : le motif est fixe sur une page et suit le zoom sur un
   whiteboard. Le passage de l'un à l'autre ne doit pas faire de saut.
 - **Whiteboard vide** : il affiche ses outils et un titre, et n'est pas gardé
@@ -192,7 +193,7 @@ Plus tard : Espace + glisser pour déplacer le canevas à la souris.
 
 ## Les whiteboards de la 0.0.10
 
-✅ **Fait le 14 décembre 2026**, à essayer
+✅ **Fait le 14 décembre 2026**, fusionné dans `proto` le 15 décembre
 ([ADR 0067](../../adr/0067-elements-on-a-whiteboard.md),
 [ADR 0068](../../adr/0068-strokes-on-a-whiteboard.md),
 [ADR 0069](../../adr/0069-scenes-in-pages-and-arrows-that-snap.md)).
@@ -278,7 +279,25 @@ le menu `@` liste aussi les scènes, par le titre de leur board et leur nom
 (`@voyage dernier jour`, quatre au plus) : en choisir une écrit un lien
 (« Board - Scène »), et un clic ouvre le board et y glisse
 ([ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)).
-`/` montrera plus tard une scène dans la page, en aperçu.
+Pour la montrer dans la page plutôt que la citer, voir « Aperçus dans une
+page » ci-dessous.
+
+**Aperçus dans une page** ([ADR 0078](../../adr/0078-whiteboard-previews-in-pages.md)) :
+`/` puis « Whiteboard preview » ouvre une palette qui choisit un board, puis
+l'une de ses scènes (ou le board entier). Le bloc montre une miniature en
+lecture seule, qui reste vraie quand le board change. Son cadre s'aligne (à
+gauche, au centre, à droite, pleine largeur) et se redimensionne en tirant
+ses bords ou ses coins ; un double-clic rend la taille par défaut. La
+pastille du bloc change l'alignement ou la source, ouvre le board, copie,
+duplique ou supprime le bloc. Supprimer le bloc ne touche jamais le board ;
+il compte comme une mention de ce board (rétroliens, suppression). Une scène
+retirée du board : le cadre montre le board entier. Un clic ouvre le board
+d'un seul zoom continu depuis le cadre ; Retour rejoue ce zoom à l'envers
+jusqu'à la page. Sans animation si « Réduire les animations » est actif.
+Plusieurs aperçus d'un même board partagent un seul dessin, à un niveau de
+détail réduit : 12 aperçus d'un gros board (20 000 traits) tiennent en
+216 Mo, sans image en retard. Les exports Markdown et HTML écrivent un lien
+vers le board ; une image de l'aperçu viendra plus tard.
 
 **Images** : celles données par une adresse sont téléchargées une fois et
 gardées dans le workspace.
@@ -289,4 +308,5 @@ en texte : rien d'autre n'est à prévoir maintenant.
 
 **Pas fait** : carte mentale (abandonnée), post-it (pas pour le moment),
 modifier une page sur le board, voir le contenu des fichiers autres que les
-images.
+images, importer un canvas avec ses flèches et ses groupes (v1), écrire au
+stylet sur l'iPad (v2).

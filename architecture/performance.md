@@ -300,3 +300,18 @@ to 70,626. Tolerances of 20 and 40 gave 54,600 vertices and about 10 MB less
 at 12 previews: not worth the loss of shape. The memory budget of 150 MB at
 rest is still not met by a page with a big board, but a preview now costs
 about 5 MB.
+
+## The page history (2026-12-17)
+
+`cargo bench --bench history` in `atelier-core`, release build, a database
+file ([ADR 0079](../adr/0079-page-history.md)). The save that starts an
+editing session copies the old content once, inside SQLite, in the same
+transaction.
+
+| Save of… | Inside a session | Archiving the old content |
+|---|---|---|
+| a page of 50 blocks | 0.15 ms | 0.22 ms |
+| a page of 10,000 blocks | about 20 ms | about 18 ms (the difference is noise) |
+
+The save of a very big page was already slow before the history; the
+archiving adds nothing measurable to it.

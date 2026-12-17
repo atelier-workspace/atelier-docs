@@ -1,4 +1,4 @@
-# ADR 0079: Images shown from a web address
+# ADR 0080: Images shown from a web address
 
 - **Status**: accepted (2026-12-17). Alexandre chose to keep the address and
   a light copy instead of downloading every image. Built on 2026-12-17.
