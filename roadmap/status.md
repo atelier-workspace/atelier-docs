@@ -99,7 +99,7 @@ when, is in [the history](history.md); the words are defined in the
   iPad.
 - **Built (merged into `proto`): images from a web address**
   ([ADR 0080](../adr/0080-linked-images.md): page format 18, database
-  layout 17, which also holds the page history; the URL block, link cards; also the cover's "Link" tab, and a pill with
+  layout 18, after the page history's 17; the URL block, link cards; also the cover's "Link" tab, and a pill with
   alignment, resizing, saving and details on images and files). Next: the page's "…" menu. The Mermaid block is set
   aside (see [what Atelier doesn't have](../product/features/not-planned.fr.md)).
 - The crash test of upgrades
