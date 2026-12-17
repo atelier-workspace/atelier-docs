@@ -66,6 +66,8 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Bin** | Where deleted documents wait until restored or deleted for good. "Move to Bin", "Empty Bin". | `move_to_trash`, `empty_trash` | corbeille (« Bin ») |
 | **Undo step** | What one Cmd+Z takes back. | `EditKind`, `history.rs` | étape d'annulation |
 | **Actor** | Who made a change: the user, an import, or a named agent. Every undo step has one ([ADR 0063](adr/0063-who-made-a-change.md)). | `Actor` | acteur |
+| **Version** (of a page) | A complete copy of a page as it was saved at some moment, with its time and its actor, kept so the page can be looked at and restored. Can be **named**. Never "revision" or "snapshot" in the app ([ADR 0079](adr/0079-page-history.md)). | `VersionSummary`, `page_versions` | version |
+| **Page history** | The panel listing a page's versions by day, with a read-only preview and "Restore". | `OpenPageHistory` | historique de la page |
 | **Saving** | Writing the changed documents to the database, alone: a second after the last change (five at most while typing), and when quitting. | `Workspace::save_changes` | enregistrement |
 | **Backup** | An encrypted copy of the whole workspace, made automatically every day, that the recovery phrase opens anywhere. | `BackupFolder` | sauvegarde |
 | **Export** | A copy of documents as Markdown, CSV or HTML, **not encrypted**, to read them elsewhere. | `ExportJob` | export |
