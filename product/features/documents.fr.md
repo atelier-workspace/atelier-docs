@@ -36,8 +36,10 @@ Chaque page a des propriétés :
   cover » ouvrent un menu à onglets. **Pattern** propose une *Dot grid* ou
   du *Graph Paper*, dessinés par l'app (toujours nets, quelle que soit la
   taille de la fenêtre ou de l'écran) ; **Local** est une zone où déposer
-  une image, ou cliquer pour en choisir une ; **Link** viendra avec la
-  lecture d'images sur le web. « Reposition » n'existe que pour une image
+  une image, ou cliquer pour en choisir une ; **Link** prend l'adresse d'une
+  image du web (17 décembre 2026, [ADR 0079](../../adr/0079-linked-images.md)) :
+  l'image est lue une fois, gardée comme cover en copie légère
+  (1 600 px), et l'adresse est retenue. « Reposition » n'existe que pour une image
 - ✅ en passant d'une page à une autre (en pleine page ou dans le panneau
   latéral), la **cover de la nouvelle page apparaît en fondu** (220 ms)
   par-dessus celle de la page quittée, ou par-dessus la page si elle n'en

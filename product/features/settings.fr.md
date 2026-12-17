@@ -15,6 +15,11 @@
   « Check now », « Restart to update ». Le choix sera aussi proposé à
   l'onboarding. Homebrew et Flathub viendront plus tard, mis à jour par
   eux-mêmes.
+  - ✅ **Section « Linked images »** (17 décembre 2026,
+    [ADR 0079](../../adr/0079-linked-images.md)) : « Load from the web »
+    (activé par défaut ; désactivé, seules les copies enregistrées
+    s'affichent et aucune requête n'est faite) et « Keep full-size
+    copies » (désactivé par défaut). Choix de l'appareil, pas du workspace.
   - ✅ **Section « Updates »** (3 décembre 2026,
     [ADR 0038](../../adr/0038-updating-the-app.md)) : ce que fait la
     mise à jour (« Checking for updates… », « Downloading Atelier 0.2.0…

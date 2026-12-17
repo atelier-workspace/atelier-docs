@@ -36,6 +36,7 @@ l'esprit d'Atelier, ou trop coûteux pour ce qu'il apporte).
 | **Aperçu PDF** | Un PDF lisible dans la page | Absent | Plus tard |
 | **Couleur de fond d'un bloc** | Fond jaune, gris… sur une to-do, une citation, un callout | Prévu (« surlignage du bloc ») | Oui : Notion l'exporte, on le perd à l'import aujourd'hui |
 | **Lien vers un bloc** | Un lien qui ouvre une page à un bloc précis | Absent | Oui : utile pour la table des matières et les mentions |
+| **Diagramme Mermaid** | Un bloc dont le texte est du Mermaid, dessiné en diagramme (flux, séquences, classes…) | Absent (écarté le 17 décembre 2026) | Plus tard : pas un essentiel. Piste notée : la crate `mermaid-rs-renderer` (Rust pur, MIT, sortie SVG) pour dessiner comme les équations ; à essayer sur de vrais diagrammes avant de choisir. Un diagramme Mermaid importé reste un bloc de code |
 | **Notes de réunion (IA)** | Transcription et résumé automatiques | Absent | Non (l'IA est en v2, et cloisonnée) |
 
 ## Pages
