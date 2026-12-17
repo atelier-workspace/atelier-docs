@@ -31,10 +31,14 @@ history". The history must not block that choice.
 A **version** is a complete copy of a page (its content and its property
 values) as it was saved at some moment, with the time it was last saved,
 who made it ([ADR 0063](0063-who-made-a-change.md)'s `Actor`, as text) and
-an optional name. Pages and databases (the structure of a database lives in
-its own page, its rows are pages with their own history) are covered.
-**Whiteboards are not, in this ADR**: their strokes are stored by tile and
-a version would need its own design (step 2, its own ADR).
+an optional name. Ordinary pages and the rows of a database (pages with property values) are
+covered. **Databases themselves and whiteboards are not, in this ADR**:
+a database's page holds the list of its rows, so restoring an old one
+would have to reconcile rows (as restoring a page reconciles sub-pages),
+and a whiteboard's strokes are stored by tile. Both need their own design
+(a later step and ADR). The store already keeps versions of a database's
+page when it saves it, but the API refuses to name or restore them
+(`HistoryError::NotAPage`), and the window says it isn't available yet.
 
 ### When a version is made
 
@@ -45,7 +49,9 @@ page, the old content becomes a version if:
 
 1. the page was idle for **5 minutes** or more since its previous save
    (the end of an editing session), or
-2. its latest version is **30 minutes** old or more (a long session), or
+2. its latest version is **30 minutes** old or more (a long session; a
+   page with no version yet has no such clock, its first version comes
+   with its first idle moment or big deletion), or
 3. the save **shrinks the content by more than half** (a big deletion: the
    state before it is archived at once, whatever the delay).
 
@@ -125,6 +131,18 @@ Once released, replacing the table needs an upgrade step
 imported as checkpoints of the change log, or dropped, as sync decides.
 
 ## Consequences
+
+- A page restored from a version keeps its place: its parent and its Bin
+  state stay as they are. Its sub-pages are reconciled: a link to a
+  sub-page that is gone, in the Bin or moved elsewhere is dropped, and a
+  sub-page the version did not know is linked again at the end.
+- A version is a page **in the format of its day**. A future step that
+  changes the page format must convert `page_versions.content` too, as it
+  does `page_content` (said in `storage/migrations/layout_17.rs`).
+- Measured (`cargo bench --bench history`, release): saving an ordinary
+  page (50 blocks) takes 0.15 ms inside a session and 0.22 ms when it
+  archives the old content; a page of 10,000 blocks takes about 18 to
+  20 ms either way, the cost being the save itself, not the archiving.
 
 - Layout **17**: two columns and a table, a step that keeps older readers
   (it only adds).

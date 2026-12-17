@@ -42,6 +42,13 @@ date, est dans [l'historique](../roadmap/history.md).
   une page qu'on garde ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)), avec des
   liens vers les blocs concernés.
 
+## En cours
+
+- **L'historique des pages** est construit sur la branche
+  `feat/page-history` ([ADR 0079](../adr/0079-page-history.md)) : versions
+  d'une page, versions nommées, fenêtre pour regarder et restaurer. Pas
+  encore fusionné ; le bouton du menu « … » viendra avec le menu.
+
 ## La suite
 
 La [feuille de route](../roadmap/README.md) tient en trois versions
