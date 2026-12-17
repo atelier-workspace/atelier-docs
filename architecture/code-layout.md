@@ -79,6 +79,7 @@ atelier-core/
 │   ├── workspace/
 │   │   ├── mod.rs          Workspace: the index, loaded documents, edit_page, save_changes
 │   │   ├── store.rs        PageStore trait, StoreError, MemoryPageStore
+│   │   ├── sync_copies.rs  check_sync_copies: saved pages compared with their Loro copies
 │   │   ├── history.rs      undo and redo (ADR 0005)
 │   │   ├── links.rs        how a parent lists a child: page block, card, row, top level
 │   │   ├── moving.rs       moving and copying documents in the tree

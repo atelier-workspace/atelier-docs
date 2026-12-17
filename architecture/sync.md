@@ -77,6 +77,14 @@ the app read the copy and removes `page_content` (layout 20). Until then:
   the per-device id kept in the keychain (ADR 0083) comes with sync;
 - whiteboards, the workspace's document and undo as changes are not done.
 
+**Proving the copy on real use.** When the app quits, once hidden, it
+compares saved pages with their copy for 300 ms
+(`Workspace::check_sync_copies`), starting each time at a page drawn at
+random, and writes in its log the pages whose copy differs and in what
+(blocks, order, property values, page fields, missing, unreadable),
+never their text. The app reads the copy only once these checks have
+stayed silent through daily use.
+
 ## The first transport: the local network
 
 [ADR 0083](../adr/0083-sync-on-the-local-network.md): **iroh** with no
