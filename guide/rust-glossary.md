@@ -1312,3 +1312,16 @@ also give `None` (`copy.and_then(|copy| links.attachment(copy))`), and
 → [Book ch. 6.1](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html#the-option-enum-and-its-advantages-over-null-values),
 [`Option` in the standard library](https://doc.rust-lang.org/std/option/enum.Option.html)
 (analogy: JavaScript's `a ?? b` and `a?.b`)
+
+## A condition on one arm of a `match`: guards (`Ok(x) if … =>`)
+An arm can add `if condition` after its pattern: it is taken only when the
+pattern matches **and** the condition holds; otherwise `match` tries the
+next arms. The store's `page_crdts::write_page` chooses this way between
+folding the rows of changes into the snapshot
+(`Ok((crdt, Some(_))) if saved.update_count + 1 >= UPDATES_BEFORE_COMPACTING`)
+and adding one more row (`Ok((_, Some(changes)))`, the next arm), with no
+`if` nested inside an arm. The compiler doesn't count guarded arms when
+checking that every case is handled, so an arm without a guard must still
+cover the rest. Python 3.10 writes `case Ok(x) if x > 3:`; in JavaScript,
+a `switch (true)` whose `case`s are conditions comes closest.
+→ [Book ch. 19.3, "Extra Conditionals with Match Guards"](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html#extra-conditionals-with-match-guards)

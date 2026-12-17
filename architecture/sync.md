@@ -61,6 +61,22 @@ their device; their favourites are not synced. A reminder handled on one
 device rings nowhere else, and a device that was off syncs before ringing
 what it missed.
 
+**Where the code is (layout 19).** The core's `crdt` module writes a page
+into a Loro document and reads it back, merged by block. The store writes
+that **Loro copy next to `page_content`**, in the same transaction, at
+each save of a page or a database: a snapshot, then one row of changes
+per save (a few hundred bytes for a typed sentence), folded into the
+snapshot after 64 rows. Upgrading to layout 19 writes the copy of every
+existing page. **The app still reads `page_content`**: the tests check
+that the copy always gives back the saved page, and the next step makes
+the app read the copy and removes `page_content` (layout 20). Until then:
+
+- a copy that can't be opened is started again from the page at its next
+  save, rather than failing the save;
+- the Loro peer id is drawn at random at each opening of the workspace;
+  the per-device id kept in the keychain (ADR 0083) comes with sync;
+- whiteboards, the workspace's document and undo as changes are not done.
+
 ## The first transport: the local network
 
 [ADR 0083](../adr/0083-sync-on-the-local-network.md): **iroh** with no

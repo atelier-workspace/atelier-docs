@@ -315,3 +315,22 @@ transaction.
 
 The save of a very big page was already slow before the history; the
 archiving adds nothing measurable to it.
+
+## The Loro copy of each page (2026-12-17)
+
+Same benchmark, after the store started writing the Loro copy of each
+saved page (layout 19, [sync](sync.md)). Each save opens the page's copy
+from its snapshot and rows of changes, compares the page with it and
+writes the difference.
+
+| Save of… (inside a session) | Before | With the Loro copy |
+|---|---|---|
+| a page of 50 blocks | 0.3 ms | 0.7 to 0.8 ms |
+| a page of 10,000 blocks | 15 ms | 22 to 23 ms |
+
+On the big page, half of the added time opens the copy (6 ms) and half
+compares 10,000 blocks with it (4 ms). Folding the rows into the
+snapshot more or less often (every 16, 64 or 256 saves) changes almost
+nothing. A save while typing stays within its budget (3 ms); keeping the
+open copy in memory between saves would remove the opening, and is left
+for the step where the app reads the copy.

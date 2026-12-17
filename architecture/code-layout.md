@@ -101,7 +101,10 @@ atelier-core/
 │   │   ├── format.rs       versioned bytes of pages, whiteboards and values (postcard)
 │   │   ├── sqlite.rs       SqlitePageStore: the encrypted database, the FTS5 index
 │   │   ├── folder.rs       a workspace on disk: lock, keys file, every state of the folder
-│   │   └── backup.rs       BackupFolder, restore_backup (ADR 0032)
+│   │   ├── backup.rs       BackupFolder, restore_backup (ADR 0032)
+│   │   ├── page_versions.rs the history of a page (ADR 0079)
+│   │   ├── page_crdts.rs   the Loro copy of each page, written at each save (ADR 0082)
+│   │   └── migrations/     upgrading an older workspace, one file per layout (ADR 0037)
 │   ├── crdt/               documents as Loro documents, for sync (ADR 0082)
 │   │   ├── mod.rs
 │   │   └── page.rs         PageCrdt: a page written as changes, merged by block, read back
