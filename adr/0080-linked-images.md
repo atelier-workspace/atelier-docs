@@ -9,7 +9,7 @@
   core has no network).
 - **Implementation**:
   - on `feat/blocks-and-page-menu`. `atelier-core`: `block/kind.rs`,
-    `page/linked_images.rs`, `storage/migrations/layout_17.rs`, the
+    `page/linked_images.rs`, `storage/migrations/layout_18.rs`, the
     exports;
   - `atelier-desktop`: `network/mod.rs` (`fetch_image`),
     `editor/linked_images.rs` (adding, loading, the light copy, drawing,
@@ -194,7 +194,7 @@ only when it differs from the defaults (natural size, left, unknown).
 - **Page format 17 → 18** (`PAGE_FORMAT_VERSION`): the new block type,
   last; `Block::media` after `table`; `Page::cover_address` after `cover`.
   One byte more per block ("no media").
-- **Database layout 16 → 17** (`SCHEMA_VERSION`): `storage/migrations/layout_17.rs`
+- **Database layout 17 → 18** (`SCHEMA_VERSION`): `storage/migrations/layout_18.rs`
   rewrites each page with its new version, from a frozen copy of the
   format 17 page and block. An older Atelier refuses the workspace (the
   step doesn't keep older readers). Format 18 is not released yet, so the
