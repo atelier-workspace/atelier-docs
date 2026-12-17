@@ -9,7 +9,7 @@
 - **Revises**: [ADR 0082](0082-storing-documents-in-loro.md) §9 (this
   device's Loro peer id is not kept in the workspace's `meta`: see
   "This device's identity").
-- **Implementation**: not started.
+- **Implementation**: started: this device's Loro peer id, kept in the keychain (§3, 2026-12-17).
 
 ## Context
 

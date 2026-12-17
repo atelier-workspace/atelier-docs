@@ -1351,3 +1351,14 @@ passes a closure saying how to find an item's id, `|view: &View| …`
 [ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html#trait-bound-syntax)).
 In Python one function would take any object and fail at run time on one
 that can't be saved; here the compiler refuses the call.
+
+## A slice into a fixed-size array: `bytes.try_into()`
+The keychain gives back any number of bytes (`&[u8]`, a slice), but
+`u64::from_be_bytes` needs exactly 8 (`[u8; 8]`, an array).
+`let bytes: [u8; 8] = bytes.try_into().ok()?;` converts, and fails when
+the length is wrong: `TryInto` is the conversion that can fail, where
+`Into` can't. `DevicePeerId::from_bytes` refuses a damaged entry this way
+instead of reading garbage
+([Book ch. 4.3, slices](https://doc.rust-lang.org/book/ch04-03-slices.html),
+[`TryInto`](https://doc.rust-lang.org/std/convert/trait.TryInto.html)).
+In Python, `int.from_bytes` would take any length without complaint.

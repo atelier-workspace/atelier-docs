@@ -79,8 +79,27 @@ app read the copy and removes `page_content`. Until then:
 
 - a copy that can't be opened is started again from the document at its
   next save, rather than failing the save;
-- the Loro peer id is drawn at random at each opening of the workspace;
-  the per-device id kept in the keychain (ADR 0083) comes with sync;
+
+**This device's peer id** (ADR 0083 §3). Each device writes a
+workspace's copies with its own Loro peer id (`DevicePeerId`), one per
+workspace, kept in the keychain next to the workspace key
+(`KeyVault::device_peer_id`, entry `peer-id-<workspace id>`), never in
+`workspace.db`: a backup or a copied folder opened on another device
+gets another id there. The app gives it to the workspace as the editor
+opens (`Workspace::use_this_device_peer_id`), before the first save.
+Until then, when the keychain doesn't answer (an unsigned build), and
+for the layout upgrades, which write each copy once, the copies are
+written with an id drawn for this opening: as safe, it only makes a
+document's list of writers a little longer. The iroh key pair and the
+device's name come with `atelier-sync`.
+
+**Rule for sync: a device never sends a change it has not saved
+first.** Loro numbers each device's changes with a counter. After a
+crash, a change that was sent but not saved would be written again under
+the same peer id and counter with other content, and the devices that
+received the first one would silently keep it and drop the second.
+Sending only what the database holds makes a counter never mean two
+things.
 - local-only documents (ADR 0081) and undo as changes are not done.
 
 **A whiteboard in Loro.** A movable list of element ids, in the order of
