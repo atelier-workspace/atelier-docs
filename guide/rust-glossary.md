@@ -1325,3 +1325,16 @@ checking that every case is handled, so an arm without a guard must still
 cover the rest. Python 3.10 writes `case Ok(x) if x > 3:`; in JavaScript,
 a `switch (true)` whose `case`s are conditions comes closest.
 → [Book ch. 19.3, "Extra Conditionals with Match Guards"](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html#extra-conditionals-with-match-guards)
+
+## Borrowing what only one branch makes: `let found_now;`
+`WorkspaceCrdt::read_workspace` needs the map of the tree's nodes: the
+one it keeps, or, when changes came in since, one found just now. A
+reference can't point at a value made inside an `if` (the value is
+dropped at the end of the branch), so the variable is declared first,
+with no value, and given one in that branch only:
+`let found_now; let nodes = if stale { found_now = find()?; &found_now } else { &self.nodes };`.
+The compiler checks that `found_now` is read only where it was set
+([Book ch. 3.1](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html),
+[ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)).
+Python or JS would just copy a reference to whichever object; Rust needs
+the owner to live long enough, here as long as the function.

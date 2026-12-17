@@ -110,7 +110,8 @@ atelier-core/
 │   │   ├── mod.rs
 │   │   ├── shared.rs       the Loro document, ordered ids, versioned values, errors
 │   │   ├── page.rs         PageCrdt: a page written as changes, merged by block, read back
-│   │   └── whiteboard.rs   WhiteboardCrdt: merged by element and stroke, repaired when read
+│   │   ├── whiteboard.rs   WhiteboardCrdt: merged by element and stroke, repaired when read
+│   │   └── workspace.rs    WorkspaceCrdt: the tree of documents, names, favourites, settings
 │   ├── crypto/
 │   │   ├── key.rs          WorkspaceKey
 │   │   ├── phrase.rs       RecoveryPhrase: 24 words, the key is computed from them

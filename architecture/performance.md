@@ -351,3 +351,23 @@ it wrote open between saves (a save that fails closes them):
 
 The first save of a document after opening the workspace still opens its
 copy.
+
+## The workspace's Loro copy (2026-12-17)
+
+Layout 21 writes the copy of the workspace's own document (its tree of
+documents, names, favourites) at each save, after the rest.
+
+| Measure | Before | With the workspace's copy |
+|---|---|---|
+| save one edited page, 5,000 pages (`--bench search`) | 0.14 ms | 0.15 ms |
+| save a page of 50 blocks | 0.16 ms | 0.17 ms |
+| draw a stroke and save, 20,000 strokes | 5.1 ms | 5.0 ms |
+| first save after opening, 5,000 documents | — | 11 ms |
+| check of the workspace's copy, 5,000 documents | — | 65 ms |
+
+The first save after opening the workspace opens the copy (once per
+opening, like any copy). A first version found the tree's nodes again
+after each row of changes it opened: that first save grew by 13 ms at
+each opening of the workspace; they are now found once. The check of
+the workspace's copy runs first, inside the 300 ms the app gives the
+check when it quits.
