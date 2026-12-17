@@ -31,7 +31,7 @@ when, is in [the history](history.md); the words are defined in the
   | Page | 17 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
   | Whiteboard | 3 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 16 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Database layout | 17 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
@@ -103,6 +103,15 @@ when, is in [the history](history.md); the words are defined in the
   fall both before and after the commit.
 - Loose ends of what is built (signing, Linux checks, conditional
   colours…) are gathered in the v1's first focus, "finishing what exists".
+
+- **Page history is built** (branch `feat/page-history`, not merged yet:
+  [ADR 0079](../adr/0079-page-history.md), layout 17). Versions of a page
+  are kept when an editing session ends, with limits, and can be named;
+  the history window lists them, previews one and restores it (as an undo
+  step). Left: the page menu's "Page history" button calls
+  `OpenPageHistory` once the menu exists; the history of databases and
+  whiteboards; fewer automatic backups now that pages have their own
+  history (a separate change); a comparison between two versions.
 
 ## Set aside
 
