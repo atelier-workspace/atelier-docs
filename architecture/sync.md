@@ -61,16 +61,17 @@ their device; their favourites are not synced. A reminder handled on one
 device rings nowhere else, and a device that was off syncs before ringing
 what it missed.
 
-**Where the code is (layout 20).** The core's `crdt` module writes a
+**Where the code is (layout 21).** The core's `crdt` module writes a
 document into a Loro document and reads it back: a page merged by block,
-a whiteboard by element and by stroke. The store writes that **Loro copy
+a whiteboard by element and by stroke, the workspace's own document by
+document in a movable tree. The store writes that **Loro copy
 next to `page_content`**, in the same transaction, at each save: a
 snapshot, then one row of changes per save (a few hundred bytes for a
 typed sentence), folded into the snapshot after 64 rows. The last eight
 copies written stay open in memory between saves; a save that fails
 closes them, so none is ahead of the database. Upgrading to layout 19
 wrote the copy of every page and database, to layout 20 of every
-whiteboard. **The app still reads `page_content`**: the tests check that
+whiteboard, to layout 21 the workspace's own copy. **The app still reads `page_content`**: the tests check that
 the copy always gives back the saved document, and a later step makes the
 app read the copy and removes `page_content`. Until then:
 
@@ -78,7 +79,7 @@ app read the copy and removes `page_content`. Until then:
   next save, rather than failing the save;
 - the Loro peer id is drawn at random at each opening of the workspace;
   the per-device id kept in the keychain (ADR 0083) comes with sync;
-- the workspace's document and undo as changes are not done.
+- local-only documents (ADR 0081) and undo as changes are not done.
 
 **A whiteboard in Loro.** A movable list of element ids, in the order of
 the model (the order of the board's sub-documents in the sidebar), one
@@ -96,12 +97,41 @@ freed at the centre of where that element last was (its value is kept),
 or goes if it lost both; scenes forget what is gone and an empty scene
 goes; a document placed on two devices keeps its first card.
 
+**The workspace's own document.** Saved under the nil id in the
+copies' tables, written last in each save. A Loro movable tree holds one
+node per document, under its parent, in its place among its siblings:
+two devices moving documents into each other can't make a loop (Loro
+refuses one of the moves, the same everywhere), and a document moved
+into one deleted for good elsewhere goes with it. Each node holds the
+document's id and one value per field: kind, title, icon, cover, date in
+the Bin. A document in the Bin keeps its node where it was; the orders
+leave it out. Beside the tree: the favourites (a movable list), the
+workspace's name and **its settings, which are synced** (they belong to
+the workspace, not to a device; device preferences live outside it).
+Decided while writing it:
+
+- **The workspace's copy is the one that counts** for a document's
+  title, parent, icon, cover and Bin date, which its own copy holds too:
+  each Loro document keeps its own clock, so two devices renaming the
+  same page at once could leave two winners. When the app reads the
+  copies, it gives a document the title its node holds; every device
+  makes the same repair, without writing it.
+- Reading repairs what a merge can leave: a favourite whose document
+  was deleted elsewhere, or added on two devices, is listed once; a
+  document with two nodes is read from one. Two nodes happen only when
+  two devices each wrote the same workspace before they first synced:
+  **pairing must make the new device take the other's copies** rather
+  than merge two histories of the same documents.
+- A parent or a document the copy doesn't hold (a damaged index) never
+  fails a save: the document goes to the top, and the check reports it.
+
 **Proving the copy on real use.** When the app quits, once hidden, it
-compares saved documents with their copy for 300 ms
+compares the workspace's copy with the saved index, then saved
+documents with their copy, for 300 ms in all
 (`Workspace::check_sync_copies`), starting each time at a document drawn
-at random, and writes in its log the documents whose copy differs and in
-what (blocks, elements, order, strokes, property values, fields, missing,
-unreadable), never their text. The app reads the copy only once these checks have
+at random, and writes in its log what differs and in what (documents,
+blocks, elements, order, strokes, property values, favourites, fields,
+missing, unreadable), never their text. The app reads the copy only once these checks have
 stayed silent through daily use.
 
 ## The first transport: the local network
