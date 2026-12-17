@@ -1338,3 +1338,16 @@ The compiler checks that `found_now` is read only where it was set
 [ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)).
 Python or JS would just copy a reference to whichever object; Rust needs
 the owner to live long enough, here as long as the function.
+
+## One function for several kinds of items: `write_items<Item: Serialize>`
+A database's copy writes its properties, its views and a row's values the
+same way: the order of their ids, then one value each. `write_items` is
+written once for all three: `Item` stands for whichever type it is given,
+and the bound `Item: Serialize` says the only thing the function needs of
+it (to be turned into bytes). `read_items<Item: DeserializeOwned>` is its
+mirror: it needs to make an `Item` from bytes it doesn't keep. Each call
+passes a closure saying how to find an item's id, `|view: &View| …`
+([Book ch. 10.1](https://doc.rust-lang.org/book/ch10-01-syntax.html),
+[ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html#trait-bound-syntax)).
+In Python one function would take any object and fail at run time on one
+that can't be saved; here the compiler refuses the call.

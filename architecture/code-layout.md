@@ -67,7 +67,8 @@ atelier-core/
 │   │   ├── sort.rs, filter.rs, date_filter.rs  which rows a view shows, in which order
 │   │   ├── board.rs        a board's columns
 │   │   ├── rows.rs         the manual order of rows
-│   │   └── invariants.rs   DatabaseError and validate
+│   │   ├── invariants.rs   DatabaseError and validate
+│   │   └── merged.rs       a database from its sync copy's parts, repaired after a merge
 │   ├── whiteboard/
 │   │   ├── mod.rs          Whiteboard, its centre (ADR 0025)
 │   │   ├── element.rs      WhiteboardElement and its kinds (ADR 0067)
