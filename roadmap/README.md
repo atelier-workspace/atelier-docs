@@ -13,9 +13,9 @@ by date, with its decision.
 
 ## The versions
 
-| Version | Focus | State (2026-12-10) |
+| Version | Focus | State (2026-12-17) |
 |---|---|---|
-| [v0](v0.md) | The app used every day, on one computer | 🚧 Most of it built; left: merging the whiteboards and the table block, the first freeze |
+| [v0](v0.md) | The app used every day, on one computer | 🚧 Everything built, whiteboards and tables included; left: using it every day, then the first freeze |
 | [v1](v1.md) | Finishing, sync, whiteboards, web covers, page history, new blocks, Linux notifications, several workspaces | Not started |
 | [v2](v2.md) | The iPad, per-page sandboxed AI | Not started |
 

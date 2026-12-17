@@ -2,19 +2,19 @@
 
 > [Accueil](../README.md) › [Produit](README.fr.md)
 
-Mis à jour le **14 décembre 2026**. Le détail, en anglais, est dans
+Mis à jour le **17 décembre 2026**. Le détail, en anglais, est dans
 [Where we are](../roadmap/status.md) ; tout ce qui a été fait, date par
 date, est dans [l'historique](../roadmap/history.md).
 
 ## La version actuelle
 
-- **`0.0.8`**, publiée le 11 décembre 2026 : une image disque pour macOS et
-  une AppImage pour Linux. L'app installée se met à jour toute seule.
-- **`0.0.9`** est prête sur `proto` (accueil au premier lancement, en-tête
-  des réglages, fichiers `.base` de l'export, signalement de bug), pas encore
-  publiée.
-- **`0.0.10`**, les whiteboards, est construite sur la branche
-  `feat/whiteboard-elements`, à essayer avant de la fusionner.
+- **`0.0.9`**, publiée le 14 décembre 2026 (accueil au premier lancement,
+  en-tête des réglages, fichiers `.base` de l'export, signalement de bug) :
+  une image disque pour macOS et une AppImage pour Linux. L'app installée se
+  met à jour toute seule.
+- **`0.0.10`** est sur `proto`, pas encore publiée : les whiteboards, les
+  tableaux simples dans les pages et les aperçus de whiteboard dans une
+  page, fusionnés le 15 décembre 2026. Ses notes de version sont écrites.
 - Chaque version a ses notes, affichées sur le
   [site web](https://atelier-workspace.github.io/atelier-website/)
   ([ADR 0050](../adr/0050-release-notes.md)).
@@ -32,7 +32,8 @@ date, est dans [l'historique](../roadmap/history.md).
 - **Des dates et des rappels**, avec notifications sur macOS.
 - **Des whiteboards** : formes avec du texte, flèches, sections, tableaux,
   images, fichiers, pages et bases montrées par leur contenu, dessin à la
-  main, scènes (qu'une page peut citer depuis le menu `@`).
+  main, scènes (qu'une page peut citer depuis le menu `@`), et aperçus d'un
+  board ou d'une scène dans une page.
 - **La navigation** : barre latérale, onglets, panneau latéral, recherche
   (⌘K), gestes du trackpad, raccourcis qui suivent le clavier.
 - **Le look** : un style plat, des teintes, le mode sombre.
@@ -49,12 +50,12 @@ La [feuille de route](../roadmap/README.md) tient en trois versions
 
 - **v0**, presque finie : les favoris sont faits
   ([ADR 0061](../adr/0061-favourite-documents.md)) ; les whiteboards sont
-  construits, à essayer
+  faits et fusionnés dans `proto`
   ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md)) ; **les tableaux
   simples** aussi ([ADR 0074](../adr/0074-simple-tables-in-a-page.md)) ;
   **les aperçus de whiteboard dans une page** aussi
   ([ADR 0078](../adr/0078-whiteboard-previews-in-pages.md)) ;
-  reste le premier gel, puis la `0.1.0`.
+  reste à les utiliser au quotidien, puis le premier gel et la `0.1.0`.
 - **v1** : les finitions (dont l'app macOS signée), la synchro (au moins
   deux méthodes), la fin des whiteboards (transitions), les couvertures par lien,
   l'historique des pages, de nouveaux blocs, les notifications sous Linux,

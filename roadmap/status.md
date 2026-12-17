@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-12-14**. Read this first to pick the work up again, in
+Last updated **2026-12-17**. Read this first to pick the work up again, in
 a new conversation or on another computer. What was already built, and
 when, is in [the history](history.md); the words are defined in the
 [glossary](../glossary.md).
@@ -35,15 +35,16 @@ when, is in [the history](history.md); the words are defined in the
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
-- **Last release**: `v0.0.8` (2026-12-11), made with `scripts/release.sh`
-  in `atelier-desktop`; the installed apps update themselves to it.
-  `proto` is at `0.0.9`, with its release notes written
-  (`release-notes/0.0.9.md`: the onboarding, the settings header, `.base`
-  files in the export, reporting a bug), not released yet. The test releases
-  so far (`v0.0.4` to `v0.0.8`) were made from `proto`, without a freeze.
-- **`0.0.10`, whiteboards**: built on the branch `feat/whiteboard-elements`
-  (core, desktop and docs), not merged: Alexandre tries it first. It raises
-  the database layout to 14: a workspace opened with it can't go back to
+- **Last release**: `v0.0.9` (2026-12-14: the onboarding, the settings
+  header, `.base` files in the export, reporting a bug), made with
+  `scripts/release.sh` in `atelier-desktop`; the installed apps update
+  themselves to it. The test releases so far (`v0.0.4` to `v0.0.9`) were
+  made from `proto`, without a freeze.
+- **`0.0.10`, whiteboards**: `proto` is at `0.0.10`, with its release notes
+  written (`release-notes/0.0.10.md`), not released yet. The whiteboards
+  and the simple tables were merged into `proto` on 2026-12-15 (core,
+  desktop and docs), then the whiteboard previews in pages. It raises the
+  saved formats (table above): a workspace opened with it can't go back to
   `0.0.9`.
 - **Release notes**
   ([ADR 0050](../adr/0050-release-notes.md)): one file per version in
@@ -69,19 +70,33 @@ when, is in [the history](history.md); the words are defined in the
 
 ## Now
 
-- **Whiteboards are built** ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md),
+- **Whiteboards are built and merged into `proto`**
+  ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md),
   [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md),
   [ADR 0069](../adr/0069-scenes-in-pages-and-arrows-that-snap.md)), tried
-  once and improved, and so are **simple tables in pages**
-  ([ADR 0074](../adr/0074-simple-tables-in-a-page.md), on
-  `feat/table-block`), and **whiteboard previews in pages**
-  ([ADR 0078](../adr/0078-whiteboard-previews-in-pages.md), with their
-  benchmark and budget). They are to be tried and merged. **Next: the first
-  freeze**, the rest of the [v0](v0.md). Favourites are
+  once and improved (the capsule and the sidebar's pills,
+  [ADR 0070](../adr/0070-what-floats-over-a-whiteboard.md) to
+  [ADR 0077](../adr/0077-the-capsule-follows-the-tabs.md)), and so are
+  **simple tables in pages**
+  ([ADR 0074](../adr/0074-simple-tables-in-a-page.md)) and **whiteboard
+  previews in pages** ([ADR 0078](../adr/0078-whiteboard-previews-in-pages.md),
+  with their benchmark and budget). **Next: use them every day, then the
+  first freeze**, the rest of the [v0](v0.md). Favourites are
   built ([ADR 0061](../adr/0061-favourite-documents.md)). The import report
   is now a page, with links to the blocks concerned
   ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)). What follows is
   in the [v1](v1.md) and the [v2](v2.md).
+- **Whiteboards, in short.** Built: shapes with text, free text, sections,
+  arrows that follow what they join and snap to dots, simple tables,
+  images, files, pages and databases shown by their content, drawing by
+  hand with the mouse or the trackpad, scenes (linked from a page's `@`
+  menu), previews of a board or a scene in a page, the options, the
+  floating side panel. Left, in the [v1](v1.md): a canvas import that keeps
+  arrows and groups, and the transitions of the
+  [spec](../product/features/whiteboards.fr.md) that are not built yet.
+  Not planned for now: editing a page on a board, the content of files
+  other than images. In the [v2](v2.md): handwriting with a stylus on the
+  iPad.
 - The crash test of upgrades
   (`a_process_killed_while_upgrading_leaves_the_workspace_old_or_new`)
   fails now and then, also without any change: its kills don't always
@@ -99,6 +114,10 @@ when, is in [the history](history.md); the words are defined in the
 ## To watch
 
 - Opening a board of 20,000 strokes takes 107 ms, above the 50 ms budget.
+- A page with 12 previews of a big board (20,000 strokes) takes 216 MB, no
+  late frame, against a 250 MB budget; the 150 MB budget at rest is still
+  not met by a page with a big board
+  ([performance](../architecture/performance.md)).
 - Importing a canvas still leaves out its arrows and groups, though a board
   can now hold them.
 - A page shown on a board shows its first 200 blocks, a gallery or a board

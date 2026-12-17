@@ -14,7 +14,7 @@ A pages-and-databases tool **like Notion**, with **Craft's polish**, that
 - **Ships in English first** (British English); translations come later.
 
 Atelier was called "Brain2" until 2026-10-25. It is an early alpha: test
-releases since 2026-11-29, the last one `v0.0.6` (2026-12-09).
+releases since 2026-11-29, the last one `v0.0.9` (2026-12-14).
 
 ## Made by a human, with Claude's help
 
