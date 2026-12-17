@@ -61,6 +61,17 @@ their device; their favourites are not synced. A reminder handled on one
 device rings nowhere else, and a device that was off syncs before ringing
 what it missed.
 
+## The first transport: the local network
+
+[ADR 0083](../adr/0083-sync-on-the-local-network.md): **iroh** with no
+relay, devices found by mDNS. The network lives in `atelier-sync`, a
+second crate of the `atelier-core` repository; the core crate makes and
+applies the packets, encrypted with a key derived from the workspace key.
+A device joins with the recovery phrase (a code or a QR code later, with
+the iPad); paired devices sync automatically on the same network, and
+Settings › Sync turns it off. This device's iroh key and Loro peer id are
+kept in the keychain, per workspace, never in `workspace.db`.
+
 ## Limits to accept and document
 
 - **Mobile needs an always-available transport** (cloud folder, S3 or

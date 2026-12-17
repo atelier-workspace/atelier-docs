@@ -10,6 +10,8 @@
   [ADR 0037](0037-data-migrations-from-the-first-release.md) (upgrades),
   [ADR 0041](0041-repairing-a-page-as-it-opens.md) (repairing a page),
   [ADR 0079](0079-page-history.md) (page history).
+- **Revised by**: [ADR 0083](0083-sync-on-the-local-network.md) (§9:
+  this device's Loro peer id is kept in the keychain, not in `meta`).
 - **Will revise**, once accepted: ADR 0005 (how an undo is written),
   ADR 0007 (what a save writes), ADR 0068 (strokes are no longer kept by
   tiles).

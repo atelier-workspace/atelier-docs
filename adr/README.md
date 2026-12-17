@@ -48,7 +48,8 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
 | 0079 | [Page history](0079-page-history.md) | 2026-12-17 | accepted |
 | 0081 | [Sync's first choices: merging by block, local-only content, the local network first](0081-sync-first-choices.md) | 2026-12-17 | accepted |
-| 0082 | [Storing documents in Loro, for sync](0082-storing-documents-in-loro.md) | 2026-12-17 | accepted |
+| 0082 | [Storing documents in Loro, for sync](0082-storing-documents-in-loro.md) | 2026-12-17 | accepted; revised by [0083](0083-sync-on-the-local-network.md) |
+| 0083 | [Sync on the local network, the first transport](0083-sync-on-the-local-network.md) | 2026-12-17 | accepted |
 | 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
 | 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 

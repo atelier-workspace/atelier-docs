@@ -171,6 +171,13 @@
   pendant qu'il sonne, document ouvert) ne sonne plus ailleurs. Un
   appareil qui était éteint se synchronise avant de sonner ce qu'il a
   manqué.
+- ✅ **Le premier transport : le réseau local** (17 décembre 2026,
+  [ADR 0083](../adr/0083-sync-on-the-local-network.md)). Les appareils se
+  trouvent tout seuls sur le même réseau, sans serveur, et se
+  synchronisent automatiquement ; un interrupteur dans Réglages › Sync
+  coupe la synchro. Un nouvel appareil rejoint le workspace avec la phrase
+  de récupération (un code court ou un QR code viendront avec l'iPad). Un
+  inconnu sur le même Wi-Fi voit seulement qu'un appareil Atelier est là.
 - ✅ Les moyens de transport sont **interchangeables et cumulables**.
 - ✅ Un nouvel appareil se connecte par **QR code** ou avec la **phrase de
   récupération**.
