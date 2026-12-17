@@ -26,7 +26,9 @@ date, est dans [l'historique](../roadmap/history.md).
 ## Ce que l'app sait faire
 
 - **Des pages** en blocs : titres, listes, toggles, citations, callouts,
-  code, équations, images et fichiers, mentions et rétroliens, la Bin.
+  code, équations, images (y compris depuis une adresse web, avec une
+  copie légère gardée hors ligne) et fichiers, mentions et rétroliens, la
+  Bin.
 - **Des bases de données** : propriétés, vues tableau, galerie et board,
   tris, filtres, bases dans une page, verrouillage, copie de lignes.
 - **Des dates et des rappels**, avec notifications sur macOS.

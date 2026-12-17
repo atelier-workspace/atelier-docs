@@ -28,7 +28,7 @@ when, is in [the history](history.md); the words are defined in the
 
   | What | Version | Where |
   |---|---|---|
-  | Page | 17 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
+  | Page | 18 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
   | Whiteboard | 3 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
   | Database layout | 17 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
@@ -97,6 +97,11 @@ when, is in [the history](history.md); the words are defined in the
   Not planned for now: editing a page on a board, the content of files
   other than images. In the [v2](v2.md): handwriting with a stylus on the
   iPad.
+- **Built (merged into `proto`): images from a web address**
+  ([ADR 0080](../adr/0080-linked-images.md): page format 18, database
+  layout 17, which also holds the page history; the URL block, link cards; also the cover's "Link" tab, and a pill with
+  alignment, resizing, saving and details on images and files). Next: the page's "…" menu. The Mermaid block is set
+  aside (see [what Atelier doesn't have](../product/features/not-planned.fr.md)).
 - The crash test of upgrades
   (`a_process_killed_while_upgrading_leaves_the_workspace_old_or_new`)
   fails now and then, also without any change: its kills don't always
@@ -146,8 +151,13 @@ when, is in [the history](history.md); the words are defined in the
   Notion's own gallery, `https://app.notion.com/images/page-cover/…`), and
   doesn't say so in the report. Covers uploaded in Notion are files of
   the export and are not affected (to check on a real export). To fix
-  later: at least report it; downloading would need a decision about
-  network access in the core (ADR 0024).
+  later: at least report it. The app can now fetch an image from an
+  address ([ADR 0080](../adr/0080-linked-images.md), the core still has no
+  network), and the cover's "Link" tab uses it: this import can too.
+- Linked images: a server name that answers with a public address to the
+  app's check and a private one when the connection is made (DNS
+  rebinding) is not stopped; it needs a resolver of our own in the HTTP
+  client. A file from a link (`/file`) is not built.
 - The import of a folder of notes ([ADR 0057](../adr/0057-importing-a-folder-of-markdown-notes.md))
   loses canvases' arrows and groups, and turns tables into lists; it was
   not measured on a very large vault. The page menu's two import lines

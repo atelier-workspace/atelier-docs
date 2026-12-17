@@ -1302,3 +1302,13 @@ ignored. `EmbedFrame::clamped` returns a *new* frame and leaves the old
 one as it was; calling it without keeping the result would do nothing, and
 the warning catches that mistake.
 → [Reference: `must_use`](https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-must_use-attribute)
+
+## Combining two `Option`s: `or`, `and_then`, `flatten`
+`full.or(preview)` gives `full` if it is `Some`, else `preview`: "the full-size
+copy if there is one, else the light one". `and_then` chains a step that may
+also give `None` (`copy.and_then(|copy| links.attachment(copy))`), and
+`[a, b].into_iter().flatten()` walks an array of `Option`s keeping only the
+`Some` values. Together they replace nested `if let` blocks.
+→ [Book ch. 6.1](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html#the-option-enum-and-its-advantages-over-null-values),
+[`Option` in the standard library](https://doc.rust-lang.org/std/option/enum.Option.html)
+(analogy: JavaScript's `a ?? b` and `a?.b`)

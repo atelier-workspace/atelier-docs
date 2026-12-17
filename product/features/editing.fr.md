@@ -179,6 +179,14 @@
 - Surlignage du bloc
 - ✅ **Liens web** (20 novembre 2026) : ⌘K sur du texte sélectionné ouvre
   un champ pour coller l'adresse (⌘K dans un lien la modifie, un champ vide
-  l'enlève) ; coller une adresse sur du texte sélectionné en fait un lien ;
+  l'enlève) ; coller une adresse sur du texte sélectionné en fait un lien ; collée sans
+  sélection, elle entre comme texte lié à elle-même (`www.…` reçoit
+  `https://`) ;
   ⌘+clic l'ouvre dans le navigateur (seulement `http`, `https` et
-  `mailto`, jamais un fichier)
+  `mailto`, jamais un fichier). ✅ **Carte de lien** (17 décembre 2026) :
+  survoler un lien montre son adresse (complète au survol) avec « Edit
+  link », « Copy link » et « Remove link » ; le pointeur devient une main. Un bloc
+  URL a la même carte, et un clic sur son adresse l'ouvre (« Remove link »
+  le rend texte ; une adresse tapée sans `https://`, comme `example.org`,
+  l'est quand même). La carte reste un instant après que la souris a
+  quitté le lien, le temps d'aller dessus

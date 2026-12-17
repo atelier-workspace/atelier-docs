@@ -104,6 +104,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0076 | [Sidebar pills cut out of the whiteboard, in place](0076-sidebar-pills-cut-out-of-the-whiteboard.md) | 2026-12-15 | accepted; revised by [0077](0077-the-capsule-follows-the-tabs.md) |
 | 0077 | [The capsule follows the tabs, pills with room and matching corners](0077-the-capsule-follows-the-tabs.md) | 2026-12-15 | accepted |
 | 0078 | [Whiteboard previews in pages](0078-whiteboard-previews-in-pages.md) | 2026-12-15 | accepted |
+| 0080 | [Images shown from a web address](0080-linked-images.md) | 2026-12-17 | accepted |
 
 ## Navigation, search and the window
 

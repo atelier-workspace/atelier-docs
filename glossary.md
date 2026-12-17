@@ -40,6 +40,8 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Backlinks** | The pages that mention the open page, listed under its last block. | `Workspace::backlinks` | rétroliens (« Backlinks ») |
 | **Icon**, **cover** | A document's emoji or symbol; a page's image or pattern above its title. | `PageIcon`, `PageCover` | icône, couverture |
 | **Toast** | A short message at the bottom of the window saying what was just done, which leaves by itself. Errors go to the notice bar. | `Toast` | toast |
+| **URL block** | A web address on its own line, drawn as a link; a click opens it. Reached by "Turn into" only (a pasted address becomes a link in the text); a linked image turns into one. | `BlockKind::Url` | bloc URL |
+| **Linked image** | An image shown from a web address: the block keeps the address, a light copy for offline, and on request the full-size copy. | `BlockKind::LinkedImage` | image liée |
 | **Asset** | An image or file kept, encrypted, inside the workspace's database. | `AssetId`, table `assets` | fichier joint |
 
 ## Databases
