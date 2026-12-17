@@ -79,8 +79,10 @@ editor, so it goes with the window, before the app quits, and the quit
 handler would find no editor. The editor also watches its own window
 closing (`on_window_closed`), which runs while the window is still in
 memory. A flag makes sure the steps run once, whichever comes first. The
-`window not found` error GPUI logs after closing the window is harmless:
-macOS calls one of the removed window's callbacks.
+`window not found` error GPUI reports after closing the window is
+harmless: macOS tells the window it is no longer active, in a task that
+runs once GPUI has removed it. The app's log leaves that one message out
+(`app_log::is_closed_window_noise`).
 
 ## Backups
 
