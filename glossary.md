@@ -85,6 +85,8 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Update channel** | Which releases the updater offers: **Stable**, or **Release candidates** (each `-rc.N`, then the release). | | canal de mise à jour |
 | **Recovery phrase** | The 24 words that open the workspace on any computer: the key is computed from them. | `RecoveryPhrase` | phrase de récupération |
 | **Workspace key** | The key that encrypts the workspace; kept in the system keychain. | `WorkspaceKey`, `KeyVault` | clé du workspace |
+| **Sync** | Keeping a workspace the same on several devices: each device sends its changes, encrypted, and merges the others' block by block ([ADR 0081](adr/0081-sync-first-choices.md)). Not built yet. | | synchronisation (synchro) |
+| **Local only** | A block or document whose content stays on the device that has it: sync carries the setting, never the content. Working name, to confirm with the interface. | | local uniquement |
 
 ## The interface
 

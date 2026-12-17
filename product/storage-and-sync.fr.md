@@ -144,7 +144,33 @@
   transportent que des paquets illisibles.
 - ✅ Chaque appareil écrit **dans son propre journal** de modifications. Il n'y
   a donc jamais de conflit de fichiers, et c'est l'app qui fusionne (technique
-  « CRDT »). C'est ce même journal qui donne l'historique des pages ([§6.7](features/history-and-safety.fr.md)).
+  « CRDT »).
+- ✅ **La fusion se fait par bloc** (décidé le 17 décembre 2026,
+  [ADR 0081](../adr/0081-sync-first-choices.md)) : si deux appareils
+  modifient deux blocs différents d'une page, les deux modifications sont
+  gardées ; s'ils modifient le même bloc en même temps, une seule version
+  entière du bloc gagne, la même partout. Pas de fusion lettre par lettre
+  pour l'instant.
+- ✅ **L'historique des pages reste local** à chaque appareil
+  ([§6.7](features/history-and-safety.fr.md)) et sert de filet : quand une
+  fusion remplace une modification de cet appareil, la page est d'abord
+  archivée en version.
+- ✅ **Du contenu peut rester sur un seul appareil** : un bloc, une page,
+  une base de données ou un whiteboard peut ne pas synchroniser son
+  contenu. Le réglage lui-même est synchronisé, pas le contenu : les autres
+  appareils savent qu'il existe et qu'il est gardé ailleurs.
+  Le titre d'un document local n'est pas synchronisé, et ses favoris non
+  plus.
+- ✅ **Le moteur est Loro** (17 décembre 2026,
+  [ADR 0082](../adr/0082-storing-documents-in-loro.md)), choisi contre
+  Automerge après un prototype : plus rapide à l'ouverture, et il sait
+  déplacer un bloc sans le dupliquer. Chaque document a son propre
+  document Loro ; tout est séparé par workspace.
+- ✅ **Les rappels** sonnent sur chaque appareil allumé, mais un rappel
+  traité sur un appareil (notification cliquée ou fermée, rappel modifié
+  pendant qu'il sonne, document ouvert) ne sonne plus ailleurs. Un
+  appareil qui était éteint se synchronise avant de sonner ce qu'il a
+  manqué.
 - ✅ Les moyens de transport sont **interchangeables et cumulables**.
 - ✅ Un nouvel appareil se connecte par **QR code** ou avec la **phrase de
   récupération**.
@@ -153,16 +179,18 @@
 
 | Transport | Pour qui | Remarque |
 |---|---|---|
-| Dossier cloud (iCloud, Google Drive, Dropbox, Syncthing) | Tout le monde | Le plus simple, à faire en premier |
+| Dossier cloud (Dropbox, Google Drive, Proton Drive, iCloud, Syncthing) | Tout le monde | **En deuxième** |
 | Stockage S3 / WebDAV (Nextcloud, NAS, B2…) | Utilisateurs à l'aise | Quelques centimes par mois |
 | « Boîte aux lettres » maison sur un Raspberry Pi | Ceux qui auto-hébergent | Un seul petit programme à lancer |
-| Pair-à-pair sur le réseau local | Tout le monde, automatique | Appareils allumés en même temps |
+| Pair-à-pair sur le réseau local | Tout le monde, automatique | **En premier.** Appareils allumés en même temps |
 | ⭐ **Pair-à-pair via Internet** (iroh) | Tout le monde | **Jugé très important par Alexandre** |
 | Échange manuel (fichier chiffré, AirDrop, clé USB) | Secours | — |
 | ❓ Boîte aux lettres hébergée par le projet, payante | Financement | À décider plus tard |
 
-**Ordre de développement :** local seul → dossier cloud → S3/WebDAV → boîte
-aux lettres → pair-à-pair (réseau local, puis Internet).
+**Ordre de développement** (revu le 17 décembre 2026,
+[ADR 0081](../adr/0081-sync-first-choices.md)) : local seul → **pair-à-pair
+sur le réseau local** → **dossier cloud** → S3/WebDAV → boîte aux lettres →
+pair-à-pair via Internet.
 
 ### Les limites assumées
 

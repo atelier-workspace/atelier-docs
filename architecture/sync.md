@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Architecture](README.md)
 
-> **Not built yet** ([v1](../roadmap/v1.md)). Today each
+> **Not built yet** ([v1](../roadmap/v1.md)); the CRDT is Loro ([ADR 0082](../adr/0082-storing-documents-in-loro.md)). Today each
 > device saves whole documents in its own encrypted database
 > ([how the core works](core.md)); the change log and the CRDT come with
 > sync.
@@ -32,8 +32,34 @@
 | (6) | Manual exchange: an encrypted file via AirDrop or USB stick | Backup, migration | Manual. |
 | (7) | Mailbox hosted by the project, **optional and paid** (like Obsidian Sync) | Funding the project | To decide later. The architecture allows it for free. |
 
-**Build order:** local only → cloud folder → S3/WebDAV → mailbox →
-peer-to-peer (LAN, then Internet).
+**Build order** ([ADR 0081](../adr/0081-sync-first-choices.md)): local
+only → **peer-to-peer on the local network** → **cloud folder** (Dropbox,
+Google Drive, Proton Drive, iCloud Drive, Syncthing) → S3/WebDAV →
+mailbox → peer-to-peer over the Internet.
+
+## Decided before the prototype
+
+From [ADR 0081](../adr/0081-sync-first-choices.md):
+
+- **Merging by block.** Two devices changing different blocks of a page
+  keep both changes; changing the same block at the same time keeps one
+  whole version of it, the same everywhere. No merging letter by letter
+  for now. The **page history stays local** and is the safety net: a
+  merge that replaces a change of this device archives the page first.
+- **Local-only content.** A block, a page, a database or a whiteboard can
+  keep its content on one device. The setting is synced; the content is
+  not.
+
+## The storage
+
+[ADR 0082](../adr/0082-storing-documents-in-loro.md): **Loro**
+(chosen over Automerge with a prototype), one Loro document per Atelier
+document plus one for the workspace's tree; the core's `Page` stays the
+editor's model and saving turns its differences into Loro changes.
+Everything is per workspace. Local-only documents keep their title on
+their device; their favourites are not synced. A reminder handled on one
+device rings nowhere else, and a device that was off syncs before ringing
+what it missed.
 
 ## Limits to accept and document
 
