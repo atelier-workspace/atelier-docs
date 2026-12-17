@@ -10,6 +10,8 @@ itself (vision, features) is described in
 **[Where we are](status.md)**: how to pick the work up again, the saved
 formats, the releases. **[History](history.md)**: everything built so far,
 by date, with its decision.
+**[Linux: to do](linux-todo.md)**: proposals to make the app start on
+every distribution, waiting for a decision.
 
 ## The versions
 
