@@ -113,6 +113,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0077 | [The capsule follows the tabs, pills with room and matching corners](0077-the-capsule-follows-the-tabs.md) | 2026-12-15 | accepted |
 | 0078 | [Whiteboard previews in pages](0078-whiteboard-previews-in-pages.md) | 2026-12-15 | accepted |
 | 0080 | [Images shown from a web address](0080-linked-images.md) | 2026-12-17 | accepted |
+| 0089 | [Moving around a whiteboard with a mouse and the keyboard](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md) | 2026-12-18 | accepted |
 
 ## Navigation, search and the window
 
@@ -122,8 +123,8 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0018 | [A first search palette, and the workspace's name](0018-search-palette-and-workspace-name.md) | 2026-11-25 | accepted; revised by [0027](0027-searching-content.md), [0033](0033-command-registry-and-keyboard-layouts.md), [0042](0042-the-window-on-the-dot-grid.md), [0061](0061-favourite-documents.md) |
 | 0027 | [Searching the pages' content (omnisearch)](0027-searching-content.md) | 2026-11-29 | accepted |
 | 0029 | [Dragging documents to and from the sidebar's tree](0029-dragging-documents-to-and-from-the-tree.md) | 2026-11-29 | accepted |
-| 0033 | [The command registry and keyboard layouts](0033-command-registry-and-keyboard-layouts.md) | 2026-11-30 | accepted |
-| 0034 | [Trackpad gestures and haptic feedback](0034-trackpad-gestures-and-haptic-feedback.md) | 2026-11-30 | accepted; revised by [0035](0035-a-softer-swipe.md) |
+| 0033 | [The command registry and keyboard layouts](0033-command-registry-and-keyboard-layouts.md) | 2026-11-30 | accepted; revised by [0089](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md) |
+| 0034 | [Trackpad gestures and haptic feedback](0034-trackpad-gestures-and-haptic-feedback.md) | 2026-11-30 | accepted; revised by [0035](0035-a-softer-swipe.md), [0089](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md) |
 | 0035 | [A softer swipe, armed then released](0035-a-softer-swipe.md) | 2026-11-30 | accepted |
 | 0042 | [The window on the dot grid](0042-the-window-on-the-dot-grid.md) | 2026-12-04 | accepted; revised by [0044](0044-a-flat-visual-system-with-tints-and-dark-mode.md), [0056](0056-tabs.md), [0061](0061-favourite-documents.md) |
 | 0048 | [Two panes in one editor](0048-two-panes-in-one-editor.md) | 2026-12-05 | accepted |
