@@ -242,15 +242,17 @@ the iPad); paired devices sync automatically on the same network, and
 Settings › Sync turns it off. This device's iroh key and Loro peer id are
 kept in the keychain, per workspace, never in `workspace.db`.
 
-**What is built** ([ADR 0085](../adr/0085-sync-packets-and-exchange-as-built.md)):
+**What is built** ([ADR 0085](../adr/0085-sync-packets-and-exchange-as-built.md),
+[ADR 0086](../adr/0086-joining-a-workspace-with-the-recovery-phrase.md)):
 
 - **The keys** (core, `crypto/sync_keys.rs`). `SyncKeys` derives two keys
-  from the workspace key with HKDF-SHA256, each for one use: one seals
+  from the workspace key alone with HKDF-SHA256, each for one use: one seals
   the packets (XChaCha20-Poly1305, a random 24-byte nonce per packet),
   one proves the workspace (HMAC-SHA256). `Workspace::sync_keys` gives
-  them; any device opened with the recovery phrase gets the same.
+  them; any device opened with the recovery phrase gets the same, and so
+  does a device that only has the phrase (`JoiningWorkspace::sync_keys`).
 - **The packets** (core, `workspace/sync_packet.rs`). A `SyncMessage`
-  (`Versions`, `Changes` or `ChangesSaved`) is sealed behind a header in
+  (`About`, `Versions`, `Changes` or `ChangesSaved`) is sealed behind a header in
   clear: `ATSY`, the packet format, the sender's layout. The header is
   authenticated with the message, and the layout is compared only once
   the packet is opened: a device at another layout is refused
@@ -260,7 +262,8 @@ kept in the keychain, per workspace, never in `workspace.db`.
   its own (tokio), binds an iroh endpoint with relays off, announces it by
   mDNS (`atelier-sync`) and connects to the devices it finds; of two
   devices, the one with the smaller id dials. On a connection: a hello
-  with a challenge each way, a proof each way, then the exchange. It
+  with a challenge each way, a proof each way, then `About` (the
+  workspace's id), then the exchange. It
   needs the workspace on the app's thread: it asks through
   `SyncEvent::Request`, and the app answers between two frames with
   `SyncRequest::answer`. After each save, the app calls
@@ -283,11 +286,21 @@ kept in the keychain, per workspace, never in `workspace.db`.
   warnings. The macOS bundle declares the Bonjour service and why the
   app uses the local network.
 
-**Not built yet:** the list of paired devices (any device that proves
-the workspace is synced with, until joining exists), joining a
-workspace (the second device opens a backup with the recovery phrase
-meanwhile), assets (images, files), and the sync state near the
-sidebar.
+- **Joining** (core `storage/folder.rs`, `atelier-sync`, desktop
+  `join_screen.rs`). The onboarding's first screen offers "Join its
+  workspace"; the phrase screen takes the 24 words
+  (`NewWorkspace::join`). A service with `SyncRole::Joining` looks for a
+  device of the workspace and waits for its `About`; the workspace is
+  then made empty under that id (`JoiningWorkspace::create`), marked as
+  waiting for its pages, and syncs. The editor opens once the first
+  pages are here; until then, even after a restart, the join window
+  waits (`Workspace::is_waiting_for_its_pages`), and the workspace never
+  gets the welcome pages.
+
+**Not built yet:** the list of paired devices (names, "Remove this
+device": any device that proves the key syncs), joining from Settings
+when a workspace is already open, assets (images, files), and the sync
+state near the sidebar.
 
 ## Limits to accept and document
 
