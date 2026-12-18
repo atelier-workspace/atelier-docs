@@ -2,19 +2,23 @@
 
 > [Accueil](../README.md) › [Produit](README.fr.md)
 
-Mis à jour le **17 décembre 2026**. Le détail, en anglais, est dans
+Mis à jour le **18 décembre 2026**. Le détail, en anglais, est dans
 [Where we are](../roadmap/status.md) ; tout ce qui a été fait, date par
 date, est dans [l'historique](../roadmap/history.md).
 
 ## La version actuelle
 
-- **`0.0.9`**, publiée le 14 décembre 2026 (accueil au premier lancement,
-  en-tête des réglages, fichiers `.base` de l'export, signalement de bug) :
-  une image disque pour macOS et une AppImage pour Linux. L'app installée se
-  met à jour toute seule.
-- **`0.0.10`** est sur `proto`, pas encore publiée : les whiteboards, les
-  tableaux simples dans les pages et les aperçus de whiteboard dans une
-  page, fusionnés le 15 décembre 2026. Ses notes de version sont écrites.
+- **`0.1.0`**, publiée le 18 décembre 2026, **la première vraie version** :
+  les whiteboards, les tableaux simples, les aperçus de whiteboard dans une
+  page, la sync entre appareils sur le réseau local, l'historique des pages,
+  les images liées et le fichier Atelier. Une image disque pour macOS et une
+  AppImage pour Linux ; l'app installée se met à jour toute seule. Elle est
+  sortie de `proto` sans période de gel
+  ([ADR 0092](../adr/0092-0-1-0-without-a-freeze.md)) et termine la v0.
+- **À partir de maintenant**, chaque changement de format d'enregistrement
+  demande une migration : un espace de travail de la `0.1.0` doit toujours
+  pouvoir s'ouvrir ([ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)).
+  Le premier gel sera la `0.2`.
 - Chaque version a ses notes, affichées sur le
   [site web](https://atelier-workspace.github.io/atelier-website/)
   ([ADR 0050](../adr/0050-release-notes.md)).

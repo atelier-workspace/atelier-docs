@@ -17,7 +17,7 @@ every distribution, waiting for a decision.
 
 | Version | Focus | State (2026-12-17) |
 |---|---|---|
-| [v0](v0.md) | The app used every day, on one computer | 🚧 Everything built, whiteboards and tables included; left: using it every day, then the first freeze |
+| [v0](v0.md) | The app used every day, on one computer | ✅ Released as `0.1.0` on 2026-12-18 ([ADR 0092](../adr/0092-0-1-0-without-a-freeze.md)) |
 | [v1](v1.md) | Finishing, sync, whiteboards, web covers, page history, new blocks, Linux notifications, several workspaces | Not started |
 | [v2](v2.md) | The iPad, per-page sandboxed AI | Not started |
 

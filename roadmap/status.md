@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-12-17**. Read this first to pick the work up again, in
+Last updated **2026-12-18**. Read this first to pick the work up again, in
 a new conversation or on another computer. What was already built, and
 when, is in [the history](history.md); the words are defined in the
 [glossary](../glossary.md).
@@ -35,17 +35,19 @@ when, is in [the history](history.md); the words are defined in the
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
-- **Last release**: `v0.0.9` (2026-12-14: the onboarding, the settings
-  header, `.base` files in the export, reporting a bug), made with
-  `scripts/release.sh` in `atelier-desktop`; the installed apps update
-  themselves to it. The test releases so far (`v0.0.4` to `v0.0.9`) were
-  made from `proto`, without a freeze.
-- **`0.0.10`, whiteboards**: `proto` is at `0.0.10`, with its release notes
-  written (`release-notes/0.0.10.md`), not released yet. The whiteboards
-  and the simple tables were merged into `proto` on 2026-12-15 (core,
-  desktop and docs), then the whiteboard previews in pages. It raises the
-  saved formats (table above): a workspace opened with it can't go back to
-  `0.0.9`.
+- **Last release**: `v0.1.0` (2026-12-18), **the first release**: whiteboards,
+  simple tables, whiteboard previews in pages, sync between devices on the
+  local network, page history, linked images, the Atelier file. Made with
+  `scripts/release.sh` in `atelier-desktop`, from `proto` and without a
+  freeze ([ADR 0092](../adr/0092-0-1-0-without-a-freeze.md)), like the
+  test releases before it (`v0.0.4` to `v0.0.9`); the installed apps
+  update themselves to it. (`0.0.10` was prepared, then released as
+  `0.1.0`.)
+- **Migrations from now on**
+  ([ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)):
+  the formats of the table above are those of `0.1.0`, and its golden
+  workspace is in the core (`tests/fixtures/workspaces/v0.1.0/`). A change
+  of a saved format now needs a migration step, never a refusal.
 - **Release notes**
   ([ADR 0050](../adr/0050-release-notes.md)): one file per version in
   `atelier-desktop/release-notes/`, drafted by
@@ -66,7 +68,9 @@ when, is in [the history](history.md); the words are defined in the
   (2026-12-04), official versions are plain numbers (`0.0.4`), the app
   follows one update feed, and candidates are built and installed locally
   by `scripts/install-candidate.sh`, never published.
-  The first freeze, `release/v0.1`, ends the [v0](v0.md).
+  `0.1.0` ended the [v0](v0.md) without a freeze
+  ([ADR 0092](../adr/0092-0-1-0-without-a-freeze.md)): the first freeze
+  is `release/v0.2`; `release.sh` must learn to release from it first.
 
 ## Now
 
@@ -80,8 +84,8 @@ when, is in [the history](history.md); the words are defined in the
   **simple tables in pages**
   ([ADR 0074](../adr/0074-simple-tables-in-a-page.md)) and **whiteboard
   previews in pages** ([ADR 0078](../adr/0078-whiteboard-previews-in-pages.md),
-  with their benchmark and budget). **Next: use them every day, then the
-  first freeze**, the rest of the [v0](v0.md). Favourites are
+  with their benchmark and budget). They are in `0.1.0`, which ends the
+  [v0](v0.md); **next: the [v1](v1.md)**. Favourites are
   built ([ADR 0061](../adr/0061-favourite-documents.md)). The import report
   is now a page, with links to the blocks concerned
   ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)). What follows is
@@ -103,7 +107,7 @@ when, is in [the history](history.md); the words are defined in the
   alignment, resizing, saving and details on images and files). Next: the page's "…" menu. The Mermaid block is set
   aside (see [what Atelier doesn't have](../product/features/not-planned.fr.md)).
 - **Built: the Atelier file** ([ADR 0091](../adr/0091-the-atelier-file.md)),
-  for 0.0.11: "Atelier" in the export window writes one `.atelier` file,
+  in 0.1.0: "Atelier" in the export window writes one `.atelier` file,
   and the import window's "Atelier" tab brings it back, here or in another
   workspace, with new ids. Later: opening a `.atelier` file from Finder,
   and a `.atelier` file per release in the core's fixtures from the first
@@ -115,8 +119,8 @@ when, is in [the history](history.md); the words are defined in the
 - Loose ends of what is built (signing, Linux checks, conditional
   colours…) are gathered in the v1's first focus, "finishing what exists".
 
-- **Page history is built** (branch `feat/page-history`, not merged yet:
-  [ADR 0079](../adr/0079-page-history.md), layout 17). Versions of a page
+- **Page history is built**, in 0.1.0
+  ([ADR 0079](../adr/0079-page-history.md), layout 17). Versions of a page
   are kept when an editing session ends, with limits, and can be named;
   the history window lists them, previews one and restores it (as an undo
   step). Left: the page menu's "Page history" button calls
