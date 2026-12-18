@@ -82,6 +82,7 @@ atelier-core/
 │   │   ├── store.rs        PageStore trait, StoreError, MemoryPageStore
 │   │   ├── sync_copies.rs  check_sync_copies: saved documents compared with their Loro copies
 │   │   ├── sync_exchange.rs  changes with another device: versions, changes_for, receive_changes
+│   │   ├── sync_packet.rs  SyncMessage sealed into a packet, and opened (ADR 0083 §4)
 │   │   ├── history.rs      undo and redo (ADR 0005)
 │   │   ├── links.rs        how a parent lists a child: page block, card, row, top level
 │   │   ├── moving.rs       moving and copying documents in the tree
@@ -119,6 +120,7 @@ atelier-core/
 │   │   ├── key.rs          WorkspaceKey
 │   │   ├── phrase.rs       RecoveryPhrase: 24 words, the key is computed from them
 │   │   ├── keys_file.rs    KeysFile: workspace id and key check (never the key)
+│   │   ├── sync_keys.rs    SyncKeys: the keys of the packets and of the proof, derived from the key
 │   │   └── vault.rs        KeyVault: the system keychain, or memory/files for tests
 │   ├── search/
 │   │   └── mod.rs          search words, filters, excerpts (ADR 0027)
@@ -144,7 +146,13 @@ atelier-core/
 │   └── fixtures/workspaces/  one golden workspace per release, never deleted
 ├── examples/               make_golden_workspace.rs, run at each release candidate
 ├── benches/                criterion benchmarks
-└── scripts/check.sh        every check before a commit
+├── atelier-sync/           the second crate: the network (ADR 0083 §2), never in the core
+│   ├── src/lib.rs          SyncService, SyncEvent, SyncRequest
+│   ├── src/service.rs      the service's thread, finding devices (mDNS), what the app hears
+│   ├── src/connection.rs   one connection: hello, proof, then the exchange of packets
+│   ├── src/frames.rs       the bytes on a connection, cut into frames
+│   └── tests/two_devices.rs  two devices over a real connection on this computer
+└── scripts/check.sh        every check before a commit (both crates)
 ```
 
 ## atelier-desktop

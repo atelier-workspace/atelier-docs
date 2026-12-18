@@ -11,8 +11,10 @@
   "This device's identity").
 - **Revised by**: [ADR 0084](0084-a-writer-of-its-own-for-each-copy.md)
   (§3: each copy is written under this device's peer id XOR a number
-  drawn for it).
-- **Implementation**: started: this device's Loro peer id, kept in the keychain (§3, 2026-12-17).
+  drawn for it); [ADR 0085](0085-sync-packets-and-exchange-as-built.md)
+  (§4, §5, §6: the packet's header, the proof as an HMAC, what follows a
+  save).
+- **Implementation**: started: this device's Loro peer id, kept in the keychain (§3, 2026-12-17); the keys, the packets and `atelier-sync` (§1, §2, §4 to §6, 2026-12-18).
 
 ## Context
 

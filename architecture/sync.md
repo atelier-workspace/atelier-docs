@@ -242,6 +242,38 @@ the iPad); paired devices sync automatically on the same network, and
 Settings › Sync turns it off. This device's iroh key and Loro peer id are
 kept in the keychain, per workspace, never in `workspace.db`.
 
+**What is built** ([ADR 0085](../adr/0085-sync-packets-and-exchange-as-built.md)):
+
+- **The keys** (core, `crypto/sync_keys.rs`). `SyncKeys` derives two keys
+  from the workspace key with HKDF-SHA256, each for one use: one seals
+  the packets (XChaCha20-Poly1305, a random 24-byte nonce per packet),
+  one proves the workspace (HMAC-SHA256). `Workspace::sync_keys` gives
+  them; any device opened with the recovery phrase gets the same.
+- **The packets** (core, `workspace/sync_packet.rs`). A `SyncMessage`
+  (`Versions`, `Changes` or `ChangesSaved`) is sealed behind a header in
+  clear: `ATSY`, the packet format, the sender's layout. The header is
+  authenticated with the message, and the layout is compared only once
+  the packet is opened: a device at another layout is refused
+  (`NewerLayout`, `OlderLayout`), one of another workspace too
+  (`NotThisWorkspace`).
+- **The service** (`atelier-sync`). `SyncService` runs on a thread of
+  its own (tokio), binds an iroh endpoint with relays off, announces it by
+  mDNS (`atelier-sync`) and connects to the devices it finds; of two
+  devices, the one with the smaller id dials. On a connection: a hello
+  with a challenge each way, a proof each way, then the exchange. It
+  needs the workspace on the app's thread: it asks through
+  `SyncEvent::Request`, and the app answers between two frames with
+  `SyncRequest::answer`. After each save, the app calls
+  `SyncService::changes_saved`: the other device asks for what it lacks.
+- **Tests**: two services on this computer over a real connection
+  (an edit goes over both ways; another workspace's device is refused),
+  and, with `--ignored`, two services that find each other by mDNS.
+
+**Not built yet:** the app's side (Settings › Sync, starting the
+service, this device's iroh key in the keychain), the list of paired
+devices (any device that proves the workspace is synced with, until
+joining exists), joining a workspace, and assets (images, files).
+
 ## Limits to accept and document
 
 - **Mobile needs an always-available transport** (cloud folder, S3 or

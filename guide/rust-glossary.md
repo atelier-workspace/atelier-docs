@@ -1401,3 +1401,59 @@ In Python: `int.from_bytes(n.to_bytes(8, "little", signed=True), "little")`.
 
 In Atelier: `crdt_snapshots.writer_draw` holds the draw this way.
 → [`u64::from_le_bytes`](https://doc.rust-lang.org/std/primitive.u64.html#method.from_le_bytes), [Book ch. 3.2 (integer types)](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-types)
+
+## Waiting without blocking: `async`, `.await` and a runtime (tokio)
+An `async fn` doesn't run when it is called: it gives back a *future*, a
+task that can pause at each `.await` (waiting for the network, a timer,
+an answer) and let other tasks run meanwhile. Something must drive those
+tasks: a **runtime**. Rust has none built in; tokio is the usual one
+(the Book's ch. 17 uses its own small one, the ideas are the same).
+In JavaScript, `async`/`await` work the same way, with the browser's
+event loop as the runtime; in Python, `asyncio`.
+
+In Atelier: iroh is async, the app's interface is not. `atelier-sync`
+starts a thread of its own with a tokio runtime (`SyncService::start`),
+and every connection is a task on it (`tokio::spawn`).
+→ [Book ch. 17 (async and await)](https://doc.rust-lang.org/book/ch17-00-async-await.html)
+
+## Messages between threads: channels (`mpsc`, `oneshot`, `broadcast`)
+A channel has a sending end and a receiving end, possibly on two
+threads: instead of sharing data, threads send each other messages
+("Do not communicate by sharing memory; instead, share memory by
+communicating", quoted in the Book's ch. 16.2). `mpsc` is many senders,
+one receiver; tokio adds `oneshot` (a single answer) and `broadcast`
+(every receiver gets each message). Dropping the sending end tells the
+receiver nothing more will come.
+In Blueprints: an Event Dispatcher; in JavaScript: `postMessage` to a
+worker.
+
+In Atelier: the app sends commands to the sync thread (`mpsc`); the
+sync thread sends events to the app (`std::sync::mpsc`, read between
+frames); a request carries a `oneshot` for its answer (`Reply`); a save
+reaches every connection through a `broadcast`.
+→ [Book ch. 16.2 (message passing)](https://doc.rust-lang.org/book/ch16-02-message-passing.html), [tokio::sync](https://docs.rs/tokio/latest/tokio/sync/index.html)
+
+## Waiting for whichever comes first: `tokio::select!`
+`select!` waits on several futures at once and runs the branch of the
+first one ready; the others are dropped. A future dropped halfway must
+not lose anything ("cancel safety"): receiving from a channel is safe,
+reading half of a frame from the network is not.
+In JavaScript: `Promise.race`.
+
+In Atelier: a connection waits both for the other device's next packet
+and for this device's next save. The packets are read on a task of
+their own and handed over through a channel, so `select!` only ever
+waits on channels.
+→ [Book ch. 17.3 (racing futures)](https://doc.rust-lang.org/book/ch17-03-more-futures.html), [`tokio::select!`](https://docs.rs/tokio/latest/tokio/macro.select.html)
+
+## Several crates in one repository: a Cargo workspace
+A `[workspace]` section in the root `Cargo.toml` lists other crates
+(`members`) built together: one `Cargo.lock`, one `target/` folder,
+`cargo test --workspace` tests them all. Each crate keeps its own
+dependencies.
+In JavaScript: an npm workspace (a monorepo).
+
+In Atelier: `atelier-core` holds `atelier-sync`, so that the network's
+dependencies (iroh, tokio) never enter the core; `scripts/check.sh`
+checks it.
+→ [Book ch. 14.3 (Cargo workspaces)](https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html)
