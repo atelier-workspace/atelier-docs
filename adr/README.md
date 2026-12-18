@@ -44,7 +44,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0021 | [Reading images off the interface's thread](0021-reading-images-off-the-interface-thread.md) | 2026-11-28 | accepted |
 | 0022 | [Tidying the workspace up when the app quits](0022-tidying-up-when-the-app-quits.md) | 2026-11-28 | accepted |
 | 0026 | [Crash safety](0026-crash-safety.md) | 2026-11-29 | accepted |
-| 0032 | [Never lose anything: backups and exports](0032-never-lose-anything.md) | 2026-11-29 | accepted; revised by [0064](0064-exporting-databases-for-obsidian-bases.md) |
+| 0032 | [Never lose anything: backups and exports](0032-never-lose-anything.md) | 2026-11-29 | accepted; revised by [0064](0064-exporting-databases-for-obsidian-bases.md), [0090](0090-the-look-of-the-html-export.md) |
 | 0041 | [Repairing a page as it opens](0041-repairing-a-page-as-it-opens.md) | 2026-12-03 | accepted |
 | 0079 | [Page history](0079-page-history.md) | 2026-12-17 | accepted |
 | 0081 | [Sync's first choices: merging by block, local-only content, the local network first](0081-sync-first-choices.md) | 2026-12-17 | accepted |
@@ -56,6 +56,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0087 | [The workspace's list of devices](0087-the-workspace-s-list-of-devices.md) | 2026-12-18 | accepted; revised by [0088](0088-the-sync-icon-and-its-panel.md) |
 | 0088 | [The sync's icon and its panel](0088-the-sync-icon-and-its-panel.md) | 2026-12-18 | accepted |
 | 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
+| 0090 | [The look of the HTML export](0090-the-look-of-the-html-export.md) | 2026-12-18 | accepted |
 | 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 
 ## Pages and the editor

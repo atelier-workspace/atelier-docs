@@ -125,9 +125,10 @@ atelier-core/
 │   │   └── vault.rs        KeyVault: the system keychain, or memory/files for tests
 │   ├── search/
 │   │   └── mod.rs          search words, filters, excerpts (ADR 0027)
-│   ├── export/             ExportJob: Markdown, CSV, HTML (ADR 0032), `.base` files (ADR 0064)
+│   ├── export/             ExportJob: Markdown, CSV, HTML (ADR 0032, 0090), `.base` files (ADR 0064)
 │   │   ├── plan.rs         where each document goes, relative links
 │   │   ├── markdown_files.rs, html_files.rs, values.rs
+│   │   ├── html_files/     blocks as a tree, property values, views, style.css (ADR 0090)
 │   │   └── tests.rs
 │   ├── import/             reading other apps' exports (ADR 0024)
 │   │   ├── reader.rs       ImportReader: what a format's reader provides
