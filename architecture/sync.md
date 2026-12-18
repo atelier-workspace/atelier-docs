@@ -61,7 +61,7 @@ their device; their favourites are not synced. A reminder handled on one
 device rings nowhere else, and a device that was off syncs before ringing
 what it missed.
 
-**Where the code is (layout 22).** The core's `crdt` module writes a
+**Where the code is (layout 23).** The core's `crdt` module writes a
 document into a Loro document and reads it back: a page merged by block,
 a database by property and by view, a row of a database by property
 value, a whiteboard by element and by stroke, the workspace's own
@@ -73,7 +73,9 @@ copies written stay open in memory between saves; a save that fails
 closes them, so none is ahead of the database. Upgrading to layout 19
 wrote the copy of every page and database, to layout 20 of every
 whiteboard, to layout 21 the workspace's own copy; layout 22 started
-again the copies of databases and rows in their final shape. **The app still reads `page_content`**: the tests check that
+again the copies of databases and rows in their final shape; layout 23
+added the draw each copy is written with (see "A copy started again"
+below). **The app still reads `page_content`**: the tests check that
 the copy always gives back the saved document, and a later step makes the
 app read the copy and removes `page_content`. Until then:
 
@@ -82,7 +84,8 @@ app read the copy and removes `page_content`. Until then:
 - local-only documents (ADR 0081) and undo as changes are not done.
 
 **This device's peer id** (ADR 0083 §3). Each device writes a
-workspace's copies with its own Loro peer id (`DevicePeerId`), one per
+workspace's copies with its own Loro peer id (`DevicePeerId`), XORed
+with a number drawn per copy (ADR 0084), one per
 workspace, kept in the keychain next to the workspace key
 (`KeyVault::device_peer_id`, entry `peer-id-<workspace id>`), never in
 `workspace.db`: a backup or a copied folder opened on another device
@@ -217,13 +220,16 @@ devices do anything in any order and checks they end up the same:
   the same page) is read once, in its first place, and the next save
   removes the other.
 
-**Not solved yet: a copy started again.** A document deleted for good
-loses its copy; if it comes back on this device (undo right after, before
-quitting) or its copy is started again because it can't be read, the new
-copy numbers this device's changes from zero, as the old one did. Other
-devices that hold the old one would mix them up. To settle before the
-transport: keep a trace of a deleted copy's counters, or write a copy
-started again under a peer id of its own.
+**A copy started again** ([ADR 0084](../adr/0084-a-writer-of-its-own-for-each-copy.md)).
+Loro numbers each peer id's changes from zero, so a copy started again
+(its document deleted for good then brought back, or unreadable) must not
+be written under a peer id already used in it. Each copy is written under
+this device's peer id XOR a number drawn for it
+(`crdt_snapshots.writer_draw`, layout 23); a copy started again draws a
+new one. The copy of a document deleted for good stays in memory until
+the workspace closes, so an undo brings it back with its history: a
+history started again would lose every value to the other devices' old
+ones.
 
 ## The first transport: the local network
 

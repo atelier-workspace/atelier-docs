@@ -9,6 +9,9 @@
 - **Revises**: [ADR 0082](0082-storing-documents-in-loro.md) §9 (this
   device's Loro peer id is not kept in the workspace's `meta`: see
   "This device's identity").
+- **Revised by**: [ADR 0084](0084-a-writer-of-its-own-for-each-copy.md)
+  (§3: each copy is written under this device's peer id XOR a number
+  drawn for it).
 - **Implementation**: started: this device's Loro peer id, kept in the keychain (§3, 2026-12-17).
 
 ## Context

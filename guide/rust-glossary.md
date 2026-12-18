@@ -1377,3 +1377,27 @@ forgets the last step that would put it back and every step before it
 `drain(..=last_touching)` drops it with the older ones, and the newer
 steps stay.
 → [`Iterator::rposition`](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.rposition), [`Vec::drain`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.drain), [Book ch. 8.1 (vectors)](https://doc.rust-lang.org/book/ch08-01-vectors.html)
+
+## Mixing two numbers bit by bit: XOR, `^`
+`a ^ b` compares the bits of `a` and `b` one by one: 1 where they
+differ, 0 where they match (the Book lists `^` among the operators, in
+its appendix B). Two properties make it useful: `(a ^ b) ^ b == a`, and
+with the same `b`, two different `a` always give two different results.
+In JavaScript and Python, `^` is the same operator.
+
+In Atelier: a copy is written under `device peer id ^ draw`. The draw is
+saved with the copy, the device's peer id stays in the keychain: two
+devices with the same draw (a copied backup) still write under two
+different peer ids.
+→ [Book, appendix B (operators)](https://doc.rust-lang.org/book/appendix-02-operators.html)
+
+## Reading the same bits as another type: `to_le_bytes` / `from_le_bytes`
+SQLite stores signed integers (`i64`), but a Loro peer id is a `u64`.
+`u64::from_le_bytes(draw.to_le_bytes())` turns the `i64` into its 8
+bytes, then reads those bytes back as a `u64`: the bits are unchanged,
+only how they are read changes, so no number is lost (a cast with `as`
+would do the same here, but says less clearly that it is on purpose).
+In Python: `int.from_bytes(n.to_bytes(8, "little", signed=True), "little")`.
+
+In Atelier: `crdt_snapshots.writer_draw` holds the draw this way.
+→ [`u64::from_le_bytes`](https://doc.rust-lang.org/std/primitive.u64.html#method.from_le_bytes), [Book ch. 3.2 (integer types)](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-types)

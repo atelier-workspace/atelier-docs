@@ -31,7 +31,7 @@ when, is in [the history](history.md); the words are defined in the
   | Page | 18 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
   | Whiteboard | 3 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 17 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Database layout | 23 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
