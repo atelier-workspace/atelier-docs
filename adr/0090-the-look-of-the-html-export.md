@@ -15,7 +15,8 @@
   index), `export/html_files/blocks.rs` (the blocks as a tree),
   `export/html_files/values.rs` (property values),
   `export/html_files/views.rs` (tables, boards, galleries, tabs),
-  `export/html_files/style.css`.
+  `export/html_files/style.css`, and `export/mod.rs` (the rows' covers
+  of a gallery among a page's attachments).
 
 ## Context
 
@@ -97,9 +98,8 @@ agreed before the code.
 - Text colours, highlights, per-callout icons and image captions are
   not exported: the app doesn't keep them yet. They will come with
   them.
-- A gallery card shows its row's cover only when that image is already
-  among the attachments of the page being written; making every
-  gallery cover an attachment needs a change to how a file's links are
-  gathered (`export/mod.rs`), left for later.
+- A page drawing a database in a gallery writes its rows' covers
+  among its attachments (`export/mod.rs`, `links_for`), so the cards
+  show them even when the rows' pages aren't exported.
 - A whiteboard keeps its own light colours in dark mode: its shapes'
   colours are drawn for a light background.
