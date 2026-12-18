@@ -282,8 +282,7 @@ kept in the keychain, per workspace, never in `workspace.db`.
   page stays open with its cursor brought back inside it
   (`Page::caret_within`), or another page opens if it was deleted. Each
   save that wrote something tells the service. Quitting stops it first.
-  Settings › Sync shows this device's id, the devices synced with, and
-  why a device was refused. The network libraries log only their
+  Settings › Sync shows the devices and why a device was refused. The network libraries log only their
   warnings. The macOS bundle declares the Bonjour service and why the
   app uses the local network.
 
@@ -306,9 +305,22 @@ kept in the keychain, per workspace, never in `workspace.db`.
   waits (`Workspace::is_waiting_for_its_pages`), and the workspace never
   gets the welcome pages.
 
-**Not built yet:** the list of paired devices (names, "Remove this
-device": any device that proves the key syncs), joining from Settings
-when a workspace is already open, and the sync state near the sidebar.
+- **The list of devices** ([ADR 0087](../adr/0087-the-workspace-s-list-of-devices.md);
+  core `workspace/sync_devices.rs`, desktop `editor/sync_settings.rs`).
+  A Loro map `devices` in the workspace's document, synced: each device
+  by the public half of its sync secret (`SyncDeviceId`), with a name
+  and whether it was removed. A device names itself with the computer's
+  name the first time it syncs; Settings › Sync renames it, lists the
+  others ("Connected" or "Not around") and removes one ("Remove", then
+  "Remove for good"). After the proof, each device asks the app whether
+  the other was removed (`SyncRequest::IsRemoved`); a removed device is
+  sent `SyncMessage::Removed`, refused, stops syncing and says so. A
+  line at the sidebar's foot says where the sync stands ("Synced with
+  MacBook", "No other device around") and opens Settings › Sync.
+
+**Not built yet:** joining from Settings when a workspace is already
+open, and Settings › Sync's hints when no device is ever found
+(ADR 0083 §9).
 An asset is sent whole, in one packet: fine up to the 50 MB a file may
 weigh, to revisit for the cloud folder.
 
