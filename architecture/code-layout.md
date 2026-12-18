@@ -81,6 +81,7 @@ atelier-core/
 │   │   ├── mod.rs          Workspace: the index, loaded documents, edit_page, save_changes
 │   │   ├── store.rs        PageStore trait, StoreError, MemoryPageStore
 │   │   ├── sync_copies.rs  check_sync_copies: saved documents compared with their Loro copies
+│   │   ├── sync_exchange.rs  changes with another device: versions, changes_for, receive_changes
 │   │   ├── history.rs      undo and redo (ADR 0005)
 │   │   ├── links.rs        how a parent lists a child: page block, card, row, top level
 │   │   ├── moving.rs       moving and copying documents in the tree
@@ -106,6 +107,7 @@ atelier-core/
 │   │   ├── backup.rs       BackupFolder, restore_backup (ADR 0032)
 │   │   ├── page_versions.rs the history of a page (ADR 0079)
 │   │   ├── crdt_copies.rs  the Loro copy of each document, written at each save (ADR 0082)
+│   │   ├── sync_exchange.rs the copies' versions, the changes another device lacks, merging
 │   │   └── migrations/     upgrading an older workspace, one file per layout (ADR 0037)
 │   ├── crdt/               documents as Loro documents, for sync (ADR 0082)
 │   │   ├── mod.rs

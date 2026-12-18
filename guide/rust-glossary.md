@@ -1362,3 +1362,18 @@ instead of reading garbage
 ([Book ch. 4.3, slices](https://doc.rust-lang.org/book/ch04-03-slices.html),
 [`TryInto`](https://doc.rust-lang.org/std/convert/trait.TryInto.html)).
 In Python, `int.from_bytes` would take any length without complaint.
+
+## Removing the start of a list: `rposition` and `drain(..=index)`
+`iter().rposition(test)` is `position` from the end: the index of the
+**last** item that passes the test, `None` if none does. `vec.drain(range)`
+takes the items of `range` out of the vector (the Book's ch. 8.1 shows
+ranges as slices: `..=index` is "from the start up to `index`, included")
+and returns them as an iterator; dropped at once, it simply removes them.
+In JavaScript: `findLastIndex`, then `array.splice(0, index + 1)`.
+
+In Atelier: when another device changed a document, the undo history
+forgets the last step that would put it back and every step before it
+(`UndoHistory::forget_steps_touching`): `rposition` finds that step,
+`drain(..=last_touching)` drops it with the older ones, and the newer
+steps stay.
+→ [`Iterator::rposition`](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.rposition), [`Vec::drain`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.drain), [Book ch. 8.1 (vectors)](https://doc.rust-lang.org/book/ch08-01-vectors.html)

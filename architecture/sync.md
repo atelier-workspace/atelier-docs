@@ -79,6 +79,7 @@ app read the copy and removes `page_content`. Until then:
 
 - a copy that can't be opened is started again from the document at its
   next save, rather than failing the save;
+- local-only documents (ADR 0081) and undo as changes are not done.
 
 **This device's peer id** (ADR 0083 §3). Each device writes a
 workspace's copies with its own Loro peer id (`DevicePeerId`), one per
@@ -100,7 +101,6 @@ the same peer id and counter with other content, and the devices that
 received the first one would silently keep it and drop the second.
 Sending only what the database holds makes a counter never mean two
 things.
-- local-only documents (ADR 0081) and undo as changes are not done.
 
 **A whiteboard in Loro.** A movable list of element ids, in the order of
 the model (the order of the board's sub-documents in the sidebar), one
@@ -169,6 +169,61 @@ at random, and writes in its log what differs and in what (documents,
 blocks, elements, order, strokes, property values, favourites, fields,
 missing, unreadable), never their text. The app reads the copy only once these checks have
 stayed silent through daily use.
+
+**Exchanging changes** (`workspace::sync_exchange`, no transport yet).
+Two devices catch up in three moves, all in the core's public API:
+
+1. each tells the other its `SyncVersions` (`Workspace::sync_versions`):
+   for each document, which changes it holds (a Loro version vector).
+   They are read from the saved bytes' headers, without opening any copy:
+   12 ms for 2,000 documents;
+2. each sends the `SyncChanges` the other lacks
+   (`Workspace::changes_for`): it saves first, then opens only the copies
+   the other lacks something of; the workspace's own document goes first;
+3. each merges what it received (`Workspace::receive_changes`).
+
+Receiving saves first, then, **in one transaction**, merges the changes
+into the copies and saves again every document they changed, read back
+from its merged copy: the saved documents never lag behind their copies,
+and `page_content` stays what the app reads. Saved again: the documents
+whose copy changed, those whose node changed (place, title, icon, Bin
+date), new ones, the databases whose rows changed; those the tree no
+longer holds are deleted. The workspace then reads its index again, reads
+again the documents it had open, and repairs what holds between
+documents: a mention or a link of a document that is gone, a page block
+or a card of a document now elsewhere (it goes), or of one now here (it
+is added at the end). The repairs are saved like any edit, so the other
+device gets them at the next exchange. Measured on 2,000 pages: a whole
+workspace received in 150 ms, one edit in 9 ms.
+
+Decided while writing it, most of them found by a test that makes two
+devices do anything in any order and checks they end up the same:
+
+- **Undo forgets** the steps that would put back a document another
+  device changed, and the steps before them (undoing them would skip
+  it). Undo as changes (ADR 0082 §6) will do better.
+- **A device may receive changes built on a copy it deleted since it
+  told its version** (the two devices keep working during an exchange).
+  It doesn't save them: its next version no longer names the document,
+  and the other device then sends it whole.
+- **A document the tree lists without its copy here is not saved yet**,
+  nor anything under it: starting a copy for it would number this
+  device's changes from zero again. It comes with the next exchange.
+  Meanwhile its parent's page block goes, and comes back at the end.
+- **A document in the Bin whose parent is deleted for good goes to the
+  top level** at once (it came back there anyway): the tree holds no
+  document under one that is gone.
+- **An id two devices put in the same list at once** (a block moved into
+  the same page) is read once, in its first place, and the next save
+  removes the other.
+
+**Not solved yet: a copy started again.** A document deleted for good
+loses its copy; if it comes back on this device (undo right after, before
+quitting) or its copy is started again because it can't be read, the new
+copy numbers this device's changes from zero, as the old one did. Other
+devices that hold the old one would mix them up. To settle before the
+transport: keep a trace of a deleted copy's counters, or write a copy
+started again under a peer id of its own.
 
 ## The first transport: the local network
 
