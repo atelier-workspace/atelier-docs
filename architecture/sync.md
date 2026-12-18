@@ -252,7 +252,8 @@ kept in the keychain, per workspace, never in `workspace.db`.
   them; any device opened with the recovery phrase gets the same, and so
   does a device that only has the phrase (`JoiningWorkspace::sync_keys`).
 - **The packets** (core, `workspace/sync_packet.rs`). A `SyncMessage`
-  (`About`, `Versions`, `Changes` or `ChangesSaved`) is sealed behind a header in
+  (`About`, `Versions`, `Changes`, `ChangesSaved`, `WantAssets` or
+  `Asset`) is sealed behind a header in
   clear: `ATSY`, the packet format, the sender's layout. The header is
   authenticated with the message, and the layout is compared only once
   the packet is opened: a device at another layout is refused
@@ -286,6 +287,14 @@ kept in the keychain, per workspace, never in `workspace.db`.
   warnings. The macOS bundle declares the Bonjour service and why the
   app uses the local network.
 
+- **Images and files** (assets). They never change, so they travel
+  apart from the documents, by id. After each merge, and when a
+  connection starts, a device asks for the assets its documents use and
+  it lacks (`Workspace::missing_assets`, `WantAssets`); the other gives
+  them (`Workspace::assets_for`), read by the service off the app's
+  thread, one `Asset` packet each. The receiver keeps only an asset one
+  of its documents uses and it lacks (`Workspace::receive_asset`). The
+  editor draws again an image that was drawn empty while missing.
 - **Joining** (core `storage/folder.rs`, `atelier-sync`, desktop
   `join_screen.rs`). The onboarding's first screen offers "Join its
   workspace"; the phrase screen takes the 24 words
@@ -299,8 +308,9 @@ kept in the keychain, per workspace, never in `workspace.db`.
 
 **Not built yet:** the list of paired devices (names, "Remove this
 device": any device that proves the key syncs), joining from Settings
-when a workspace is already open, assets (images, files), and the sync
-state near the sidebar.
+when a workspace is already open, and the sync state near the sidebar.
+An asset is sent whole, in one packet: fine up to the 50 MB a file may
+weigh, to revisit for the cloud folder.
 
 ## Limits to accept and document
 
