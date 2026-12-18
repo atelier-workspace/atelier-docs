@@ -102,6 +102,12 @@ when, is in [the history](history.md); the words are defined in the
   layout 18, after the page history's 17; the URL block, link cards; also the cover's "Link" tab, and a pill with
   alignment, resizing, saving and details on images and files). Next: the page's "…" menu. The Mermaid block is set
   aside (see [what Atelier doesn't have](../product/features/not-planned.fr.md)).
+- **Built: the Atelier file** ([ADR 0091](../adr/0091-the-atelier-file.md)),
+  for 0.0.11: "Atelier" in the export window writes one `.atelier` file,
+  and the import window's "Atelier" tab brings it back, here or in another
+  workspace, with new ids. Later: opening a `.atelier` file from Finder,
+  and a `.atelier` file per release in the core's fixtures from the first
+  release.
 - The crash test of upgrades
   (`a_process_killed_while_upgrading_leaves_the_workspace_old_or_new`)
   fails now and then, also without any change: its kills don't always
