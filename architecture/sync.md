@@ -314,9 +314,15 @@ kept in the keychain, per workspace, never in `workspace.db`.
   others ("Connected" or "Not around") and removes one ("Remove", then
   "Remove for good"). After the proof, each device asks the app whether
   the other was removed (`SyncRequest::IsRemoved`); a removed device is
-  sent `SyncMessage::Removed`, refused, stops syncing and says so. A
-  line at the sidebar's foot says where the sync stands ("Synced with
-  MacBook", "No other device around") and opens Settings › Sync.
+  sent `SyncMessage::Removed`, refused, stops syncing and says so.
+- **The sync's icon and panel** ([ADR 0088](../adr/0088-the-sync-icon-and-its-panel.md);
+  desktop `editor/sync_panel.rs`). An icon next to Settings in the
+  sidebar's footer: synced, syncing, looking for devices, or an issue.
+  Its panel lists the devices ("Seen 2 hours ago", kept on this device
+  only: `Workspace::sync_device_seen`) and the last transfers, which
+  `atelier-sync` tells (`SyncEvent::Transferring`, `Transferred`). A
+  connection ends after 12 seconds of silence (heartbeat every 3), so
+  a device that left the network shows as gone quickly.
 
 **Not built yet:** joining from Settings when a workspace is already
 open, and Settings › Sync's hints when no device is ever found

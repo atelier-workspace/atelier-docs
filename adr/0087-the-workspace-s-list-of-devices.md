@@ -8,6 +8,8 @@
 - **Revises**: [ADR 0083](0083-sync-on-the-local-network.md) (where the
   paired devices are kept: `sync_peers` held only version vectors).
 - **Implementation**: done (2026-12-18).
+- **Revised by**: [ADR 0088](0088-the-sync-icon-and-its-panel.md) (the
+  line at the sidebar's foot becomes an icon with a panel).
 
 ## Context
 

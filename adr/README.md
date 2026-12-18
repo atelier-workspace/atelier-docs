@@ -53,7 +53,8 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0084 | [A writer of its own for each copy](0084-a-writer-of-its-own-for-each-copy.md) | 2026-12-18 | accepted |
 | 0085 | [The sync packets and the exchange, as built](0085-sync-packets-and-exchange-as-built.md) | 2026-12-18 | accepted; revised by [0086](0086-joining-a-workspace-with-the-recovery-phrase.md) |
 | 0086 | [Joining a workspace with the recovery phrase](0086-joining-a-workspace-with-the-recovery-phrase.md) | 2026-12-18 | accepted |
-| 0087 | [The workspace's list of devices](0087-the-workspace-s-list-of-devices.md) | 2026-12-18 | accepted |
+| 0087 | [The workspace's list of devices](0087-the-workspace-s-list-of-devices.md) | 2026-12-18 | accepted; revised by [0088](0088-the-sync-icon-and-its-panel.md) |
+| 0088 | [The sync's icon and its panel](0088-the-sync-icon-and-its-panel.md) | 2026-12-18 | accepted |
 | 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
 | 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 
