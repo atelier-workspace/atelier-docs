@@ -24,8 +24,8 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0002 | [Several repositories in one GitHub organization](0002-multiple-repositories.md) | 2026-10-25 | accepted |
 | 0006 | [GPUI from Zed's repository, pinned to one commit](0006-gpui-from-zed-repository.md) | 2026-10-31 | accepted; revised on 2026-11-23 (fonts) |
 | 0009 | [No data migrations before the first release](0009-no-migrations-before-first-release.md) | 2026-11-19 | accepted; revised by [0037](0037-data-migrations-from-the-first-release.md) |
-| 0036 | [The release cycle, an open window then a freeze](0036-release-cycle-open-window-and-freeze.md) | 2026-11-30 | accepted; revised by [0043](0043-official-versions-and-local-release-candidates.md) |
-| 0037 | [Data migrations from the first release](0037-data-migrations-from-the-first-release.md) | 2026-11-30 | accepted; revised by [0039](0039-several-versions-of-atelier-and-one-workspace.md) |
+| 0036 | [The release cycle, an open window then a freeze](0036-release-cycle-open-window-and-freeze.md) | 2026-11-30 | accepted; revised by [0043](0043-official-versions-and-local-release-candidates.md), [0092](0092-0-1-0-without-a-freeze.md) |
+| 0037 | [Data migrations from the first release](0037-data-migrations-from-the-first-release.md) | 2026-11-30 | accepted; revised by [0039](0039-several-versions-of-atelier-and-one-workspace.md), [0092](0092-0-1-0-without-a-freeze.md) |
 | 0038 | [Updating the app, and one HTTP client](0038-updating-the-app.md) | 2026-11-30 | accepted; revised by [0039](0039-several-versions-of-atelier-and-one-workspace.md), [0043](0043-official-versions-and-local-release-candidates.md) |
 | 0039 | [Several versions of Atelier and one workspace](0039-several-versions-of-atelier-and-one-workspace.md) | 2026-12-03 | accepted; revised by [0043](0043-official-versions-and-local-release-candidates.md) |
 | 0040 | [A public website, in its own repository](0040-public-website.md) | 2026-12-03 | accepted |
@@ -33,6 +33,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0050 | [Release notes](0050-release-notes.md) | 2026-12-05 | accepted |
 | 0058 | [The roadmap in three versions, and no tasks](0058-the-roadmap-in-three-versions.md) | 2026-12-10 | accepted |
 | 0066 | [Installing from a terminal](0066-installing-from-a-terminal.md) | 2026-12-14 | accepted |
+| 0092 | [0.1.0 is released from `proto`, without a freeze](0092-0-1-0-without-a-freeze.md) | 2026-12-18 | accepted |
 
 ## Storage, safety and saving
 
