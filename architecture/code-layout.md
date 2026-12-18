@@ -202,7 +202,8 @@ atelier-desktop/
 │   │   │   text_field
 │   │   ├── backups, export_screen, import_screen, import_dialog
 │   │   ├── sync            the sync service started, answered, told of saves; this device named (ADR 0083, 0087)
-│   │   ├── sync_settings   Settings › Sync (devices, "Remove") and the line at the sidebar's foot
+│   │   ├── sync_settings   Settings › Sync: the switch, this device's name, the devices, "Remove"
+│   │   ├── sync_panel      the sync's icon in the sidebar's footer and its panel (ADR 0088)
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
 │   │   └── test_support    UI tests in GPUI's test window
 │   ├── navigation.rs       back and forward between documents, the place each step returns to (ADR 0049)
