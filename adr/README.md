@@ -57,6 +57,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0088 | [The sync's icon and its panel](0088-the-sync-icon-and-its-panel.md) | 2026-12-18 | accepted |
 | 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
 | 0090 | [The look of the HTML export](0090-the-look-of-the-html-export.md) | 2026-12-18 | accepted |
+| 0091 | [The Atelier file, to move documents between workspaces](0091-the-atelier-file.md) | 2026-12-18 | accepted |
 | 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 
 ## Pages and the editor

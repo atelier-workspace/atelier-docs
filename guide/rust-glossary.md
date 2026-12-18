@@ -1484,3 +1484,20 @@ In Atelier: after an import, `in_parallel` fetches the covers kept on
 the web four at a time, and gives the results back in the order of the
 pages (`editor/page_cover.rs`).
 → [Book ch. 16.1 (threads)](https://doc.rust-lang.org/book/ch16-01-threads.html), [Book ch. 16.3 (`Mutex`)](https://doc.rust-lang.org/book/ch16-03-shared-state.html), [`std::thread::scope`](https://doc.rust-lang.org/std/thread/fn.scope.html)
+
+## An enum with a big variant: `Box<T>` inside a variant
+A value of an enum takes the room of its biggest variant, whichever
+variant it holds. When one variant is much bigger than another, clippy
+(`large_enum_variant`) asks to put the big one in a `Box`: the value
+then holds only a pointer, and the content lives on the heap. Matching
+works as before; a field is reached through the box without writing
+anything more. The Book's chapter on `Box<T>` says the same: a box is
+for data whose size would otherwise make a type big or unknown. In
+Blueprints: a variable that holds a reference to an actor rather than
+the whole actor.
+
+In Atelier: an `ImportJob` either converts another app's export or
+copies an Atelier file (`ImportWork::Converting(Box<Conversion>)` and
+`ImportWork::Copying(Box<AtelierFileImport>)`, `workspace/importing.rs`
+in the core).
+→ [Book ch. 15.1 (`Box<T>`)](https://doc.rust-lang.org/book/ch15-01-box.html), [Book ch. 6.1 (enums)](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html)

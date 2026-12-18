@@ -52,6 +52,12 @@ date, est dans [l'historique](../roadmap/history.md).
   d'une page, versions nommées, fenêtre pour regarder et restaurer. Pas
   encore fusionné ; le bouton du menu « … » viendra avec le menu.
 
+- **Le fichier Atelier** ([ADR 0091](../adr/0091-the-atelier-file.md)),
+  pour la 0.0.11 : « Atelier » dans la fenêtre d'export écrit un seul
+  fichier `.atelier`, que l'onglet « Atelier » de la fenêtre d'import
+  ramène, ici ou dans un autre workspace, avec de nouveaux ids et sans
+  rien perdre.
+
 ## La suite
 
 La [feuille de route](../roadmap/README.md) tient en trois versions
