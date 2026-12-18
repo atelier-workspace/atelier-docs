@@ -199,6 +199,7 @@ atelier-desktop/
 │   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail, growth,
 │   │   │   text_field
 │   │   ├── backups, export_screen, import_screen, import_dialog
+│   │   ├── sync            the sync service started, answered, told of saves; Settings › Sync (ADR 0083)
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
 │   │   └── test_support    UI tests in GPUI's test window
 │   ├── navigation.rs       back and forward between documents, the place each step returns to (ADR 0049)
@@ -213,7 +214,7 @@ atelier-desktop/
 │   │   ├── paper           how the sheet and the Paper are drawn
 │   │   └── fonts, layout, blocks, menus, whiteboard  the sizes
 │   ├── fonts.rs            the fonts shipped with the app
-│   ├── preferences.rs      this device's preferences (tint, appearance, window buttons, auto snap)
+│   ├── preferences.rs      this device's preferences (tint, appearance, window buttons, auto snap, sync)
 │   ├── page_icons.rs, icon_search.rs  the icon catalogue and its search
 │   ├── window_frame.rs     the window's frame on Linux
 │   ├── app_log.rs          the log file and the crash mark (ADR 0020)

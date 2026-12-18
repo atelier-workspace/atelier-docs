@@ -269,10 +269,25 @@ kept in the keychain, per workspace, never in `workspace.db`.
   (an edit goes over both ways; another workspace's device is refused),
   and, with `--ignored`, two services that find each other by mDNS.
 
-**Not built yet:** the app's side (Settings › Sync, starting the
-service, this device's iroh key in the keychain), the list of paired
-devices (any device that proves the workspace is synced with, until
-joining exists), joining a workspace, and assets (images, files).
+- **The app** (desktop, `editor/sync.rs`). The editor starts the
+  service as its window opens, unless Settings › Sync is off on this
+  device (`sync_on_local_network` in the preferences). This device's
+  secret is in the keychain (`KeyVault::device_sync_secret`, entry
+  `sync-secret-<workspace id>`). The service's events are read every
+  100 ms on the interface's thread; after changes are merged, the open
+  page stays open with its cursor brought back inside it
+  (`Page::caret_within`), or another page opens if it was deleted. Each
+  save that wrote something tells the service. Quitting stops it first.
+  Settings › Sync shows this device's id, the devices synced with, and
+  why a device was refused. The network libraries log only their
+  warnings. The macOS bundle declares the Bonjour service and why the
+  app uses the local network.
+
+**Not built yet:** the list of paired devices (any device that proves
+the workspace is synced with, until joining exists), joining a
+workspace (the second device opens a backup with the recovery phrase
+meanwhile), assets (images, files), and the sync state near the
+sidebar.
 
 ## Limits to accept and document
 

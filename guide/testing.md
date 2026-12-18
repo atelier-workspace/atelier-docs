@@ -241,6 +241,38 @@ search to its budget:
 cargo bench --bench search        # in atelier-core
 ```
 
+## Sync between two devices
+
+- **Automated**: `atelier-core/atelier-sync/tests/two_devices.rs` starts
+  two sync services on one computer, joined by a real connection: an
+  edit goes over both ways, a device of another workspace is refused.
+  `cargo test -p atelier-sync -- --ignored` also lets two services find
+  each other by mDNS (it needs a network that lets mDNS through).
+- **Two app windows on one computer**: open the same workspace from two
+  folders, each with its own device identity:
+
+  ```bash
+  cargo run -- --workspace /tmp/atelier-sync-a --insecure-dev-keys
+  # quit, then copy the folder and drop the first device's identity
+  cp -R /tmp/atelier-sync-a /tmp/atelier-sync-b
+  rm /tmp/atelier-sync-b/insecure-dev-keys/peer-id-* /tmp/atelier-sync-b/insecure-dev-keys/sync-secret-*
+  cargo run -- --workspace /tmp/atelier-sync-a --insecure-dev-keys &
+  cargo run -- --workspace /tmp/atelier-sync-b --insecure-dev-keys
+  ```
+
+  Both logs say `sync: connected to …` within a few seconds.
+- **Two computers** (until joining exists): on the first, make a backup
+  (Settings › Backups) of a test workspace opened with
+  `--workspace /tmp/atelier-sync-test`. On the second, put that file in
+  an empty folder under the name `workspace.db`, and run
+  `cargo run -- --workspace <that folder>`: the app asks for the
+  recovery phrase, and the workspace opens. Both builds must come from
+  the same commit. Use a
+  test workspace. If they don't find each other: Settings › Sync says
+  what this device sees; on Linux, the firewall must let mDNS (UDP port
+  5353) and the app's own UDP port through; macOS asks once whether
+  Atelier may find devices on the local network.
+
 ## Saved data
 
 Saved pages (`atelier-core/src/storage/format.rs`) are tested against everything
