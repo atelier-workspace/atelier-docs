@@ -1,6 +1,9 @@
 # ADR 0033: The command registry and keyboard layouts
 
 - **Status**: accepted (2026-11-30)
+- **Revised by**: [ADR 0089](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md)
+  (a symbol typed alone, like `+` on a whiteboard, is bound to its
+  character, never adapted).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0027](0027-searching-content.md) (the omnisearch and
   its filters), [ADR 0030](0030-block-menu-from-the-keyboard.md) (Cmd+/,

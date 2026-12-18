@@ -181,6 +181,17 @@ holding the most cards) and is marked by a small accent cross. Going back
 to it glides there at 100 %; scrolling or pinching stops the glide. Both the board and the page
 under it are kept in memory while it is shown (`set_pages_in_view`).
 
+How the view moves
+([ADR 0089](../adr/0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md)):
+`board_scroll` turns a scroll into a move or a zoom. A scroll by pixels
+comes from a trackpad and moves the board (Cmd zooms); a scroll by lines
+comes from a mouse's wheel and zooms (Shift and Option move). Space held
+while the board has the keyboard, or the middle button, starts a
+`BoardGesture::Pan` (`whiteboard_panning.rs`): the camera follows the
+pointer, and `board_hand_cursor` sets the open or closed hand over the
+whole window. `+`, `-` and `0` are commands of the registry that zoom by
+the steps of `theme::WHITEBOARD_ZOOM_STEPS`.
+
 ## The command registry
 
 Every action with a shortcut is a line of `commands::COMMANDS`: its GPUI

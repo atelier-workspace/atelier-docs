@@ -125,6 +125,17 @@ board est le milieu de la zone qui a le plus de cartes, pour ne jamais se
 perdre ; une petite croix discrète, couleur d'accent, le marque et suit
 les cartes quand elles bougent. Le design du menu est provisoire.
 
+Ajouté le 18 décembre 2026
+([ADR 0089](../../adr/0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md)) :
+le board se parcourt aussi **à la souris et au clavier**. Espace tenu
+montre une main : glisser déplace alors le board, quoi qu'il y ait dessous
+(en écrivant, Espace tape une espace) ; glisser avec le bouton du milieu
+fait de même. La molette zoome autour du pointeur (Shift + molette déplace
+de côté, Option + molette de haut en bas) ; le trackpad, lui, défile
+toujours. **+** et **-** zooment par paliers autour du milieu de la vue,
+**0** revient à 100 %, sur tous les claviers (AZERTY, QWERTY, QWERTZ).
+Limite connue : sous Linux X11, un pavé tactile zoome au lieu de défiler.
+
 **Whiteboard et fond de l'app** (✅ décidé le 22 novembre 2026, animations à
 tester) :
 
@@ -221,7 +232,12 @@ jusqu'à Échap ou V.
 | Survoler un élément | montre les points d'où tirer une flèche |
 | Lâcher dans le vide une flèche tirée d'un élément | cherche quoi poser au bout ([ADR 0073](../../adr/0073-the-end-of-an-arrow-and-texts-that-fit.md)) |
 | Approcher une flèche d'un point | l'accroche, avec un retour haptique sur le trackpad |
-| Zoomer au trackpad (pincer, ou ⌘ et défiler) | un clic très léger chaque fois que la grille de points change d'écart |
+| Zoomer au trackpad (pincer, ou ⌘ et défiler) ou à la molette | un clic très léger chaque fois que la grille de points change d'écart (rien à la souris : le trackpad seul le joue) |
+| **Espace** + glisser, ou glisser avec le **bouton du milieu** | déplace le board (main ouverte, puis fermée) |
+| Molette, ⌘ + molette | zoome autour du pointeur |
+| Shift + molette, Option + molette | déplace de côté, de haut en bas |
+| **+**, **-** | zoome, dézoome par paliers (10, 25, 50, 75, 100, 150, 200, 300, 400 %) |
+| **0** | revient à 100 % |
 | ⌘⇧↑, ⌘⇧↓ | premier plan, arrière-plan |
 | **F** | cadre la sélection, ou revient au centre du board |
 | V T R O A L S P H E | pointeur, texte, carré, cercle, flèche, ligne, section, crayon, surligneur, gomme |

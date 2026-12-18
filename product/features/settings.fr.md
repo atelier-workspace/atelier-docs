@@ -97,7 +97,8 @@
   (« dark », « notion », « remind »…). La liste des raccourcis a maintenant
   des sections « Writing », « Moving », « Selecting » et « Deleting », puis
   « Typing shortcuts » (les raccourcis Markdown, `/` et `@`) et « Mouse and
-  trackpad » (les gestes de retour et d'avance)
+  trackpad » (les gestes de retour et d'avance, et depuis le 18 décembre
+  2026 ceux qui déplacent et zooment un whiteboard)
 - Notifications (son, mode silencieux…)
 
 ## Où vivent les paramètres
