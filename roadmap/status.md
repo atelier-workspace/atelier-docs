@@ -147,13 +147,13 @@ when, is in [the history](history.md); the words are defined in the
   but no test reproduces it.
 - An image replaced or removed stays in the database until the app quits
   (ADR 0022).
-- The Notion import drops a cover that is a web address (the images of
-  Notion's own gallery, `https://app.notion.com/images/page-cover/…`), and
-  doesn't say so in the report. Covers uploaded in Notion are files of
-  the export and are not affected (to check on a real export). To fix
-  later: at least report it. The app can now fetch an image from an
-  address ([ADR 0080](../adr/0080-linked-images.md), the core still has no
-  network), and the cover's "Link" tab uses it: this import can too.
+- Covers of a Notion import kept on the web are fetched by the app after
+  the import, four at a time, framed as in Notion (its
+  `object-position`); the notice names the pages whose cover couldn't be
+  fetched, and the report notes a cover the export left out (tried on a
+  real export of 74 pages, 2026-12-18: 67 of 69 web covers arrived, the 2
+  others are refused by their servers). A failed cover is not kept for a
+  later try.
 - Linked images: a server name that answers with a public address to the
   app's check and a private one when the connection is made (DNS
   rebinding) is not stopped; it needs a resolver of our own in the HTTP
