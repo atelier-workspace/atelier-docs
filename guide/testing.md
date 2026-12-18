@@ -261,17 +261,17 @@ cargo bench --bench search        # in atelier-core
   ```
 
   Both logs say `sync: connected to …` within a few seconds.
-- **Two computers** (until joining exists): on the first, make a backup
-  (Settings › Backups) of a test workspace opened with
-  `--workspace /tmp/atelier-sync-test`. On the second, put that file in
-  an empty folder under the name `workspace.db`, and run
-  `cargo run -- --workspace <that folder>`: the app asks for the
-  recovery phrase, and the workspace opens. Both builds must come from
-  the same commit. Use a
-  test workspace. If they don't find each other: Settings › Sync says
-  what this device sees; on Linux, the firewall must let mDNS (UDP port
-  5353) and the app's own UDP port through; macOS asks once whether
-  Atelier may find devices on the local network.
+- **Joining from a second computer**: on the first, open a test
+  workspace whose phrase you have (the onboarding shows it). On the
+  second, start Atelier on an empty folder; on the welcome screen choose
+  "Already use Atelier on another computer? Join its workspace", and type
+  the 24 words. A development build goes straight there with
+  `cargo run -- --workspace /tmp/atelier-sync-join --join`. Both builds
+  must come from the same commit. If nothing is found: check the words
+  (another valid phrase finds no device), Settings › Sync on the first
+  computer, and on Linux the firewall (mDNS is UDP port 5353; the app
+  uses a UDP port of its own too). macOS asks once whether Atelier may
+  find devices on the local network.
 
 ## Saved data
 

@@ -163,6 +163,7 @@ atelier-desktop/
 │   ├── main.rs             entry point: log, startup, fonts, shortcuts, the window
 │   ├── startup.rs          which workspace opens, where it lives on disk
 │   ├── key_screens.rs      the recovery phrase screens, restoring a missing database
+│   ├── join_screen.rs      joining a workspace: looking for a device, receiving the pages (ADR 0086)
 │   ├── commands/           the command registry (ADR 0033)
 │   │   ├── mod.rs          COMMANDS, bind_keys, shortcut labels
 │   │   ├── keyboard.rs     KeyboardLayout: adapting shortcuts to the layout

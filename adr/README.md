@@ -51,7 +51,8 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0082 | [Storing documents in Loro, for sync](0082-storing-documents-in-loro.md) | 2026-12-17 | accepted; revised by [0083](0083-sync-on-the-local-network.md) |
 | 0083 | [Sync on the local network, the first transport](0083-sync-on-the-local-network.md) | 2026-12-17 | accepted; revised by [0084](0084-a-writer-of-its-own-for-each-copy.md), [0085](0085-sync-packets-and-exchange-as-built.md) |
 | 0084 | [A writer of its own for each copy](0084-a-writer-of-its-own-for-each-copy.md) | 2026-12-18 | accepted |
-| 0085 | [The sync packets and the exchange, as built](0085-sync-packets-and-exchange-as-built.md) | 2026-12-18 | accepted |
+| 0085 | [The sync packets and the exchange, as built](0085-sync-packets-and-exchange-as-built.md) | 2026-12-18 | accepted; revised by [0086](0086-joining-a-workspace-with-the-recovery-phrase.md) |
+| 0086 | [Joining a workspace with the recovery phrase](0086-joining-a-workspace-with-the-recovery-phrase.md) | 2026-12-18 | accepted |
 | 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
 | 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 

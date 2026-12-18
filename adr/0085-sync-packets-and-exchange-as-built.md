@@ -8,6 +8,8 @@
 - **Revises**: [ADR 0083](0083-sync-on-the-local-network.md) §4 (the
   packet's header), §5 (the proof is an HMAC, not a signature) and §6
   (what is sent after a save).
+- **Revised by**: [ADR 0086](0086-joining-a-workspace-with-the-recovery-phrase.md)
+  (the sync keys no longer use the workspace's id; the `About` message).
 - **Implementation**: done (2026-12-18), but for the app's side.
 
 ## Context
