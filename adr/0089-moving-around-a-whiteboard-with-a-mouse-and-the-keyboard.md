@@ -1,6 +1,7 @@
 # ADR 0089: Moving around a whiteboard with a mouse and the keyboard
 
-- **Status**: accepted (2026-12-18)
+- **Status**: accepted (2026-12-18); revised the same day (the wheel's
+  zoom, see the end)
 - **Deciders**: Alexandre, Claude
 - **Revises**: [ADR 0033](0033-command-registry-and-keyboard-layouts.md)
   (a symbol typed alone is never adapted to the layout),
@@ -149,3 +150,14 @@ Option 1 each time, and rule 2 for the symbols (Alexandre's choices,
   always zoom in away from you, if that turns out to be wanted.
 - `+` on a German keyboard and Shift+= on a US one run the same command:
   the label shows `+`.
+
+## Revision (2026-12-18): one notch per event
+
+Tried with a Logitech MX Master 3 on macOS's own driver, the wheel's zoom
+was far too fast. macOS speeds a quick turn of a wheel up: a slow notch
+comes as about one line, a flick as ten lines or more in one event, so
+×1.15 a line jumped ×4 at once. A wheel's event now zooms by one notch at
+most, ×1.1 (`wheel_zoom`: its lines are kept between −1 and 1, a part of a
+notch zooming by part of a step). Turning faster still zooms faster, as
+the wheel sends more events, in step with how far it turns. Moving with
+Shift or Option keeps the system's speed, like a page.

@@ -114,7 +114,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0077 | [The capsule follows the tabs, pills with room and matching corners](0077-the-capsule-follows-the-tabs.md) | 2026-12-15 | accepted |
 | 0078 | [Whiteboard previews in pages](0078-whiteboard-previews-in-pages.md) | 2026-12-15 | accepted |
 | 0080 | [Images shown from a web address](0080-linked-images.md) | 2026-12-17 | accepted |
-| 0089 | [Moving around a whiteboard with a mouse and the keyboard](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md) | 2026-12-18 | accepted |
+| 0089 | [Moving around a whiteboard with a mouse and the keyboard](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md) | 2026-12-18 | accepted; revised on 2026-12-18 (the wheel's zoom) |
 
 ## Navigation, search and the window
 
