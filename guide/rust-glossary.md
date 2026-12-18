@@ -1433,6 +1433,19 @@ frames); a request carries a `oneshot` for its answer (`Reply`); a save
 reaches every connection through a `broadcast`.
 → [Book ch. 16.2 (message passing)](https://doc.rust-lang.org/book/ch16-02-message-passing.html), [tokio::sync](https://docs.rs/tokio/latest/tokio/sync/index.html)
 
+## Slow work off the async threads: `tokio::task::spawn_blocking`
+An async task must never block its thread (reading a big file, a long
+computation): the other tasks of that thread would wait. The Book's
+ch. 17 explains that async code shares a few threads between many tasks;
+`spawn_blocking` runs a closure on a separate pool of threads made for
+blocking work, and gives back a future of its result.
+In Blueprints: an async node that runs on another thread and fires its
+"Completed" pin; in JavaScript: handing work to a Web Worker.
+
+In Atelier: the sync service reads an image another device asked for
+with `spawn_blocking`, so that the connection keeps answering meanwhile.
+→ [Book ch. 17 (async)](https://doc.rust-lang.org/book/ch17-00-async-await.html), [tokio::task::spawn_blocking](https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html)
+
 ## Waiting for whichever comes first: `tokio::select!`
 `select!` waits on several futures at once and runs the branch of the
 first one ready; the others are dropped. A future dropped halfway must

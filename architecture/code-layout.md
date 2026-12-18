@@ -81,6 +81,7 @@ atelier-core/
 │   │   ├── mod.rs          Workspace: the index, loaded documents, edit_page, save_changes
 │   │   ├── store.rs        PageStore trait, StoreError, MemoryPageStore
 │   │   ├── sync_copies.rs  check_sync_copies: saved documents compared with their Loro copies
+│   │   ├── sync_devices.rs  the workspace's list of devices: names, removals (ADR 0087)
 │   │   ├── sync_exchange.rs  changes with another device: versions, changes_for, receive_changes
 │   │   ├── sync_packet.rs  SyncMessage sealed into a packet, and opened (ADR 0083 §4)
 │   │   ├── history.rs      undo and redo (ADR 0005)
@@ -200,7 +201,8 @@ atelier-desktop/
 │   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail, growth,
 │   │   │   text_field
 │   │   ├── backups, export_screen, import_screen, import_dialog
-│   │   ├── sync            the sync service started, answered, told of saves; Settings › Sync (ADR 0083)
+│   │   ├── sync            the sync service started, answered, told of saves; this device named (ADR 0083, 0087)
+│   │   ├── sync_settings   Settings › Sync (devices, "Remove") and the line at the sidebar's foot
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
 │   │   └── test_support    UI tests in GPUI's test window
 │   ├── navigation.rs       back and forward between documents, the place each step returns to (ADR 0049)
