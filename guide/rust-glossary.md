@@ -1470,3 +1470,17 @@ In Atelier: `atelier-core` holds `atelier-sync`, so that the network's
 dependencies (iroh, tokio) never enter the core; `scripts/check.sh`
 checks it.
 → [Book ch. 14.3 (Cargo workspaces)](https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html)
+
+## Threads that borrow: `std::thread::scope`
+`thread::spawn` starts a thread that may outlive the function that
+started it, so it must own (`move`) everything it uses. Inside
+`thread::scope`, every thread started is joined before the scope ends:
+the threads may borrow the function's values (a list, a counter)
+without copying them. Each slot of results sits behind its own `Mutex`,
+and an `AtomicUsize` hands out the next item to take, without a lock.
+In Blueprints: several tasks started at once, then a "wait for all".
+
+In Atelier: after an import, `in_parallel` fetches the covers kept on
+the web four at a time, and gives the results back in the order of the
+pages (`editor/page_cover.rs`).
+→ [Book ch. 16.1 (threads)](https://doc.rust-lang.org/book/ch16-01-threads.html), [Book ch. 16.3 (`Mutex`)](https://doc.rust-lang.org/book/ch16-03-shared-state.html), [`std::thread::scope`](https://doc.rust-lang.org/std/thread/fn.scope.html)
