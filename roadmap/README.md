@@ -10,12 +10,14 @@ itself (vision, features) is described in
 **[Where we are](status.md)**: how to pick the work up again, the saved
 formats, the releases. **[History](history.md)**: everything built so far,
 by date, with its decision.
+**[Linux: to do](linux-todo.md)**: proposals to make the app start on
+every distribution, waiting for a decision.
 
 ## The versions
 
-| Version | Focus | State (2026-12-10) |
+| Version | Focus | State (2026-12-17) |
 |---|---|---|
-| [v0](v0.md) | The app used every day, on one computer | 🚧 Most of it built; left: favourite pages (next), whiteboard basics, a basic table block, the first freeze |
+| [v0](v0.md) | The app used every day, on one computer | 🚧 Everything built, whiteboards and tables included; left: using it every day, then the first freeze |
 | [v1](v1.md) | Finishing, sync, whiteboards, web covers, page history, new blocks, Linux notifications, several workspaces | Not started |
 | [v2](v2.md) | The iPad, per-page sandboxed AI | Not started |
 

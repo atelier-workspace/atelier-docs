@@ -136,14 +136,29 @@ page's sheet ([ADR 0025](../adr/0025-whiteboard-skeleton.md)).
 
 ```mermaid
 flowchart LR
-    WV["WhiteboardView<br/>id · camera · selected_cards"] -->|"reads"| WB["Workspace::whiteboard(id)<br/>cards and their places"]
-    WV -->|"drag a card"| MV["move_whiteboard_card(s)"]
-    WV -->|"toolbar: new page,<br/>database, whiteboard"| NEW["create the document<br/>+ its card"]
-    WV -->|"cards' menu"| ACT["Collapse to page · Move to ·<br/>Move to Bin"]
-    MV --> EW["Workspace::edit_whiteboard"]
-    NEW --> EW
-    ACT --> CORE["collapsing.rs · moving.rs · trash.rs"]
+    P["a press on the canvas"] --> G["whiteboard_gestures"]
+    G -->|"element_at"| WB["Whiteboard (core)"]
+    G -->|"while dragging"| PV["preview: a changed copy"]
+    G -->|"on release, one undo step"| EW["Workspace::edit_whiteboard"]
+    T["whiteboard_tools<br/>the tool in hand"] --> G
+    WB --> D["DrawnBoard<br/>order and strokes' triangles,<br/>kept between frames"]
+    PV --> D
+    D --> DR["whiteboard_elements · documents ·<br/>text · strokes"]
 ```
+
+Elements hear no press themselves: the canvas asks the core what is under
+the pointer, so what is drawn in front is what is taken. While a gesture
+runs, the window draws a copy of the board with the change applied; strokes
+are shared, so the copy costs little. Escape forgets the copy
+([ADR 0067](../adr/0067-elements-on-a-whiteboard.md)).
+
+A text being typed lives in a field and is written on the board when the
+field is left: a press elsewhere, Escape, another document, quitting.
+
+Whatever goes over every stroke is kept until the board changes (the
+drawing order, the triangles, the board centre): a frame must not cost more
+on a big board. `--stress-whiteboard [strokes]` opens a generated one
+([performance](performance.md)).
 
 The camera (where the view is, and its zoom) is remembered per board for
 the session (`whiteboard_cameras`), not saved.
@@ -165,6 +180,17 @@ core (`Whiteboard::centre`: the square of two by two patches of the canvas
 holding the most cards) and is marked by a small accent cross. Going back
 to it glides there at 100 %; scrolling or pinching stops the glide. Both the board and the page
 under it are kept in memory while it is shown (`set_pages_in_view`).
+
+How the view moves
+([ADR 0089](../adr/0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md)):
+`board_scroll` turns a scroll into a move or a zoom. A scroll by pixels
+comes from a trackpad and moves the board (Cmd zooms); a scroll by lines
+comes from a mouse's wheel and zooms (Shift and Option move). Space held
+while the board has the keyboard, or the middle button, starts a
+`BoardGesture::Pan` (`whiteboard_panning.rs`): the camera follows the
+pointer, and `board_hand_cursor` sets the open or closed hand over the
+whole window. `+`, `-` and `0` are commands of the registry that zoom by
+the steps of `theme::WHITEBOARD_ZOOM_STEPS`.
 
 ## The command registry
 
@@ -201,3 +227,5 @@ measurements and what they changed are in [performance](performance.md).
 | Opening a page | < 50 ms |
 | Memory at rest (average workspace) | < 150 MB |
 | Cmd+K search | < 30 ms |
+| Scrolling a page with whiteboard previews (`--stress-previews 12 --scroll-test`, one preview in four of a 20,000-stroke board) | no late frame at 60 Hz; worst frame < 25 ms |
+| Memory with 12 such previews | < 250 MB (a preview of an ordinary board adds about 5 MB) |

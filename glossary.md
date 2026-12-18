@@ -16,7 +16,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Document** | Anything that has a title and a place in the tree: a **page**, a **database** or a **whiteboard**. "Document" covers all three; say "page" only for a page. | `DocumentId`, `DocumentKind` | document |
 | **Page** | A document made of blocks, written from top to bottom. | `Page`, `DocumentKind::Page` | page |
 | **Database** | A document showing pages (its rows) through views. It holds a data source and its own views. | `Database`, `DocumentKind::Database` | base de données |
-| **Whiteboard** | A document that is an infinite canvas holding cards. Not a page: it has no blocks. | `Whiteboard`, `DocumentKind::Whiteboard` | whiteboard |
+| **Whiteboard** | A document that is an infinite canvas holding elements and strokes. Not a page: it has no blocks. | `Whiteboard`, `DocumentKind::Whiteboard` | whiteboard |
 | **Sub-document** (sub-page, sub-database, sub-whiteboard) | A document whose parent is another document. | `DocumentInfo::parent` | sous-document (sous-page…) |
 | **Top level** | The documents with no parent, listed first in the sidebar. | | premier niveau |
 | **Tree** | All the documents and their parents, as the sidebar shows them. | the index | arbre |
@@ -24,12 +24,24 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Block** | One piece of a page: a paragraph, a heading, a list item, a to-do, an image… Blocks nest in blocks. | `Block`, `BlockKind` | bloc |
 | **Page block** | The block that lists a sub-document inside its parent page and opens it when clicked. Deleting it moves the sub-document to the Bin. | `BlockKind::Page` | bloc-page |
 | **View block** | A block showing a database in a page, through views of its own. The database lives elsewhere: deleting the block never touches it. | `BlockKind::DatabaseView` | bloc de vue |
-| **Card** | A sub-document placed on a whiteboard, at a spot of the canvas. The card is what makes the document a child of the whiteboard. On a database's gallery or board, a row shown as a card is also called a card. | `WhiteboardCard` | carte |
+| **Whiteboard preview** | A block showing a whiteboard, or one of its scenes, in a frame of a page. The board lives elsewhere: deleting the block never touches it; it counts as a mention of the board. | `BlockKind::WhiteboardEmbed`, `EmbedFrame` | aperçu de whiteboard |
+| **Simple table** | A grid of plain text cells, in a page (`/table`) or on a whiteboard, with an optional header row. It has no properties and no rows that open: a database does that. | `TextTable`, `BlockKind::Table` | tableau simple |
+| **Card** | A sub-document placed on a whiteboard, at a spot of the canvas. The card is what makes the document a child of the whiteboard. On a database's gallery or board, a row shown as a card is also called a card. | `ElementKind::Document`, `DocumentCard` | carte |
+| **Element** | Anything placed on a whiteboard except what is drawn by hand: a card, a link, a shape, a text, a section, an arrow, a table, an image or a file. | `WhiteboardElement`, `ElementKind` | élément |
+| **Link** (on a whiteboard) | An element showing a document that lives elsewhere. Removing it never touches the document. | `ElementKind::Link` | lien |
+| **Section** | A titled frame on a whiteboard, always under the rest. What lies inside moves with it. | `ElementKind::Section` | section |
+| **Arrow**, **line** | What joins two elements or two points of a whiteboard, with a label. Its ends follow the elements that hold them. | `Connector` | flèche, ligne |
+| **Stroke** | One line drawn by hand with the pen or the highlighter. Strokes are saved by **tile**, a square of the canvas. | `Stroke`, `Tile` | trait, tuile |
+| **Scene** | A named group of things on a whiteboard, invisible on it. A click in the list of scenes, or on a link to it in a page (written from the `@` menu), frames them. | `Scene`, `TextStyle::Scene` | scène |
+| **Auto snap** | The end of an arrow released near a dot of an element holds on it. Can be turned off on each device. | `arrows_snap`, `Whiteboard::anchors_near` | aimantation (« Auto snap ») |
+| **Linked pages** | The documents joined to the open page by an arrow of a whiteboard, listed under its last block. | `Workspace::linked_pages` | pages liées (« Linked pages ») |
 | **Board centre** | The middle of the part of a whiteboard holding the most cards, marked by a small cross. The zoom menu's button brings the view back to it, so nobody gets lost on the canvas. It moves as the cards move. | `Whiteboard::centre` | centre du board |
 | **Mention** | A link to a document written in the text (`@Page`). | `TextStyle::Mention` | mention |
 | **Backlinks** | The pages that mention the open page, listed under its last block. | `Workspace::backlinks` | rétroliens (« Backlinks ») |
 | **Icon**, **cover** | A document's emoji or symbol; a page's image or pattern above its title. | `PageIcon`, `PageCover` | icône, couverture |
 | **Toast** | A short message at the bottom of the window saying what was just done, which leaves by itself. Errors go to the notice bar. | `Toast` | toast |
+| **URL block** | A web address on its own line, drawn as a link; a click opens it. Reached by "Turn into" only (a pasted address becomes a link in the text); a linked image turns into one. | `BlockKind::Url` | bloc URL |
+| **Linked image** | An image shown from a web address: the block keeps the address, a light copy for offline, and on request the full-size copy. | `BlockKind::LinkedImage` | image liée |
 | **Asset** | An image or file kept, encrypted, inside the workspace's database. | `AssetId`, table `assets` | fichier joint |
 
 ## Databases
@@ -56,6 +68,8 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Bin** | Where deleted documents wait until restored or deleted for good. "Move to Bin", "Empty Bin". | `move_to_trash`, `empty_trash` | corbeille (« Bin ») |
 | **Undo step** | What one Cmd+Z takes back. | `EditKind`, `history.rs` | étape d'annulation |
 | **Actor** | Who made a change: the user, an import, or a named agent. Every undo step has one ([ADR 0063](adr/0063-who-made-a-change.md)). | `Actor` | acteur |
+| **Version** (of a page) | A complete copy of a page as it was saved at some moment, with its time and its actor, kept so the page can be looked at and restored. Can be **named**. Never "revision" or "snapshot" in the app ([ADR 0079](adr/0079-page-history.md)). | `VersionSummary`, `page_versions` | version |
+| **Page history** | The panel listing a page's versions by day, with a read-only preview and "Restore". | `OpenPageHistory` | historique de la page |
 | **Saving** | Writing the changed documents to the database, alone: a second after the last change (five at most while typing), and when quitting. | `Workspace::save_changes` | enregistrement |
 | **Backup** | An encrypted copy of the whole workspace, made automatically every day, that the recovery phrase opens anywhere. | `BackupFolder` | sauvegarde |
 | **Export** | A copy of documents as Markdown, CSV or HTML, **not encrypted**, to read them elsewhere. | `ExportJob` | export |
@@ -71,6 +85,8 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Update channel** | Which releases the updater offers: **Stable**, or **Release candidates** (each `-rc.N`, then the release). | | canal de mise à jour |
 | **Recovery phrase** | The 24 words that open the workspace on any computer: the key is computed from them. | `RecoveryPhrase` | phrase de récupération |
 | **Workspace key** | The key that encrypts the workspace; kept in the system keychain. | `WorkspaceKey`, `KeyVault` | clé du workspace |
+| **Sync** | Keeping a workspace the same on several devices: each device sends its changes, encrypted, and merges the others' block by block ([ADR 0081](adr/0081-sync-first-choices.md)). Not built yet. | | synchronisation (synchro) |
+| **Local only** | A block or document whose content stays on the device that has it: sync carries the setting, never the content. Working name, to confirm with the interface. | | local uniquement |
 
 ## The interface
 
@@ -97,7 +113,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Toast** | Very short, discreet feedback that goes in a second or two, with no button: "Copied". Not built yet. | | toast |
 | **Notification card** | A card in the window's corner that tells about something new, with a title, a line of text and maybe a button: "Atelier was updated · 0.1.0 → 0.2.0 · What's new". It goes after 30 seconds unless the pointer came on it, then stays until closed. Not for problems, which go in the notice bar. | `notification_card.rs` | carte de notification |
 | **Onboarding** | The screens of a new workspace's first launch, in a small window, above the others until first used: welcome, appearance, import, then the recovery phrase explained, shown and checked (updates to come). It ends by opening the editor. | `onboarding.rs` | accueil au premier lancement |
-| **Haptic feedback** | The small click a Force Touch trackpad plays under the finger: when a drop line moves, when a swipe is armed. | `haptics.rs` | retour haptique |
+| **Haptic feedback** | The small click a Force Touch trackpad plays under the finger: when a drop line moves, when an arrow snaps to a dot, when a swipe is armed. | `haptics.rs` | retour haptique |
 
 ## Project words
 

@@ -2,7 +2,7 @@
 
 - **Status**: accepted (2026-11-29)
 - **Deciders**: Alexandre, Claude
-- **Revised by**: [ADR 0064](0064-exporting-databases-for-obsidian-bases.md) (a `.base` file per database, callouts, dates).
+- **Revised by**: [ADR 0064](0064-exporting-databases-for-obsidian-bases.md) (a `.base` file per database, callouts, dates); [ADR 0090](0090-the-look-of-the-html-export.md) (the HTML export's look: blocks as a tree, views drawn in the page).
 - **Builds on**: [ADR 0003](0003-encrypted-local-database.md) (one
   encrypted database), [ADR 0007](0007-saving-pages.md) (the key computed
   from the recovery phrase, "Export a backup"),

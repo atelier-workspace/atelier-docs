@@ -28,6 +28,7 @@ atelier-core/
 │   ├── ids.rs              BlockId, DocumentId, WorkspaceId, PropertyId, AssetId, ViewId…
 │   ├── caret.rs            Caret: the cursor position in a page
 │   ├── text.rs             cursor movement inside text (graphemes, words)
+│   ├── text_table.rs       TextTable: the cells of a simple table, in a page or on a whiteboard (ADR 0074)
 │   ├── dates.rs            CalendarDate, TimeOfDay: dates in the text, reading typed dates
 │   ├── markdown.rs         blocks as Markdown, and back (clipboard, export)
 │   ├── clipboard.rs        copied blocks: Markdown for other apps, exact blocks for Atelier
@@ -46,6 +47,7 @@ atelier-core/
 │   │   ├── equations.rs    inline equations
 │   │   ├── dates.rs        dates in the text (@tomorrow)
 │   │   ├── images.rs       image and file blocks
+│   │   ├── tables.rs       simple tables: placing one, changing its cells
 │   │   ├── appearance.rs   PageIcon, PageCover
 │   │   ├── database_views.rs  the databases a page shows through view blocks
 │   │   └── invariants.rs   the rules every page respects (validate)
@@ -65,12 +67,23 @@ atelier-core/
 │   │   ├── sort.rs, filter.rs, date_filter.rs  which rows a view shows, in which order
 │   │   ├── board.rs        a board's columns
 │   │   ├── rows.rs         the manual order of rows
-│   │   └── invariants.rs   DatabaseError and validate
+│   │   ├── invariants.rs   DatabaseError and validate
+│   │   └── merged.rs       a database from its sync copy's parts, repaired after a merge
 │   ├── whiteboard/
-│   │   └── mod.rs          Whiteboard, WhiteboardCard, the canvas (ADR 0025)
+│   │   ├── mod.rs          Whiteboard, its centre (ADR 0025)
+│   │   ├── element.rs      WhiteboardElement and its kinds (ADR 0067)
+│   │   ├── connector.rs    arrows, and the path they take
+│   │   ├── outline.rs      the lines shapes and arrowheads are drawn with
+│   │   ├── editing.rs      moving, resizing, layers, copies, scenes
+│   │   ├── strokes.rs      what is drawn by hand, in tiles (ADR 0068)
+│   │   └── geometry.rs     points, sizes and rectangles of the canvas
 │   ├── workspace/
 │   │   ├── mod.rs          Workspace: the index, loaded documents, edit_page, save_changes
 │   │   ├── store.rs        PageStore trait, StoreError, MemoryPageStore
+│   │   ├── sync_copies.rs  check_sync_copies: saved documents compared with their Loro copies
+│   │   ├── sync_devices.rs  the workspace's list of devices: names, removals (ADR 0087)
+│   │   ├── sync_exchange.rs  changes with another device: versions, changes_for, receive_changes
+│   │   ├── sync_packet.rs  SyncMessage sealed into a packet, and opened (ADR 0083 §4)
 │   │   ├── history.rs      undo and redo (ADR 0005)
 │   │   ├── links.rs        how a parent lists a child: page block, card, row, top level
 │   │   ├── moving.rs       moving and copying documents in the tree
@@ -79,6 +92,7 @@ atelier-core/
 │   │   ├── collapsing.rs   "Collapse to page" (ADR 0028)
 │   │   ├── trash.rs        the Bin (ADR 0011)
 │   │   ├── whiteboards.rs  creating, opening and changing whiteboards
+│   │   ├── board_elements.rs  links, removing and pasting cards, linked pages
 │   │   ├── databases.rs    databases in the workspace: rows, cells, open_database
 │   │   ├── database_views.rs  view blocks (ADR 0023)
 │   │   ├── assets.rs       images and files; closing and tidying up (ADR 0022)
@@ -92,17 +106,29 @@ atelier-core/
 │   │   ├── format.rs       versioned bytes of pages, whiteboards and values (postcard)
 │   │   ├── sqlite.rs       SqlitePageStore: the encrypted database, the FTS5 index
 │   │   ├── folder.rs       a workspace on disk: lock, keys file, every state of the folder
-│   │   └── backup.rs       BackupFolder, restore_backup (ADR 0032)
+│   │   ├── backup.rs       BackupFolder, restore_backup (ADR 0032)
+│   │   ├── page_versions.rs the history of a page (ADR 0079)
+│   │   ├── crdt_copies.rs  the Loro copy of each document, written at each save (ADR 0082)
+│   │   ├── sync_exchange.rs the copies' versions, the changes another device lacks, merging
+│   │   └── migrations/     upgrading an older workspace, one file per layout (ADR 0037)
+│   ├── crdt/               documents as Loro documents, for sync (ADR 0082)
+│   │   ├── mod.rs
+│   │   ├── shared.rs       the Loro document, ordered ids, versioned values, errors
+│   │   ├── page.rs         PageCrdt: a page written as changes, merged by block, read back
+│   │   ├── whiteboard.rs   WhiteboardCrdt: merged by element and stroke, repaired when read
+│   │   └── workspace.rs    WorkspaceCrdt: the tree of documents, names, favourites, settings
 │   ├── crypto/
 │   │   ├── key.rs          WorkspaceKey
 │   │   ├── phrase.rs       RecoveryPhrase: 24 words, the key is computed from them
 │   │   ├── keys_file.rs    KeysFile: workspace id and key check (never the key)
+│   │   ├── sync_keys.rs    SyncKeys: the keys of the packets and of the proof, derived from the key
 │   │   └── vault.rs        KeyVault: the system keychain, or memory/files for tests
 │   ├── search/
 │   │   └── mod.rs          search words, filters, excerpts (ADR 0027)
-│   ├── export/             ExportJob: Markdown, CSV, HTML (ADR 0032), `.base` files (ADR 0064)
+│   ├── export/             ExportJob: Markdown, CSV, HTML (ADR 0032, 0090), `.base` files (ADR 0064)
 │   │   ├── plan.rs         where each document goes, relative links
 │   │   ├── markdown_files.rs, html_files.rs, values.rs
+│   │   ├── html_files/     blocks as a tree, property values, views, style.css (ADR 0090)
 │   │   └── tests.rs
 │   ├── import/             reading other apps' exports (ADR 0024)
 │   │   ├── reader.rs       ImportReader: what a format's reader provides
@@ -122,7 +148,13 @@ atelier-core/
 │   └── fixtures/workspaces/  one golden workspace per release, never deleted
 ├── examples/               make_golden_workspace.rs, run at each release candidate
 ├── benches/                criterion benchmarks
-└── scripts/check.sh        every check before a commit
+├── atelier-sync/           the second crate: the network (ADR 0083 §2), never in the core
+│   ├── src/lib.rs          SyncService, SyncEvent, SyncRequest
+│   ├── src/service.rs      the service's thread, finding devices (mDNS), what the app hears
+│   ├── src/connection.rs   one connection: hello, proof, then the exchange of packets
+│   ├── src/frames.rs       the bytes on a connection, cut into frames
+│   └── tests/two_devices.rs  two devices over a real connection on this computer
+└── scripts/check.sh        every check before a commit (both crates)
 ```
 
 ## atelier-desktop
@@ -133,6 +165,7 @@ atelier-desktop/
 │   ├── main.rs             entry point: log, startup, fonts, shortcuts, the window
 │   ├── startup.rs          which workspace opens, where it lives on disk
 │   ├── key_screens.rs      the recovery phrase screens, restoring a missing database
+│   ├── join_screen.rs      joining a workspace: looking for a device, receiving the pages (ADR 0086)
 │   ├── commands/           the command registry (ADR 0033)
 │   │   ├── mod.rs          COMMANDS, bind_keys, shortcut labels
 │   │   ├── keyboard.rs     KeyboardLayout: adapting shortcuts to the layout
@@ -150,21 +183,28 @@ atelier-desktop/
 │   │   ├── side_panel.rs   the side panel: the parked pane, opening, closing, drawing it (ADR 0048)
 │   │   ├── text and blocks: caret_motion, code_edges, text_styles, link_editor,
 │   │   │   inline_objects, mentions, equation_editor, equation_render,
-│   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images
+│   │   │   equation_blocks, date_editor, image_blocks, file_blocks, decoded_images,
+│   │   │   table_blocks
 │   │   ├── selecting and moving: block_selection, block_drag, block_flash,
 │   │   │   block_menu, text_menu, drag_label, edge_scroll
 │   │   ├── databases: table, cell_editing, property_menu, column_resize,
 │   │   │   row_selection, view_menu, view_sorts, view_filters, view_cache,
 │   │   │   gallery, board, card_drag, inline_database
-│   │   ├── whiteboard_view  a whiteboard: canvas, cards, selection (ADR 0025)
+│   │   ├── whiteboard_view  a whiteboard: its state, its camera, its layers on screen
+│   │   ├── whiteboard_*    gestures, tools, elements, documents, text, strokes,
+│   │   │   menu, style_bar, clipboard, scenes (ADR 0067, ADR 0068)
+│   │   ├── linked_pages    "Linked pages" under a page
 │   │   ├── whiteboard_zoom  a whiteboard's zoom menu, board centre and its cross
 │   │   ├── sidebar, sidebar_motion, sidebar_folds, sidebar_drag,
 │   │   │   sidebar_keyboard, document_drop, workspace_name, material, emoji_colors
 │   │   ├── menus and panels: menu, page_menu, page_palette, omnisearch,
 │   │   │   settings, shortcuts_screen, tooltip, notice, trash (the Bin),
-│   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail,
+│   │   │   icon_picker, cover_picker, cover_pattern, page_cover, hover_trail, growth,
 │   │   │   text_field
 │   │   ├── backups, export_screen, import_screen, import_dialog
+│   │   ├── sync            the sync service started, answered, told of saves; this device named (ADR 0083, 0087)
+│   │   ├── sync_settings   Settings › Sync: the switch, this device's name, the devices, "Remove"
+│   │   ├── sync_panel      the sync's icon in the sidebar's footer and its panel (ADR 0088)
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
 │   │   └── test_support    UI tests in GPUI's test window
 │   ├── navigation.rs       back and forward between documents, the place each step returns to (ADR 0049)
@@ -179,7 +219,7 @@ atelier-desktop/
 │   │   ├── paper           how the sheet and the Paper are drawn
 │   │   └── fonts, layout, blocks, menus, whiteboard  the sizes
 │   ├── fonts.rs            the fonts shipped with the app
-│   ├── preferences.rs      this device's preferences (tint, appearance, window buttons)
+│   ├── preferences.rs      this device's preferences (tint, appearance, window buttons, auto snap, sync)
 │   ├── page_icons.rs, icon_search.rs  the icon catalogue and its search
 │   ├── window_frame.rs     the window's frame on Linux
 │   ├── app_log.rs          the log file and the crash mark (ADR 0020)

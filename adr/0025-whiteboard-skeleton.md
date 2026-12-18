@@ -2,6 +2,8 @@
 
 - **Status**: accepted (2026-11-29). Every step done the same day.
 - **Deciders**: Alexandre, Claude
+- **Extended by**: [ADR 0067](0067-elements-on-a-whiteboard.md) (elements),
+  [ADR 0068](0068-strokes-on-a-whiteboard.md) (strokes).
 - **Builds on**: [ADR 0004](0004-pages-and-block-tree.md) (one
   `DocumentId` for every document, the light index),
   [ADR 0005](0005-undo-with-page-snapshots.md) (undo),

@@ -6,7 +6,7 @@ The journal of every speed and memory measurement, oldest first, with
 what each one changed. The targets are the performance budget of the
 [desktop interface](desktop-interface.md#performance-budget). Every
 benchmark option (`--bench`, `--stress`, `--stress-databases`,
-`--scroll-test`, `--typing-test`, `--timings`) is described in the
+`--stress-previews`, `--scroll-test`, `--typing-test`, `--timings`) is described in the
 `atelier-desktop` README.
 
 ## Pages: virtualization (2026-10-30 and 31)
@@ -175,3 +175,213 @@ background.
 added.) An image block now takes its real height once its image is read,
 a moment after it first appears; the editor then remembers that size for
 the session.
+
+## Whiteboards with thousands of strokes (2026-12-14)
+
+`--stress-whiteboard <strokes> --scroll-test` goes down the board, zooms
+all the way out, back in, and up again (release; one of every element, 100
+joined shapes, then the strokes).
+
+The first version drew every stroke with all its points at any zoom, about
+155 vertices each. Panning at 100 % was smooth, but seen from afar a frame
+needed up to 345 MB, above the 256 MB the renderer takes: **the frame was
+not drawn at all**. A scroll test that only pans doesn't see it. What
+changed:
+
+- strokes are drawn at five **levels of detail**, never more than half a
+  pixel away from the real line, and their triangles are made the first
+  time they are seen at a level;
+- opaque strokes of one colour that follow each other are one path;
+- the board centre and the drawing order are kept until **the board**
+  changes, not the workspace: typing in the side panel recomputed both at
+  each key.
+
+| | Before | After |
+|---|---|---|
+| Frames refused by the renderer, 20,000 strokes | 95 | 0 |
+| Late frames out of 600 | 245 | 1 (33 ms, when the farthest level is first made) |
+| Opening the board | 125 ms | 107 ms |
+| A key typed beside the board, at 100 % (test window) | 8.0 ms | 2.8 ms |
+| A key typed beside the board, all zoomed out (test window) | 34.8 ms | 5.6 ms |
+
+With 100,000 strokes: no frame refused, 1 late, opening in 394 ms. The
+core's own figures are in
+[ADR 0068](../adr/0068-strokes-on-a-whiteboard.md#measures).
+
+## Whiteboard previews in a page (2026-12-15)
+
+`--stress-previews <n> --scroll-test` (release, Apple M4, 60 Hz screen)
+scrolls down a page of `n` previews, each followed by 30 paragraphs. Each
+preview shows the whole of its own board (100 joined shapes and 1,500
+strokes); every fourth one shows the big board of `--stress-whiteboard`
+(20,000 strokes, shared by those previews). Measured as it is first built
+([ADR 0078](../adr/0078-whiteboard-previews-in-pages.md)), nothing was
+changed afterwards.
+
+| Previews | Late frames out of 600 | Worst | Memory after the test |
+|---|---|---|---|
+| 1 (its own board) | not measured | | 153 MB |
+| 3 (its own boards) | not measured | | 164 MB |
+| 4 (one of them the big board) | 1 (#49) | 33 ms | not measured |
+| 12 (3 of them the big board) | 3 (#49, #129, #209) | 33 ms | 534 MB |
+| 40 (10 of them the big board) | 7 of the 10 reached | 33 ms | 681 MB |
+
+For comparison, the big board opened full size
+(`--stress-whiteboard 20000`) takes 755 MB. The page with 12 previews is
+displayed 370 ms after launch, of which 187 ms are the generated workspace.
+
+**What it shows:**
+
+- A preview of an ordinary board costs nothing visible: no late frame
+  while the ones with 1,500 strokes go by, and about 6 MB each.
+- Every late frame is the first sight of a preview of the **big board**,
+  one frame of 33 ms (two refreshes) each time. The three previews share one
+  board but each keeps its own drawn copy, so the second and third first
+  sights are as slow as the first.
+- The memory comes from those copies of the big board (the strokes' levels
+  of detail): the 12-previews page holds 534 MB, against 164 MB for three
+  ordinary ones. It is above the 150 MB budget at rest, for a page that is
+  not average on purpose.
+
+**To look at next, in a step of its own:** share the drawn copy (and the
+levels of detail) between the previews of one board, and between a preview
+and the open board; and draw a preview of a very big board with one level
+of detail, as it is never seen closer than its frame.
+
+### Sharing the drawing between previews (2026-12-15)
+
+Where the time went, measured with temporary timers: building the drawing
+of the big board (`DrawnBoard::refresh`, 20,199 strokes) takes 3 ms; making
+the triangles of the 9,100 strokes a preview shows at its zoom takes 18 to
+19 ms, **the first time**, and that was each late frame. Each preview kept
+its own drawing, so the second and third previews of the big board made
+the same triangles again.
+
+Previews of one board now draw with one drawing and one board version
+(`SharedDrawing`, kept by the editor while the page has a preview of that
+board). Same page and test as above, repeated until the figures were
+stable:
+
+| Previews | Late frames: before → after | Memory: before → after |
+|---|---|---|
+| 4 (one of them the big board) | 1 → 1 | not measured → 304 MB |
+| 12 (3 of them the big board) | 3 → 1 | 534 → 505 MB |
+| 40 (10 of them the big board) | 7 → 1 | 681 → 586 MB |
+
+The one late frame left is the very first sight of the big board (33 ms).
+The memory fell only a little: sharing saves the copies, but a preview of
+the big board still draws its 9,100 strokes every frame, and one of them
+alone takes about 140 MB over three ordinary previews (the memory the
+renderer asks for a frame, as in the figures above). The goal of under 300
+MB at 12 previews is **not reached**.
+
+**To look at next, in a step of its own:** draw a preview with a coarser
+level of detail than the board's farthest one (a miniature never shows what
+a tolerance of a third of a pixel keeps), or leave out lines too small to
+see in it. That also changes the open board when it is zoomed far out, so it
+needs its own measurements.
+
+### A coarser level of detail for previews (2026-12-15)
+
+A preview shows a whole board in a small frame, so its lines can pass about
+a pixel from the real ones (a tolerance of 10 canvas units at the zooms up
+to 0.125) instead of a fraction of a pixel. Only the drawing shared by the
+previews uses it: the open board keeps its levels. Measured on the same
+page, release build, 60 Hz:
+
+| Previews | Late frames: before → after | Memory: before → after |
+|---|---|---|
+| 4 | 1 → 0 | 304 → 195 MB |
+| 12 | 1 → 0 | 505 → 216 MB |
+| 40 | 1 → 0 | 586 → 267 MB |
+
+The vertices a preview of the big board draws at zoom 0.1 fell from 163,800
+to 70,626. Tolerances of 20 and 40 gave 54,600 vertices and about 10 MB less
+at 12 previews: not worth the loss of shape. The memory budget of 150 MB at
+rest is still not met by a page with a big board, but a preview now costs
+about 5 MB.
+
+## The page history (2026-12-17)
+
+`cargo bench --bench history` in `atelier-core`, release build, a database
+file ([ADR 0079](../adr/0079-page-history.md)). The save that starts an
+editing session copies the old content once, inside SQLite, in the same
+transaction.
+
+| Save of… | Inside a session | Archiving the old content |
+|---|---|---|
+| a page of 50 blocks | 0.15 ms | 0.22 ms |
+| a page of 10,000 blocks | about 20 ms | about 18 ms (the difference is noise) |
+
+The save of a very big page was already slow before the history; the
+archiving adds nothing measurable to it.
+
+## The Loro copy of each page (2026-12-17)
+
+Same benchmark, after the store started writing the Loro copy of each
+saved page (layout 19, [sync](sync.md)). Each save opens the page's copy
+from its snapshot and rows of changes, compares the page with it and
+writes the difference.
+
+| Save of… (inside a session) | Before | With the Loro copy |
+|---|---|---|
+| a page of 50 blocks | 0.3 ms | 0.7 to 0.8 ms |
+| a page of 10,000 blocks | 15 ms | 22 to 23 ms |
+
+On the big page, half of the added time opens the copy (6 ms) and half
+compares 10,000 blocks with it (4 ms). Folding the rows into the
+snapshot more or less often (every 16, 64 or 256 saves) changes almost
+nothing. A save while typing stays within its budget (3 ms); keeping the
+open copy in memory between saves would remove the opening, and is left
+for the step where the app reads the copy.
+
+## The Loro copy of each whiteboard, and open copies (2026-12-17)
+
+The whiteboards got their copy too (layout 20). Drawing a stroke on a
+board of 20,000 strokes and saving (`cargo bench --bench strokes`) went
+from 4.2 ms to 20 ms: opening that copy from its snapshot takes about
+16 ms, over the 8 ms budget. The store now keeps the last eight copies
+it wrote open between saves (a save that fails closes them):
+
+| Measure | Without copies | Copy opened at each save | Copies kept open |
+|---|---|---|---|
+| draw a stroke and save, 20,000 strokes | 4.2 ms | 20 ms | 5.1 ms |
+| save a page of 50 blocks | 0.3 ms | 0.7 ms | 0.17 ms (noise) |
+| save a page of 10,000 blocks | 14.6 ms | 22.5 ms | 15 ms |
+
+The first save of a document after opening the workspace still opens its
+copy.
+
+## The workspace's Loro copy (2026-12-17)
+
+Layout 21 writes the copy of the workspace's own document (its tree of
+documents, names, favourites) at each save, after the rest.
+
+| Measure | Before | With the workspace's copy |
+|---|---|---|
+| save one edited page, 5,000 pages (`--bench search`) | 0.14 ms | 0.15 ms |
+| save a page of 50 blocks | 0.16 ms | 0.17 ms |
+| draw a stroke and save, 20,000 strokes | 5.1 ms | 5.0 ms |
+| first save after opening, 5,000 documents | — | 11 ms |
+| check of the workspace's copy, 5,000 documents | — | 65 ms |
+
+The first save after opening the workspace opens the copy (once per
+opening, like any copy). A first version found the tree's nodes again
+after each row of changes it opened: that first save grew by 13 ms at
+each opening of the workspace; they are now found once. The check of
+the workspace's copy runs first, inside the 300 ms the app gives the
+check when it quits.
+
+## Databases and rows in their final shape (2026-12-17)
+
+Layout 22 writes each property, view and property value of a row as a
+value of its own. A database of 1,000 rows and 10 properties, measured
+in a test (release build):
+
+| Save of… | Before | After |
+|---|---|---|
+| the 1,000 new rows, first save | 65 ms | 88 ms |
+| one edited cell | 0.2 ms | 0.2 ms |
+| a renamed property (every row's snapshot saved) | 42 to 60 ms | 49 to 57 ms |
+
+Page saves (`--bench history`) don't change.

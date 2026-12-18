@@ -2,7 +2,9 @@
 
 - **Status**: accepted (2026-11-30)
 - **Revised by**: [ADR 0035](0035-a-softer-swipe.md) (the swipe goes
-  when the fingers leave, past an armed point; its arrow resists).
+  when the fingers leave, past an armed point; its arrow resists),
+  [ADR 0089](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md)
+  (a mouse wheel zooms a whiteboard, with the same light click).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0004](0004-pages-and-block-tree.md) (the window's
   back and forward history), [ADR 0010](0010-block-selection.md) and

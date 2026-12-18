@@ -2,17 +2,19 @@
 
 > [Accueil](../README.md) › [Produit](README.fr.md)
 
-Mis à jour le **14 décembre 2026**. Le détail, en anglais, est dans
+Mis à jour le **17 décembre 2026**. Le détail, en anglais, est dans
 [Where we are](../roadmap/status.md) ; tout ce qui a été fait, date par
 date, est dans [l'historique](../roadmap/history.md).
 
 ## La version actuelle
 
-- **`0.0.8`**, publiée le 11 décembre 2026 : une image disque pour macOS et
-  une AppImage pour Linux. L'app installée se met à jour toute seule.
-- **`0.0.9`** est prête sur `proto` (accueil au premier lancement, en-tête
-  des réglages, fichiers `.base` de l'export, signalement de bug), pas encore
-  publiée.
+- **`0.0.9`**, publiée le 14 décembre 2026 (accueil au premier lancement,
+  en-tête des réglages, fichiers `.base` de l'export, signalement de bug) :
+  une image disque pour macOS et une AppImage pour Linux. L'app installée se
+  met à jour toute seule.
+- **`0.0.10`** est sur `proto`, pas encore publiée : les whiteboards, les
+  tableaux simples dans les pages et les aperçus de whiteboard dans une
+  page, fusionnés le 15 décembre 2026. Ses notes de version sont écrites.
 - Chaque version a ses notes, affichées sur le
   [site web](https://atelier-workspace.github.io/atelier-website/)
   ([ADR 0050](../adr/0050-release-notes.md)).
@@ -24,11 +26,16 @@ date, est dans [l'historique](../roadmap/history.md).
 ## Ce que l'app sait faire
 
 - **Des pages** en blocs : titres, listes, toggles, citations, callouts,
-  code, équations, images et fichiers, mentions et rétroliens, la Bin.
+  code, équations, images (y compris depuis une adresse web, avec une
+  copie légère gardée hors ligne) et fichiers, mentions et rétroliens, la
+  Bin.
 - **Des bases de données** : propriétés, vues tableau, galerie et board,
   tris, filtres, bases dans une page, verrouillage, copie de lignes.
 - **Des dates et des rappels**, avec notifications sur macOS.
-- **Des whiteboards** (le squelette : des cartes de documents).
+- **Des whiteboards** : formes avec du texte, flèches, sections, tableaux,
+  images, fichiers, pages et bases montrées par leur contenu, dessin à la
+  main, scènes (qu'une page peut citer depuis le menu `@`), et aperçus d'un
+  board ou d'une scène dans une page.
 - **La navigation** : barre latérale, onglets, panneau latéral, recherche
   (⌘K), gestes du trackpad, raccourcis qui suivent le clavier.
 - **Le look** : un style plat, des teintes, le mode sombre.
@@ -38,17 +45,34 @@ date, est dans [l'historique](../roadmap/history.md).
   une page qu'on garde ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)), avec des
   liens vers les blocs concernés.
 
+## En cours
+
+- **L'historique des pages** est construit sur la branche
+  `feat/page-history` ([ADR 0079](../adr/0079-page-history.md)) : versions
+  d'une page, versions nommées, fenêtre pour regarder et restaurer. Pas
+  encore fusionné ; le bouton du menu « … » viendra avec le menu.
+
+- **Le fichier Atelier** ([ADR 0091](../adr/0091-the-atelier-file.md)),
+  pour la 0.0.11 : « Atelier » dans la fenêtre d'export écrit un seul
+  fichier `.atelier`, que l'onglet « Atelier » de la fenêtre d'import
+  ramène, ici ou dans un autre workspace, avec de nouveaux ids et sans
+  rien perdre.
+
 ## La suite
 
 La [feuille de route](../roadmap/README.md) tient en trois versions
 ([ADR 0058](../adr/0058-the-roadmap-in-three-versions.md)) :
 
 - **v0**, presque finie : les favoris sont faits
-  ([ADR 0061](../adr/0061-favourite-documents.md)) ; restent **les bases
-  des whiteboards** (le prochain chantier : cartes de texte et d'image,
-  flèches), un bloc tableau simple, puis le premier gel et la `0.1.0`.
+  ([ADR 0061](../adr/0061-favourite-documents.md)) ; les whiteboards sont
+  faits et fusionnés dans `proto`
+  ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md)) ; **les tableaux
+  simples** aussi ([ADR 0074](../adr/0074-simple-tables-in-a-page.md)) ;
+  **les aperçus de whiteboard dans une page** aussi
+  ([ADR 0078](../adr/0078-whiteboard-previews-in-pages.md)) ;
+  reste à les utiliser au quotidien, puis le premier gel et la `0.1.0`.
 - **v1** : les finitions (dont l'app macOS signée), la synchro (au moins
-  deux méthodes), les whiteboards complets, les couvertures par lien,
+  deux méthodes), la fin des whiteboards (transitions), les couvertures par lien,
   l'historique des pages, de nouveaux blocs, les notifications sous Linux,
   plusieurs workspaces.
 - **v2** : la version iPad et l'IA cloisonnée par page.

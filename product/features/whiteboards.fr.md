@@ -50,7 +50,7 @@ Dans les blocs d'une page : un bloc peut afficher un whiteboard.
 | | iPad, puis tablette Android | Ordinateur (app desktop) |
 |---|---|---|
 | Créer un whiteboard | ✅ | ✅ |
-| Dessiner, écrire à la main | ✅ (Apple Pencil, stylet) | ❌ pas pour l'instant : pas de tablette graphique sur ordinateur |
+| Dessiner, écrire à la main | ✅ (Apple Pencil, stylet) | ✅ à la souris et au trackpad (revu le 14 décembre 2026) |
 | Voir un whiteboard et s'y déplacer (défiler, zoomer) | ✅ | ✅, y compris les dessins faits sur iPad |
 | Ajouter des blocs, du texte, des liens `@`, des pages | ✅ | ✅ par glisser-déposer |
 | Blocs manuscrits venus de l'iPad | ✅ modifiables | **Contenu non modifiable**, mais on peut les **sélectionner, déplacer, supprimer**, et les **convertir en page de texte** |
@@ -74,7 +74,9 @@ voir l'[étude GPUI](../../research/gpui-evaluation.md).
 **Enregistrement (décidé le 17 novembre 2026) :** un whiteboard est
 enregistré dans la même base chiffrée que les pages, en octets, **découpé en
 tuiles** (des carrés du canevas). Ajouter un trait ne réécrit que la tuile
-touchée, et l'app ne charge que les tuiles visibles : un whiteboard de
+touchée. (Revu le 14 décembre 2026 : toutes les tuiles sont lues à
+l'ouverture, 12 ms pour 20 000 traits, voir
+l'[ADR 0068](../../adr/0068-strokes-on-a-whiteboard.md).) Un whiteboard de
 20 000 traits reste rapide à ouvrir et à enregistrer. Voir le
 [stockage](../storage-and-sync.fr.md) et l'[ADR 0007](../../adr/0007-saving-pages.md).
 
@@ -94,7 +96,7 @@ whiteboard » en bas de la barre latérale (à côté de « nouvelle base ») et
 pincement ou ⌘ + molette zoome autour du pointeur ; un clic sur le titre le
 renomme ; une barre d'outils en bas (« Page », « Database »,
 « Whiteboard ») crée le document au centre de la vue et l'ouvre ; on glisse
-une carte pour la déplacer (⌘Z la remet), un double-clic l'ouvre, et ← (⌘[)
+une carte pour la déplacer (⌘Z la remet), un double-clic l'ouvre (une page, à côté du board), et ← (⌘[)
 ramène au board, cadré comme on l'avait laissé. Glissée jusqu'à l'arbre de
 la barre latérale, une carte quitte le board pour s'y ranger ; une ligne de
 l'arbre lâchée sur le board y devient une carte, à l'endroit du lâcher
@@ -123,6 +125,17 @@ board est le milieu de la zone qui a le plus de cartes, pour ne jamais se
 perdre ; une petite croix discrète, couleur d'accent, le marque et suit
 les cartes quand elles bougent. Le design du menu est provisoire.
 
+Ajouté le 18 décembre 2026
+([ADR 0089](../../adr/0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md)) :
+le board se parcourt aussi **à la souris et au clavier**. Espace tenu
+montre une main : glisser déplace alors le board, quoi qu'il y ait dessous
+(en écrivant, Espace tape une espace) ; glisser avec le bouton du milieu
+fait de même. La molette zoome autour du pointeur (Shift + molette déplace
+de côté, Option + molette de haut en bas) ; le trackpad, lui, défile
+toujours. **+** et **-** zooment par paliers autour du milieu de la vue,
+**0** revient à 100 %, sur tous les claviers (AZERTY, QWERTY, QWERTZ).
+Limite connue : sous Linux X11, un pavé tactile zoome au lieu de défiler.
+
 **Whiteboard et fond de l'app** (✅ décidé le 22 novembre 2026, animations à
 tester) :
 
@@ -144,7 +157,8 @@ tester) :
 - **Ouvrir une page depuis un whiteboard** : dans un panneau latéral, pour
   garder le contexte. C'est la seule exception à la règle du fond neutre.
 - **Vue intégrée vers plein écran** : la vue s'agrandit jusqu'à devenir le
-  fond.
+  fond. ✅ Fait le 15 décembre 2026 pour les aperçus de whiteboard
+  ([ADR 0078](../../adr/0078-whiteboard-previews-in-pages.md)).
 - **Motif et caméra** : le motif est fixe sur une page et suit le zoom sur un
   whiteboard. Le passage de l'un à l'autre ne doit pas faire de saut.
 - **Whiteboard vide** : il affiche ses outils et un titre, et n'est pas gardé
@@ -186,5 +200,129 @@ to »), les supprimer, etc.
   et garde la sélection
   ([ADR 0030](../../adr/0030-block-menu-from-the-keyboard.md)).
 
-Plus tard : ⌘A pour sélectionner toutes les cartes, Espace + glisser pour
-déplacer le canevas à la souris.
+Plus tard : Espace + glisser pour déplacer le canevas à la souris.
+
+## Les whiteboards de la 0.0.10
+
+✅ **Fait le 14 décembre 2026**, fusionné dans `proto` le 15 décembre
+([ADR 0067](../../adr/0067-elements-on-a-whiteboard.md),
+[ADR 0068](../../adr/0068-strokes-on-a-whiteboard.md),
+[ADR 0069](../../adr/0069-scenes-in-pages-and-arrows-that-snap.md)).
+
+**Ce qu'on pose** : formes avec du texte dedans (carré, cercle, losange,
+triangles, pilule, cylindre), texte libre, sections, flèches et lignes
+(courbes par défaut, coudées aux coins arrondis, droites), tableaux simples, images, fichiers, pages,
+bases, whiteboards, et liens vers des documents rangés ailleurs.
+
+**La barre d'outils** : un clic prend l'outil « en main », un clic sur le
+board pose l'élément, un glisser dessine sa taille. On peut aussi glisser
+l'outil depuis la barre. Le crayon, le surligneur et la gomme restent en main
+jusqu'à Échap ou V.
+
+| Geste | Effet |
+|---|---|
+| Clic, Shift+clic | sélectionne, ajoute ou retire |
+| Glisser | déplace, accroché à la grille ; **⌘** maintenu = libre |
+| **Shift** en dessinant ou en redimensionnant, coin ou côté | garde les proportions |
+| **Option** + glisser, ⌘D | duplique |
+| ⌘C, ⌘X, ⌘V | copie, aussi d'un board à l'autre |
+| Flèches, Shift+flèches | déplace de 4, de 18 (un pas de grille) |
+| Double-clic ou Entrée | écrit dans l'élément, ouvre un document |
+| En écrivant : Entrée, Shift+Entrée | termine le texte, va à la ligne |
+| Survoler un élément | montre les points d'où tirer une flèche |
+| Lâcher dans le vide une flèche tirée d'un élément | cherche quoi poser au bout ([ADR 0073](../../adr/0073-the-end-of-an-arrow-and-texts-that-fit.md)) |
+| Approcher une flèche d'un point | l'accroche, avec un retour haptique sur le trackpad |
+| Zoomer au trackpad (pincer, ou ⌘ et défiler) ou à la molette | un clic très léger chaque fois que la grille de points change d'écart (rien à la souris : le trackpad seul le joue) |
+| **Espace** + glisser, ou glisser avec le **bouton du milieu** | déplace le board (main ouverte, puis fermée) |
+| Molette, ⌘ + molette | zoome autour du pointeur |
+| Shift + molette, Option + molette | déplace de côté, de haut en bas |
+| **+**, **-** | zoome, dézoome par paliers (10, 25, 50, 75, 100, 150, 200, 300, 400 %) |
+| **0** | revient à 100 % |
+| ⌘⇧↑, ⌘⇧↓ | premier plan, arrière-plan |
+| **F** | cadre la sélection, ou revient au centre du board |
+| V T R O A L S P H E | pointeur, texte, carré, cercle, flèche, ligne, section, crayon, surligneur, gomme |
+
+**Pages et bases** : une carte, ou leur contenu, à lire et à faire défiler
+une fois sélectionnées. Un double-clic ouvre la page ou la ligne dans le
+panneau latéral. Rien ne se modifie directement sur le board.
+
+**Pages liées** : une page reliée par une flèche à un autre document
+l'affiche en bas, dans « Linked pages » ; un clic montre la flèche sur son
+whiteboard.
+
+**Autour du board** ([ADR 0070](../../adr/0070-what-floats-over-a-whiteboard.md)) :
+le chemin, le titre et l'étoile sont dans une capsule opaque ; un clic sur le
+titre le renomme ; à côté de la barre latérale épinglée, elle commence
+au même endroit que les onglets. Avec des onglets, elle est juste
+dessous, à la hauteur de la recherche et de la même taille ; sans, elle
+prend leur place en haut, barre latérale épinglée ou masquée. Épinglée,
+la barre latérale se pose sur trois pastilles : la recherche ; les favoris
+et les documents ; les icônes du bas avec l'espace de travail. Rien ne
+bouge par rapport à une page : en arrivant sur un board, chaque pastille
+se découpe dans le papier du board puis se soulève ; en le quittant, elle
+s'aplatit dessus. Entre elles, le board reste visible et cliquable
+([ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md),
+[ADR 0076](../../adr/0076-sidebar-pills-cut-out-of-the-whiteboard.md),
+[ADR 0077](../../adr/0077-the-capsule-follows-the-tabs.md),
+qui remplacent le fond de l'[ADR 0072](../../adr/0072-flat-sidebar-over-a-whiteboard.md)).
+Masquée, ses flèches passent dans la capsule, et les boutons de la fenêtre
+partent avec elle.
+Une page du board (double-clic, ou tout juste posée) s'ouvre à droite, dans un
+panneau flottant, et sa carte glisse au milieu de la zone restée visible.
+
+**Options** ([ADR 0071](../../adr/0071-whiteboard-options-and-floating-panel.md)) :
+le bouton de la capsule règle où s'ouvrent les pages (panneau, centre, pleine
+page), la forme des nouvelles flèches et l'aimantation. Elles valent pour tous
+les whiteboards de cet ordinateur.
+
+**Textes** : les trois polices des blocs (sans, serif, mono), dans une forme
+comme dans un texte libre, qui a aussi quatre tailles (S, M, L, XL). Le cadre
+d'un texte libre suit ce qu'on tape, en largeur comme en hauteur ; rétréci par
+un côté, il garde sa largeur et va à la ligne.
+
+**Aimantation des flèches** : près d'un élément, ses points d'accroche
+poussent autour du pointeur ; relâcher la flèche l'accroche au plus proche.
+« Auto snap » coupe ce comportement (liste des flèches, ou barre de style
+d'une flèche) ; ⌘ maintenu le coupe le temps d'un geste.
+
+**Sections** : pendant qu'on en redimensionne une, ce qu'elle contiendra est
+entouré.
+
+**Scènes** : clic droit sur une sélection, « Create a scene ». La liste
+s'ouvre au survol du bouton, au-dessus du zoom. Survoler une scène l'entoure
+sur le board, un clic la cadre ; on peut la renommer. Dans une page,
+le menu `@` liste aussi les scènes, par le titre de leur board et leur nom
+(`@voyage dernier jour`, quatre au plus) : en choisir une écrit un lien
+(« Board - Scène »), et un clic ouvre le board et y glisse
+([ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)).
+Pour la montrer dans la page plutôt que la citer, voir « Aperçus dans une
+page » ci-dessous.
+
+**Aperçus dans une page** ([ADR 0078](../../adr/0078-whiteboard-previews-in-pages.md)) :
+`/` puis « Whiteboard preview » ouvre une palette qui choisit un board, puis
+l'une de ses scènes (ou le board entier). Le bloc montre une miniature en
+lecture seule, qui reste vraie quand le board change. Son cadre s'aligne (à
+gauche, au centre, à droite, pleine largeur) et se redimensionne en tirant
+ses bords ou ses coins ; un double-clic rend la taille par défaut. La
+pastille du bloc change l'alignement ou la source, ouvre le board, copie,
+duplique ou supprime le bloc. Supprimer le bloc ne touche jamais le board ;
+il compte comme une mention de ce board (rétroliens, suppression). Une scène
+retirée du board : le cadre montre le board entier. Un clic ouvre le board
+d'un seul zoom continu depuis le cadre ; Retour rejoue ce zoom à l'envers
+jusqu'à la page. Sans animation si « Réduire les animations » est actif.
+Plusieurs aperçus d'un même board partagent un seul dessin, à un niveau de
+détail réduit : 12 aperçus d'un gros board (20 000 traits) tiennent en
+216 Mo, sans image en retard. Les exports Markdown et HTML écrivent un lien
+vers le board ; une image de l'aperçu viendra plus tard.
+
+**Images** : celles données par une adresse sont téléchargées une fois et
+gardées dans le workspace.
+
+**Écriture** : chaque point garde son moment et, plus tard sur tablette, la
+pression et l'inclinaison. C'est ce qu'il faudra pour copier de l'écriture
+en texte : rien d'autre n'est à prévoir maintenant.
+
+**Pas fait** : carte mentale (abandonnée), post-it (pas pour le moment),
+modifier une page sur le board, voir le contenu des fichiers autres que les
+images, importer un canvas avec ses flèches et ses groupes (v1), écrire au
+stylet sur l'iPad (v2).

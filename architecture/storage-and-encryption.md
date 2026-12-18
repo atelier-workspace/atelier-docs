@@ -34,6 +34,8 @@ already open elsewhere.
 | `assets` | Images and files, whole |
 | `meta` | The workspace id, settings, the workspace's name (the layout version is SQLite's `user_version`) |
 | `search`, `search_rows` | The FTS5 search index |
+| `page_versions` | The history of each page ([ADR 0079](../adr/0079-page-history.md)) |
+| `crdt_snapshots`, `crdt_updates` | The Loro copy of each document (pages and databases since layout 19, whiteboards since 20), and of the workspace's own document under the nil id (since 21), for sync: a snapshot, then the changes of each save ([ADR 0082](../adr/0082-storing-documents-in-loro.md)). Written, not read yet |
 
 ## Keys, today
 

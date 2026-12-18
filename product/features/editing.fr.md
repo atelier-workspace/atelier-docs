@@ -113,6 +113,9 @@
   « today », et Entrée remplace le texte sélectionné par la date tapée. Un
   bouton allumé (bleu) indique que tout le texte sélectionné a ce style. Le
   menu disparaît avec la sélection
+- ✅ **Filtre par type dans les menus de documents** : `@db`, `@page` ou
+  `@whiteboard` liste d'abord les documents de ce type, et `@db voyage` y
+  cherche « voyage ».
 - ✅ **Mentions `@` et backlinks** (20 novembre 2026) : taper `@` en début
   de mot ouvre la liste des pages (filtrée par ce qu'on tape après) ;
   Entrée ou un clic insère la mention, affichée `@Titre`. Renommer la page
@@ -122,6 +125,11 @@
   Retour arrière passent une mention d'un coup. En bas de chaque page, la
   liste des pages qui la mentionnent (sans celles de la corbeille). Pas de
   mention dans un titre ni dans un bloc de code
+- ✅ **Scènes dans le menu `@`** (15 décembre 2026,
+  [ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)) :
+  après les documents, les scènes des whiteboards dont le titre du board et
+  le nom contiennent les mots tapés (quatre au plus) ; en choisir une écrit
+  un lien vers elle. `/scene` n'existe plus.
 - ✅ **Dates dans le texte `@`** (22 novembre 2026,
   [ADR 0014](../../adr/0014-dates-and-reminders.md)) : le menu `@` propose,
   après les pages, Today, Tomorrow et Yesterday, et la date que l'on tape
@@ -171,6 +179,14 @@
 - Surlignage du bloc
 - ✅ **Liens web** (20 novembre 2026) : ⌘K sur du texte sélectionné ouvre
   un champ pour coller l'adresse (⌘K dans un lien la modifie, un champ vide
-  l'enlève) ; coller une adresse sur du texte sélectionné en fait un lien ;
+  l'enlève) ; coller une adresse sur du texte sélectionné en fait un lien ; collée sans
+  sélection, elle entre comme texte lié à elle-même (`www.…` reçoit
+  `https://`) ;
   ⌘+clic l'ouvre dans le navigateur (seulement `http`, `https` et
-  `mailto`, jamais un fichier)
+  `mailto`, jamais un fichier). ✅ **Carte de lien** (17 décembre 2026) :
+  survoler un lien montre son adresse (complète au survol) avec « Edit
+  link », « Copy link » et « Remove link » ; le pointeur devient une main. Un bloc
+  URL a la même carte, et un clic sur son adresse l'ouvre (« Remove link »
+  le rend texte ; une adresse tapée sans `https://`, comme `example.org`,
+  l'est quand même). La carte reste un instant après que la souris a
+  quitté le lien, le temps d'aller dessus

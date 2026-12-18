@@ -1255,3 +1255,249 @@ lock). Its `create` method returns the real `Workspace`, so code can't write
 a page in a workspace that doesn't exist: there is no method for it. In
 Blueprint terms, the settings you hold before "Spawn Actor".
 → [Book ch. 5](https://doc.rust-lang.org/book/ch05-00-structs.html)
+
+## Copying only when changing: `Arc::make_mut`
+`Arc<T>` shares one value between several owners (Book ch. 16.3); being
+shared, it can't be changed. `Arc::make_mut(&mut shared)` gives a `&mut T`
+anyway: if someone else holds the value, it is copied first; if nobody
+does, it is changed in place. Like a JS `{...object}` done only when
+another variable still needs the old object.
+
+In Atelier: a whiteboard and its undo steps share their tiles of strokes.
+Drawing one line copies one tile, not 20,000 strokes.
+→ [Book ch. 16.3](https://doc.rust-lang.org/book/ch16-03-shared-state.html)
+
+## A generic type with bounds: `Growths<Key>`
+A type can be written once for any `Key`: `Growths<Key>` keeps things that
+grow and shrink, whatever names them (a dot, an outline, nothing at all
+with `()`). The *bounds* say what it needs from a key:
+`Key: Copy + Eq + Hash`, because keys are compared and stored in a
+`HashMap`. The compiler writes one version per type used, so it costs
+nothing when running. Like a Blueprint macro with a wildcard pin, but
+checked when compiling.
+→ [Book ch. 10.1](https://doc.rust-lang.org/book/ch10-01-syntax.html),
+[ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html)
+
+## An enum variant that carries data: `WhiteboardEmbed { whiteboard, scene, frame }`
+A variant of an enum can hold fields, like a small struct: each block type
+that needs data (`Page { page }`, `Image { image }`, `WhiteboardEmbed {..}`)
+carries it inside `BlockKind`. A `match` unpacks the fields it needs and
+`..` ignores the rest, so adding a field never breaks the arms that don't
+read it. If every field is `Copy`, the whole enum can be `Copy` too: that
+is why `BlockKind` is passed around without `.clone()`. Like a Blueprint
+struct with a "type" pin that decides which other pins exist.
+→ [Book ch. 6.1](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html)
+
+## Keeping only some items: `retain`
+`blocks.retain(|block| keep(block))` removes, in place, every item for
+which the closure answers `false`. It is `filter` for a `Vec` you want to
+shrink instead of rebuilding: here, previews of a deleted board go and the
+other blocks stay, in the same order.
+→ [Book ch. 13.1](https://doc.rust-lang.org/book/ch13-01-closures.html)
+(closures), [`Vec::retain`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.retain)
+
+## A result that must be used: `#[must_use]`
+`#[must_use]` on a function makes the compiler warn when its result is
+ignored. `EmbedFrame::clamped` returns a *new* frame and leaves the old
+one as it was; calling it without keeping the result would do nothing, and
+the warning catches that mistake.
+→ [Reference: `must_use`](https://doc.rust-lang.org/reference/attributes/diagnostics.html#the-must_use-attribute)
+
+## Combining two `Option`s: `or`, `and_then`, `flatten`
+`full.or(preview)` gives `full` if it is `Some`, else `preview`: "the full-size
+copy if there is one, else the light one". `and_then` chains a step that may
+also give `None` (`copy.and_then(|copy| links.attachment(copy))`), and
+`[a, b].into_iter().flatten()` walks an array of `Option`s keeping only the
+`Some` values. Together they replace nested `if let` blocks.
+→ [Book ch. 6.1](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html#the-option-enum-and-its-advantages-over-null-values),
+[`Option` in the standard library](https://doc.rust-lang.org/std/option/enum.Option.html)
+(analogy: JavaScript's `a ?? b` and `a?.b`)
+
+## A condition on one arm of a `match`: guards (`Ok(x) if … =>`)
+An arm can add `if condition` after its pattern: it is taken only when the
+pattern matches **and** the condition holds; otherwise `match` tries the
+next arms. The store's `page_crdts::write_page` chooses this way between
+folding the rows of changes into the snapshot
+(`Ok((crdt, Some(_))) if saved.update_count + 1 >= UPDATES_BEFORE_COMPACTING`)
+and adding one more row (`Ok((_, Some(changes)))`, the next arm), with no
+`if` nested inside an arm. The compiler doesn't count guarded arms when
+checking that every case is handled, so an arm without a guard must still
+cover the rest. Python 3.10 writes `case Ok(x) if x > 3:`; in JavaScript,
+a `switch (true)` whose `case`s are conditions comes closest.
+→ [Book ch. 19.3, "Extra Conditionals with Match Guards"](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html#extra-conditionals-with-match-guards)
+
+## Borrowing what only one branch makes: `let found_now;`
+`WorkspaceCrdt::read_workspace` needs the map of the tree's nodes: the
+one it keeps, or, when changes came in since, one found just now. A
+reference can't point at a value made inside an `if` (the value is
+dropped at the end of the branch), so the variable is declared first,
+with no value, and given one in that branch only:
+`let found_now; let nodes = if stale { found_now = find()?; &found_now } else { &self.nodes };`.
+The compiler checks that `found_now` is read only where it was set
+([Book ch. 3.1](https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html),
+[ch. 4.2](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)).
+Python or JS would just copy a reference to whichever object; Rust needs
+the owner to live long enough, here as long as the function.
+
+## One function for several kinds of items: `write_items<Item: Serialize>`
+A database's copy writes its properties, its views and a row's values the
+same way: the order of their ids, then one value each. `write_items` is
+written once for all three: `Item` stands for whichever type it is given,
+and the bound `Item: Serialize` says the only thing the function needs of
+it (to be turned into bytes). `read_items<Item: DeserializeOwned>` is its
+mirror: it needs to make an `Item` from bytes it doesn't keep. Each call
+passes a closure saying how to find an item's id, `|view: &View| …`
+([Book ch. 10.1](https://doc.rust-lang.org/book/ch10-01-syntax.html),
+[ch. 10.2](https://doc.rust-lang.org/book/ch10-02-traits.html#trait-bound-syntax)).
+In Python one function would take any object and fail at run time on one
+that can't be saved; here the compiler refuses the call.
+
+## A slice into a fixed-size array: `bytes.try_into()`
+The keychain gives back any number of bytes (`&[u8]`, a slice), but
+`u64::from_be_bytes` needs exactly 8 (`[u8; 8]`, an array).
+`let bytes: [u8; 8] = bytes.try_into().ok()?;` converts, and fails when
+the length is wrong: `TryInto` is the conversion that can fail, where
+`Into` can't. `DevicePeerId::from_bytes` refuses a damaged entry this way
+instead of reading garbage
+([Book ch. 4.3, slices](https://doc.rust-lang.org/book/ch04-03-slices.html),
+[`TryInto`](https://doc.rust-lang.org/std/convert/trait.TryInto.html)).
+In Python, `int.from_bytes` would take any length without complaint.
+
+## Removing the start of a list: `rposition` and `drain(..=index)`
+`iter().rposition(test)` is `position` from the end: the index of the
+**last** item that passes the test, `None` if none does. `vec.drain(range)`
+takes the items of `range` out of the vector (the Book's ch. 8.1 shows
+ranges as slices: `..=index` is "from the start up to `index`, included")
+and returns them as an iterator; dropped at once, it simply removes them.
+In JavaScript: `findLastIndex`, then `array.splice(0, index + 1)`.
+
+In Atelier: when another device changed a document, the undo history
+forgets the last step that would put it back and every step before it
+(`UndoHistory::forget_steps_touching`): `rposition` finds that step,
+`drain(..=last_touching)` drops it with the older ones, and the newer
+steps stay.
+→ [`Iterator::rposition`](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.rposition), [`Vec::drain`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.drain), [Book ch. 8.1 (vectors)](https://doc.rust-lang.org/book/ch08-01-vectors.html)
+
+## Mixing two numbers bit by bit: XOR, `^`
+`a ^ b` compares the bits of `a` and `b` one by one: 1 where they
+differ, 0 where they match (the Book lists `^` among the operators, in
+its appendix B). Two properties make it useful: `(a ^ b) ^ b == a`, and
+with the same `b`, two different `a` always give two different results.
+In JavaScript and Python, `^` is the same operator.
+
+In Atelier: a copy is written under `device peer id ^ draw`. The draw is
+saved with the copy, the device's peer id stays in the keychain: two
+devices with the same draw (a copied backup) still write under two
+different peer ids.
+→ [Book, appendix B (operators)](https://doc.rust-lang.org/book/appendix-02-operators.html)
+
+## Reading the same bits as another type: `to_le_bytes` / `from_le_bytes`
+SQLite stores signed integers (`i64`), but a Loro peer id is a `u64`.
+`u64::from_le_bytes(draw.to_le_bytes())` turns the `i64` into its 8
+bytes, then reads those bytes back as a `u64`: the bits are unchanged,
+only how they are read changes, so no number is lost (a cast with `as`
+would do the same here, but says less clearly that it is on purpose).
+In Python: `int.from_bytes(n.to_bytes(8, "little", signed=True), "little")`.
+
+In Atelier: `crdt_snapshots.writer_draw` holds the draw this way.
+→ [`u64::from_le_bytes`](https://doc.rust-lang.org/std/primitive.u64.html#method.from_le_bytes), [Book ch. 3.2 (integer types)](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-types)
+
+## Waiting without blocking: `async`, `.await` and a runtime (tokio)
+An `async fn` doesn't run when it is called: it gives back a *future*, a
+task that can pause at each `.await` (waiting for the network, a timer,
+an answer) and let other tasks run meanwhile. Something must drive those
+tasks: a **runtime**. Rust has none built in; tokio is the usual one
+(the Book's ch. 17 uses its own small one, the ideas are the same).
+In JavaScript, `async`/`await` work the same way, with the browser's
+event loop as the runtime; in Python, `asyncio`.
+
+In Atelier: iroh is async, the app's interface is not. `atelier-sync`
+starts a thread of its own with a tokio runtime (`SyncService::start`),
+and every connection is a task on it (`tokio::spawn`).
+→ [Book ch. 17 (async and await)](https://doc.rust-lang.org/book/ch17-00-async-await.html)
+
+## Messages between threads: channels (`mpsc`, `oneshot`, `broadcast`)
+A channel has a sending end and a receiving end, possibly on two
+threads: instead of sharing data, threads send each other messages
+("Do not communicate by sharing memory; instead, share memory by
+communicating", quoted in the Book's ch. 16.2). `mpsc` is many senders,
+one receiver; tokio adds `oneshot` (a single answer) and `broadcast`
+(every receiver gets each message). Dropping the sending end tells the
+receiver nothing more will come.
+In Blueprints: an Event Dispatcher; in JavaScript: `postMessage` to a
+worker.
+
+In Atelier: the app sends commands to the sync thread (`mpsc`); the
+sync thread sends events to the app (`std::sync::mpsc`, read between
+frames); a request carries a `oneshot` for its answer (`Reply`); a save
+reaches every connection through a `broadcast`.
+→ [Book ch. 16.2 (message passing)](https://doc.rust-lang.org/book/ch16-02-message-passing.html), [tokio::sync](https://docs.rs/tokio/latest/tokio/sync/index.html)
+
+## Slow work off the async threads: `tokio::task::spawn_blocking`
+An async task must never block its thread (reading a big file, a long
+computation): the other tasks of that thread would wait. The Book's
+ch. 17 explains that async code shares a few threads between many tasks;
+`spawn_blocking` runs a closure on a separate pool of threads made for
+blocking work, and gives back a future of its result.
+In Blueprints: an async node that runs on another thread and fires its
+"Completed" pin; in JavaScript: handing work to a Web Worker.
+
+In Atelier: the sync service reads an image another device asked for
+with `spawn_blocking`, so that the connection keeps answering meanwhile.
+→ [Book ch. 17 (async)](https://doc.rust-lang.org/book/ch17-00-async-await.html), [tokio::task::spawn_blocking](https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html)
+
+## Waiting for whichever comes first: `tokio::select!`
+`select!` waits on several futures at once and runs the branch of the
+first one ready; the others are dropped. A future dropped halfway must
+not lose anything ("cancel safety"): receiving from a channel is safe,
+reading half of a frame from the network is not.
+In JavaScript: `Promise.race`.
+
+In Atelier: a connection waits both for the other device's next packet
+and for this device's next save. The packets are read on a task of
+their own and handed over through a channel, so `select!` only ever
+waits on channels.
+→ [Book ch. 17.3 (racing futures)](https://doc.rust-lang.org/book/ch17-03-more-futures.html), [`tokio::select!`](https://docs.rs/tokio/latest/tokio/macro.select.html)
+
+## Several crates in one repository: a Cargo workspace
+A `[workspace]` section in the root `Cargo.toml` lists other crates
+(`members`) built together: one `Cargo.lock`, one `target/` folder,
+`cargo test --workspace` tests them all. Each crate keeps its own
+dependencies.
+In JavaScript: an npm workspace (a monorepo).
+
+In Atelier: `atelier-core` holds `atelier-sync`, so that the network's
+dependencies (iroh, tokio) never enter the core; `scripts/check.sh`
+checks it.
+→ [Book ch. 14.3 (Cargo workspaces)](https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html)
+
+## Threads that borrow: `std::thread::scope`
+`thread::spawn` starts a thread that may outlive the function that
+started it, so it must own (`move`) everything it uses. Inside
+`thread::scope`, every thread started is joined before the scope ends:
+the threads may borrow the function's values (a list, a counter)
+without copying them. Each slot of results sits behind its own `Mutex`,
+and an `AtomicUsize` hands out the next item to take, without a lock.
+In Blueprints: several tasks started at once, then a "wait for all".
+
+In Atelier: after an import, `in_parallel` fetches the covers kept on
+the web four at a time, and gives the results back in the order of the
+pages (`editor/page_cover.rs`).
+→ [Book ch. 16.1 (threads)](https://doc.rust-lang.org/book/ch16-01-threads.html), [Book ch. 16.3 (`Mutex`)](https://doc.rust-lang.org/book/ch16-03-shared-state.html), [`std::thread::scope`](https://doc.rust-lang.org/std/thread/fn.scope.html)
+
+## An enum with a big variant: `Box<T>` inside a variant
+A value of an enum takes the room of its biggest variant, whichever
+variant it holds. When one variant is much bigger than another, clippy
+(`large_enum_variant`) asks to put the big one in a `Box`: the value
+then holds only a pointer, and the content lives on the heap. Matching
+works as before; a field is reached through the box without writing
+anything more. The Book's chapter on `Box<T>` says the same: a box is
+for data whose size would otherwise make a type big or unknown. In
+Blueprints: a variable that holds a reference to an actor rather than
+the whole actor.
+
+In Atelier: an `ImportJob` either converts another app's export or
+copies an Atelier file (`ImportWork::Converting(Box<Conversion>)` and
+`ImportWork::Copying(Box<AtelierFileImport>)`, `workspace/importing.rs`
+in the core).
+→ [Book ch. 15.1 (`Box<T>`)](https://doc.rust-lang.org/book/ch15-01-box.html), [Book ch. 6.1 (enums)](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html)

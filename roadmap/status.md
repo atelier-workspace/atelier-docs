@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-12-14**. Read this first to pick the work up again, in
+Last updated **2026-12-17**. Read this first to pick the work up again, in
 a new conversation or on another computer. What was already built, and
 when, is in [the history](history.md); the words are defined in the
 [glossary](../glossary.md).
@@ -28,19 +28,24 @@ when, is in [the history](history.md); the words are defined in the
 
   | What | Version | Where |
   |---|---|---|
-  | Page | 16 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
-  | Whiteboard | 1 | `WHITEBOARD_FORMAT_VERSION` |
+  | Page | 18 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
+  | Whiteboard | 3 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 13 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Database layout | 23 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
-- **Last release**: `v0.0.8` (2026-12-11), made with `scripts/release.sh`
-  in `atelier-desktop`; the installed apps update themselves to it.
-  `proto` is at `0.0.9`, with its release notes written
-  (`release-notes/0.0.9.md`: the onboarding, the settings header, `.base`
-  files in the export, reporting a bug), not released yet. The test releases
-  so far (`v0.0.4` to `v0.0.8`) were made from `proto`, without a freeze.
+- **Last release**: `v0.0.9` (2026-12-14: the onboarding, the settings
+  header, `.base` files in the export, reporting a bug), made with
+  `scripts/release.sh` in `atelier-desktop`; the installed apps update
+  themselves to it. The test releases so far (`v0.0.4` to `v0.0.9`) were
+  made from `proto`, without a freeze.
+- **`0.0.10`, whiteboards**: `proto` is at `0.0.10`, with its release notes
+  written (`release-notes/0.0.10.md`), not released yet. The whiteboards
+  and the simple tables were merged into `proto` on 2026-12-15 (core,
+  desktop and docs), then the whiteboard previews in pages. It raises the
+  saved formats (table above): a workspace opened with it can't go back to
+  `0.0.9`.
 - **Release notes**
   ([ADR 0050](../adr/0050-release-notes.md)): one file per version in
   `atelier-desktop/release-notes/`, drafted by
@@ -65,18 +70,59 @@ when, is in [the history](history.md); the words are defined in the
 
 ## Now
 
-- **Next piece of work: whiteboard basics**, then a basic table block,
-  then the first freeze: the rest of the [v0](v0.md). Favourites are
+- **Whiteboards are built and merged into `proto`**
+  ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md),
+  [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md),
+  [ADR 0069](../adr/0069-scenes-in-pages-and-arrows-that-snap.md)), tried
+  once and improved (the capsule and the sidebar's pills,
+  [ADR 0070](../adr/0070-what-floats-over-a-whiteboard.md) to
+  [ADR 0077](../adr/0077-the-capsule-follows-the-tabs.md)), and so are
+  **simple tables in pages**
+  ([ADR 0074](../adr/0074-simple-tables-in-a-page.md)) and **whiteboard
+  previews in pages** ([ADR 0078](../adr/0078-whiteboard-previews-in-pages.md),
+  with their benchmark and budget). **Next: use them every day, then the
+  first freeze**, the rest of the [v0](v0.md). Favourites are
   built ([ADR 0061](../adr/0061-favourite-documents.md)). The import report
   is now a page, with links to the blocks concerned
   ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)). What follows is
   in the [v1](v1.md) and the [v2](v2.md).
+- **Whiteboards, in short.** Built: shapes with text, free text, sections,
+  arrows that follow what they join and snap to dots, simple tables,
+  images, files, pages and databases shown by their content, drawing by
+  hand with the mouse or the trackpad, scenes (linked from a page's `@`
+  menu), previews of a board or a scene in a page, the options, the
+  floating side panel. Left, in the [v1](v1.md): a canvas import that keeps
+  arrows and groups, and the transitions of the
+  [spec](../product/features/whiteboards.fr.md) that are not built yet.
+  Not planned for now: editing a page on a board, the content of files
+  other than images. In the [v2](v2.md): handwriting with a stylus on the
+  iPad.
+- **Built (merged into `proto`): images from a web address**
+  ([ADR 0080](../adr/0080-linked-images.md): page format 18, database
+  layout 18, after the page history's 17; the URL block, link cards; also the cover's "Link" tab, and a pill with
+  alignment, resizing, saving and details on images and files). Next: the page's "…" menu. The Mermaid block is set
+  aside (see [what Atelier doesn't have](../product/features/not-planned.fr.md)).
+- **Built: the Atelier file** ([ADR 0091](../adr/0091-the-atelier-file.md)),
+  for 0.0.11: "Atelier" in the export window writes one `.atelier` file,
+  and the import window's "Atelier" tab brings it back, here or in another
+  workspace, with new ids. Later: opening a `.atelier` file from Finder,
+  and a `.atelier` file per release in the core's fixtures from the first
+  release.
 - The crash test of upgrades
   (`a_process_killed_while_upgrading_leaves_the_workspace_old_or_new`)
   fails now and then, also without any change: its kills don't always
   fall both before and after the commit.
 - Loose ends of what is built (signing, Linux checks, conditional
   colours…) are gathered in the v1's first focus, "finishing what exists".
+
+- **Page history is built** (branch `feat/page-history`, not merged yet:
+  [ADR 0079](../adr/0079-page-history.md), layout 17). Versions of a page
+  are kept when an editing session ends, with limits, and can be named;
+  the history window lists them, previews one and restores it (as an undo
+  step). Left: the page menu's "Page history" button calls
+  `OpenPageHistory` once the menu exists; the history of databases and
+  whiteboards; fewer automatic backups now that pages have their own
+  history (a separate change); a comparison between two versions.
 
 ## Set aside
 
@@ -87,6 +133,15 @@ when, is in [the history](history.md); the words are defined in the
 
 ## To watch
 
+- Opening a board of 20,000 strokes takes 107 ms, above the 50 ms budget.
+- A page with 12 previews of a big board (20,000 strokes) takes 216 MB, no
+  late frame, against a 250 MB budget; the 150 MB budget at rest is still
+  not met by a page with a big board
+  ([performance](../architecture/performance.md)).
+- Importing a canvas still leaves out its arrows and groups, though a board
+  can now hold them.
+- A page shown on a board shows its first 200 blocks, a gallery or a board
+  its first 60 cards.
 - Backups take the workspace's size each (images included), up to 17 of
   them: watch the space they take (ADR 0032).
 - A restore that fails while the app quits leaves the workspace as it
@@ -98,12 +153,17 @@ when, is in [the history](history.md); the words are defined in the
   but no test reproduces it.
 - An image replaced or removed stays in the database until the app quits
   (ADR 0022).
-- The Notion import drops a cover that is a web address (the images of
-  Notion's own gallery, `https://app.notion.com/images/page-cover/…`), and
-  doesn't say so in the report. Covers uploaded in Notion are files of
-  the export and are not affected (to check on a real export). To fix
-  later: at least report it; downloading would need a decision about
-  network access in the core (ADR 0024).
+- Covers of a Notion import kept on the web are fetched by the app after
+  the import, four at a time, framed as in Notion (its
+  `object-position`); the notice names the pages whose cover couldn't be
+  fetched, and the report notes a cover the export left out (tried on a
+  real export of 74 pages, 2026-12-18: 67 of 69 web covers arrived, the 2
+  others are refused by their servers). A failed cover is not kept for a
+  later try.
+- Linked images: a server name that answers with a public address to the
+  app's check and a private one when the connection is made (DNS
+  rebinding) is not stopped; it needs a resolver of our own in the HTTP
+  client. A file from a link (`/file`) is not built.
 - The import of a folder of notes ([ADR 0057](../adr/0057-importing-a-folder-of-markdown-notes.md))
   loses canvases' arrows and groups, and turns tables into lists; it was
   not measured on a very large vault. The page menu's two import lines
