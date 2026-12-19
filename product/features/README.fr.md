@@ -20,6 +20,10 @@ jours), la **v1** (finitions, synchro, whiteboards…), la **v2** (l'iPad et l'I
 - [La qualité de l'app](quality.fr.md) : versions, accessibilité, plantages
 - [Les whiteboards](whiteboards.fr.md) : formes, flèches, dessin et scènes en v0, le reste en v1
 
+## L'iPad (v2)
+
+- [L'app iPad](ipad.fr.md) : le whiteboard au Pencil, en Swift natif sur le cœur
+
 ## Plus tard
 
 - [Les « gros plus »](big-pluses.fr.md) : en partie dans la v1 (historique

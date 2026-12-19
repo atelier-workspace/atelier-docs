@@ -1,6 +1,8 @@
 # ADR 0068: Strokes on a whiteboard
 
 - **Status**: accepted (2026-12-14)
+- **Revised by**: [ADR 0093](0093-the-ipad-app.md) (strokes format 2:
+  inks, free colours, the engine's values; format 1 still read).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0007](0007-saving-pages.md) (tiles, decided then),
   [ADR 0005](0005-undo-with-page-snapshots.md) (undo by snapshots),

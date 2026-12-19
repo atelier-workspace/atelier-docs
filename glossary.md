@@ -17,6 +17,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Page** | A document made of blocks, written from top to bottom. | `Page`, `DocumentKind::Page` | page |
 | **Database** | A document showing pages (its rows) through views. It holds a data source and its own views. | `Database`, `DocumentKind::Database` | base de données |
 | **Whiteboard** | A document that is an infinite canvas holding elements and strokes. Not a page: it has no blocks. | `Whiteboard`, `DocumentKind::Whiteboard` | whiteboard |
+| **Thoughts** | A database of draft whiteboards where every idea lands first: no title or place asked when noting it, sorted later (dragged to another board, moved to a database, or sent to the Bin). On the iPad it is offered from the corner of a whiteboard ([ADR 0093](adr/0093-the-ipad-app.md)). | the sample workspace's "Thoughts" database | Thoughts |
 | **Sub-document** (sub-page, sub-database, sub-whiteboard) | A document whose parent is another document. | `DocumentInfo::parent` | sous-document (sous-page…) |
 | **Top level** | The documents with no parent, listed first in the sidebar. | | premier niveau |
 | **Tree** | All the documents and their parents, as the sidebar shows them. | the index | arbre |
@@ -122,6 +123,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Atelier** | The app's name, since 2026-10-25 (formerly "Brain2"). | Atelier |
 | **Core** | `atelier-core`: the rules and the data, no interface. | le cœur |
 | **Desktop app** | `atelier-desktop`: the app for macOS and Linux. Windows is a "big plus" for later. | l'app desktop |
+| **iPad app** | `atelier-ipad`: the native Swift app for the iPad, over the core through `atelier-ffi` ([ADR 0093](adr/0093-the-ipad-app.md)). | l'app iPad |
 | **v0, v1, v2** | The three versions of the [roadmap](roadmap/README.md): the app used every day ([v0](roadmap/v0.md)); finishing, sync and whiteboards ([v1](roadmap/v1.md)); the iPad ([v2](roadmap/v2.md)). | v0, v1, v2 |
 | **Big pluses** | The [product spec](product/features/README.fr.md)'s list of features beyond the v0; the roadmap places some in the v1, the rest is not scheduled. | gros plus |
 | **ADR** | A record of one decision, in [`adr/`](adr/README.md). | ADR |
