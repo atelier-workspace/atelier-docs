@@ -26,6 +26,16 @@
     carry ink, strokes by id, lasso, hit test, strokes in a rectangle);
     the whiteboard undo step; the `atelier-ffi` crate (core thread,
     Keychain callback, sample workspace) and `scripts/build-ios.sh`.
+  - Changed during implementation (2026-12-19): the FFI calls are
+    **synchronous** for now (a call blocks for the core thread's
+    answer, ~25 µs plus the work); the Swift `CoreClient` actor gives
+    the app its `async` calls and never runs them on the main thread.
+    "Thoughts" in the sample is a database whose rows are pages, each
+    holding its draft's whiteboard: a database's rows can only be pages
+    in the core today, and rows that are whiteboards are still to
+    design. Left: calls to create and edit elements, sync, upgrading an
+    older workspace on the iPad, the desktop's adoption of the ink-on-
+    shapes rule and of `Workspace::start_whiteboard_undo_step`.
 
 ## Context
 
@@ -132,10 +142,11 @@ The core is unchanged.
   and drawn as a pen.
 - **Format 1 is still read**: today's strokes hold everything it held.
   Following ADR 0037, the change raises the database layout to **24**,
-  with a step that writes every saved tile again in format 2 and every
-  whiteboard's Loro copy again (its stroke values in their version 2; a
-  version-1 value from an older peer is still read). The step doesn't
-  keep older readers.
+  with a step that writes every saved tile again in format 2. The Loro
+  copies (ADR 0082) keep their version-1 stroke values, still read as
+  strokes of today; a stroke changed later is written in version 2
+  (writing them all again would only grow the copies' history). The step
+  doesn't keep older readers.
 - **`PKStroke.id` = the Atelier stroke id.** The iPad sends changes by
   id: strokes **put** (added, or replacing the stroke of their id, layer
   included) and **removed**, one change for each drawing change, saved
