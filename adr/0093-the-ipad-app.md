@@ -178,8 +178,10 @@ The core is unchanged.
   this lasso" (wholly inside; a section only when wholly inside) and
   "what is at this point", so hit rules are the core's, not each app's.
 - **Ink written over a shape belongs to it** and moves with it: a
-  stroke drawn in front of a shape (not a section) and lying within its
-  frame moves when the shape moves. The core says which strokes a move
+  stroke drawn in front of a shape (not a section) with most of its
+  line on the shape (three quarters of its length, inside the frame
+  grown by a few units) moves when the shape moves, so a word whose
+  last letter runs past the edge still goes with its sticky note. The core says which strokes a move
   carries **before** the drag, so the app moves them live.
 - **Buried ink**: on the desktop a stroke can lie under a shape; under
   one PencilKit canvas the iPad draws all ink above all elements. That
