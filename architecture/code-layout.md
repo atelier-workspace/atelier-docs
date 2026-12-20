@@ -15,9 +15,10 @@ Cloned side by side ([ADR 0002](../adr/0002-multiple-repositories.md)):
 |---|---|---|
 | `atelier-core` | `atelier-core/` | The Rust library: all the logic and the data, no UI |
 | `atelier-desktop` | `atelier-desktop/` | The GPUI app for macOS and Linux |
+| `atelier-ipad` | `atelier-ipad/` | The native Swift app for the iPad (prototype), over the core through `atelier-ffi` ([ADR 0093](../adr/0093-the-ipad-app.md)) |
 | `atelier-docs` | `atelier-docs/` | Product spec, roadmap, architecture, ADRs, guide |
 | *later* `atelier-mailbox` | | Self-hosted sync server ("mailbox") |
-| *later* `atelier-ios`, `atelier-android` | | Mobile apps, through UniFFI bindings of the core |
+| *later* `atelier-android` | | Android app, through bindings of the core |
 
 ## atelier-core
 
@@ -154,6 +155,10 @@ atelier-core/
 │   ├── src/connection.rs   one connection: hello, proof, then the exchange of packets
 │   ├── src/frames.rs       the bytes on a connection, cut into frames
 │   └── tests/two_devices.rs  two devices over a real connection on this computer
+├── atelier-ffi/            the third crate (branch `feat/ipad-ffi`, not merged yet): UniFFI
+│   │                       bindings for the iPad app, the core's own thread, the sample workspace (ADR 0093)
+│   └── src/                workspace.rs (the calls), records.rs, stroke_bytes.rs, sample.rs, vault.rs…
+├── tools/uniffi-bindgen/   generates the Swift bindings (same branch)
 └── scripts/check.sh        every check before a commit (both crates)
 ```
 

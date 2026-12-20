@@ -18,8 +18,10 @@
   `atelier-ipad-spike` (Swift + UniFFI), `atelier-pencilkit-spike`
   (PencilKit and strokes format 2), `atelier-ipad-page-spike`
   (handwriting in a page), `atelier-ipad-whiteboard-spike` (PencilKit
-  over Atelier's elements). Their `REPORT.md` hold every measure; the
-  UX notes are in `atelier-thoughts/iPad UX/`.
+  over Atelier's elements). Their reports, with every measure, are kept in
+  [`research/ipad-spikes/`](../research/README.md) (the spikes' folders
+  were removed on 2026-12-20); the UX notes are in
+  `atelier-thoughts/iPad UX/`.
 - **Implementation**:
   - 2026-12-19, `atelier-core` on `feat/ipad-ffi`: strokes format 2 and
     the layout 24 step; the view's API (element records, moves that

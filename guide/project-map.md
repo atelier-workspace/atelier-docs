@@ -15,6 +15,8 @@ Atelier/                    a plain folder (not a repository)
 │   ├── src/                one module per object: block/, page/, database/,
 │   │                       whiteboard/, workspace/, storage/, crypto/,
 │   │                       search/, export/, import/…
+│   ├── atelier-ffi/        the iPad's door to the core (UniFFI, ADR 0093);
+│   │                       on branch feat/ipad-ffi, not merged yet
 │   ├── tests/              integration, property and crash tests
 │   ├── benches/            speed measurements (criterion)
 │   └── scripts/check.sh    every check to run before a commit
@@ -26,6 +28,11 @@ Atelier/                    a plain folder (not a repository)
 │   ├── assets/             fonts, icons, the app's icon
 │   ├── examples/           small prototypes (motion, whiteboard, fonts)
 │   └── scripts/            check.sh, run.sh, bundle and release scripts
+│
+├── atelier-ipad/           the iPad app: Swift (SwiftUI shell, UIKit board,
+│   │                       PencilKit ink) over the core, not a Rust crate
+│   ├── app/Sources/        Core/ (CoreClient), Board/, Ink/, Shell/
+│   └── scripts/            import the core's iOS build, build, install
 │
 └── atelier-docs/           this documentation
     ├── README.md           home: map of the documentation

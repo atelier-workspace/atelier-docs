@@ -66,6 +66,8 @@ How it works today:
 - [Storage and encryption](storage-and-encryption.md): the workspace
   folder, its tables, its keys
 - [Code layout](code-layout.md): every module of both repositories
+- [The iPad's core and the desktop](ipad-and-desktop.md): what the iPad work
+  changed in the core, and what the desktop must change to follow
 - [Performance](performance.md): every measurement and what it changed
 
 Later:

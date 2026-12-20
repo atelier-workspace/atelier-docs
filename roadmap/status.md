@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-12-18**. Read this first to pick the work up again, in
+Last updated **2026-12-20**. Read this first to pick the work up again, in
 a new conversation or on another computer. What was already built, and
 when, is in [the history](history.md); the words are defined in the
 [glossary](../glossary.md).
@@ -10,7 +10,7 @@ when, is in [the history](history.md); the words are defined in the
 ## Resuming
 
 - **Repositories**: `atelier-core`, `atelier-desktop`, `atelier-docs` and
-  `atelier-website`, in the GitHub organisation `atelier-workspace`
+  `atelier-website` (and, for the iPad, `atelier-ipad`, not pushed yet), in the GitHub organisation `atelier-workspace`
   (renamed on 2026-12-09), cloned side by side, all on branch **`proto`**
   (private notes: `atelier-thoughts`, on `main` only). The working rules are in
   [`CLAUDE.md`](../CLAUDE.md). Check that everything is pushed with
@@ -73,6 +73,25 @@ when, is in [the history](history.md); the words are defined in the
   is `release/v0.2`; `release.sh` must learn to release from it first.
 
 ## Now
+
+- **The iPad app is a working prototype, not merged yet**
+  ([ADR 0093](../adr/0093-the-ipad-app.md)). `atelier-ipad` (Swift, local
+  repository, branch `proto`, no GitHub remote yet) opens a sample
+  workspace, draws with PencilKit, moves shapes with the ink on them,
+  makes shapes, arrows, scenes and documents, with undo, tried on an iPad
+  Air M1. It talks to the core only through the `atelier-ffi` crate, which
+  lives with the rest of the iPad's core work on **`atelier-core`'s branch
+  `feat/ipad-ffi`** (strokes format 2, saved-format layouts 24 and 25,
+  sticky notes as a shape form of their own, element records, picking,
+  recognised shapes, the whiteboard undo step): about 6,700 changed lines
+  against `proto`. Not merged into `proto`, so the
+  saved formats of the table above stay those of `0.1.0` until it is.
+  **The desktop does not build against it yet**: what to change there is
+  listed in [the iPad and the desktop](../architecture/ipad-and-desktop.md).
+  Left: sync on the iPad, pages and databases (they open only on the
+  desktop), a recovery phrase shown on first launch, the `atelier-ipad`
+  GitHub repository. The spikes behind it are archived in
+  [research](../research/README.md).
 
 - **Whiteboards are built and merged into `proto`**
   ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md),

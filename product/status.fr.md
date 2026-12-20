@@ -2,7 +2,7 @@
 
 > [Accueil](../README.md) › [Produit](README.fr.md)
 
-Mis à jour le **18 décembre 2026**. Le détail, en anglais, est dans
+Mis à jour le **20 décembre 2026**. Le détail, en anglais, est dans
 [Where we are](../roadmap/status.md) ; tout ce qui a été fait, date par
 date, est dans [l'historique](../roadmap/history.md).
 
@@ -22,6 +22,14 @@ date, est dans [l'historique](../roadmap/history.md).
 - Chaque version a ses notes, affichées sur le
   [site web](https://atelier-workspace.github.io/atelier-website/)
   ([ADR 0050](../adr/0050-release-notes.md)).
+- **L'app iPad est un prototype qui marche, pas encore fusionné**
+  ([ADR 0093](../adr/0093-the-ipad-app.md)) : une app native Swift, l'encre
+  par PencilKit, un espace de travail d'exemple, des whiteboards avec formes,
+  flèches, scènes, notes, un lasso et l'annulation, essayée sur ton iPad Air M1.
+  Son travail côté cœur est sur la branche `feat/ipad-ffi` d'`atelier-core` ;
+  le desktop ne compile pas encore contre lui
+  ([ce qu'il faut adapter](../architecture/ipad-and-desktop.md), en anglais).
+  Il reste la synchro, les pages et les bases sur iPad, et le dépôt GitHub.
 - Une **installation par `curl`** est en ligne sur le site depuis le
   14 décembre 2026 : sur Mac, l'app s'ouvre alors sans
   l'avertissement « Ouvrir quand même »
