@@ -118,6 +118,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0080 | [Images shown from a web address](0080-linked-images.md) | 2026-12-17 | accepted |
 | 0089 | [Moving around a whiteboard with a mouse and the keyboard](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md) | 2026-12-18 | accepted; revised on 2026-12-18 (the wheel's zoom) |
 | 0093 | [The iPad app, native Swift over the core, PencilKit for ink](0093-the-ipad-app.md) | 2026-12-19 | accepted |
+| 0094 | [Refining strokes on the iPad: arrows, lines and waves](0094-refining-strokes-on-the-ipad.md) | 2026-12-20 | accepted |
 
 ## Navigation, search and the window
 
