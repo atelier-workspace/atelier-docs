@@ -33,9 +33,23 @@
     "Thoughts" in the sample is a database whose rows are pages, each
     holding its draft's whiteboard: a database's rows can only be pages
     in the core today, and rows that are whiteboards are still to
-    design. Left: calls to create and edit elements, sync, upgrading an
-    older workspace on the iPad, the desktop's adoption of the ink-on-
-    shapes rule and of `Workspace::start_whiteboard_undo_step`.
+    design.
+  - 2026-12-20, at the iPad app's request: calls to add, join, retitle,
+    resize and remove elements and to make scenes; arrows that start
+    and end on a chosen side; shape outlines and arrowheads computed by
+    the core; ink carried when three quarters of its line lies on a
+    shape; a new pill wider than tall; a shape drawn by hand recognised
+    (rectangle, ellipse or circle, diamond, triangle) and traded for a
+    real one in one undo step.
+  - **Sticky notes are a form of their own** (2026-12-20, Alexandre's
+    choice): `ShapeForm::StickyNote`, a new last variant, so a filled
+    rectangle is no longer taken for a note. Older whiteboards and Loro
+    copies read as they are; layout 25 changes no row but drops older
+    readers, as an older Atelier can't read a board holding a note.
+  - Left: sync, upgrading an older workspace on the iPad, and on the
+    desktop: drawing sticky notes (`ShapeForm::StickyNote` breaks its
+    exhaustive matches), the ink-on-shapes rule and
+    `Workspace::start_whiteboard_undo_step`.
 
 ## Context
 
@@ -248,8 +262,9 @@ the [glossary](../glossary.md)). **No sync** yet: the desktop's sync
   known inks approximately until its renderer learns them; the iPad is
   the reference. Unknown fields and inks are never dropped on save.
 - The layout 24 step converts every workspace saved by 0.1.0 when it
-  opens: older versions can't open it afterwards (the release notes of
-  the version that ships it must say so).
+  opens, and layout 25 follows it: older versions can't open it
+  afterwards (the release notes of the version that ships it must say
+  so).
 - The iPad depends on PencilKit's undocumented rounding for its exact
   round trip; the app keeps the spikes' round-trip check as a test, run
   on every new iPadOS.
