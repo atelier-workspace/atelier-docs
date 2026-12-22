@@ -50,7 +50,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0079 | [Page history](0079-page-history.md) | 2026-12-17 | accepted |
 | 0081 | [Sync's first choices: merging by block, local-only content, the local network first](0081-sync-first-choices.md) | 2026-12-17 | accepted |
 | 0082 | [Storing documents in Loro, for sync](0082-storing-documents-in-loro.md) | 2026-12-17 | accepted; revised by [0083](0083-sync-on-the-local-network.md) |
-| 0083 | [Sync on the local network, the first transport](0083-sync-on-the-local-network.md) | 2026-12-17 | accepted; revised by [0084](0084-a-writer-of-its-own-for-each-copy.md), [0085](0085-sync-packets-and-exchange-as-built.md), [0087](0087-the-workspace-s-list-of-devices.md), [0098](0098-sync-on-the-ipad.md) |
+| 0083 | [Sync on the local network, the first transport](0083-sync-on-the-local-network.md) | 2026-12-17 | accepted; revised by [0084](0084-a-writer-of-its-own-for-each-copy.md), [0085](0085-sync-packets-and-exchange-as-built.md), [0087](0087-the-workspace-s-list-of-devices.md), [0099](0099-sync-on-the-ipad.md) |
 | 0084 | [A writer of its own for each copy](0084-a-writer-of-its-own-for-each-copy.md) | 2026-12-18 | accepted |
 | 0085 | [The sync packets and the exchange, as built](0085-sync-packets-and-exchange-as-built.md) | 2026-12-18 | accepted; revised by [0086](0086-joining-a-workspace-with-the-recovery-phrase.md) |
 | 0086 | [Joining a workspace with the recovery phrase](0086-joining-a-workspace-with-the-recovery-phrase.md) | 2026-12-18 | accepted |
@@ -117,12 +117,12 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0078 | [Whiteboard previews in pages](0078-whiteboard-previews-in-pages.md) | 2026-12-15 | accepted |
 | 0080 | [Images shown from a web address](0080-linked-images.md) | 2026-12-17 | accepted |
 | 0089 | [Moving around a whiteboard with a mouse and the keyboard](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md) | 2026-12-18 | accepted; revised on 2026-12-18 (the wheel's zoom) |
-| 0093 | [The iPad app, native Swift over the core, PencilKit for ink](0093-the-ipad-app.md) | 2026-12-19 | accepted; revised by [0098](0098-sync-on-the-ipad.md) |
+| 0093 | [The iPad app, native Swift over the core, PencilKit for ink](0093-the-ipad-app.md) | 2026-12-19 | accepted; revised by [0099](0099-sync-on-the-ipad.md) |
 | 0094 | [Refining strokes on the iPad: arrows, lines and waves](0094-refining-strokes-on-the-ipad.md) | 2026-12-20 | accepted |
 | 0095 | [What holds an arrow, and what becomes of it](0095-what-holds-an-arrow.md) | 2026-12-22 | accepted; revised by [0096](0096-one-arrow-between-two-holders.md), [0097](0097-several-arrows-between-two-holders.md) |
 | 0096 | [One arrow between two holders](0096-one-arrow-between-two-holders.md) | 2026-12-22 | accepted; revised by [0097](0097-several-arrows-between-two-holders.md) |
 | 0097 | [Several arrows between two holders, by other points](0097-several-arrows-between-two-holders.md) | 2026-12-22 | accepted |
-| 0098 | [Sync on the iPad, and devices found by the app](0098-sync-on-the-ipad.md) | 2026-12-22 | accepted |
+| 0099 | [Sync on the iPad, and devices found by the app](0099-sync-on-the-ipad.md) | 2026-12-22 | accepted |
 
 ## Navigation, search and the window
 

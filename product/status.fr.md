@@ -28,7 +28,7 @@ date, est dans [l'historique](../roadmap/history.md).
   flèches, scènes, notes, un lasso et l'annulation, essayée sur ton iPad Air M1.
   La **synchro avec l'ordinateur** est construite sur les branches
   `feat/ipad-sync`, pas encore fusionnée
-  ([ADR 0098](../adr/0098-sync-on-the-ipad.md)) : l'iPad rejoint un espace
+  ([ADR 0099](../adr/0099-sync-on-the-ipad.md)) : l'iPad rejoint un espace
   avec ses 24 mots, et le desktop dessine l'encre et les notes de l'iPad.
   Il reste à l'essayer pour de vrai, les pages et les bases sur iPad, et le
   dépôt GitHub.

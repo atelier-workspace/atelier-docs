@@ -65,7 +65,7 @@ des post-it, des flèches, une scène, de l'encre, quelques pages et une base
 Thoughts), **sans synchronisation** pour commencer.
 
 La synchronisation est venue ensuite
-([ADR 0098](../../adr/0098-sync-on-the-ipad.md)) : le nom de l'espace, en
+([ADR 0099](../../adr/0099-sync-on-the-ipad.md)) : le nom de l'espace, en
 haut de la barre latérale, ouvre un menu avec « Join a workspace… ». On y
 tape les 24 mots de l'espace de l'ordinateur ; il s'ajoute à côté de
 l'espace d'exemple. Les deux appareils doivent être allumés, Atelier ouvert,
