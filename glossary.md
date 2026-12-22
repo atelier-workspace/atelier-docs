@@ -36,6 +36,10 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Scene** | A named group of things on a whiteboard, invisible on it. A click in the list of scenes, or on a link to it in a page (written from the `@` menu), frames them. | `Scene`, `TextStyle::Scene` | scène |
 | **Holder** | The element or the stroke an arrow's end is held by. Sections and arrows hold none. | `ConnectorEnd::Attached`, `Whiteboard::can_hold_arrow` | support |
 | **Connection point** | The middle of a side of a holder, where an arrow holds: a dot on the desktop. | `ElementSide`, `Whiteboard::anchor_of` | point d'accroche |
+| **Sibling** | The element a click on a connection point makes: the same kind, form, size and colours, without the text, joined by an arrow. | `Whiteboard::add_sibling` | voisin |
+| **Sticky note** | A shape drawn as a piece of coloured paper, with a text. | `ShapeForm::StickyNote` | post-it |
+| **Tablet mode** | The whiteboards of a computer set for a pen and a touch screen: a bar of pens, lines that follow the pressure, fingers that move the board. Remembered on each device. | `BoardOptions::tablet_mode`, `tablet_input` | mode tablette |
+| **Lasso** | The tool that selects what is wholly inside the line it draws. | `BoardTool::Lasso`, `Whiteboard::inside_lasso` | lasso |
 | **Auto snap** | The end of an arrow released near a dot of an element or a stroke holds on it. Can be turned off on each device. | `arrows_snap`, `Whiteboard::anchors_near` | aimantation (« Auto snap ») |
 | **Linked pages** | The documents joined to the open page by an arrow of a whiteboard, listed under its last block. | `Workspace::linked_pages` | pages liées (« Linked pages ») |
 | **Board centre** | The middle of the part of a whiteboard holding the most cards, marked by a small cross. The zoom menu's button brings the view back to it, so nobody gets lost on the canvas. It moves as the cards move. | `Whiteboard::centre` | centre du board |

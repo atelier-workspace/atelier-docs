@@ -240,7 +240,43 @@ jusqu'à Échap ou V.
 | **0** | revient à 100 % |
 | ⌘⇧↑, ⌘⇧↓ | premier plan, arrière-plan |
 | **F** | cadre la sélection, ou revient au centre du board |
-| V T R O A L S P H E | pointeur, texte, carré, cercle, flèche, ligne, section, crayon, surligneur, gomme |
+| V T R O A L S N P H E | pointeur, texte, carré, cercle, flèche, ligne, section, post-it, crayon, surligneur, gomme |
+| Cliquer un point d'un élément | fabrique un voisin identique, relié par une flèche |
+
+**Outils regroupés** (22 décembre 2026,
+[ADR 0101](../../adr/0101-a-shorter-whiteboard-toolbar.md)) : le carré, le
+cercle, la flèche et la dernière autre forme prise sont affichés en petit,
+cliquables directement ; le chevron à côté ouvre toutes les formes. Le bouton
+des documents montre au survol « New page », « New database » et « New
+whiteboard » (un clic garde la liste ouverte, au doigt). Les **post-it** ont
+leur bouton : jaunes par défaut, on y écrit aussitôt.
+
+**Voisins** ([ADR 0102](../../adr/0102-a-sibling-from-a-dot.md)) : cliquer un
+point d'une forme, d'un post-it, d'un texte ou d'un tableau en fabrique un
+autre de ce côté : même forme, même taille, même couleur, sans texte, relié
+par une flèche. Si la place est prise, il se décale le long du côté. Il est
+sélectionné, pour enchaîner. Depuis un document, une image ou un fichier, le
+clic trace la flèche et demande quoi poser au bout.
+
+**Mode tablette** ([ADR 0103](../../adr/0103-a-tablet-mode-for-the-desktop-whiteboards.md)) :
+un bouton au bout de la barre l'active, pour tous les whiteboards de
+l'ordinateur. Une barre à gauche réunit stylo, crayon, surligneur, feutre
+fin, gomme, lasso, annuler et rétablir ; cinq tailles et dix couleurs par
+outil. L'épaisseur suit la pression, ou la vitesse sans elle. Un dessin
+maintenu immobile une demi-seconde devient une forme propre. Le lasso
+sélectionne ce qu'il entoure, puis le déplace.
+
+| | Pression, inclinaison, bout gomme | Doigts |
+|---|---|---|
+| macOS, tablette graphique | ✅ | non |
+| Linux sous Wayland | ✅ | ✅ |
+| Linux sous X11, Windows | non (souris, l'épaisseur suit la vitesse) | non |
+
+Au doigt, sous Wayland : un doigt déplace le board et sélectionne, sans
+jamais écrire ; maintenu, c'est un clic droit ; deux doigts déplacent et
+zooment ; tapés ensemble, deux annulent et trois rétablissent. La paume est
+ignorée tant que le stylet est proche. **Pas encore essayé sur un vrai
+stylet ni un vrai écran tactile.**
 
 **Pages et bases** : une carte, ou leur contenu, à lire et à faire défiler
 une fois sélectionnées. Un double-clic ouvre la page ou la ligne dans le
@@ -330,7 +366,6 @@ gardées dans le workspace.
 pression et l'inclinaison. C'est ce qu'il faudra pour copier de l'écriture
 en texte : rien d'autre n'est à prévoir maintenant.
 
-**Pas fait** : carte mentale (abandonnée), post-it (pas pour le moment),
-modifier une page sur le board, voir le contenu des fichiers autres que les
+**Pas fait** : carte mentale (abandonnée), modifier une page sur le board, voir le contenu des fichiers autres que les
 images, importer un canvas avec ses flèches et ses groupes (v1), écrire au
 stylet sur l'iPad (v2).

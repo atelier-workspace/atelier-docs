@@ -12,8 +12,8 @@ in the whiteboard code**. Nothing else in the desktop breaks.
 > **Update, 2026-12-22**: the desktop builds
 > against this core. Done: the 14 errors, sticky notes, the new inks'
 > drawing, transforms, ink carried by shapes, arrows held by ink
-> ([ADR 0099](../adr/0099-sync-on-the-ipad.md)). Left: a tool to make sticky
-> notes, a swatch for a free colour, `add_connector` for new arrows, eraser
+> ([ADR 0099](../adr/0099-sync-on-the-ipad.md)). A tool makes sticky
+> notes ([ADR 0101](../adr/0101-a-shorter-whiteboard-toolbar.md)). Left: a swatch for a free colour, `add_connector` for new arrows, eraser
 > masks.
 
 ## What changed in the core

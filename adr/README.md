@@ -125,6 +125,9 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0098 | [The size of a shape that changes form, and resizing with a finger](0098-resizing-shapes-on-the-ipad.md) | 2026-12-22 | accepted |
 | 0099 | [Sync on the iPad, and devices found by the app](0099-sync-on-the-ipad.md) | 2026-12-22 | accepted |
 | 0100 | [Reading pages on the iPad](0100-reading-pages-on-the-ipad.md) | 2026-12-22 | accepted |
+| 0101 | [A shorter whiteboard toolbar, and sticky notes on the desktop](0101-a-shorter-whiteboard-toolbar.md) | 2026-12-22 | accepted |
+| 0102 | [A click on a dot makes a sibling](0102-a-sibling-from-a-dot.md) | 2026-12-22 | accepted |
+| 0103 | [A tablet mode for the desktop's whiteboards](0103-a-tablet-mode-for-the-desktop-whiteboards.md) | 2026-12-22 | accepted |
 
 ## Navigation, search and the window
 
