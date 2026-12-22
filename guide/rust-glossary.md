@@ -1538,3 +1538,14 @@ In Atelier: the iPad's workspace lives on one thread (`CoreThread`,
 so does "the sync has news", sent by a small `Waker` the sync's thread
 holds. The core never has to look every 100 ms whether something came.
 → [Book ch. 16.2 (channels)](https://doc.rust-lang.org/book/ch16-02-message-passing.html)
+
+## Waiting for whichever comes first: `tokio::select!`
+`select!` waits on several futures at once, runs the branch of the first one
+that finishes, and drops the others. Like `Promise.race` in JavaScript,
+except that the losers are cancelled.
+
+In Atelier: a pairing request waits for the user's answer, or for the asking
+device to leave (`atelier-sync/src/pairing.rs`). A `oneshot` channel carries
+that one answer, like the `resolve` of a promise; dropping it without
+answering means no.
+→ [Book ch. 17.3 (several futures)](https://doc.rust-lang.org/book/ch17-03-more-futures.html)

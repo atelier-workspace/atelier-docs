@@ -2,6 +2,10 @@
 
 - **Status**: accepted (2026-12-18)
 - **Deciders**: Alexandre, Claude
+- **Revised by**: [ADR 0104](0104-several-workspaces-on-a-device.md)
+  (a joined copy is a new device),
+  [ADR 0105](0105-pairing-a-device-on-the-local-network.md) (joining
+  without the phrase).
 - **Builds on**: [ADR 0083](0083-sync-on-the-local-network.md) §7
   (joining, first version), [ADR 0085](0085-sync-packets-and-exchange-as-built.md),
   [sync](../architecture/sync.md).
