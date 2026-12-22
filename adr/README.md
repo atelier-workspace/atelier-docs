@@ -122,6 +122,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0095 | [What holds an arrow, and what becomes of it](0095-what-holds-an-arrow.md) | 2026-12-22 | accepted; revised by [0096](0096-one-arrow-between-two-holders.md), [0097](0097-several-arrows-between-two-holders.md) |
 | 0096 | [One arrow between two holders](0096-one-arrow-between-two-holders.md) | 2026-12-22 | accepted; revised by [0097](0097-several-arrows-between-two-holders.md) |
 | 0097 | [Several arrows between two holders, by other points](0097-several-arrows-between-two-holders.md) | 2026-12-22 | accepted |
+| 0098 | [The size of a shape that changes form, and resizing with a finger](0098-resizing-shapes-on-the-ipad.md) | 2026-12-22 | accepted |
 | 0099 | [Sync on the iPad, and devices found by the app](0099-sync-on-the-ipad.md) | 2026-12-22 | accepted |
 
 ## Navigation, search and the window

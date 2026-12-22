@@ -22,16 +22,18 @@ date, est dans [l'historique](../roadmap/history.md).
 - Chaque version a ses notes, affichées sur le
   [site web](https://atelier-workspace.github.io/atelier-website/)
   ([ADR 0050](../adr/0050-release-notes.md)).
-- **L'app iPad est un prototype qui marche, pas encore fusionné**
+- **L'app iPad est un prototype qui marche**
   ([ADR 0093](../adr/0093-the-ipad-app.md)) : une app native Swift, l'encre
   par PencilKit, un espace de travail d'exemple, des whiteboards avec formes,
   flèches, scènes, notes, un lasso et l'annulation, essayée sur ton iPad Air M1.
-  La **synchro avec l'ordinateur** est construite sur les branches
-  `feat/ipad-sync`, pas encore fusionnée
+  Les formes se redimensionnent par les coins et les côtés en gardant leurs
+  proportions ([ADR 0098](../adr/0098-resizing-shapes-on-the-ipad.md)).
+  La **synchro avec l'ordinateur** marche sur le réseau local
   ([ADR 0099](../adr/0099-sync-on-the-ipad.md)) : l'iPad rejoint un espace
   avec ses 24 mots, et le desktop dessine l'encre et les notes de l'iPad.
-  Il reste à l'essayer pour de vrai, les pages et les bases sur iPad, et le
-  dépôt GitHub.
+  Essayée une première fois sur l'iPad Air M1 et le Mac, avec un espace de
+  test. Il reste une coupure du Wi-Fi à essayer, les pages et les bases sur
+  iPad, et le dépôt GitHub.
 - Une **installation par `curl`** est en ligne sur le site depuis le
   14 décembre 2026 : sur Mac, l'app s'ouvre alors sans
   l'avertissement « Ouvrir quand même »

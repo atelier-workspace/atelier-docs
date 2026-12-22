@@ -31,7 +31,7 @@ when, is in [the history](history.md); the words are defined in the
   | Page | 18 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
   | Whiteboard | 3 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 23 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Database layout | 25 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
   | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
@@ -74,23 +74,24 @@ when, is in [the history](history.md); the words are defined in the
 
 ## Now
 
-- **The iPad app is a working prototype, not merged yet**
+- **The iPad app is a working prototype**
   ([ADR 0093](../adr/0093-the-ipad-app.md)). `atelier-ipad` (Swift, local
   repository, branch `proto`, no GitHub remote yet) opens a sample
   workspace, draws with PencilKit, moves shapes with the ink on them,
   makes shapes, arrows, scenes and documents, with undo, tried on an iPad
-  Air M1. It talks to the core only through the `atelier-ffi` crate, which
-  lives with the rest of the iPad's core work on **`atelier-core`'s branch
-  `feat/ipad-ffi`** (strokes format 2, saved-format layouts 24 and 25,
-  sticky notes as a shape form of their own, element records, picking,
-  recognised shapes, the whiteboard undo step): about 6,700 changed lines
-  against `proto`. Not merged into `proto`, so the
-  saved formats of the table above stay those of `0.1.0` until it is.
-  **Sync with the iPad is built, on branches `feat/ipad-sync`** of the
-  core, the desktop and the iPad app, not merged
-  ([ADR 0099](../adr/0099-sync-on-the-ipad.md)): the desktop builds
-  against that core there, and draws the iPad's ink and sticky notes.
-  Left: trying it on the iPad and the Mac, pages and databases (they open
+  Air M1. Shapes are resized by their corners and sides, holding their
+  proportions, and take a new form at its own proportions
+  ([ADR 0098](../adr/0098-resizing-shapes-on-the-ipad.md)). It talks to
+  the core only through the `atelier-ffi` crate, in `atelier-core`'s
+  `proto` with the rest of the iPad's core work (strokes format 2,
+  saved-format layouts 24 and 25, sticky notes as a shape form of their
+  own, recognised shapes): **a workspace opened by a build of `proto` can
+  no longer be opened by `0.1.0`**.
+  **Sync with the iPad is built and merged into `proto`**
+  ([ADR 0099](../adr/0099-sync-on-the-ipad.md)): the iPad joins a
+  computer's workspace, and the desktop draws the iPad's ink and sticky
+  notes. Tried once between an iPad Air M1 and a Mac, on a test workspace.
+  Left: cutting the Wi-Fi for real, pages and databases (they open
   only on the desktop), the `atelier-ipad`
   GitHub repository. The spikes behind it are archived in
   [research](../research/README.md).
