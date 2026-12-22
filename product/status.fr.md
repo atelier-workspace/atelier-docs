@@ -67,7 +67,7 @@ date, est dans [l'historique](../roadmap/history.md).
 
 ## En cours
 
-- **Les whiteboards sur ordinateur**, sur des branches à essayer : barre
+- **Les whiteboards sur ordinateur**, fusionnés dans `proto` : barre
   d'outils plus courte, post-it et menu des documents
   ([ADR 0101](../adr/0101-a-shorter-whiteboard-toolbar.md)), voisins créés
   d'un clic sur un point
