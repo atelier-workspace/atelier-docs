@@ -72,3 +72,22 @@ has no filled or open head. Connector rules are postponed (lot B).
 - When connector rules come (lot B), a refined arrow could be offered as a
   connector; connectors will first need a head style.
 - Work in small steps: core (tests first), then `atelier-ffi`, then Swift.
+
+## Implementation (2026-12-22)
+
+Built in `atelier-core` (`whiteboard/refine.rs` and `refine/`),
+`atelier-ffi` (`refine_stroke`, `wave_line`) and `atelier-ipad`. Where it
+differs from the decision above:
+
+- **Arrows are recognised only when drawn in one stroke** (Alexandre's
+  choice, 2026-12-22).
+- **A wave needs at least three bumps**: with two it cannot be told from
+  an "S". With three, its end bumps must be nearly whole, so that a bowed
+  line is not taken for a wave.
+- **A wave drawn from a crest** keeps its number of bumps but starts again
+  from its middle line.
+- **Strokes are not resampled to 128 points**: on 2,000 points, refining
+  takes under 0.05 ms and redrawing a wave about 0.003 ms on a development
+  Mac (`cargo bench --bench refine`).
+- **A wave is redrawn** sideways by one bump every 40 points of the
+  screen, and as much taller or flatter as the pen goes up or down.
