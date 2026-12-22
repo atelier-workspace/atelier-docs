@@ -104,7 +104,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 |---|---|---|---|
 | 0025 | [A whiteboard skeleton before the v0](0025-whiteboard-skeleton.md) | 2026-11-29 | accepted; extended by [0067](0067-elements-on-a-whiteboard.md), [0068](0068-strokes-on-a-whiteboard.md) |
 | 0031 | [Selecting cards on a whiteboard with a rectangle](0031-selecting-cards-on-a-whiteboard.md) | 2026-11-29 | accepted; extended by [0067](0067-elements-on-a-whiteboard.md) |
-| 0067 | [Elements on a whiteboard](0067-elements-on-a-whiteboard.md) | 2026-12-14 | accepted; extended by [0069](0069-scenes-in-pages-and-arrows-that-snap.md) |
+| 0067 | [Elements on a whiteboard](0067-elements-on-a-whiteboard.md) | 2026-12-14 | accepted; extended by [0069](0069-scenes-in-pages-and-arrows-that-snap.md); revised by [0095](0095-what-holds-an-arrow.md) |
 | 0068 | [Strokes on a whiteboard](0068-strokes-on-a-whiteboard.md) | 2026-12-14 | accepted; revised by [0093](0093-the-ipad-app.md) |
 | 0069 | [Scenes in pages, fonts and arrows that snap](0069-scenes-in-pages-and-arrows-that-snap.md) | 2026-12-14 | accepted; revised by [0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) |
 | 0070 | [What floats over a whiteboard](0070-what-floats-over-a-whiteboard.md) | 2026-12-14 | accepted |
@@ -119,6 +119,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0089 | [Moving around a whiteboard with a mouse and the keyboard](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md) | 2026-12-18 | accepted; revised on 2026-12-18 (the wheel's zoom) |
 | 0093 | [The iPad app, native Swift over the core, PencilKit for ink](0093-the-ipad-app.md) | 2026-12-19 | accepted |
 | 0094 | [Refining strokes on the iPad: arrows, lines and waves](0094-refining-strokes-on-the-ipad.md) | 2026-12-20 | accepted |
+| 0095 | [What holds an arrow, and what becomes of it](0095-what-holds-an-arrow.md) | 2026-12-22 | accepted |
 
 ## Navigation, search and the window
 

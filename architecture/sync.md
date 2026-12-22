@@ -116,10 +116,13 @@ order: they are read back by layer, start time and id. A save compares
 only the tiles that changed. A stroke erased on one device and changed
 on another: the later change wins (strokes have no list that a deletion
 would leave). Reading repairs what a merge can leave, as taking elements
-out of a board does: an arrow held by an element taken out elsewhere is
-freed at the centre of where that element last was (its value is kept),
-or goes if it lost both; scenes forget what is gone and an empty scene
-goes; a document placed on two devices keeps its first card.
+out of a board does: an arrow held by an element or a stroke taken out
+elsewhere goes, unless it has a label: its end is then freed at the
+centre of where its holder last was, and it goes only if it lost both
+([ADR 0095](../adr/0095-what-holds-an-arrow.md)). An element taken out
+keeps its value; for a stroke, its last place is written in a map of its
+own (`stroke_last_places`) when it is erased. Scenes forget what is gone
+and an empty scene goes; a document placed on two devices keeps its first card.
 
 **The workspace's own document.** Saved under the nil id in the
 copies' tables, written last in each save. A Loro movable tree holds one

@@ -1501,3 +1501,27 @@ copies an Atelier file (`ImportWork::Converting(Box<Conversion>)` and
 `ImportWork::Copying(Box<AtelierFileImport>)`, `workspace/importing.rs`
 in the core).
 → [Book ch. 15.1 (`Box<T>`)](https://doc.rust-lang.org/book/ch15-01-box.html), [Book ch. 6.1 (enums)](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html)
+
+## A shorter name for a type: `type ArrowPaths = HashMap<…>`
+`type Name = Type;` gives a second name to a type that exists. The Book
+says it plainly: the alias is a **synonym**, not a new type, unlike the
+newtype pattern above. The compiler mixes the two names freely, so it
+protects from nothing; it saves repeating a long type and says what it is
+for. Like `type Paths = Map<string, Point[]>` in TypeScript.
+
+In Atelier: `ArrowPaths` (`whiteboard/holding.rs`) is the path of each
+arrow by its id, passed to everything that draws or picks an arrow.
+→ [Book ch. 20.3 (type aliases)](https://doc.rust-lang.org/book/ch20-03-advanced-types.html)
+
+## Bounds after the signature: `where`
+A generic function says what its types must be able to do (their trait
+bounds). With several of them the signature gets hard to read; `where`
+moves the bounds below it. It means the same as `<T: Bound>`.
+
+In Atelier: `holders_of` (`whiteboard/holding.rs`) takes the strokes as a
+**closure that gives an iterator**, `strokes: impl FnOnce() -> Strokes`
+with `where Strokes: Iterator<Item = &Stroke>`. The closure is called only
+if an arrow's holder isn't among the elements: on most boards the
+thousands of strokes are never looked at. Like passing `() => items` in
+JavaScript rather than `items`, to do the work only when it is needed.
+→ [Book ch. 10.2 (`where` clauses)](https://doc.rust-lang.org/book/ch10-02-traits.html#clearer-trait-bounds-with-where-clauses), [Book ch. 13.1 (closures)](https://doc.rust-lang.org/book/ch13-01-closures.html)

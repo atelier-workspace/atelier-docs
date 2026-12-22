@@ -31,10 +31,12 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Element** | Anything placed on a whiteboard except what is drawn by hand: a card, a link, a shape, a text, a section, an arrow, a table, an image or a file. | `WhiteboardElement`, `ElementKind` | élément |
 | **Link** (on a whiteboard) | An element showing a document that lives elsewhere. Removing it never touches the document. | `ElementKind::Link` | lien |
 | **Section** | A titled frame on a whiteboard, always under the rest. What lies inside moves with it. | `ElementKind::Section` | section |
-| **Arrow**, **line** | What joins two elements or two points of a whiteboard, with a label. Its ends follow the elements that hold them. | `Connector` | flèche, ligne |
+| **Arrow**, **line** | What joins two elements, strokes or points of a whiteboard, with an optional label. Its ends follow what holds them. Pulling a new one between two holders already joined moves the one they have. Without a label, it goes when one of its holders goes ([ADR 0095](adr/0095-what-holds-an-arrow.md)). | `Connector` | flèche, ligne |
 | **Stroke** | One line drawn by hand with the pen or the highlighter. Strokes are saved by **tile**, a square of the canvas. | `Stroke`, `Tile` | trait, tuile |
 | **Scene** | A named group of things on a whiteboard, invisible on it. A click in the list of scenes, or on a link to it in a page (written from the `@` menu), frames them. | `Scene`, `TextStyle::Scene` | scène |
-| **Auto snap** | The end of an arrow released near a dot of an element holds on it. Can be turned off on each device. | `arrows_snap`, `Whiteboard::anchors_near` | aimantation (« Auto snap ») |
+| **Holder** | The element or the stroke an arrow's end is held by. Sections and arrows hold none. | `ConnectorEnd::Attached`, `Whiteboard::can_hold_arrow` | support |
+| **Connection point** | The middle of a side of a holder, where an arrow holds: a dot on the desktop. | `ElementSide`, `Whiteboard::anchor_of` | point d'accroche |
+| **Auto snap** | The end of an arrow released near a dot of an element or a stroke holds on it. Can be turned off on each device. | `arrows_snap`, `Whiteboard::anchors_near` | aimantation (« Auto snap ») |
 | **Linked pages** | The documents joined to the open page by an arrow of a whiteboard, listed under its last block. | `Workspace::linked_pages` | pages liées (« Linked pages ») |
 | **Board centre** | The middle of the part of a whiteboard holding the most cards, marked by a small cross. The zoom menu's button brings the view back to it, so nobody gets lost on the canvas. It moves as the cards move. | `Whiteboard::centre` | centre du board |
 | **Mention** | A link to a document written in the text (`@Page`). | `TextStyle::Mention` | mention |

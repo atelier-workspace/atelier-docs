@@ -74,6 +74,7 @@ atelier-core/
 │   │   ├── mod.rs          Whiteboard, its centre (ADR 0025)
 │   │   ├── element.rs      WhiteboardElement and its kinds (ADR 0067)
 │   │   ├── connector.rs    arrows, and the path they take
+│   │   ├── holding.rs      what holds arrows, and what becomes of them (ADR 0095)
 │   │   ├── outline.rs      the lines shapes and arrowheads are drawn with
 │   │   ├── editing.rs      moving, resizing, layers, copies, scenes
 │   │   ├── strokes.rs      what is drawn by hand, in tiles (ADR 0068)
