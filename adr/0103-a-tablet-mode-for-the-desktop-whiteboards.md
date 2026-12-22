@@ -2,6 +2,8 @@
 
 - **Status**: accepted (2026-12-22); **the pen and the fingers have not
   been tried on real devices yet**
+- **Revised by [ADR 0104](0104-grain-and-chisel-tip-inks.md)**: the pencil
+  has its grain, and is in the ordinary toolbar too.
 - **Deciders**: Alexandre, Claude
 - **Implementation**: `atelier-desktop`: `editor/whiteboard_tablet.rs`,
   `whiteboard_pens.rs`, `whiteboard_strokes.rs`, `src/tablet_input/`

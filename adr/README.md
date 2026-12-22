@@ -127,7 +127,8 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0100 | [Reading pages on the iPad](0100-reading-pages-on-the-ipad.md) | 2026-12-22 | accepted |
 | 0101 | [A shorter whiteboard toolbar, and sticky notes on the desktop](0101-a-shorter-whiteboard-toolbar.md) | 2026-12-22 | accepted |
 | 0102 | [A click on a dot makes a sibling](0102-a-sibling-from-a-dot.md) | 2026-12-22 | accepted |
-| 0103 | [A tablet mode for the desktop's whiteboards](0103-a-tablet-mode-for-the-desktop-whiteboards.md) | 2026-12-22 | accepted |
+| 0103 | [A tablet mode for the desktop's whiteboards](0103-a-tablet-mode-for-the-desktop-whiteboards.md) | 2026-12-22 | accepted; revised by [0104](0104-grain-and-chisel-tip-inks.md) |
+| 0104 | [Grain for the pencil, a chisel tip for the highlighter](0104-grain-and-chisel-tip-inks.md) | 2026-12-22 | accepted |
 
 ## Navigation, search and the window
 

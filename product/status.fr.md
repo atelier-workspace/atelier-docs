@@ -71,7 +71,8 @@ date, est dans [l'historique](../roadmap/history.md).
   d'outils plus courte, post-it et menu des documents
   ([ADR 0101](../adr/0101-a-shorter-whiteboard-toolbar.md)), voisins créés
   d'un clic sur un point
-  ([ADR 0102](../adr/0102-a-sibling-from-a-dot.md)), mode tablette
+  ([ADR 0102](../adr/0102-a-sibling-from-a-dot.md)), un raccourci par outil, crayon avec du grain et surligneur à pointe plate
+  ([ADR 0104](../adr/0104-grain-and-chisel-tip-inks.md)), mode tablette
   ([ADR 0103](../adr/0103-a-tablet-mode-for-the-desktop-whiteboards.md)),
   pas encore essayé avec un vrai stylet ni un vrai écran tactile.
 

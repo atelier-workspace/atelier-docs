@@ -216,7 +216,8 @@ bases, whiteboards, et liens vers des documents rangés ailleurs.
 
 **La barre d'outils** : un clic prend l'outil « en main », un clic sur le
 board pose l'élément, un glisser dessine sa taille. On peut aussi glisser
-l'outil depuis la barre. Le crayon, le surligneur et la gomme restent en main
+l'outil depuis la barre. Survoler un outil montre son raccourci. Le stylo, le
+crayon, le surligneur et la gomme restent en main
 jusqu'à Échap ou V.
 
 | Geste | Effet |
@@ -240,7 +241,10 @@ jusqu'à Échap ou V.
 | **0** | revient à 100 % |
 | ⌘⇧↑, ⌘⇧↓ | premier plan, arrière-plan |
 | **F** | cadre la sélection, ou revient au centre du board |
-| V T R O A L S N P H E | pointeur, texte, carré, cercle, flèche, ligne, section, post-it, crayon, surligneur, gomme |
+| R, O, X, L | carré, cercle, flèche (A marche aussi), ligne |
+| T, S, ⇧S, ⇧T | texte, post-it, section, tableau |
+| P, ⇧P, H, E, V | stylo, crayon, surligneur, gomme, pointeur |
+| **Option** + une flèche du clavier | fabrique un voisin de l'élément sélectionné, de ce côté |
 | Cliquer un point d'un élément | fabrique un voisin identique, relié par une flèche |
 
 **Outils regroupés** (22 décembre 2026,
@@ -256,7 +260,18 @@ point d'une forme, d'un post-it, d'un texte ou d'un tableau en fabrique un
 autre de ce côté : même forme, même taille, même couleur, sans texte, relié
 par une flèche. Si la place est prise, il se décale le long du côté. Il est
 sélectionné, pour enchaîner. Depuis un document, une image ou un fichier, le
-clic trace la flèche et demande quoi poser au bout.
+clic trace la flèche et demande quoi poser au bout. **Option + une flèche du
+clavier** fait la même chose sans la souris, dans la direction choisie.
+
+**Au bout d'une flèche**, le menu est rangé par groupes : « New document »,
+« Text and notes », « Shapes » (sur deux colonnes), puis « Existing
+documents » quand on cherche.
+
+**Encres** ([ADR 0104](../../adr/0104-grain-and-chisel-tip-inks.md)) : le
+crayon a le grain du papier, plus dense quand on appuie ; le surligneur a une
+pointe plate et inclinée, des couleurs vives, et ne fonce pas là où il se
+croise. De loin, ou quand il y en a trop à l'écran, le crayon redevient un
+trait simple.
 
 **Mode tablette** ([ADR 0103](../../adr/0103-a-tablet-mode-for-the-desktop-whiteboards.md)) :
 un bouton au bout de la barre l'active, pour tous les whiteboards de
@@ -279,7 +294,8 @@ ignorée tant que le stylet est proche. **Pas encore essayé sur un vrai
 stylet ni un vrai écran tactile.**
 
 **Pages et bases** : une carte, ou leur contenu, à lire et à faire défiler
-une fois sélectionnées. Un double-clic ouvre la page ou la ligne dans le
+une fois sélectionnées. Une page affichée par son contenu montre aussi son
+image de couverture. Un double-clic ouvre la page ou la ligne dans le
 panneau latéral. Rien ne se modifie directement sur le board.
 
 **Pages liées** : une page reliée par une flèche à un autre document

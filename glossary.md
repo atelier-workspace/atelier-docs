@@ -32,7 +32,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Link** (on a whiteboard) | An element showing a document that lives elsewhere. Removing it never touches the document. | `ElementKind::Link` | lien |
 | **Section** | A titled frame on a whiteboard, always under the rest. What lies inside moves with it. | `ElementKind::Section` | section |
 | **Arrow**, **line** | What joins two elements, strokes or points of a whiteboard, with an optional label. Its ends follow what holds them. Several can join two holders, but not by the same two connection points ([ADR 0097](adr/0097-several-arrows-between-two-holders.md)). Without a label, it goes when one of its holders goes ([ADR 0095](adr/0095-what-holds-an-arrow.md)). | `Connector` | flèche, ligne |
-| **Stroke** | One line drawn by hand with the pen or the highlighter. Strokes are saved by **tile**, a square of the canvas. | `Stroke`, `Tile` | trait, tuile |
+| **Stroke** | One line drawn by hand with the pen, the pencil or the highlighter. Strokes are saved by **tile**, a square of the canvas. | `Stroke`, `Tile` | trait, tuile |
 | **Scene** | A named group of things on a whiteboard, invisible on it. A click in the list of scenes, or on a link to it in a page (written from the `@` menu), frames them. | `Scene`, `TextStyle::Scene` | scène |
 | **Holder** | The element or the stroke an arrow's end is held by. Sections and arrows hold none. | `ConnectorEnd::Attached`, `Whiteboard::can_hold_arrow` | support |
 | **Connection point** | The middle of a side of a holder, where an arrow holds: a dot on the desktop. | `ElementSide`, `Whiteboard::anchor_of` | point d'accroche |
