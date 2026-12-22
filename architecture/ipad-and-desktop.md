@@ -12,7 +12,7 @@ in the whiteboard code**. Nothing else in the desktop breaks.
 > **Update, 2026-12-22**: the desktop's branch `feat/ipad-sync` builds
 > against this core. Done there: the 14 errors, sticky notes, the new inks'
 > drawing, transforms, ink carried by shapes, arrows held by ink
-> ([ADR 0097](../adr/0097-sync-on-the-ipad.md)). Left: a tool to make sticky
+> ([ADR 0098](../adr/0098-sync-on-the-ipad.md)). Left: a tool to make sticky
 > notes, a swatch for a free colour, `add_connector` for new arrows, eraser
 > masks.
 
@@ -26,7 +26,7 @@ in the whiteboard code**. Nothing else in the desktop breaks.
 | **Element records**, **picking** (what is at a point, what is in a lasso, strokes in a rectangle), **moves that carry ink** (a stroke with three quarters of its line on a shape moves with it). | `whiteboard/records.rs`, `picking.rs`, `editing.rs` | the hit and ink rules are the core's, not each app's |
 | **Shape recognition**: a drawn rectangle, ellipse, diamond or triangle becomes a real shape in one undo step. | `whiteboard/recognise.rs` | the iPad's "hold to perfect" |
 | **Editing a shape's look**: `Whiteboard::set_shape_form` and `set_shape_filled` (shapes only; arrows, texts, cards and ink are ignored, a sticky note keeps its form and never becomes a shape, and no shape becomes a note), and `atelier-ffi`'s `set_shape_form`, `set_shape_filled` and `set_color` (which also recolours ink and says which strokes changed). One undo step each; the arrows a shape holds keep following it, as they hold the element, not its outline. Nothing for sync: an element is one Loro value, so two devices changing the same shape resolve last-writer-wins, like its text or its colour. | `whiteboard/element.rs`, `editing.rs`, `atelier-ffi/src/workspace.rs` | the iPad's form, fill and colour pickers |
-| **What holds arrows** ([ADR 0095](../adr/0095-what-holds-an-arrow.md)): an arrow's end can be held by a stroke, moves with `rebind_connector_end` (found by `connector_end_at`), a new arrow between two holders already joined moves the one they have (`add_connector`), and an arrow without a label goes with what held it. `atelier-ffi` has the same calls, plus `anchors_near`; its `connect` takes strokes. | `whiteboard/holding.rs`, `atelier-ffi/src/workspace.rs` | arrows pulled on the iPad |
+| **What holds arrows** ([ADR 0095](../adr/0095-what-holds-an-arrow.md)): an arrow's end can be held by a stroke, moves with `rebind_connector_end` (found by `connector_end_at`), no two arrows join the same two connection points (`add_connector`, [ADR 0097](../adr/0097-several-arrows-between-two-holders.md)), and an arrow without a label goes with what held it. `atelier-ffi` has the same calls, plus `anchors_near`; its `connect` takes strokes. | `whiteboard/holding.rs`, `atelier-ffi/src/workspace.rs` | arrows pulled on the iPad |
 | **`Workspace::start_whiteboard_undo_step`** | `workspace/history.rs` | undo for ink and elements together |
 | **`atelier-ffi`** (UniFFI, the core's own thread, Keychain callback, sample workspace, upgrade of an older workspace when it opens) and `scripts/build-ios.sh` | `atelier-ffi/`, `tools/uniffi-bindgen/` | the iPad's only door; the core itself never depends on UniFFI |
 
@@ -63,7 +63,7 @@ Then, not enforced by the compiler:
    doesn't show. `whiteboard_gestures.rs` (`arrow_start_place`) too.
    Drawing many arrows: `connector_paths` looks for their holders once.
    A new arrow goes through `Whiteboard::add_connector`, not
-   `add_element`, so that it moves the one already there.
+   `add_element`, so that no two arrows lie on the same two points.
 7. **Sync**: not touched by this work. The iPad has no sync yet, so the two
    apps do not exchange a workspace until it does (the Linux ↔ Mac and the
    iPad ↔ desktop tests come after).

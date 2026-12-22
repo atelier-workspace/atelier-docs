@@ -327,7 +327,7 @@ kept in the keychain, per workspace, never in `workspace.db`.
   connection ends after 12 seconds of silence (heartbeat every 3), so
   a device that left the network shows as gone quickly.
 
-- **The iPad** ([ADR 0097](../adr/0097-sync-on-the-ipad.md);
+- **The iPad** ([ADR 0098](../adr/0098-sync-on-the-ipad.md);
   `atelier-ffi/src/sync.rs` and `join.rs`, `atelier-ipad`'s
   `app/Sources/Sync/`). iOS keeps mDNS to its own Bonjour: the app
   announces the service (`SyncService::announcement`) and passes on the

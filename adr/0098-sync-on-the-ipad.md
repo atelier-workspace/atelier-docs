@@ -1,4 +1,4 @@
-# ADR 0097: Sync on the iPad, and devices found by the app
+# ADR 0098: Sync on the iPad, and devices found by the app
 
 - **Status**: accepted (2026-12-22)
 - **Deciders**: Alexandre, Claude
