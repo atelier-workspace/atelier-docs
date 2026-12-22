@@ -79,7 +79,9 @@ when, is in [the history](history.md); the words are defined in the
   repository, branch `proto`, no GitHub remote yet) opens a sample
   workspace, draws with PencilKit, moves shapes with the ink on them,
   makes shapes, arrows, scenes and documents, with undo, tried on an iPad
-  Air M1. It talks to the core only through the `atelier-ffi` crate, which
+  Air M1. Shapes are resized by their corners and sides, holding their
+  proportions, and take a new form at its own proportions
+  ([ADR 0098](../adr/0098-resizing-shapes-on-the-ipad.md)). It talks to the core only through the `atelier-ffi` crate, which
   lives with the rest of the iPad's core work on **`atelier-core`'s branch
   `feat/ipad-ffi`** (strokes format 2, saved-format layouts 24 and 25,
   sticky notes as a shape form of their own, element records, picking,

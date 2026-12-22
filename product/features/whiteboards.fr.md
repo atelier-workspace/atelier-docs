@@ -285,6 +285,14 @@ poussent autour du pointeur ; relâcher la flèche l'accroche au plus proche.
 « Auto snap » coupe ce comportement (liste des flèches, ou barre de style
 d'une flèche) ; ⌘ maintenu le coupe le temps d'un geste.
 
+**Sur l'iPad** ([ADR 0098](../../adr/0098-resizing-shapes-on-the-ipad.md)) :
+on redimensionne par les **coins** et par les **côtés**. Depuis un coin, les
+proportions sont gardées (une diagonale en pointillés le montre) tant qu'on ne
+tire pas franchement de travers. Depuis un côté, on étire un seul axe ; une
+forme s'aimante à ses proportions idéales (1:1, ou celles de la pilule) quand
+on en approche. Une forme qu'on **change** en une autre prend les proportions
+de la nouvelle, à peu près à la même taille.
+
 **Sections** : pendant qu'on en redimensionne une, ce qu'elle contiendra est
 entouré.
 

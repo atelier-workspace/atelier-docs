@@ -26,6 +26,8 @@ date, est dans [l'historique](../roadmap/history.md).
   ([ADR 0093](../adr/0093-the-ipad-app.md)) : une app native Swift, l'encre
   par PencilKit, un espace de travail d'exemple, des whiteboards avec formes,
   flèches, scènes, notes, un lasso et l'annulation, essayée sur ton iPad Air M1.
+  Les formes se redimensionnent par les coins et les côtés en gardant leurs
+  proportions ([ADR 0098](../adr/0098-resizing-shapes-on-the-ipad.md)).
   Son travail côté cœur est sur la branche `feat/ipad-ffi` d'`atelier-core` ;
   le desktop ne compile pas encore contre lui
   ([ce qu'il faut adapter](../architecture/ipad-and-desktop.md), en anglais).
