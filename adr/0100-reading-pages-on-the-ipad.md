@@ -4,7 +4,7 @@
 - **Deciders**: Alexandre, Claude
 - **Implementation**: `atelier-core`: `workspace/shown_names.rs`,
   `atelier-ffi/src/page.rs`, `workspace.rs`, `sample_page.rs`;
-  `atelier-ipad`: `Page/`, `Shell/AppModel.swift`.
+  `atelier-ipad`: `Page/`, `Fonts/`, `Shell/AppModel.swift`.
 
 ## Context
 
@@ -48,8 +48,13 @@ only: nothing is saved.
 | Linked image | the copy kept in the workspace, never fetched from the web |
 | Code | without highlighting |
 
-Text is set in the system's fonts. Image covers are shown, pattern covers
-are not.
+A block's text is set in its font, with the desktop's files: San Francisco
+for sans, Lora for serif, Lilex Nerd Font Mono for mono, code and
+equations. The app ships them (about 11 MB, SIL Open Font License, licences
+beside them). Apple's New York and SF Mono needed no file, but a page would
+have looked different from one device to the other.
+
+Image covers are shown, pattern covers are not.
 
 ## Consequences
 
