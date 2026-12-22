@@ -32,8 +32,12 @@ date, est dans [l'historique](../roadmap/history.md).
   ([ADR 0099](../adr/0099-sync-on-the-ipad.md)) : l'iPad rejoint un espace
   avec ses 24 mots, et le desktop dessine l'encre et les notes de l'iPad.
   Essayée une première fois sur l'iPad Air M1 et le Mac, avec un espace de
-  test. Il reste une coupure du Wi-Fi à essayer, les pages et les bases sur
-  iPad, et le dépôt GitHub.
+  test. Les **pages s'ouvrent en lecture seule**
+  ([ADR 0100](../adr/0100-reading-pages-on-the-ipad.md)), et l'app a son
+  icône, son écran de lancement, la version 0.1.0 et une taille de fenêtre
+  minimale : installée sur ton iPad, pas encore relue dessus. Il reste une
+  coupure du Wi-Fi à essayer, l'édition des pages, les bases sur iPad et le
+  dépôt GitHub.
 - Une **installation par `curl`** est en ligne sur le site depuis le
   14 décembre 2026 : sur Mac, l'app s'ouvre alors sans
   l'avertissement « Ouvrir quand même »

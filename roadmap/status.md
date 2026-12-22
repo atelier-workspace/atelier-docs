@@ -91,7 +91,11 @@ when, is in [the history](history.md); the words are defined in the
   ([ADR 0099](../adr/0099-sync-on-the-ipad.md)): the iPad joins a
   computer's workspace, and the desktop draws the iPad's ink and sticky
   notes. Tried once between an iPad Air M1 and a Mac, on a test workspace.
-  Left: cutting the Wi-Fi for real, pages and databases (they open
+  **Pages open read-only**
+  ([ADR 0100](../adr/0100-reading-pages-on-the-ipad.md)), and the app has
+  its icon, a launch screen, version 0.1.0 and a smallest window size:
+  checked in the simulator, installed on the iPad, not yet reviewed there.
+  Left: cutting the Wi-Fi for real, editing pages, databases (they open
   only on the desktop), the `atelier-ipad`
   GitHub repository. The spikes behind it are archived in
   [research](../research/README.md).
