@@ -47,7 +47,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Backlinks** | The pages that mention the open page, listed under its last block. | `Workspace::backlinks` | rétroliens (« Backlinks ») |
 | **Icon**, **cover** | A document's emoji or symbol; a page's image or pattern above its title. | `PageIcon`, `PageCover` | icône, couverture |
 | **Toast** | A short message at the bottom of the window saying what was just done, which leaves by itself. Errors go to the notice bar. | `Toast` | toast |
-| **URL block** | A web address on its own line, drawn as a link; a click opens it. Reached by "Turn into" only (a pasted address becomes a link in the text); a linked image turns into one. | `BlockKind::Url` | bloc URL |
+| **URL block** | A web address on its own line, drawn as a link; a click opens it. Reached by "Turn into" on a linked image only, which gives its address back (a pasted address becomes a link in the text). | `BlockKind::Url` | bloc URL |
 | **Linked image** | An image shown from a web address: the block keeps the address, a light copy for offline, and on request the full-size copy. | `BlockKind::LinkedImage` | image liée |
 | **Asset** | An image or file kept, encrypted, inside the workspace's database. | `AssetId`, table `assets` | fichier joint |
 
@@ -108,7 +108,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Omnisearch** (Cmd+K) | The palette that finds documents by title and content, and commands. | `omnisearch.rs` | recherche (Cmd+K) |
 | **Command** | An action with a name and maybe a shortcut, listed in the command registry. | `commands::COMMANDS` | commande |
 | **Block menu** | The menu of selected blocks (⋮⋮ handle, or Cmd+/): turn into, colour, duplicate, "Collapse to page"… | `block_menu.rs` | menu du bloc |
-| **Slash menu** | The menu opened by typing `/`, to insert a block. | | menu `/` |
+| **Slash menu** | The menu opened by typing `/` at the start of a block or after a space, to insert a block. | | menu `/` |
 | **Collapse to page** | Putting selected blocks or cards into a new page that takes their place. | `collapsing.rs` | « Collapse to page » |
 | **Paper** | The material of everything that floats: the floating sidebar and the menus. | `material.rs` | papier |
 | **Tint** | The app's colour, chosen per device (Blue, Ink, Sage, Lilac, Blush, Sand, Carbon): it gives the hue of the greys, the strokes, the accent and the CTA colour ([ADR 0044](adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md)). "System", the default, takes the tint nearest to the system's accent colour ([ADR 0046](adr/0046-the-system-tint-follows-the-accent-colour.md)). | `Tint`, `TintChoice` | teinte |
