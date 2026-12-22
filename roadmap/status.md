@@ -116,7 +116,7 @@ when, is in [the history](history.md); the words are defined in the
   is now a page, with links to the blocks concerned
   ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)). What follows is
   in the [v1](v1.md) and the [v2](v2.md).
-- **On branches, to try before merging into `proto`**: the whiteboards'
+- **Just merged into `proto`** (2026-12-23): the whiteboards'
   shorter toolbar with sticky notes and a menu of documents
   ([ADR 0101](../adr/0101-a-shorter-whiteboard-toolbar.md)), siblings
   ([ADR 0102](../adr/0102-a-sibling-from-a-dot.md)), the tablet mode
