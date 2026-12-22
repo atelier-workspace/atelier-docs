@@ -262,7 +262,9 @@ cargo bench --bench search        # in atelier-core
 
   Both logs say `sync: connected to …` within a few seconds.
 - **Joining from a second computer**: on the first, open a test
-  workspace whose phrase you have (the onboarding shows it). On the
+  workspace whose phrase you have (the onboarding shows it; a development
+  build skips it for a `--workspace` folder unless you add
+  `--onboarding`). On the
   second, start Atelier on an empty folder; on the welcome screen choose
   "Already use Atelier on another computer? Join its workspace", and type
   the 24 words. A development build goes straight there with
@@ -272,6 +274,9 @@ cargo bench --bench search        # in atelier-core
   computer, and on Linux the firewall (mDNS is UDP port 5353; the app
   uses a UDP port of its own too). macOS asks once whether Atelier may
   find devices on the local network.
+- **An iPad**: the same, with the iPad as the second device (sidebar ›
+  the workspace's name › "Join a workspace…"). The steps are in
+  `atelier-ipad/TESTING-ON-IPAD.fr.md`, section 10.
 
 ## Saved data
 
