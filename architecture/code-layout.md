@@ -74,6 +74,7 @@ atelier-core/
 │   │   ├── mod.rs          Whiteboard, its centre (ADR 0025)
 │   │   ├── element.rs      WhiteboardElement and its kinds (ADR 0067)
 │   │   ├── connector.rs    arrows, and the path they take
+│   │   ├── siblings.rs     what a click on a connection point adds (ADR 0102)
 │   │   ├── holding.rs      what holds arrows, and what becomes of them (ADR 0095)
 │   │   ├── outline.rs      the lines shapes and arrowheads are drawn with
 │   │   ├── editing.rs      moving, resizing, layers, copies, scenes
@@ -215,6 +216,7 @@ atelier-desktop/
 │   │   └── test_support    UI tests in GPUI's test window
 │   ├── navigation.rs       back and forward between documents, the place each step returns to (ADR 0049)
 │   ├── haptics.rs          the trackpad's haptic clicks (ADR 0034)
+│   ├── tablet_input/       a tablet's pen and fingers, on each system (ADR 0103)
 │   ├── system_accent.rs    the system's accent colour, for the "System" tint (ADR 0046)
 │   ├── theme/              design tokens (ADR 0044)
 │   │   ├── colour          OKLCH to Hsla, mixing, contrast
