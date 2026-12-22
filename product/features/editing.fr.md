@@ -6,7 +6,11 @@
 - ✅ **Couper, copier, coller des blocs** (20 novembre 2026,
   [ADR 0012](../../adr/0012-block-menu-clipboard-code.md)) : les blocs
   copiés reviennent identiques dans Atelier (types, imbrication, to-dos
-  cochés), et partent en Markdown vers les autres apps. Copier une page :
+  cochés), et partent en Markdown vers les autres apps. Une image copiée
+  seule part comme une vraie image (22 décembre 2026) : elle se colle dans
+  une autre app ou un autre workspace. Copiées avec d'autres blocs, les
+  images d'un autre workspace ne sont pas collées, et un message le dit.
+  Copier une page :
   plus tard
 - ✅ **Coller du Markdown venu d'ailleurs** (20 novembre 2026) : un texte de
   plusieurs lignes devient un bloc par ligne (titres, listes, to-dos,
@@ -31,7 +35,11 @@
   en texte se comportent comme avant
 - ✅ « Transformer en… » (Turn into) : raccourcis ⌘⌥0…7, menu `/`, et le
   menu du bloc
-- Commandes `/` et `@`
+- Commandes `/` et `@`. Le menu `/` (22 décembre 2026) s'ouvre au début d'un
+  bloc ou après un espace, jamais dans un mot (« et/ou »). Ses choix sont
+  rangés par groupes : Text, Lists and toggles, Pages and databases,
+  Whiteboards, Media, Import. Il se place sous le bloc, ou au-dessus s'il y a
+  plus de place, et défile : il ne cache jamais le texte qu'on écrit
 - 🚧 **Sélection de blocs et glisser-déposer**
   ([ADR 0010](../../adr/0010-block-selection.md)) : on sélectionne des blocs
   entiers (avec leurs enfants), puis on les supprime, duplique (⌘D), indente,
@@ -75,7 +83,7 @@
   la maquette Figma « Block Edit Menu ») : un clic sur la poignée ⋮⋮ ou un
   clic droit sur le bloc. En haut, **Search actions** : taper filtre toutes
   les actions, types de blocs et polices compris (« heading » trouve les
-  titres). Puis le type du bloc, **Turn into** et **Font**, qui ouvrent au
+  titres, « todo » les to-dos : les mots du menu `/`). Puis le type du bloc, **Turn into** et **Font**, qui ouvrent au
   survol (ou avec →) un sous-menu collé à droite, ou à gauche s'il n'y a
   pas la place (Font : Sans serif, Serif, Mono), puis **Copy**, **Paste**,
   **Duplicate**, **Delete**. Sur une seule sous-page, « Change icon » vient

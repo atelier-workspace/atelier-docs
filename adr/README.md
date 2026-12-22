@@ -154,6 +154,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0044 | [A flat visual system, with tints and a dark mode](0044-a-flat-visual-system-with-tints-and-dark-mode.md) | 2026-12-04 | accepted; revised by [0045](0045-secondary-text-reads-at-body-text-contrast.md), [0046](0046-the-system-tint-follows-the-accent-colour.md) |
 | 0045 | [Secondary text reads at body-text contrast](0045-secondary-text-reads-at-body-text-contrast.md) | 2026-12-04 | accepted |
 | 0046 | [The "System" tint follows the system's accent colour](0046-the-system-tint-follows-the-accent-colour.md) | 2026-12-05 | accepted |
+| 0106 | [A changed copy of `font-kit`, for whole letters on macOS](0106-a-changed-copy-of-font-kit.md) | 2026-12-22 | accepted |
 
 ## Import
 
