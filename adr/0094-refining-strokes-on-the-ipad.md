@@ -91,3 +91,7 @@ differs from the decision above:
   Mac (`cargo bench --bench refine`).
 - **A wave is redrawn** sideways by one bump every 40 points of the
   screen, and as much taller or flatter as the pen goes up or down.
+- **Arrows are recognised by what they look like**, not by the order they
+  are traced in (Alexandre, 2026-12-22): the ink and a model of the arrow
+  must cover each other. It replaces the earlier rules on turns and on the
+  pen coming back to the tip.
