@@ -119,7 +119,8 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0089 | [Moving around a whiteboard with a mouse and the keyboard](0089-moving-around-a-whiteboard-with-a-mouse-and-the-keyboard.md) | 2026-12-18 | accepted; revised on 2026-12-18 (the wheel's zoom) |
 | 0093 | [The iPad app, native Swift over the core, PencilKit for ink](0093-the-ipad-app.md) | 2026-12-19 | accepted |
 | 0094 | [Refining strokes on the iPad: arrows, lines and waves](0094-refining-strokes-on-the-ipad.md) | 2026-12-20 | accepted |
-| 0095 | [What holds an arrow, and what becomes of it](0095-what-holds-an-arrow.md) | 2026-12-22 | accepted |
+| 0095 | [What holds an arrow, and what becomes of it](0095-what-holds-an-arrow.md) | 2026-12-22 | accepted; revised by [0096](0096-one-arrow-between-two-holders.md) |
+| 0096 | [One arrow between two holders](0096-one-arrow-between-two-holders.md) | 2026-12-22 | accepted |
 
 ## Navigation, search and the window
 
