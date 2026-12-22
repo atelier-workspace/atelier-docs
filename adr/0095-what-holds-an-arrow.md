@@ -5,7 +5,9 @@
 - **Revises**: [ADR 0067](0067-elements-on-a-whiteboard.md) (arrows: what
   happens when an element goes).
 - **Revised by**: [ADR 0096](0096-one-arrow-between-two-holders.md) (moving
-  an end never leaves two arrows between the same holders).
+  an end never leaves two arrows between the same holders),
+  [ADR 0097](0097-several-arrows-between-two-holders.md) (several arrows can join
+  two holders, by other points).
 - **Builds on**: [ADR 0069](0069-scenes-in-pages-and-arrows-that-snap.md)
   (arrows that snap), [ADR 0082](0082-storing-documents-in-loro.md) (sync),
   [ADR 0093](0093-the-ipad-app.md) (the iPad app and its ink).

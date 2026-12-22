@@ -4,6 +4,8 @@
 - **Deciders**: Alexandre, Claude
 - **Revises**: [ADR 0095](0095-what-holds-an-arrow.md) (rule 4: moving an
   end could leave two arrows between the same holders).
+- **Revised by**: [ADR 0097](0097-several-arrows-between-two-holders.md) (the rule is
+  about two connection points, not two holders).
 - **Implementation**: `atelier-core`: `whiteboard/holding.rs`;
   `atelier-ipad`: `Board/ElementsView.swift`,
   `Board/BoardViewController.swift`.
