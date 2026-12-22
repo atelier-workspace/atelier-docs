@@ -63,3 +63,10 @@ elle est proposée depuis un coin du whiteboard. Voir le
 Un **workspace d'exemple** (quelques whiteboards en arbre, des formes,
 des post-it, des flèches, une scène, de l'encre, quelques pages et une base
 Thoughts), **sans synchronisation** pour commencer.
+
+La synchronisation est venue ensuite
+([ADR 0097](../../adr/0097-sync-on-the-ipad.md)) : le nom de l'espace, en
+haut de la barre latérale, ouvre un menu avec « Join a workspace… ». On y
+tape les 24 mots de l'espace de l'ordinateur ; il s'ajoute à côté de
+l'espace d'exemple. Les deux appareils doivent être allumés, Atelier ouvert,
+sur le même Wi-Fi.

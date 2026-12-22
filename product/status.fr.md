@@ -26,10 +26,12 @@ date, est dans [l'historique](../roadmap/history.md).
   ([ADR 0093](../adr/0093-the-ipad-app.md)) : une app native Swift, l'encre
   par PencilKit, un espace de travail d'exemple, des whiteboards avec formes,
   flèches, scènes, notes, un lasso et l'annulation, essayée sur ton iPad Air M1.
-  Son travail côté cœur est sur la branche `feat/ipad-ffi` d'`atelier-core` ;
-  le desktop ne compile pas encore contre lui
-  ([ce qu'il faut adapter](../architecture/ipad-and-desktop.md), en anglais).
-  Il reste la synchro, les pages et les bases sur iPad, et le dépôt GitHub.
+  La **synchro avec l'ordinateur** est construite sur les branches
+  `feat/ipad-sync`, pas encore fusionnée
+  ([ADR 0097](../adr/0097-sync-on-the-ipad.md)) : l'iPad rejoint un espace
+  avec ses 24 mots, et le desktop dessine l'encre et les notes de l'iPad.
+  Il reste à l'essayer pour de vrai, les pages et les bases sur iPad, et le
+  dépôt GitHub.
 - Une **installation par `curl`** est en ligne sur le site depuis le
   14 décembre 2026 : sur Mac, l'app s'ouvre alors sans
   l'avertissement « Ouvrir quand même »

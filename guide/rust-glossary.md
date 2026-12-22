@@ -1525,3 +1525,16 @@ if an arrow's holder isn't among the elements: on most boards the
 thousands of strokes are never looked at. Like passing `() => items` in
 JavaScript rather than `items`, to do the work only when it is needed.
 → [Book ch. 10.2 (`where` clauses)](https://doc.rust-lang.org/book/ch10-02-traits.html#clearer-trait-bounds-with-where-clauses), [Book ch. 13.1 (closures)](https://doc.rust-lang.org/book/ch13-01-closures.html)
+
+## Two threads that talk: channels, and a "waker"
+A channel (`mpsc::channel`) is a pipe between threads: one end sends
+messages, the other receives them, in order. The Book's motto is "do not
+communicate by sharing memory; share memory by communicating": the value
+sent **moves** to the other thread, so the two never hold it together. Like
+`postMessage` between a page and a Web Worker.
+
+In Atelier: the iPad's workspace lives on one thread (`CoreThread`,
+`atelier-ffi/src/core_thread.rs`). Swift's calls arrive there as messages;
+so does "the sync has news", sent by a small `Waker` the sync's thread
+holds. The core never has to look every 100 ms whether something came.
+→ [Book ch. 16.2 (channels)](https://doc.rust-lang.org/book/ch16-02-message-passing.html)

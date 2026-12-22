@@ -86,10 +86,12 @@ when, is in [the history](history.md); the words are defined in the
   recognised shapes, the whiteboard undo step): about 6,700 changed lines
   against `proto`. Not merged into `proto`, so the
   saved formats of the table above stay those of `0.1.0` until it is.
-  **The desktop does not build against it yet**: what to change there is
-  listed in [the iPad and the desktop](../architecture/ipad-and-desktop.md).
-  Left: sync on the iPad, pages and databases (they open only on the
-  desktop), a recovery phrase shown on first launch, the `atelier-ipad`
+  **Sync with the iPad is built, on branches `feat/ipad-sync`** of the
+  core, the desktop and the iPad app, not merged
+  ([ADR 0097](../adr/0097-sync-on-the-ipad.md)): the desktop builds
+  against that core there, and draws the iPad's ink and sticky notes.
+  Left: trying it on the iPad and the Mac, pages and databases (they open
+  only on the desktop), the `atelier-ipad`
   GitHub repository. The spikes behind it are archived in
   [research](../research/README.md).
 

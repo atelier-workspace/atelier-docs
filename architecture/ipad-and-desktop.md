@@ -9,6 +9,13 @@ page was written on 2026-12-20 from a real `cargo check --all-targets` of
 `atelier-desktop` (`proto`) against that branch: **14 errors in 5 files, all
 in the whiteboard code**. Nothing else in the desktop breaks.
 
+> **Update, 2026-12-22**: the desktop's branch `feat/ipad-sync` builds
+> against this core. Done there: the 14 errors, sticky notes, the new inks'
+> drawing, transforms, ink carried by shapes, arrows held by ink
+> ([ADR 0097](../adr/0097-sync-on-the-ipad.md)). Left: a tool to make sticky
+> notes, a swatch for a free colour, `add_connector` for new arrows, eraser
+> masks.
+
 ## What changed in the core
 
 | Change | Where | Why |

@@ -264,7 +264,7 @@ kept in the keychain, per workspace, never in `workspace.db`.
   (`NotThisWorkspace`).
 - **The service** (`atelier-sync`). `SyncService` runs on a thread of
   its own (tokio), binds an iroh endpoint with relays off, announces it by
-  mDNS (`atelier-sync`) and connects to the devices it finds; of two
+  mDNS (`atelier-sync`, with `mdns-sd`) and connects to the devices it finds; of two
   devices, the one with the smaller id dials. On a connection: a hello
   with a challenge each way, a proof each way, then `About` (the
   workspace's id), then the exchange. It
@@ -326,6 +326,15 @@ kept in the keychain, per workspace, never in `workspace.db`.
   `atelier-sync` tells (`SyncEvent::Transferring`, `Transferred`). A
   connection ends after 12 seconds of silence (heartbeat every 3), so
   a device that left the network shows as gone quickly.
+
+- **The iPad** ([ADR 0097](../adr/0097-sync-on-the-ipad.md);
+  `atelier-ffi/src/sync.rs` and `join.rs`, `atelier-ipad`'s
+  `app/Sources/Sync/`). iOS keeps mDNS to its own Bonjour: the app
+  announces the service (`SyncService::announcement`) and passes on the
+  addresses it finds (`found`, `lost`). The sync runs on the core's
+  thread, waits during a drag, stops when the app leaves the screen and
+  starts again when it comes back. A workspace is joined with the 24
+  words, in a folder beside the sample one.
 
 **Not built yet:** joining from Settings when a workspace is already
 open, and Settings › Sync's hints when no device is ever found
