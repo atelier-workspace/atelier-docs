@@ -21,18 +21,21 @@ explore the code.
 The app keeps each workspace's key in the macOS Keychain. `cargo build` gives
 the app a new signature at every rebuild, and the Keychain remembers
 "Always Allow" for one signature only: after each rebuild, it asks for the
-Mac's password again (twice). `scripts/run.sh` builds the app, signs it with
-the same local certificate every time, then runs it, so one "Always Allow"
-is enough. Once per Mac:
+Mac's password again, once per key. `scripts/run.sh` builds the app, signs it
+with the same certificate every time, then runs it, so "Always Allow" holds
+after a rebuild.
+
+It takes the "Apple Development" certificate Xcode made for the iPad app, if
+there is one. The first launch signed this way asks one last time for each
+key: choose "Always Allow". Signing may also ask once for `codesign` to use
+the certificate's key: "Always Allow" too.
+
+Without such a certificate, once per Mac:
 
 1. Keychain Access › Certificate Assistant › Create a Certificate, type
    "Code Signing" (any name).
 2. In `~/.zshrc`: `export ATELIER_SIGNING_IDENTITY="<the certificate's name>"`,
-   then open a new terminal.
-3. `scripts/run.sh` (it takes the app's arguments, and `--release` first
-   for a release build). The first launch asks one last time: choose
-   "Always Allow". Signing may also ask once for `codesign` to use the
-   certificate's key: "Always Allow" too.
+   then open a new terminal. This name always wins over the one found.
 
 Test workspaces can avoid the Keychain entirely with `--insecure-dev-keys`.
 
