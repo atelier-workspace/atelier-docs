@@ -269,7 +269,8 @@ clavier** fait la même chose sans la souris, dans la direction choisie.
 documents » quand on cherche.
 
 **Dessin des flèches** : les bouts et les pointes sont arrondis. Une flèche
-tenue par un élément s'arrête juste avant son bord et n'y entre jamais.
+tenue par un élément s'arrête juste avant son bord et n'y entre jamais. C'est
+le même dessin sur l'ordinateur et sur l'iPad.
 
 **Style d'un texte** : on peut choisir la taille, la police ou la couleur
 avant d'écrire ou pendant ; l'écriture continue. Un texte laissé vide
