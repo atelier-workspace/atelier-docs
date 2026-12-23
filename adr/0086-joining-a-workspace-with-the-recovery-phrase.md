@@ -5,7 +5,7 @@
 - **Revised by**: [ADR 0104](0104-several-workspaces-on-a-device.md)
   (a joined copy is a new device),
   [ADR 0105](0105-pairing-a-device-on-the-local-network.md) (joining
-  without the phrase).
+  without the phrase), [ADR 0106](0106-one-atelier-across-devices.md).
 - **Builds on**: [ADR 0083](0083-sync-on-the-local-network.md) §7
   (joining, first version), [ADR 0085](0085-sync-packets-and-exchange-as-built.md),
   [sync](../architecture/sync.md).

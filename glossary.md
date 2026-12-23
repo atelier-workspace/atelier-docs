@@ -12,6 +12,8 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 
 | Term | Meaning | In the code | Français |
 |---|---|---|---|
+| **Atelier** (common noun) | A person's workspaces and the devices that sync them: the level above a workspace, and what is synced. Written in lower case ("your atelier"), unlike Atelier, the app. [ADR 0106](adr/0106-one-atelier-across-devices.md). | not yet in the code | atelier |
+| **Keyring** | The small encrypted, synced record of an atelier: its workspaces with their keys, and its devices ([ADR 0106](adr/0106-one-atelier-across-devices.md)). | not yet in the code | trousseau |
 | **Workspace** | Everything one user has: one encrypted folder on disk, with its tree of documents, its settings and its recovery phrase. | `Workspace` | workspace |
 | **Document** | Anything that has a title and a place in the tree: a **page**, a **database** or a **whiteboard**. "Document" covers all three; say "page" only for a page. | `DocumentId`, `DocumentKind` | document |
 | **Page** | A document made of blocks, written from top to bottom. | `Page`, `DocumentKind::Page` | page |

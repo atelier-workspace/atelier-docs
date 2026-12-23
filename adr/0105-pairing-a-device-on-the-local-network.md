@@ -1,6 +1,7 @@
 # ADR 0105: Pairing a device on the local network
 
 - **Status**: accepted (2026-12-22)
+- **Revised by**: [ADR 0106](0106-one-atelier-across-devices.md).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0083](0083-sync-on-the-local-network.md) (devices,
   discovery, the encrypted connection),

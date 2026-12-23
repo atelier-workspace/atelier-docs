@@ -1,6 +1,7 @@
 # ADR 0104: Several workspaces on a device
 
 - **Status**: accepted (2026-12-22)
+- **Revised by**: [ADR 0106](0106-one-atelier-across-devices.md).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0003](0003-encrypted-local-database.md) (the workspace
   folder and its keys), [ADR 0086](0086-joining-a-workspace-with-the-recovery-phrase.md)
@@ -8,8 +9,10 @@
 - **Revises**: [ADR 0086](0086-joining-a-workspace-with-the-recovery-phrase.md)
   (a joined copy is a new device).
 - **Implementation**: branch `feat/workspaces` of `atelier-core`
-  (`storage/library.rs`, `atelier-ffi/src/library.rs`). The apps' screens
-  come next.
+  (`storage/library.rs`, `atelier-ffi/src/library.rs`), the iPad's
+  screens (branch `feat/settings` of `atelier-ipad`) and the desktop's
+  (branch `feat/pairing` of `atelier-desktop`: `workspaces.rs`,
+  `editor/workspace_switcher.rs`, `pairing_join.rs`).
 
 ## Context
 
@@ -54,8 +57,10 @@ it.
 ## Consequences
 
 - A key vault must now be able to forget a workspace's keys.
-- Removing a workspace from the iPad also deletes its local backups. It
-  does not touch the other devices.
+- Removing a workspace never touches the other devices. From the iPad it
+  also deletes its local backups; the desktop keeps them.
+- The desktop shows one workspace at a time: switching, adding and removing
+  restart the app.
 - Removing a device from a workspace stops its sync, but does not take its
   key back: a lost device keeps what it has. Real revocation would need a
   new workspace key.
