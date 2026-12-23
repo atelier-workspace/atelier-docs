@@ -35,7 +35,12 @@ date, est dans [l'historique](../roadmap/history.md).
   test. Les **pages s'ouvrent en lecture seule**
   ([ADR 0100](../adr/0100-reading-pages-on-the-ipad.md)), et l'app a son
   icône, son écran de lancement, la version 0.1.0 et une taille de fenêtre
-  minimale : installée sur ton iPad, pas encore relue dessus. Il reste une
+  minimale : installée sur ton iPad, pas encore relue dessus. Les
+  **whiteboards ont leurs menus**
+  ([ADR 0107](../adr/0107-pictures-of-a-board-and-its-menus-on-the-ipad.md),
+  vérifiés au simulateur et essayés sur l'iPad Air M1) : menu du lasso,
+  couleurs, tracé des flèches, exports PNG, PDF et SVG, déplacement et Bin,
+  avec les icônes du desktop. Il reste une
   coupure du Wi-Fi à essayer, l'édition des pages, les bases sur iPad et le
   dépôt GitHub.
 - Une **installation par `curl`** est en ligne sur le site depuis le

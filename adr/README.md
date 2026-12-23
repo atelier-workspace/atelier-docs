@@ -129,6 +129,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0102 | [A click on a dot makes a sibling](0102-a-sibling-from-a-dot.md) | 2026-12-22 | accepted |
 | 0103 | [A tablet mode for the desktop's whiteboards](0103-a-tablet-mode-for-the-desktop-whiteboards.md) | 2026-12-22 | accepted; revised by [0104](0104-grain-and-chisel-tip-inks.md) |
 | 0104 | [Grain for the pencil, a chisel tip for the highlighter](0104-grain-and-chisel-tip-inks.md) | 2026-12-22 | accepted |
+| 0107 | [Pictures of a whiteboard, and its menus on the iPad](0107-pictures-of-a-board-and-its-menus-on-the-ipad.md) | 2026-12-22 | accepted |
 
 ## Navigation, search and the window
 

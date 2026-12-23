@@ -44,6 +44,24 @@ Depuis un **connecteur d'une forme sélectionnée** : la première fois, le
 menu de création ; ensuite, une forme sœur comme la dernière créée, déjà
 reliée. À affiner à l'usage.
 
+## Les menus du whiteboard
+
+Décisions du 22 décembre 2026
+([ADR 0107](../../adr/0107-pictures-of-a-board-and-its-menus-on-the-ipad.md)).
+
+- **À la fin d'un lasso**, un menu s'ouvre sous la sélection : créer une
+  scène, copier ou partager la sélection (PNG ou SVG), supprimer. Aligner
+  viendra plus tard ; « Collapse to page » est un chantier à part.
+- **La barre au-dessus de la sélection** change la couleur des formes, des
+  post-it et des flèches, le tracé des flèches (droit, coudé, courbe), la
+  forme et le remplissage des formes.
+- **Le bouton (…)**, en haut à droite : exporter le whiteboard (PNG, PDF) ou
+  une scène (PNG, SVG), déplacer, mettre dans la Bin, et en petit la taille
+  et la dernière mise à jour.
+- Les images exportées sont toujours en couleurs claires, sans fond pour le
+  PNG et le SVG.
+- Les icônes sont celles de l'app desktop.
+
 ## L'allure
 
 - **Liquid Glass** seulement pour ce qui flotte (outils, pilules, menus) ;
