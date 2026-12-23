@@ -211,7 +211,8 @@ Plus tard : Espace + glisser pour déplacer le canevas à la souris.
 
 **Ce qu'on pose** : formes avec du texte dedans (carré, cercle, losange,
 triangles, pilule, cylindre), texte libre, sections, flèches et lignes
-(courbes par défaut, coudées aux coins arrondis, droites), tableaux simples, images, fichiers, pages,
+(courbes par défaut, coudées aux coins arrondis, droites, avec un texte dont
+on choisit la police, [ADR 0108](../../adr/0108-a-font-for-the-text-of-an-arrow.md)), tableaux simples, images, fichiers, pages,
 bases, whiteboards, et liens vers des documents rangés ailleurs.
 
 **La barre d'outils** : un clic prend l'outil « en main », un clic sur le

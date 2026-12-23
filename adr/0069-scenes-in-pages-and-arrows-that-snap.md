@@ -2,7 +2,9 @@
 
 - **Status**: accepted (2026-12-14)
 - **Revised by**: [ADR 0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)
-  (scenes are linked from the `@` menu, not `/scene`).
+  (scenes are linked from the `@` menu, not `/scene`) and
+  [ADR 0108](0108-a-font-for-the-text-of-an-arrow.md) (an
+  arrow's text has a font too; format 4, layout 26).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0067](0067-elements-on-a-whiteboard.md) (elements,
   arrows, scenes), [ADR 0013](0013-text-styles-mentions.md) (mentions),

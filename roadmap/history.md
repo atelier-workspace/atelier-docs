@@ -20,6 +20,7 @@ defined in the [glossary](../glossary.md).
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-23 | The font of an arrow's text (not in a release), on the desktop and the iPad: whiteboard format 4 and layout 26, synced and exported; every `.atelier` file made since 0.1.0 can be imported again | [ADR 0108](../adr/0108-a-font-for-the-text-of-an-arrow.md); `whiteboard/saved.rs`, `storage/migrations/layout_26.rs` (core), `Shell/StyleBar.swift` (iPad), `whiteboard_style_bar.rs` (desktop) |
 | 2026-12-23 | Scenes on the iPad (not in a release): choosing one glides to where its elements are now, not where they were when the board opened, and its outline blinks twice | `BoardViewController.swift`, `SelectionOverlay.swift` (`atelier-ipad`) |
 | 2026-12-23 | Arrows on the iPad drawn like the desktop's (not in a release): a held end stops just outside of the shape's edge, with its head; the handles stay on the exact connection points | `drawn_path` in `whiteboard/records.rs` (core) and `atelier-ffi`; `ElementsView.swift` (`atelier-ipad`) |
 | 2026-12-23 | The iPad whiteboards' menus (not in a release): a menu at the end of a lasso (create a scene, copy, share, delete), colours, arrow routes, a paint bucket, the board's options (exports as PNG, PDF and SVG, Move To, Move to Bin, size and last update), and the desktop's icons | [ADR 0107](../adr/0107-pictures-of-a-board-and-its-menus-on-the-ipad.md); `export/board_svg.rs`, `atelier-ffi/src/workspace.rs` (core), `atelier-ipad` |
