@@ -366,6 +366,8 @@ le menu `@` liste aussi les scènes, par le titre de leur board et leur nom
 ([ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)).
 Pour la montrer dans la page plutôt que la citer, voir « Aperçus dans une
 page » ci-dessous.
+Sur l'iPad, toucher une scène dans la liste y glisse, là où sont ses
+éléments maintenant, et son contour clignote deux fois.
 
 **Aperçus dans une page** ([ADR 0078](../../adr/0078-whiteboard-previews-in-pages.md)) :
 `/` puis « Whiteboard preview » ouvre une palette qui choisit un board, puis
