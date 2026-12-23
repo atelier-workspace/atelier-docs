@@ -1549,3 +1549,12 @@ device to leave (`atelier-sync/src/pairing.rs`). A `oneshot` channel carries
 that one answer, like the `resolve` of a promise; dropping it without
 answering means no.
 → [Book ch. 17.3 (several futures)](https://doc.rust-lang.org/book/ch17-03-more-futures.html)
+
+## Borrowing two fields at once
+The compiler follows borrows field by field: `state.sync` can be borrowed
+to be changed while `state.workspace` is read, but not while the whole of
+`state` is. So a method that only needs the workspace takes `&Workspace`,
+not `&CoreState`. Like lending one drawer of a desk instead of the desk.
+
+In Atelier: `SyncRun::devices_changed` (`atelier-ffi/src/sync.rs`).
+→ [Book ch. 4.2 (references and borrowing)](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)

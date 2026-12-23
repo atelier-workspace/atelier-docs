@@ -11,8 +11,10 @@
   (the recovery phrase is no longer the only way to join).
 - **Implementation**: branch `feat/workspaces` of `atelier-core`
   (`src/crypto/pairing.rs`, `atelier-sync/src/pairing.rs`,
-  `pairing_search.rs`, `atelier-ffi/src/pairing.rs`). The apps' screens
-  come next.
+  `pairing_search.rs`, `atelier-ffi/src/pairing.rs`), the desktop's
+  "Allow / Refuse" window (branch `feat/pairing` of `atelier-desktop`)
+  and the iPad's onboarding and settings (branch `feat/settings` of
+  `atelier-ipad`).
 
 ## Context
 
