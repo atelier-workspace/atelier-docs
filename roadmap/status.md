@@ -71,7 +71,10 @@ when, is in [the history](history.md); the words are defined in the
   by `scripts/install-candidate.sh`, never published.
   `0.1.0` ended the [v0](v0.md) without a freeze
   ([ADR 0092](../adr/0092-0-1-0-without-a-freeze.md)): the first freeze
-  is `release/v0.2`; `release.sh` must learn to release from it first.
+  is `0.2`. Decided, to build before it
+  ([ADR 0111](../adr/0111-releases-through-a-pull-request.md)): `main`
+  protected, and a pull request that publishes, described in
+  [Making a release](../guide/making-a-release.md).
 
 ## Now
 

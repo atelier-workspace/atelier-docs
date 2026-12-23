@@ -6,8 +6,10 @@
   (`main` now receives the release branch, not `proto`).
 - **Revised by**: [ADR 0043](0043-official-versions-and-local-release-candidates.md)
   (release candidates are built and installed locally, not tagged and
-  published) and [ADR 0092](0092-0-1-0-without-a-freeze.md) (`0.1.0` is
-  released from `proto`, without a freeze; the first freeze is `0.2`).
+  published), [ADR 0092](0092-0-1-0-without-a-freeze.md) (`0.1.0` is
+  released from `proto`, without a freeze; the first freeze is `0.2`) and
+  [ADR 0111](0111-releases-through-a-pull-request.md) (one branch per version,
+  `release/X.Y.Z`, and a pull request that publishes).
 - **Implementation**: rules only, in `CLAUDE.md`. `scripts/release.sh`
   may later cut the release branch and tag the release candidates.
 

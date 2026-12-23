@@ -8,6 +8,8 @@
   channel instead of two) and
   [ADR 0039](0039-several-versions-of-atelier-and-one-workspace.md) (a
   third kind of build, the local release candidate; no channel to switch).
+- **Revised by**: [ADR 0111](0111-releases-through-a-pull-request.md)
+  (`scripts/release.sh` starts a release, GitHub publishes it).
 - **Builds on**: [ADR 0037](0037-data-migrations-from-the-first-release.md)
   (the before-upgrade backup).
 - **Implementation**: built on 2026-12-04. `atelier-desktop`:

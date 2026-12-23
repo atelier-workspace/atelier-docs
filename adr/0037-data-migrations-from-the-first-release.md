@@ -4,9 +4,11 @@
 - **Revised by**: [ADR 0039](0039-several-versions-of-atelier-and-one-workspace.md)
   (a short, quiet screen instead of "Upgrading your workspace…"; a
   major release reads only the previous major's last format, older ones
-  through bridges; an older app may open a newer workspace read-only) and
+  through bridges; an older app may open a newer workspace read-only),
   [ADR 0092](0092-0-1-0-without-a-freeze.md) (the first golden workspace
-  is made at `0.1.0`).
+  is made at `0.1.0`) and
+  [ADR 0111](0111-releases-through-a-pull-request.md) (a patch without a new
+  core needs no golden workspace).
 - **Deciders**: Alexandre, Claude
 - **Revises**: [ADR 0009](0009-no-migrations-before-first-release.md)
   (no migrations before the first release: this ADR says how they work
