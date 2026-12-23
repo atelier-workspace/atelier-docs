@@ -10,7 +10,8 @@ when, is in [the history](history.md); the words are defined in the
 ## Resuming
 
 - **Repositories**: `atelier-core`, `atelier-desktop`, `atelier-docs` and
-  `atelier-website` (and, for the iPad, `atelier-ipad`, not pushed yet), in the GitHub organisation `atelier-workspace`
+  `atelier-website` (and, for the iPad, `atelier-ipad`, a private
+  repository for now), in the GitHub organisation `atelier-workspace`
   (renamed on 2026-12-09), cloned side by side, all on branch **`proto`**
   (private notes: `atelier-thoughts`, on `main` only). The working rules are in
   [`CLAUDE.md`](../CLAUDE.md). Check that everything is pushed with
@@ -75,8 +76,8 @@ when, is in [the history](history.md); the words are defined in the
 ## Now
 
 - **The iPad app is a working prototype**
-  ([ADR 0093](../adr/0093-the-ipad-app.md)). `atelier-ipad` (Swift, local
-  repository, branch `proto`, no GitHub remote yet) opens a sample
+  ([ADR 0093](../adr/0093-the-ipad-app.md)). `atelier-ipad` (Swift, private
+  GitHub repository, branch `proto`) opens a sample
   workspace, draws with PencilKit, moves shapes with the ink on them,
   makes shapes, arrows, scenes and documents, with undo, tried on an iPad
   Air M1. Shapes are resized by their corners and sides, holding their
@@ -105,8 +106,7 @@ when, is in [the history](history.md); the words are defined in the
   the saved format, so the Mac and the iPad are updated together. Next
   there: aligning, "Collapse to page" (to design).
   Left: cutting the Wi-Fi for real, editing pages, databases (they open
-  only on the desktop), the `atelier-ipad`
-  GitHub repository. The spikes behind it are archived in
+  only on the desktop). The spikes behind it are archived in
   [research](../research/README.md).
 
 - **One atelier across devices is built, not released**

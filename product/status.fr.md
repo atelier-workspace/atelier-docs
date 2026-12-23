@@ -45,8 +45,7 @@ date, est dans [l'historique](../roadmap/history.md).
   ([ADR 0108](../adr/0108-a-font-for-the-text-of-an-arrow.md)) : le format
   de sauvegarde change, donc le Mac et l'iPad se mettent à jour ensemble.
   Il reste une
-  coupure du Wi-Fi à essayer, l'édition des pages, les bases sur iPad et le
-  dépôt GitHub.
+  coupure du Wi-Fi à essayer, l'édition des pages et les bases sur iPad.
 - Une **installation par `curl`** est en ligne sur le site depuis le
   14 décembre 2026 : sur Mac, l'app s'ouvre alors sans
   l'avertissement « Ouvrir quand même »
