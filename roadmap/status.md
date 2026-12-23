@@ -95,6 +95,12 @@ when, is in [the history](history.md); the words are defined in the
   ([ADR 0100](../adr/0100-reading-pages-on-the-ipad.md)), and the app has
   its icon, a launch screen, version 0.1.0 and a smallest window size:
   checked in the simulator, installed on the iPad, not yet reviewed there.
+  **Whiteboards have their menus**
+  ([ADR 0107](../adr/0107-pictures-of-a-board-and-its-menus-on-the-ipad.md),
+  checked in the simulator and tried on an iPad Air M1): a menu at the end of a
+  lasso, colours, arrow routes, exports as PNG, PDF and SVG, Move To and
+  Move to Bin, with the desktop's icons. Next there: the font of an arrow's
+  text, aligning, "Collapse to page" (to design).
   Left: cutting the Wi-Fi for real, editing pages, databases (they open
   only on the desktop), the `atelier-ipad`
   GitHub repository. The spikes behind it are archived in
