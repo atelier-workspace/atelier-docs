@@ -175,12 +175,27 @@
   [ADR 0083](../adr/0083-sync-on-the-local-network.md)). Les appareils se
   trouvent tout seuls sur le même réseau, sans serveur, et se
   synchronisent automatiquement ; un interrupteur dans Réglages › Sync
-  coupe la synchro. Un nouvel appareil rejoint le workspace avec la phrase
-  de récupération (un code court ou un QR code viendront avec l'iPad). Un
-  inconnu sur le même Wi-Fi voit seulement qu'un appareil Atelier est là.
+  coupe la synchro. Un nouvel appareil rejoint l'atelier en demandant à un
+  appareil proche (code à six chiffres,
+  [ADR 0105](../adr/0105-pairing-a-device-on-the-local-network.md)) ou avec
+  la phrase de récupération. Un inconnu sur le même Wi-Fi voit seulement
+  qu'un appareil Atelier est là.
+- ✅ **Un seul atelier pour tous ses appareils**
+  ([ADR 0110](../adr/0110-one-atelier-across-devices.md)) : une phrase, une
+  liste d'appareils, tous les workspaces.
+  - Un nouveau workspace arrive tout seul sur les autres appareils.
+    « Offload » libère sa place ici, si un autre appareil connecté l'a en
+    entier ; « Download » le ramène. « Delete » le supprime partout, avec
+    30 jours pour le restaurer.
+  - Un appareil retiré garde ce qu'il a, et peut redemander à
+    synchroniser : ses changements sont alors fusionnés.
+  - Un appareil qui a déjà des workspaces les apporte dans l'atelier qu'il
+    rejoint.
+  - Réglages › Encryption : revoir la phrase (après Touch ID ou le mot de
+    passe), la vérifier, ou en changer. Les autres appareils reçoivent la
+    nouvelle quand ils se croisent ; un appareil retiré ne la reçoit pas.
 - ✅ Les moyens de transport sont **interchangeables et cumulables**.
-- ✅ Un nouvel appareil se connecte par **QR code** ou avec la **phrase de
-  récupération**.
+- ✅ Un **QR code** viendra peut-être compléter la demande et la phrase.
 
 ### Les moyens de transport prévus
 

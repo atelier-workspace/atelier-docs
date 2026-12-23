@@ -86,6 +86,8 @@ atelier-core/
 │   │   ├── sync_copies.rs  check_sync_copies: saved documents compared with their Loro copies
 │   │   ├── sync_devices.rs  the workspace's list of devices: names, removals (ADR 0087)
 │   │   ├── sync_exchange.rs  changes with another device: versions, changes_for, receive_changes
+│   │   ├── keyring.rs      what an atelier's keyring holds, and its changes (ADR 0110)
+│   │   ├── new_key.rs      NewKey: what a device with a former key is given (ADR 0110 §10)
 │   │   ├── sync_packet.rs  SyncMessage sealed into a packet, and opened (ADR 0083 §4)
 │   │   ├── history.rs      undo and redo (ADR 0005)
 │   │   ├── links.rs        how a parent lists a child: page block, card, row, top level
@@ -108,6 +110,7 @@ atelier-core/
 │   │   ├── mod.rs          how documents are written and read back
 │   │   ├── format.rs       versioned bytes of pages, whiteboards and values (postcard)
 │   │   ├── sqlite.rs       SqlitePageStore: the encrypted database, the FTS5 index
+│   │   ├── atelier.rs      Atelier: the keyring and the workspaces on this device (ADR 0110)
 │   │   ├── folder.rs       a workspace on disk: lock, keys file, every state of the folder
 │   │   ├── backup.rs       BackupFolder, restore_backup (ADR 0032)
 │   │   ├── page_versions.rs the history of a page (ADR 0079)
@@ -123,7 +126,7 @@ atelier-core/
 │   ├── crypto/
 │   │   ├── key.rs          WorkspaceKey
 │   │   ├── phrase.rs       RecoveryPhrase: 24 words, the key is computed from them
-│   │   ├── keys_file.rs    KeysFile: workspace id and key check (never the key)
+│   │   ├── keys_file.rs    KeysFile: workspace id, key check, the key wrapped with the atelier's
 │   │   ├── sync_keys.rs    SyncKeys: the keys of the packets and of the proof, derived from the key
 │   │   └── vault.rs        KeyVault: the system keychain, or memory/files for tests
 │   ├── search/
@@ -154,8 +157,11 @@ atelier-core/
 ├── atelier-sync/           the second crate: the network (ADR 0083 §2), never in the core
 │   ├── src/lib.rs          SyncService, SyncEvent, SyncRequest
 │   ├── src/service.rs      the service's thread, finding devices (mDNS), what the app hears
+│   ├── src/atelier_sync.rs  AtelierSync: the keyring, the open workspace and the others (ADR 0110)
+│   ├── src/background.rs   the workspaces not open, on a thread of their own
 │   ├── src/connection.rs   one connection: hello, proof, then the exchange of packets
 │   ├── src/frames.rs       the bytes on a connection, cut into frames
+│   ├── tests/ateliers.rs   two devices of one atelier: offload, deletion, removal, new phrase
 │   └── tests/two_devices.rs  two devices over a real connection on this computer
 ├── atelier-ffi/            the third crate (branch `feat/ipad-ffi`, not merged yet): UniFFI
 │   │                       bindings for the iPad app, the core's own thread, the sample workspace (ADR 0093)
@@ -172,7 +178,12 @@ atelier-desktop/
 │   ├── main.rs             entry point: log, startup, fonts, shortcuts, the window
 │   ├── startup.rs          which workspace opens, where it lives on disk
 │   ├── key_screens.rs      the recovery phrase screens, restoring a missing database
-│   ├── join_screen.rs      joining a workspace: looking for a device, receiving the pages (ADR 0086)
+│   ├── join_screen.rs      joining an atelier with its phrase: looking for a device (ADR 0086)
+│   ├── joining.rs          what joins: a new computer, or the open atelier (ADR 0110)
+│   ├── new_phrase_screen.rs  the window that changes the recovery phrase (ADR 0110 §10)
+│   ├── arrival_screen.rs   an atelier with no workspace here yet
+│   ├── held_atelier.rs     the open atelier, handed to the editor's window
+│   ├── system_authentication.rs  Touch ID or the password, before the phrase is shown
 │   ├── commands/           the command registry (ADR 0033)
 │   │   ├── mod.rs          COMMANDS, bind_keys, shortcut labels
 │   │   ├── keyboard.rs     KeyboardLayout: adapting shortcuts to the layout
@@ -211,9 +222,14 @@ atelier-desktop/
 │   │   ├── backups, export_screen, import_screen, import_dialog
 │   │   ├── sync            the sync service started, answered, told of saves; this device named (ADR 0083, 0087)
 │   │   ├── sync_settings   Settings › Sync: the switch, this device's name, the devices, "Remove"
+│   │   ├── atelier         the atelier's workspaces, joining another one, its phrase (ADR 0110)
+│   │   ├── atelier_settings  Settings › Workspaces and Settings › Encryption
+│   │   ├── workspace_switcher  the menu on the workspace's name (ADR 0109)
 │   │   ├── sync_panel      the sync's icon in the sidebar's footer and its panel (ADR 0088)
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
 │   │   └── test_support    UI tests in GPUI's test window
+│   ├── workspaces.rs       which workspace of the atelier opens (ADR 0109, 0110)
+│   ├── pairing_join.rs     the window that asks a nearby device for its atelier (ADR 0105)
 │   ├── navigation.rs       back and forward between documents, the place each step returns to (ADR 0049)
 │   ├── haptics.rs          the trackpad's haptic clicks (ADR 0034)
 │   ├── tablet_input/       a tablet's pen and fingers, on each system (ADR 0103)

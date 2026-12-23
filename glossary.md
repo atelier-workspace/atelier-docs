@@ -12,7 +12,10 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 
 | Term | Meaning | In the code | Français |
 |---|---|---|---|
-| **Workspace** | Everything one user has: one encrypted folder on disk, with its tree of documents, its settings and its recovery phrase. | `Workspace` | workspace |
+| **Atelier** (common noun) | A person's workspaces and the devices that sync them: the level above a workspace, and what is synced. Written in lower case ("your atelier"), unlike Atelier, the app. [ADR 0110](adr/0110-one-atelier-across-devices.md). | `Atelier`, `AtelierSync` | atelier |
+| **Keyring** | The small encrypted, synced record of an atelier: its workspaces with their keys, and its devices ([ADR 0110](adr/0110-one-atelier-across-devices.md)). | `Atelier::keyring` | trousseau |
+| **Offload** | To free the space a workspace takes on this device: it stays on the others, and "Download" brings it back. Never "remove", which is for a device, nor "delete", which is everywhere. | `Atelier::offload` | libérer (« Offload ») |
+| **Workspace** | Everything one user has: one encrypted folder on disk, with its tree of documents and its settings. | `Workspace` | workspace |
 | **Document** | Anything that has a title and a place in the tree: a **page**, a **database** or a **whiteboard**. "Document" covers all three; say "page" only for a page. | `DocumentId`, `DocumentKind` | document |
 | **Page** | A document made of blocks, written from top to bottom. | `Page`, `DocumentKind::Page` | page |
 | **Database** | A document showing pages (its rows) through views. It holds a data source and its own views. | `Database`, `DocumentKind::Database` | base de données |
@@ -90,8 +93,9 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Bridge** | A small program shipped inside the app, made of the upgrade code of the last release of an older major version, that brings an old workspace up to that release before the app's own steps. | `atelier-bridge-1`… | passerelle |
 | **Official build** | A build made by the release workflow: the only one that uses the data folder "Atelier" and has the updater. Every other build uses "Atelier Dev". | `OFFICIAL_BUILD` | version officielle |
 | **Update channel** | Which releases the updater offers: **Stable**, or **Release candidates** (each `-rc.N`, then the release). | | canal de mise à jour |
-| **Recovery phrase** | The 24 words that open the workspace on any computer: the key is computed from them. | `RecoveryPhrase` | phrase de récupération |
-| **Workspace key** | The key that encrypts the workspace; kept in the system keychain. | `WorkspaceKey`, `KeyVault` | clé du workspace |
+| **Recovery phrase** | The 24 words that open the atelier, with all its workspaces, on any device: the atelier key is computed from them. They can be changed ([ADR 0110](adr/0110-one-atelier-across-devices.md) §10). | `RecoveryPhrase` | phrase de récupération |
+| **Atelier key** | The key that opens the keyring; kept in the system keychain. A new recovery phrase makes a new one. | `Atelier`, `KeyVault` | clé de l'atelier |
+| **Workspace key** | The key that encrypts one workspace; kept in the keyring. | `WorkspaceKey`, `KeyVault` | clé du workspace |
 | **Sync** | Keeping a workspace the same on several devices: each device sends its changes, encrypted, and merges the others' block by block ([ADR 0081](adr/0081-sync-first-choices.md)). Not built yet. | | synchronisation (synchro) |
 | **Local only** | A block or document whose content stays on the device that has it: sync carries the setting, never the content. Working name, to confirm with the interface. | | local uniquement |
 

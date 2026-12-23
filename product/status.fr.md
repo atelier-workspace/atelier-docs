@@ -2,7 +2,7 @@
 
 > [Accueil](../README.md) › [Produit](README.fr.md)
 
-Mis à jour le **20 décembre 2026**. Le détail, en anglais, est dans
+Mis à jour le **23 décembre 2026**. Le détail, en anglais, est dans
 [Where we are](../roadmap/status.md) ; tout ce qui a été fait, date par
 date, est dans [l'historique](../roadmap/history.md).
 
@@ -74,6 +74,16 @@ date, est dans [l'historique](../roadmap/history.md).
   liens vers les blocs concernés.
 
 ## En cours
+
+- **Un seul atelier pour tous les appareils**, construit sur ordinateur et
+  sur iPad, pas encore publié
+  ([ADR 0110](../adr/0110-one-atelier-across-devices.md)) : une seule phrase
+  pour tous les espaces de travail, un appareil ajouté avec un code ou avec
+  la phrase, des espaces qui apparaissent partout et qu'on peut décharger,
+  supprimer et restaurer, une phrase qu'on peut revoir, vérifier et changer.
+  Tous les appareils se mettent à jour ensemble. Il reste à relire les
+  écrans du Mac, ceux derrière Touch ID, et à essayer l'appairage par code
+  et la suppression sur un vrai iPad.
 
 - **Les whiteboards sur ordinateur**, fusionnés dans `proto` : barre
   d'outils plus courte, post-it et menu des documents

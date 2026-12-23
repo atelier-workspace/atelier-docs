@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-12-20**. Read this first to pick the work up again, in
+Last updated **2026-12-23**. Read this first to pick the work up again, in
 a new conversation or on another computer. What was already built, and
 when, is in [the history](history.md); the words are defined in the
 [glossary](../glossary.md).
@@ -30,11 +30,11 @@ when, is in [the history](history.md); the words are defined in the
   | What | Version | Where |
   |---|---|---|
   | Page | 18 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
-  | Whiteboard | 3 | `WHITEBOARD_FORMAT_VERSION` |
+  | Whiteboard | 4 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 25 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Database layout | 26 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
-  | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
+  | Keys file | 2 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
 - **Last release**: `v0.1.0` (2026-12-18), **the first release**: whiteboards,
   simple tables, whiteboard previews in pages, sync between devices on the
@@ -109,6 +109,18 @@ when, is in [the history](history.md); the words are defined in the
   only on the desktop). The spikes behind it are archived in
   [research](../research/README.md).
 
+- **One atelier across devices is built, not released**
+  ([ADR 0110](../adr/0110-one-atelier-across-devices.md), with
+  [ADR 0109](../adr/0109-several-workspaces-on-a-device.md) and
+  [ADR 0105](../adr/0105-pairing-a-device-on-the-local-network.md)), on the
+  desktop and the iPad: one recovery phrase for all the workspaces, a
+  device paired with a code or with the phrase, workspaces that appear on
+  every device and can be offloaded, deleted and restored, a phrase that
+  can be shown, checked and changed. **All the devices are updated
+  together**: an older Atelier doesn't sync with it and can't open what it
+  converted. Tried between a Mac and the iPad simulator. Left: a review of
+  the desktop's screens, the screens behind Touch ID, pairing with a code
+  and deleting a workspace on a real iPad.
 - **Whiteboards are built and merged into `proto`**
   ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md),
   [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md),

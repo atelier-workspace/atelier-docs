@@ -50,15 +50,18 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0079 | [Page history](0079-page-history.md) | 2026-12-17 | accepted |
 | 0081 | [Sync's first choices: merging by block, local-only content, the local network first](0081-sync-first-choices.md) | 2026-12-17 | accepted |
 | 0082 | [Storing documents in Loro, for sync](0082-storing-documents-in-loro.md) | 2026-12-17 | accepted; revised by [0083](0083-sync-on-the-local-network.md) |
-| 0083 | [Sync on the local network, the first transport](0083-sync-on-the-local-network.md) | 2026-12-17 | accepted; revised by [0084](0084-a-writer-of-its-own-for-each-copy.md), [0085](0085-sync-packets-and-exchange-as-built.md), [0087](0087-the-workspace-s-list-of-devices.md), [0099](0099-sync-on-the-ipad.md) |
+| 0083 | [Sync on the local network, the first transport](0083-sync-on-the-local-network.md) | 2026-12-17 | accepted; revised by [0084](0084-a-writer-of-its-own-for-each-copy.md), [0085](0085-sync-packets-and-exchange-as-built.md), [0087](0087-the-workspace-s-list-of-devices.md), [0099](0099-sync-on-the-ipad.md), [0110](0110-one-atelier-across-devices.md) |
 | 0084 | [A writer of its own for each copy](0084-a-writer-of-its-own-for-each-copy.md) | 2026-12-18 | accepted |
 | 0085 | [The sync packets and the exchange, as built](0085-sync-packets-and-exchange-as-built.md) | 2026-12-18 | accepted; revised by [0086](0086-joining-a-workspace-with-the-recovery-phrase.md) |
-| 0086 | [Joining a workspace with the recovery phrase](0086-joining-a-workspace-with-the-recovery-phrase.md) | 2026-12-18 | accepted |
-| 0087 | [The workspace's list of devices](0087-the-workspace-s-list-of-devices.md) | 2026-12-18 | accepted; revised by [0088](0088-the-sync-icon-and-its-panel.md) |
+| 0086 | [Joining a workspace with the recovery phrase](0086-joining-a-workspace-with-the-recovery-phrase.md) | 2026-12-18 | accepted; revised by [0109](0109-several-workspaces-on-a-device.md), [0105](0105-pairing-a-device-on-the-local-network.md), [0110](0110-one-atelier-across-devices.md) |
+| 0087 | [The workspace's list of devices](0087-the-workspace-s-list-of-devices.md) | 2026-12-18 | accepted; revised by [0088](0088-the-sync-icon-and-its-panel.md), [0110](0110-one-atelier-across-devices.md) |
 | 0088 | [The sync's icon and its panel](0088-the-sync-icon-and-its-panel.md) | 2026-12-18 | accepted |
 | 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
 | 0090 | [The look of the HTML export](0090-the-look-of-the-html-export.md) | 2026-12-18 | accepted |
 | 0091 | [The Atelier file, to move documents between workspaces](0091-the-atelier-file.md) | 2026-12-18 | accepted; revised by [0108](0108-a-font-for-the-text-of-an-arrow.md) |
+| 0109 | [Several workspaces on a device](0109-several-workspaces-on-a-device.md) | 2026-12-22 | accepted; revised by [0110](0110-one-atelier-across-devices.md) |
+| 0105 | [Pairing a device on the local network](0105-pairing-a-device-on-the-local-network.md) | 2026-12-22 | accepted; revised by [0110](0110-one-atelier-across-devices.md) |
+| 0110 | [One atelier across devices, above its workspaces](0110-one-atelier-across-devices.md) | 2026-12-23 | accepted |
 | 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 
 ## Pages and the editor

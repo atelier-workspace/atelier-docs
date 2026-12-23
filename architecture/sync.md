@@ -246,14 +246,43 @@ Settings › Sync turns it off. This device's iroh key and Loro peer id are
 kept in the keychain, per workspace, never in `workspace.db`.
 
 **What is built** ([ADR 0085](../adr/0085-sync-packets-and-exchange-as-built.md),
-[ADR 0086](../adr/0086-joining-a-workspace-with-the-recovery-phrase.md)):
+[ADR 0086](../adr/0086-joining-a-workspace-with-the-recovery-phrase.md),
+[ADR 0110](../adr/0110-one-atelier-across-devices.md)):
 
+- **The atelier** (core `storage/atelier.rs`, `workspace/keyring.rs`). What
+  syncs is a person's atelier: its **keyring**, then each workspace. The
+  keyring is a workspace without documents, in the `atelier` folder: it
+  holds each workspace's key, name and date of deletion, which devices hold
+  it, the list of devices and the recovery phrase. `open_atelier` opens it
+  with the one key the keychain has; `Atelier` makes, opens, offloads,
+  deletes and puts back workspaces.
+- **The sync of an atelier** (`atelier-sync/src/atelier_sync.rs`).
+  `AtelierSync` answers the service for the keyring and hands the open
+  workspace's requests to the app; the other workspaces are exchanged on a
+  thread of their own (`background.rs`), so that a download never holds the
+  interface. One connection per device carries them all: the keyring on its
+  first stream, then a stream for each workspace both hold, sealed with that
+  workspace's own keys. A workspace the keyring lists is downloaded by
+  itself, unless it was offloaded here.
+- **Offloading**. `AtelierSync::offload` asks the connected devices, until
+  one says it holds every change and asset (`MayIForget`, `Keeps`); only
+  then does the folder go. Two devices offloading the same workspace never
+  count on each other.
+- **A new recovery phrase** (§10). `Atelier::change_phrase` copies the
+  keyring under the new key, then swaps the folders: stopped at any moment,
+  the next opening finds one or the other. The keyring keeps the former
+  keys, each with the devices of that time. In the proof, a device proves
+  the key it uses, then each former one: when one device's key is a former
+  one of the other's, it is given the new key (`SyncMessage::NewKey`, sealed
+  with the former key) if it was listed then and not removed, and nothing
+  else. The app takes it (`Atelier::take_new_key`) and starts its sync
+  again.
 - **The keys** (core, `crypto/sync_keys.rs`). `SyncKeys` derives two keys
   from the workspace key alone with HKDF-SHA256, each for one use: one seals
   the packets (XChaCha20-Poly1305, a random 24-byte nonce per packet),
   one proves the workspace (HMAC-SHA256). `Workspace::sync_keys` gives
   them; any device opened with the recovery phrase gets the same, and so
-  does a device that only has the phrase (`JoiningWorkspace::sync_keys`).
+  does a device that only has the phrase (`SyncConfig::for_joining`).
 - **The packets** (core, `workspace/sync_packet.rs`). A `SyncMessage`
   (`About`, `Versions`, `Changes`, `ChangesSaved`, `WantAssets` or
   `Asset`) is sealed behind a header in
@@ -267,7 +296,7 @@ kept in the keychain, per workspace, never in `workspace.db`.
   mDNS (`atelier-sync`, with `mdns-sd`) and connects to the devices it finds; of two
   devices, the one with the smaller id dials. On a connection: a hello
   with a challenge each way, a proof each way, then `About` (the
-  workspace's id), then the exchange. It
+  atelier's id), then the exchange. It
   needs the workspace on the app's thread: it asks through
   `SyncEvent::Request`, and the app answers between two frames with
   `SyncRequest::answer`. After each save, the app calls
@@ -297,18 +326,17 @@ kept in the keychain, per workspace, never in `workspace.db`.
   thread, one `Asset` packet each. The receiver keeps only an asset one
   of its documents uses and it lacks (`Workspace::receive_asset`). The
   editor draws again an image that was drawn empty while missing.
-- **Joining** (core `storage/folder.rs`, `atelier-sync`, desktop
-  `join_screen.rs`). The onboarding's first screen offers "Join its
-  workspace"; the phrase screen takes the 24 words
-  (`NewWorkspace::join`). A service with `SyncRole::Joining` looks for a
-  device of the workspace and waits for its `About`; the workspace is
-  then made empty under that id (`JoiningWorkspace::create`), marked as
-  waiting for its pages, and syncs. The editor opens once the first
-  pages are here; until then, even after a restart, the join window
-  waits (`Workspace::is_waiting_for_its_pages`), and the workspace never
-  gets the welcome pages.
+- **Joining** (`atelier-sync`, desktop `joining.rs`, `pairing_join.rs`,
+  `join_screen.rs`). By pairing (ADR 0105) or with the 24 words: a service
+  with `SyncRole::Joining` looks for a device of the atelier and waits for
+  its `About`. A new device makes a keyring under that id and key
+  (`NewAtelier::join`); one that has an atelier takes its workspaces along
+  (`Atelier::join`), which the desktop does as it restarts. The workspaces
+  then come by themselves; until one is here, the desktop shows where each
+  is (`arrival_screen.rs`).
 
-- **The list of devices** ([ADR 0087](../adr/0087-the-workspace-s-list-of-devices.md);
+- **The list of devices** ([ADR 0087](../adr/0087-the-workspace-s-list-of-devices.md),
+  in the keyring since ADR 0110;
   core `workspace/sync_devices.rs`, desktop `editor/sync_settings.rs`).
   A Loro map `devices` in the workspace's document, synced: each device
   by the public half of its sync secret (`SyncDeviceId`), with a name
@@ -317,7 +345,10 @@ kept in the keychain, per workspace, never in `workspace.db`.
   others ("Connected" or "Not around") and removes one ("Remove", then
   "Remove for good"). After the proof, each device asks the app whether
   the other was removed (`SyncRequest::IsRemoved`); a removed device is
-  sent `SyncMessage::Removed`, refused, stops syncing and says so.
+  sent `SyncMessage::Removed`, refused, stops syncing and says so. It
+  keeps what it has, and can "Ask to sync again": once a device allowed it
+  ([ADR 0105](../adr/0105-pairing-a-device-on-the-local-network.md)), it takes a new identity (`Workspace::rejoin_sync`)
+  and both sides are merged.
 - **The sync's icon and panel** ([ADR 0088](../adr/0088-the-sync-icon-and-its-panel.md);
   desktop `editor/sync_panel.rs`). An icon next to Settings in the
   sidebar's footer: synced, syncing, looking for devices, or an issue.
@@ -333,11 +364,11 @@ kept in the keychain, per workspace, never in `workspace.db`.
   announces the service (`SyncService::announcement`) and passes on the
   addresses it finds (`found`, `lost`). The sync runs on the core's
   thread, waits during a drag, stops when the app leaves the screen and
-  starts again when it comes back. A workspace is joined with the 24
-  words, in a folder beside the sample one.
+  starts again when it comes back. Its first launch, its settings and its
+  workspaces work as the desktop's do; it goes from one workspace to another
+  without starting again.
 
-**Not built yet:** joining from Settings when a workspace is already
-open, and Settings › Sync's hints when no device is ever found
+**Not built yet:** Settings › Sync's hints when no device is ever found
 (ADR 0083 §9).
 An asset is sent whole, in one packet: fine up to the 50 MB a file may
 weigh, to revisit for the cloud folder.

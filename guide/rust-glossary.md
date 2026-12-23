@@ -1539,6 +1539,79 @@ so does "the sync has news", sent by a small `Waker` the sync's thread
 holds. The core never has to look every 100 ms whether something came.
 → [Book ch. 16.2 (channels)](https://doc.rust-lang.org/book/ch16-02-message-passing.html)
 
+## Waiting for whichever comes first: `tokio::select!`
+`select!` waits on several futures at once, runs the branch of the first one
+that finishes, and drops the others. Like `Promise.race` in JavaScript,
+except that the losers are cancelled.
+
+In Atelier: a pairing request waits for the user's answer, or for the asking
+device to leave (`atelier-sync/src/pairing.rs`). A `oneshot` channel carries
+that one answer, like the `resolve` of a promise; dropping it without
+answering means no.
+→ [Book ch. 17.3 (several futures)](https://doc.rust-lang.org/book/ch17-03-more-futures.html)
+
+## Borrowing two fields at once
+The compiler follows borrows field by field: `state.sync` can be borrowed
+to be changed while `state.workspace` is read, but not while the whole of
+`state` is. So a method that only needs the workspace takes `&Workspace`,
+not `&CoreState`. Like lending one drawer of a desk instead of the desk.
+
+In Atelier: `SyncRun::devices_changed` (`atelier-ffi/src/sync.rs`).
+→ [Book ch. 4.2 (references and borrowing)](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)
+
+## Taking a value out to give it away: `Option::take`
+
+A method on `&mut self` can't move a field out of `self`: the field would be
+left empty, which Rust doesn't allow. With the field as an `Option`,
+`take()` moves the value out and leaves `None`. Like handing over the only
+copy of a key and keeping an empty hook.
+
+In Atelier: the folder waiting for a workspace goes from the onboarding to
+the pairing window (`Onboarding::offer_nearby`).
+→ [`Option::take`](https://doc.rust-lang.org/std/option/enum.Option.html#method.take), [Book ch. 4.1 (ownership)](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)
+
+## Swapping a field for another value: `self.field = …`, then dropping
+
+Giving a field a new value drops the former one at once, and with it what it
+held: a file closes, a lock is let go. Rust needs a value there at every
+moment, so a stand-in goes in first. Like putting a spare part on a machine
+while the real one is away.
+
+In Atelier: `Atelier::replace_key` puts an empty workspace in place of the
+keyring, which closes its files, renames the folders, then opens the new
+keyring.
+→ [Book ch. 15.3 (`Drop`)](https://doc.rust-lang.org/book/ch15-03-drop.html)
+
+## Going on only if the last step worked: `and_then`
+
+`first().and_then(|value| second(value))` runs the second step only if the
+first gave `Ok`; otherwise the first error goes straight to the end. Like a
+chain of `.then()` in JavaScript, where a rejection skips what follows. With
+`?`, the function would return at once; here it still has something to put
+back when a step fails.
+
+In Atelier: the folders' swap in `Atelier::replace_key`.
+→ [Book ch. 9.2 (recoverable errors)](https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html)
+
+## Calling the system's own code: `unsafe extern "C"` and `#[link]`
+
+Rust can't check code written in another language: calling it is `unsafe`,
+which means "I checked what the compiler can't". The block is kept as small
+as possible, behind an ordinary function. Like a C++ function exposed to
+Blueprints: the caller sees a normal node.
+
+In Atelier: `system_authentication::ask` calls macOS's Touch ID.
+→ [Book ch. 20.1 (unsafe Rust)](https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html)
+
+## Wiping a secret from memory: `Zeroize`, `ZeroizeOnDrop`
+
+Freed memory keeps its bytes until something else is written there. These
+derives write zeros over a value when it is dropped, so a key doesn't linger.
+They come from the `zeroize` crate, and use Rust's `Drop`.
+
+In Atelier: `WorkspaceKey`, `NewKey`.
+→ [Book ch. 15.3 (`Drop`)](https://doc.rust-lang.org/book/ch15-03-drop.html)
+
 ## Slice patterns: `let [block] = blocks`
 
 A pattern can describe a list by its shape: `[block]` matches a list of
