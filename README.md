@@ -66,6 +66,7 @@ GitHub organization:
 |---|---|
 | [atelier-core](https://github.com/atelier-workspace/atelier-core) | The Rust library: the data, the editing rules, storage, search; no UI |
 | [atelier-desktop](https://github.com/atelier-workspace/atelier-desktop) | The desktop app (macOS, Linux) |
+| [atelier-ipad](https://github.com/atelier-workspace/atelier-ipad) | The iPad app, a prototype (a private repository for now) |
 | [atelier-docs](https://github.com/atelier-workspace/atelier-docs) | This documentation |
 | [atelier-website](https://github.com/atelier-workspace/atelier-website) | The public website, served by GitHub Pages ([ADR 0040](adr/0040-public-website.md)) |
 
