@@ -1,0 +1,45 @@
+# Continuous integration: at each push on a release branch (ADR 0111), or on
+# demand, checks the links and that the docs are ready to be released.
+name: CI
+
+on:
+  push:
+    branches: ["release/**"]
+  # The "Run workflow" button of the Actions tab, on any branch.
+  workflow_dispatch:
+
+# A new push on the same branch cancels the run still in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# The workflow can only read the repository.
+permissions:
+  contents: read
+
+jobs:
+  requirements:
+    name: Release requirements
+    if: startsWith(github.ref_name, 'release/')
+    runs-on: ubuntu-22.04
+    steps:
+      # Every branch and tag: the check compares this one with them.
+      - name: Clone the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check what the release needs
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: scripts/check-release.sh "${BRANCH}"
+
+  checks:
+    name: Checks
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Clone the docs
+        uses: actions/checkout@v4
+
+      - name: Docs checks
+        run: scripts/check.sh
