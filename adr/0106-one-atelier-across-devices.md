@@ -166,6 +166,32 @@ backups: the screen says both.
 - Merging workspaces (point 7) is not designed here; document ids, unique
   across workspaces, leave it possible.
 
+## Decided while building it (2026-12-23)
+
+- **The keyring is a workspace without documents.** It is encrypted, saved,
+  merged and synced by the code that already does so for workspaces.
+- **Pages are never given for safe too early** (§5): a workspace leaves this
+  device only once another one answered that it holds every change and every
+  asset, and isn't offloading it too. Its backups here go with it.
+- **Changes nobody else has** (§8): each workspace remembers whether it holds
+  some, since no other device may be there to ask.
+- **Who gets the new key** (§10). The keyring keeps each former key with the
+  list of the devices the atelier had when it was replaced. A device that
+  only has a former key gets the new one if it is on that list and wasn't
+  removed. So a stranger who has the former phrase, and joins through a
+  device that hasn't heard of the change, still gets nothing.
+- **Two phrases changed apart** (§10), on devices that couldn't hear of each
+  other: every device ends on the same one. Which one is arbitrary, since
+  nothing says which came first.
+- **Backups follow the new phrase** (§10): the keys file kept with this
+  device's backups is wrapped again too. Only copies of backups made
+  elsewhere before the change need the former phrase.
+- **What a new phrase doesn't do**: the workspaces keep their keys. A device
+  removed still opens the copies it has, not what comes after.
+- **Not built yet**: "Download" by itself for lack of space (§4); showing or
+  changing the phrase on Linux and Windows, which have no way yet to ask for
+  the person: there, a phrase can only be checked.
+
 ## Confirmed by Alexandre (2026-12-23)
 
 1. §5: no "Offload" without another device connected.

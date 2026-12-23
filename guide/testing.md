@@ -243,40 +243,29 @@ cargo bench --bench search        # in atelier-core
 
 ## Sync between two devices
 
-- **Automated**: `atelier-core/atelier-sync/tests/two_devices.rs` starts
-  two sync services on one computer, joined by a real connection: an
-  edit goes over both ways, a device of another workspace is refused.
+- **Automated**: `atelier-core/atelier-sync/tests/` starts two sync
+  services on one computer, joined by a real connection: `two_devices.rs`
+  for one workspace, `ateliers.rs` for what an atelier does (download,
+  offload, removal, deletion, new phrase).
   `cargo test -p atelier-sync -- --ignored` also lets two services find
   each other by mDNS (it needs a network that lets mDNS through).
-- **Two app windows on one computer**: open the same workspace from two
-  folders, each with its own device identity:
+- **Two devices on one computer**: each with its own data folder. The
+  first makes an atelier; on the second, choose "Get started", and it finds
+  the first:
 
   ```bash
-  cargo run -- --workspace /tmp/atelier-sync-a --insecure-dev-keys
-  # quit, then copy the folder and drop the first device's identity
-  cp -R /tmp/atelier-sync-a /tmp/atelier-sync-b
-  rm /tmp/atelier-sync-b/insecure-dev-keys/peer-id-* /tmp/atelier-sync-b/insecure-dev-keys/sync-secret-*
-  cargo run -- --workspace /tmp/atelier-sync-a --insecure-dev-keys &
-  cargo run -- --workspace /tmp/atelier-sync-b --insecure-dev-keys
+  cargo run -- --atelier /tmp/atelier-a --insecure-dev-keys &
+  cargo run -- --atelier /tmp/atelier-b --insecure-dev-keys
   ```
 
-  Both logs say `sync: connected to …` within a few seconds.
-- **Joining from a second computer**: on the first, open a test
-  workspace whose phrase you have (the onboarding shows it; a development
-  build skips it for a `--workspace` folder unless you add
-  `--onboarding`). On the
-  second, start Atelier on an empty folder; on the welcome screen choose
-  "Already use Atelier on another computer? Join its workspace", and type
-  the 24 words. A development build goes straight there with
-  `cargo run -- --workspace /tmp/atelier-sync-join --join`. Both builds
-  must come from the same commit. If nothing is found: check the words
-  (another valid phrase finds no device), Settings › Sync on the first
-  computer, and on Linux the firewall (mDNS is UDP port 5353; the app
-  uses a UDP port of its own too). macOS asks once whether Atelier may
-  find devices on the local network.
-- **An iPad**: the same, with the iPad as the second device (sidebar ›
-  the workspace's name › "Join a workspace…"). The steps are in
-  `atelier-ipad/TESTING-ON-IPAD.fr.md`, section 10.
+  Both logs say `sync: connected to …` within a few seconds. A folder given
+  with `--workspace` opens alone: without an atelier, it never syncs.
+- **A second computer or an iPad**: the same, without the options. Both
+  builds must come from the same commits. If nothing is found: check the
+  words, when joining with them (another valid phrase finds no device),
+  Settings › Sync on the first computer, and on Linux the firewall (mDNS is
+  UDP port 5353; the app uses a UDP port of its own too). macOS and iPadOS
+  ask once whether Atelier may find devices on the local network.
 
 ## Saved data
 

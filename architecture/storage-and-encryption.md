@@ -15,7 +15,7 @@ search index, all in `workspace.db`. Full reasoning:
 ```
 workspace.db      everything, encrypted (SQLCipher)
 workspace.db-wal  the write-ahead log, while the app runs or after a crash
-keys              the workspace id and a check of the key (never the key)
+keys              the workspace id, a check of its key, and the key wrapped with the atelier's
 workspace.lock    only one app opens the workspace at a time
 ```
 
@@ -37,20 +37,33 @@ already open elsewhere.
 | `page_versions` | The history of each page ([ADR 0079](../adr/0079-page-history.md)) |
 | `crdt_snapshots`, `crdt_updates` | The Loro copy of each document (pages and databases since layout 19, whiteboards since 20), and of the workspace's own document under the nil id (since 21), for sync: a snapshot, then the changes of each save ([ADR 0082](../adr/0082-storing-documents-in-loro.md)). Written, not read yet |
 
+In the app's data folder ([ADR 0106](../adr/0106-one-atelier-across-devices.md)):
+
+```
+atelier/          the keyring: a folder like the one above, without documents
+workspaces/<id>/  one folder per workspace on this device
+backups/<id>/     its backups, with a copy of its keys file
+```
+
 ## Keys, today
 
 ```mermaid
 flowchart LR
-    PH["Recovery phrase<br/>24 words (BIP-39)"] -->|"Argon2id"| K["Workspace key<br/>(32 bytes)"]
-    K -->|"kept in"| KC["System keychain<br/>(macOS Keychain, Secret Service)"]
+    PH["Recovery phrase<br/>24 words (BIP-39)"] -->|"Argon2id"| A["Atelier key<br/>(32 bytes)"]
+    A -->|"kept in"| KC["System keychain<br/>(macOS Keychain, Secret Service)"]
+    A -->|"opens"| KR[("keyring")]
+    KR -->|"holds"| K["Each workspace's key<br/>(32 bytes, its own)"]
+    A -->|"unwraps, from the keys file"| K
     K -->|"opens"| DB[("workspace.db<br/>SQLCipher")]
     K -->|"opens"| BK[("backups")]
     KF["keys file"] -->|"checks"| K
 ```
 
-The phrase is shown once, when the workspace is created. On another
-computer (or after the keychain was reset) the app asks for it and
-computes the key again.
+The phrase is shown when the atelier is made, and again from Settings ›
+Encryption once the system recognised the person. After the keychain was
+reset, the app asks for it and computes the key again. A new phrase makes a
+new atelier key: the keyring is encrypted again and the workspaces' keys
+wrapped again, never the pages ([sync](sync.md)).
 
 ## Keys, later (with sync)
 
