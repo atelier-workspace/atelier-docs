@@ -270,7 +270,8 @@ clavier** fait la même chose sans la souris, dans la direction choisie.
 documents » quand on cherche.
 
 **Dessin des flèches** : les bouts et les pointes sont arrondis. Une flèche
-tenue par un élément s'arrête juste avant son bord et n'y entre jamais.
+tenue par un élément s'arrête juste avant son bord et n'y entre jamais. C'est
+le même dessin sur l'ordinateur et sur l'iPad.
 
 **Style d'un texte** : on peut choisir la taille, la police ou la couleur
 avant d'écrire ou pendant ; l'écriture continue. Un texte laissé vide
@@ -366,6 +367,8 @@ le menu `@` liste aussi les scènes, par le titre de leur board et leur nom
 ([ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)).
 Pour la montrer dans la page plutôt que la citer, voir « Aperçus dans une
 page » ci-dessous.
+Sur l'iPad, toucher une scène dans la liste y glisse, là où sont ses
+éléments maintenant, et son contour clignote deux fois.
 
 **Aperçus dans une page** ([ADR 0078](../../adr/0078-whiteboard-previews-in-pages.md)) :
 `/` puis « Whiteboard preview » ouvre une palette qui choisit un board, puis
