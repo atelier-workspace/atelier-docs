@@ -8,7 +8,10 @@
   without a new core needs no golden workspace) and
   [ADR 0043](0043-official-versions-and-local-release-candidates.md)
   (`scripts/release.sh` starts a release, GitHub publishes it).
-- **Implementation**: not built. How it will be used is in
+- **Implementation**: in steps. Built on 2026-12-23: the checks of a
+  release branch (`scripts/check-release.sh` and `.github/workflows/ci.yml`
+  of the core, the docs and the desktop; `core-version`). Left: the rest.
+  How it will be used is in
   [Making a release](../guide/making-a-release.md).
 
 ## Context
@@ -134,7 +137,8 @@ builds with the core of `core-version`, the version of its `Info.plist` is
 the branch's, its release notes are written, its fixes are back in `proto`,
 and that core is released.
 
-A pull request to `main` from any branch but `release/X.Y.Z` fails.
+These checks only run on `release/X.Y.Z`: a pull request to `main` from any
+other branch never gets them, so it can't be merged.
 
 ### The pull request
 
