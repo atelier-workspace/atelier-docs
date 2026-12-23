@@ -54,7 +54,9 @@ Décisions du 22 décembre 2026
   viendra plus tard ; « Collapse to page » est un chantier à part.
 - **La barre au-dessus de la sélection** change la couleur des formes, des
   post-it et des flèches, le tracé des flèches (droit, coudé, courbe), la
-  forme et le remplissage des formes.
+  forme et le remplissage des formes. Dès qu'une flèche sélectionnée a du
+  texte, un bouton « Aa » propose ses trois polices
+  ([ADR 0108](../../adr/0108-a-font-for-the-text-of-an-arrow.md)).
 - **Le bouton (…)**, en haut à droite : exporter le whiteboard (PNG, PDF) ou
   une scène (PNG, SVG), déplacer, mettre dans la Bin, et en petit la taille
   et la dernière mise à jour.

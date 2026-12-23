@@ -99,8 +99,11 @@ when, is in [the history](history.md); the words are defined in the
   ([ADR 0107](../adr/0107-pictures-of-a-board-and-its-menus-on-the-ipad.md),
   checked in the simulator and tried on an iPad Air M1): a menu at the end of a
   lasso, colours, arrow routes, exports as PNG, PDF and SVG, Move To and
-  Move to Bin, with the desktop's icons. Next there: the font of an arrow's
-  text, aligning, "Collapse to page" (to design).
+  Move to Bin, with the desktop's icons. **The text of an arrow has a
+  font** on the iPad and the desktop
+  ([ADR 0108](../adr/0108-a-font-for-the-text-of-an-arrow.md)); it raises
+  the saved format, so the Mac and the iPad are updated together. Next
+  there: aligning, "Collapse to page" (to design).
   Left: cutting the Wi-Fi for real, editing pages, databases (they open
   only on the desktop), the `atelier-ipad`
   GitHub repository. The spikes behind it are archived in

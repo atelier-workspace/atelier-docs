@@ -40,7 +40,11 @@ date, est dans [l'historique](../roadmap/history.md).
   ([ADR 0107](../adr/0107-pictures-of-a-board-and-its-menus-on-the-ipad.md),
   vérifiés au simulateur et essayés sur l'iPad Air M1) : menu du lasso,
   couleurs, tracé des flèches, exports PNG, PDF et SVG, déplacement et Bin,
-  avec les icônes du desktop. Il reste une
+  avec les icônes du desktop. Le **texte d'une flèche a sa police**, sur
+  l'iPad et le desktop
+  ([ADR 0108](../adr/0108-a-font-for-the-text-of-an-arrow.md)) : le format
+  de sauvegarde change, donc le Mac et l'iPad se mettent à jour ensemble.
+  Il reste une
   coupure du Wi-Fi à essayer, l'édition des pages, les bases sur iPad et le
   dépôt GitHub.
 - Une **installation par `curl`** est en ligne sur le site depuis le
@@ -88,7 +92,7 @@ date, est dans [l'historique](../roadmap/history.md).
 
 - **Le fichier Atelier** ([ADR 0091](../adr/0091-the-atelier-file.md)),
   pour la 0.0.11 : « Atelier » dans la fenêtre d'export écrit un seul
-  fichier `.atelier`, que l'onglet « Atelier » de la fenêtre d'import
+  fichier `.atelier` (tous ceux faits depuis la 0.1.0 se relisent), que l'onglet « Atelier » de la fenêtre d'import
   ramène, ici ou dans un autre workspace, avec de nouveaux ids et sans
   rien perdre.
 

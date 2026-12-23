@@ -58,7 +58,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0088 | [The sync's icon and its panel](0088-the-sync-icon-and-its-panel.md) | 2026-12-18 | accepted |
 | 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
 | 0090 | [The look of the HTML export](0090-the-look-of-the-html-export.md) | 2026-12-18 | accepted |
-| 0091 | [The Atelier file, to move documents between workspaces](0091-the-atelier-file.md) | 2026-12-18 | accepted |
+| 0091 | [The Atelier file, to move documents between workspaces](0091-the-atelier-file.md) | 2026-12-18 | accepted; revised by [0108](0108-a-font-for-the-text-of-an-arrow.md) |
 | 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 
 ## Pages and the editor
@@ -106,7 +106,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0031 | [Selecting cards on a whiteboard with a rectangle](0031-selecting-cards-on-a-whiteboard.md) | 2026-11-29 | accepted; extended by [0067](0067-elements-on-a-whiteboard.md) |
 | 0067 | [Elements on a whiteboard](0067-elements-on-a-whiteboard.md) | 2026-12-14 | accepted; extended by [0069](0069-scenes-in-pages-and-arrows-that-snap.md); revised by [0095](0095-what-holds-an-arrow.md) |
 | 0068 | [Strokes on a whiteboard](0068-strokes-on-a-whiteboard.md) | 2026-12-14 | accepted; revised by [0093](0093-the-ipad-app.md) |
-| 0069 | [Scenes in pages, fonts and arrows that snap](0069-scenes-in-pages-and-arrows-that-snap.md) | 2026-12-14 | accepted; revised by [0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) |
+| 0069 | [Scenes in pages, fonts and arrows that snap](0069-scenes-in-pages-and-arrows-that-snap.md) | 2026-12-14 | accepted; revised by [0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md), [0108](0108-a-font-for-the-text-of-an-arrow.md) |
 | 0070 | [What floats over a whiteboard](0070-what-floats-over-a-whiteboard.md) | 2026-12-14 | accepted |
 | 0071 | [The options of the whiteboards, and a floating side panel](0071-whiteboard-options-and-floating-panel.md) | 2026-12-14 | accepted |
 | 0072 | [A flat sidebar over a whiteboard, with a ground when needed](0072-flat-sidebar-over-a-whiteboard.md) | 2026-12-14 | accepted; revised by [0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) |
@@ -130,6 +130,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0103 | [A tablet mode for the desktop's whiteboards](0103-a-tablet-mode-for-the-desktop-whiteboards.md) | 2026-12-22 | accepted; revised by [0104](0104-grain-and-chisel-tip-inks.md) |
 | 0104 | [Grain for the pencil, a chisel tip for the highlighter](0104-grain-and-chisel-tip-inks.md) | 2026-12-22 | accepted |
 | 0107 | [Pictures of a whiteboard, and its menus on the iPad](0107-pictures-of-a-board-and-its-menus-on-the-ipad.md) | 2026-12-22 | accepted |
+| 0108 | [A font for the text of an arrow](0108-a-font-for-the-text-of-an-arrow.md) | 2026-12-23 | accepted |
 
 ## Navigation, search and the window
 
