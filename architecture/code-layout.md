@@ -210,9 +210,12 @@ atelier-desktop/
 │   │   ├── backups, export_screen, import_screen, import_dialog
 │   │   ├── sync            the sync service started, answered, told of saves; this device named (ADR 0083, 0087)
 │   │   ├── sync_settings   Settings › Sync: the switch, this device's name, the devices, "Remove"
+│   │   ├── workspace_switcher  the menu on the workspace's name; removing it (ADR 0104)
 │   │   ├── sync_panel      the sync's icon in the sidebar's footer and its panel (ADR 0088)
 │   │   ├── navigation_gestures  the two-finger swipe and the mouse's back and forward buttons (ADR 0034)
 │   │   └── test_support    UI tests in GPUI's test window
+│   ├── workspaces.rs       which workspace opens, and the one to remove (ADR 0104)
+│   ├── pairing_join.rs     the window that asks a nearby device for its workspace (ADR 0105)
 │   ├── navigation.rs       back and forward between documents, the place each step returns to (ADR 0049)
 │   ├── haptics.rs          the trackpad's haptic clicks (ADR 0034)
 │   ├── system_accent.rs    the system's accent colour, for the "System" tint (ADR 0046)

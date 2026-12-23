@@ -1558,3 +1558,14 @@ not `&CoreState`. Like lending one drawer of a desk instead of the desk.
 
 In Atelier: `SyncRun::devices_changed` (`atelier-ffi/src/sync.rs`).
 → [Book ch. 4.2 (references and borrowing)](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)
+
+## Taking a value out to give it away: `Option::take`
+
+A method on `&mut self` can't move a field out of `self`: the field would be
+left empty, which Rust doesn't allow. With the field as an `Option`,
+`take()` moves the value out and leaves `None`. Like handing over the only
+copy of a key and keeping an empty hook.
+
+In Atelier: the folder waiting for a workspace goes from the onboarding to
+the pairing window (`Onboarding::offer_nearby`).
+→ [`Option::take`](https://doc.rust-lang.org/std/option/enum.Option.html#method.take), [Book ch. 4.1 (ownership)](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)

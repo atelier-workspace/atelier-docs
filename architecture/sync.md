@@ -317,7 +317,10 @@ kept in the keychain, per workspace, never in `workspace.db`.
   others ("Connected" or "Not around") and removes one ("Remove", then
   "Remove for good"). After the proof, each device asks the app whether
   the other was removed (`SyncRequest::IsRemoved`); a removed device is
-  sent `SyncMessage::Removed`, refused, stops syncing and says so.
+  sent `SyncMessage::Removed`, refused, stops syncing and says so. It
+  keeps what it has, and can "Ask to sync again": once a device allowed it
+  ([ADR 0105](../adr/0105-pairing-a-device-on-the-local-network.md)), it takes a new identity (`Workspace::rejoin_sync`)
+  and both sides are merged.
 - **The sync's icon and panel** ([ADR 0088](../adr/0088-the-sync-icon-and-its-panel.md);
   desktop `editor/sync_panel.rs`). An icon next to Settings in the
   sidebar's footer: synced, syncing, looking for devices, or an issue.
