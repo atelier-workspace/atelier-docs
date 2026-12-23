@@ -98,3 +98,13 @@ scripts/check.sh    # every relative link and anchor points somewhere
 
 It runs before every commit in this repository, like `scripts/check.sh` in
 the code repositories.
+
+## Licence
+
+This documentation is licensed under
+[Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
+(`CC-BY-SA-4.0`, full text in [LICENSE](LICENSE)): reuse and adapt it, as
+long as you credit Atelier and share your version under the same licence.
+
+The scripts in `scripts/` are under the licence of Atelier's code, the
+[GNU Affero General Public License v3.0 or later](https://www.gnu.org/licenses/agpl-3.0.html).
