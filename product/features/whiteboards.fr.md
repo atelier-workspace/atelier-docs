@@ -211,12 +211,14 @@ Plus tard : Espace + glisser pour déplacer le canevas à la souris.
 
 **Ce qu'on pose** : formes avec du texte dedans (carré, cercle, losange,
 triangles, pilule, cylindre), texte libre, sections, flèches et lignes
-(courbes par défaut, coudées aux coins arrondis, droites), tableaux simples, images, fichiers, pages,
+(courbes par défaut, coudées aux coins arrondis, droites, avec un texte dont
+on choisit la police, [ADR 0108](../../adr/0108-a-font-for-the-text-of-an-arrow.md)), tableaux simples, images, fichiers, pages,
 bases, whiteboards, et liens vers des documents rangés ailleurs.
 
 **La barre d'outils** : un clic prend l'outil « en main », un clic sur le
 board pose l'élément, un glisser dessine sa taille. On peut aussi glisser
-l'outil depuis la barre. Le crayon, le surligneur et la gomme restent en main
+l'outil depuis la barre. Survoler un outil montre son raccourci. Le stylo, le
+crayon, le surligneur et la gomme restent en main
 jusqu'à Échap ou V.
 
 | Geste | Effet |
@@ -240,10 +242,70 @@ jusqu'à Échap ou V.
 | **0** | revient à 100 % |
 | ⌘⇧↑, ⌘⇧↓ | premier plan, arrière-plan |
 | **F** | cadre la sélection, ou revient au centre du board |
-| V T R O A L S P H E | pointeur, texte, carré, cercle, flèche, ligne, section, crayon, surligneur, gomme |
+| R, O, X, L | carré, cercle, flèche (A marche aussi), ligne |
+| T, S, ⇧S, ⇧T | texte, post-it, section, tableau |
+| P, ⇧P, H, E, V | stylo, crayon, surligneur, gomme, pointeur |
+| **Option** + une flèche du clavier | fabrique un voisin de l'élément sélectionné, de ce côté |
+| Cliquer un point d'un élément | fabrique un voisin identique, relié par une flèche |
+
+**Outils regroupés** (22 décembre 2026,
+[ADR 0101](../../adr/0101-a-shorter-whiteboard-toolbar.md)) : le carré, le
+cercle, la flèche et la dernière autre forme prise sont affichés en petit,
+cliquables directement ; le chevron à côté ouvre toutes les formes. Le bouton
+des documents montre au survol « New page », « New database » et « New
+whiteboard » (un clic garde la liste ouverte, au doigt). Les **post-it** ont
+leur bouton : jaunes par défaut, on y écrit aussitôt.
+
+**Voisins** ([ADR 0102](../../adr/0102-a-sibling-from-a-dot.md)) : cliquer un
+point d'une forme, d'un post-it, d'un texte ou d'un tableau en fabrique un
+autre de ce côté : même forme, même taille, même couleur, sans texte, relié
+par une flèche. Si la place est prise, il se décale le long du côté. Il est
+sélectionné, pour enchaîner. Depuis un document, une image ou un fichier, le
+clic trace la flèche et demande quoi poser au bout. **Option + une flèche du
+clavier** fait la même chose sans la souris, dans la direction choisie.
+
+**Au bout d'une flèche**, le menu est rangé par groupes : « Documents »
+(nouveau, ou « Link to a document » vers un document existant),
+« Text and notes », « Shapes » (sur deux colonnes), puis « Existing
+documents » quand on cherche.
+
+**Dessin des flèches** : les bouts et les pointes sont arrondis. Une flèche
+tenue par un élément s'arrête juste avant son bord et n'y entre jamais. C'est
+le même dessin sur l'ordinateur et sur l'iPad.
+
+**Style d'un texte** : on peut choisir la taille, la police ou la couleur
+avant d'écrire ou pendant ; l'écriture continue. Un texte laissé vide
+disparaît toujours quand on en sort.
+
+**Encres** ([ADR 0104](../../adr/0104-grain-and-chisel-tip-inks.md)) : le
+crayon a le grain du papier, plus dense quand on appuie ; le surligneur a une
+pointe plate et inclinée, des couleurs vives, et ne fonce pas là où il se
+croise. De loin, ou quand il y en a trop à l'écran, le crayon redevient un
+trait simple.
+
+**Mode tablette** ([ADR 0103](../../adr/0103-a-tablet-mode-for-the-desktop-whiteboards.md)) :
+un bouton au bout de la barre l'active, pour tous les whiteboards de
+l'ordinateur. Une barre à gauche réunit stylo, crayon, surligneur, feutre
+fin, gomme, lasso, annuler et rétablir ; cinq tailles et dix couleurs par
+outil. L'épaisseur suit la pression, ou la vitesse sans elle. Un dessin
+maintenu immobile une demi-seconde devient une forme propre. Le lasso
+sélectionne ce qu'il entoure, puis le déplace.
+
+| | Pression, inclinaison, bout gomme | Doigts |
+|---|---|---|
+| macOS, tablette graphique | ✅ | non |
+| Linux sous Wayland | ✅ | ✅ |
+| Linux sous X11, Windows | non (souris, l'épaisseur suit la vitesse) | non |
+
+Au doigt, sous Wayland : un doigt déplace le board et sélectionne, sans
+jamais écrire ; maintenu, c'est un clic droit ; deux doigts déplacent et
+zooment ; tapés ensemble, deux annulent et trois rétablissent. La paume est
+ignorée tant que le stylet est proche. **Pas encore essayé sur un vrai
+stylet ni un vrai écran tactile.**
 
 **Pages et bases** : une carte, ou leur contenu, à lire et à faire défiler
-une fois sélectionnées. Un double-clic ouvre la page ou la ligne dans le
+une fois sélectionnées. Une page affichée par son contenu montre aussi son
+image de couverture. Un double-clic ouvre la page ou la ligne dans le
 panneau latéral. Rien ne se modifie directement sur le board.
 
 **Pages liées** : une page reliée par une flèche à un autre document
@@ -305,6 +367,8 @@ le menu `@` liste aussi les scènes, par le titre de leur board et leur nom
 ([ADR 0075](../../adr/0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md)).
 Pour la montrer dans la page plutôt que la citer, voir « Aperçus dans une
 page » ci-dessous.
+Sur l'iPad, toucher une scène dans la liste y glisse, là où sont ses
+éléments maintenant, et son contour clignote deux fois.
 
 **Aperçus dans une page** ([ADR 0078](../../adr/0078-whiteboard-previews-in-pages.md)) :
 `/` puis « Whiteboard preview » ouvre une palette qui choisit un board, puis
@@ -330,7 +394,6 @@ gardées dans le workspace.
 pression et l'inclinaison. C'est ce qu'il faudra pour copier de l'écriture
 en texte : rien d'autre n'est à prévoir maintenant.
 
-**Pas fait** : carte mentale (abandonnée), post-it (pas pour le moment),
-modifier une page sur le board, voir le contenu des fichiers autres que les
+**Pas fait** : carte mentale (abandonnée), modifier une page sur le board, voir le contenu des fichiers autres que les
 images, importer un canvas avec ses flèches et ses groupes (v1), écrire au
 stylet sur l'iPad (v2).

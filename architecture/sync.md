@@ -247,7 +247,7 @@ kept in the keychain, per workspace, never in `workspace.db`.
 
 **What is built** ([ADR 0085](../adr/0085-sync-packets-and-exchange-as-built.md),
 [ADR 0086](../adr/0086-joining-a-workspace-with-the-recovery-phrase.md),
-[ADR 0106](../adr/0106-one-atelier-across-devices.md)):
+[ADR 0110](../adr/0110-one-atelier-across-devices.md)):
 
 - **The atelier** (core `storage/atelier.rs`, `workspace/keyring.rs`). What
   syncs is a person's atelier: its **keyring**, then each workspace. The
@@ -336,7 +336,7 @@ kept in the keychain, per workspace, never in `workspace.db`.
   is (`arrival_screen.rs`).
 
 - **The list of devices** ([ADR 0087](../adr/0087-the-workspace-s-list-of-devices.md),
-  in the keyring since ADR 0106;
+  in the keyring since ADR 0110;
   core `workspace/sync_devices.rs`, desktop `editor/sync_settings.rs`).
   A Loro map `devices` in the workspace's document, synced: each device
   by the public half of its sync secret (`SyncDeviceId`), with a name

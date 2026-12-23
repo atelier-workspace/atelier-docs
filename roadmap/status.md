@@ -2,7 +2,7 @@
 
 > [Home](../README.md) › [Roadmap](README.md)
 
-Last updated **2026-12-20**. Read this first to pick the work up again, in
+Last updated **2026-12-23**. Read this first to pick the work up again, in
 a new conversation or on another computer. What was already built, and
 when, is in [the history](history.md); the words are defined in the
 [glossary](../glossary.md).
@@ -29,11 +29,11 @@ when, is in [the history](history.md); the words are defined in the
   | What | Version | Where |
   |---|---|---|
   | Page | 18 | `PAGE_FORMAT_VERSION`, `storage/format.rs` |
-  | Whiteboard | 3 | `WHITEBOARD_FORMAT_VERSION` |
+  | Whiteboard | 4 | `WHITEBOARD_FORMAT_VERSION` |
   | Property values | 3 | `PROPERTY_VALUES_FORMAT_VERSION` |
-  | Database layout | 25 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
+  | Database layout | 26 | `SCHEMA_VERSION`, `storage/sqlite.rs` |
   | Favourites | 1 | `FAVOURITES_FORMAT_VERSION`, `storage/sqlite.rs` |
-  | Keys file | 1 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
+  | Keys file | 2 | `KEYS_FORMAT_VERSION`, `crypto/keys_file.rs` |
 
 - **Last release**: `v0.1.0` (2026-12-18), **the first release**: whiteboards,
   simple tables, whiteboard previews in pages, sync between devices on the
@@ -95,11 +95,32 @@ when, is in [the history](history.md); the words are defined in the
   ([ADR 0100](../adr/0100-reading-pages-on-the-ipad.md)), and the app has
   its icon, a launch screen, version 0.1.0 and a smallest window size:
   checked in the simulator, installed on the iPad, not yet reviewed there.
+  **Whiteboards have their menus**
+  ([ADR 0107](../adr/0107-pictures-of-a-board-and-its-menus-on-the-ipad.md),
+  checked in the simulator and tried on an iPad Air M1): a menu at the end of a
+  lasso, colours, arrow routes, exports as PNG, PDF and SVG, Move To and
+  Move to Bin, with the desktop's icons. **The text of an arrow has a
+  font** on the iPad and the desktop
+  ([ADR 0108](../adr/0108-a-font-for-the-text-of-an-arrow.md)); it raises
+  the saved format, so the Mac and the iPad are updated together. Next
+  there: aligning, "Collapse to page" (to design).
   Left: cutting the Wi-Fi for real, editing pages, databases (they open
   only on the desktop), the `atelier-ipad`
   GitHub repository. The spikes behind it are archived in
   [research](../research/README.md).
 
+- **One atelier across devices is built, not released**
+  ([ADR 0110](../adr/0110-one-atelier-across-devices.md), with
+  [ADR 0109](../adr/0109-several-workspaces-on-a-device.md) and
+  [ADR 0105](../adr/0105-pairing-a-device-on-the-local-network.md)), on the
+  desktop and the iPad: one recovery phrase for all the workspaces, a
+  device paired with a code or with the phrase, workspaces that appear on
+  every device and can be offloaded, deleted and restored, a phrase that
+  can be shown, checked and changed. **All the devices are updated
+  together**: an older Atelier doesn't sync with it and can't open what it
+  converted. Tried between a Mac and the iPad simulator. Left: a review of
+  the desktop's screens, the screens behind Touch ID, pairing with a code
+  and deleting a workspace on a real iPad.
 - **Whiteboards are built and merged into `proto`**
   ([ADR 0067](../adr/0067-elements-on-a-whiteboard.md),
   [ADR 0068](../adr/0068-strokes-on-a-whiteboard.md),
@@ -116,6 +137,15 @@ when, is in [the history](history.md); the words are defined in the
   is now a page, with links to the blocks concerned
   ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)). What follows is
   in the [v1](v1.md) and the [v2](v2.md).
+- **Just merged into `proto`** (2026-12-23): the whiteboards'
+  shorter toolbar with sticky notes and a menu of documents
+  ([ADR 0101](../adr/0101-a-shorter-whiteboard-toolbar.md)), siblings
+  ([ADR 0102](../adr/0102-a-sibling-from-a-dot.md)), the tablet mode
+  ([ADR 0103](../adr/0103-a-tablet-mode-for-the-desktop-whiteboards.md)), a
+  key for each tool, and the grain of the pencil and the flat tip of the
+  highlighter ([ADR 0104](../adr/0104-grain-and-chisel-tip-inks.md)).
+  The pen and the touch gestures still need a real graphics tablet and a
+  real Linux touch screen.
 - **Whiteboards, in short.** Built: shapes with text, free text, sections,
   arrows that follow what they join and snap to dots, simple tables,
   images, files, pages and databases shown by their content, drawing by

@@ -50,18 +50,18 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0079 | [Page history](0079-page-history.md) | 2026-12-17 | accepted |
 | 0081 | [Sync's first choices: merging by block, local-only content, the local network first](0081-sync-first-choices.md) | 2026-12-17 | accepted |
 | 0082 | [Storing documents in Loro, for sync](0082-storing-documents-in-loro.md) | 2026-12-17 | accepted; revised by [0083](0083-sync-on-the-local-network.md) |
-| 0083 | [Sync on the local network, the first transport](0083-sync-on-the-local-network.md) | 2026-12-17 | accepted; revised by [0084](0084-a-writer-of-its-own-for-each-copy.md), [0085](0085-sync-packets-and-exchange-as-built.md), [0087](0087-the-workspace-s-list-of-devices.md), [0099](0099-sync-on-the-ipad.md), [0106](0106-one-atelier-across-devices.md) |
+| 0083 | [Sync on the local network, the first transport](0083-sync-on-the-local-network.md) | 2026-12-17 | accepted; revised by [0084](0084-a-writer-of-its-own-for-each-copy.md), [0085](0085-sync-packets-and-exchange-as-built.md), [0087](0087-the-workspace-s-list-of-devices.md), [0099](0099-sync-on-the-ipad.md), [0110](0110-one-atelier-across-devices.md) |
 | 0084 | [A writer of its own for each copy](0084-a-writer-of-its-own-for-each-copy.md) | 2026-12-18 | accepted |
 | 0085 | [The sync packets and the exchange, as built](0085-sync-packets-and-exchange-as-built.md) | 2026-12-18 | accepted; revised by [0086](0086-joining-a-workspace-with-the-recovery-phrase.md) |
-| 0086 | [Joining a workspace with the recovery phrase](0086-joining-a-workspace-with-the-recovery-phrase.md) | 2026-12-18 | accepted; revised by [0104](0104-several-workspaces-on-a-device.md), [0105](0105-pairing-a-device-on-the-local-network.md), [0106](0106-one-atelier-across-devices.md) |
-| 0087 | [The workspace's list of devices](0087-the-workspace-s-list-of-devices.md) | 2026-12-18 | accepted; revised by [0088](0088-the-sync-icon-and-its-panel.md), [0106](0106-one-atelier-across-devices.md) |
+| 0086 | [Joining a workspace with the recovery phrase](0086-joining-a-workspace-with-the-recovery-phrase.md) | 2026-12-18 | accepted; revised by [0109](0109-several-workspaces-on-a-device.md), [0105](0105-pairing-a-device-on-the-local-network.md), [0110](0110-one-atelier-across-devices.md) |
+| 0087 | [The workspace's list of devices](0087-the-workspace-s-list-of-devices.md) | 2026-12-18 | accepted; revised by [0088](0088-the-sync-icon-and-its-panel.md), [0110](0110-one-atelier-across-devices.md) |
 | 0088 | [The sync's icon and its panel](0088-the-sync-icon-and-its-panel.md) | 2026-12-18 | accepted |
 | 0064 | [Exporting databases for Obsidian's Bases](0064-exporting-databases-for-obsidian-bases.md) | 2026-12-14 | accepted |
 | 0090 | [The look of the HTML export](0090-the-look-of-the-html-export.md) | 2026-12-18 | accepted |
-| 0091 | [The Atelier file, to move documents between workspaces](0091-the-atelier-file.md) | 2026-12-18 | accepted |
-| 0104 | [Several workspaces on a device](0104-several-workspaces-on-a-device.md) | 2026-12-22 | accepted; revised by [0106](0106-one-atelier-across-devices.md) |
-| 0105 | [Pairing a device on the local network](0105-pairing-a-device-on-the-local-network.md) | 2026-12-22 | accepted; revised by [0106](0106-one-atelier-across-devices.md) |
-| 0106 | [One atelier across devices, above its workspaces](0106-one-atelier-across-devices.md) | 2026-12-23 | accepted |
+| 0091 | [The Atelier file, to move documents between workspaces](0091-the-atelier-file.md) | 2026-12-18 | accepted; revised by [0108](0108-a-font-for-the-text-of-an-arrow.md) |
+| 0109 | [Several workspaces on a device](0109-several-workspaces-on-a-device.md) | 2026-12-22 | accepted; revised by [0110](0110-one-atelier-across-devices.md) |
+| 0105 | [Pairing a device on the local network](0105-pairing-a-device-on-the-local-network.md) | 2026-12-22 | accepted; revised by [0110](0110-one-atelier-across-devices.md) |
+| 0110 | [One atelier across devices, above its workspaces](0110-one-atelier-across-devices.md) | 2026-12-23 | accepted |
 | 0065 | [The onboarding of a new workspace](0065-first-launch-onboarding.md) | 2026-12-14 | accepted |
 
 ## Pages and the editor
@@ -109,7 +109,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0031 | [Selecting cards on a whiteboard with a rectangle](0031-selecting-cards-on-a-whiteboard.md) | 2026-11-29 | accepted; extended by [0067](0067-elements-on-a-whiteboard.md) |
 | 0067 | [Elements on a whiteboard](0067-elements-on-a-whiteboard.md) | 2026-12-14 | accepted; extended by [0069](0069-scenes-in-pages-and-arrows-that-snap.md); revised by [0095](0095-what-holds-an-arrow.md) |
 | 0068 | [Strokes on a whiteboard](0068-strokes-on-a-whiteboard.md) | 2026-12-14 | accepted; revised by [0093](0093-the-ipad-app.md) |
-| 0069 | [Scenes in pages, fonts and arrows that snap](0069-scenes-in-pages-and-arrows-that-snap.md) | 2026-12-14 | accepted; revised by [0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) |
+| 0069 | [Scenes in pages, fonts and arrows that snap](0069-scenes-in-pages-and-arrows-that-snap.md) | 2026-12-14 | accepted; revised by [0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md), [0108](0108-a-font-for-the-text-of-an-arrow.md) |
 | 0070 | [What floats over a whiteboard](0070-what-floats-over-a-whiteboard.md) | 2026-12-14 | accepted |
 | 0071 | [The options of the whiteboards, and a floating side panel](0071-whiteboard-options-and-floating-panel.md) | 2026-12-14 | accepted |
 | 0072 | [A flat sidebar over a whiteboard, with a ground when needed](0072-flat-sidebar-over-a-whiteboard.md) | 2026-12-14 | accepted; revised by [0075](0075-sidebar-in-pills-and-scenes-in-the-mention-menu.md) |
@@ -128,6 +128,12 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0098 | [The size of a shape that changes form, and resizing with a finger](0098-resizing-shapes-on-the-ipad.md) | 2026-12-22 | accepted |
 | 0099 | [Sync on the iPad, and devices found by the app](0099-sync-on-the-ipad.md) | 2026-12-22 | accepted |
 | 0100 | [Reading pages on the iPad](0100-reading-pages-on-the-ipad.md) | 2026-12-22 | accepted |
+| 0101 | [A shorter whiteboard toolbar, and sticky notes on the desktop](0101-a-shorter-whiteboard-toolbar.md) | 2026-12-22 | accepted |
+| 0102 | [A click on a dot makes a sibling](0102-a-sibling-from-a-dot.md) | 2026-12-22 | accepted |
+| 0103 | [A tablet mode for the desktop's whiteboards](0103-a-tablet-mode-for-the-desktop-whiteboards.md) | 2026-12-22 | accepted; revised by [0104](0104-grain-and-chisel-tip-inks.md) |
+| 0104 | [Grain for the pencil, a chisel tip for the highlighter](0104-grain-and-chisel-tip-inks.md) | 2026-12-22 | accepted |
+| 0107 | [Pictures of a whiteboard, and its menus on the iPad](0107-pictures-of-a-board-and-its-menus-on-the-ipad.md) | 2026-12-22 | accepted |
+| 0108 | [A font for the text of an arrow](0108-a-font-for-the-text-of-an-arrow.md) | 2026-12-23 | accepted |
 
 ## Navigation, search and the window
 
@@ -153,6 +159,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0044 | [A flat visual system, with tints and a dark mode](0044-a-flat-visual-system-with-tints-and-dark-mode.md) | 2026-12-04 | accepted; revised by [0045](0045-secondary-text-reads-at-body-text-contrast.md), [0046](0046-the-system-tint-follows-the-accent-colour.md) |
 | 0045 | [Secondary text reads at body-text contrast](0045-secondary-text-reads-at-body-text-contrast.md) | 2026-12-04 | accepted |
 | 0046 | [The "System" tint follows the system's accent colour](0046-the-system-tint-follows-the-accent-colour.md) | 2026-12-05 | accepted |
+| 0106 | [A changed copy of `font-kit`, for whole letters on macOS](0106-a-changed-copy-of-font-kit.md) | 2026-12-22 | accepted |
 
 ## Import
 

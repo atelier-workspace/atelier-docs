@@ -1,7 +1,7 @@
-# ADR 0104: Several workspaces on a device
+# ADR 0109: Several workspaces on a device
 
 - **Status**: accepted (2026-12-22)
-- **Revised by**: [ADR 0106](0106-one-atelier-across-devices.md).
+- **Revised by**: [ADR 0110](0110-one-atelier-across-devices.md).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0003](0003-encrypted-local-database.md) (the workspace
   folder and its keys), [ADR 0086](0086-joining-a-workspace-with-the-recovery-phrase.md)

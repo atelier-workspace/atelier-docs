@@ -9,7 +9,7 @@
   paired devices are kept: `sync_peers` held only version vectors).
 - **Implementation**: done (2026-12-18).
 - **Revised by**: [ADR 0088](0088-the-sync-icon-and-its-panel.md) (the
-  line at the sidebar's foot becomes an icon with a panel), [ADR 0106](0106-one-atelier-across-devices.md).
+  line at the sidebar's foot becomes an icon with a panel), [ADR 0110](0110-one-atelier-across-devices.md).
 
 ## Context
 

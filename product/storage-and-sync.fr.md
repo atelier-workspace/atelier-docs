@@ -181,7 +181,7 @@
   la phrase de récupération. Un inconnu sur le même Wi-Fi voit seulement
   qu'un appareil Atelier est là.
 - ✅ **Un seul atelier pour tous ses appareils**
-  ([ADR 0106](../adr/0106-one-atelier-across-devices.md)) : une phrase, une
+  ([ADR 0110](../adr/0110-one-atelier-across-devices.md)) : une phrase, une
   liste d'appareils, tous les workspaces.
   - Un nouveau workspace arrive tout seul sur les autres appareils.
     « Offload » libère sa place ici, si un autre appareil connecté l'a en

@@ -1611,3 +1611,21 @@ They come from the `zeroize` crate, and use Rust's `Drop`.
 
 In Atelier: `WorkspaceKey`, `NewKey`.
 → [Book ch. 15.3 (`Drop`)](https://doc.rust-lang.org/book/ch15-03-drop.html)
+
+## Slice patterns: `let [block] = blocks`
+
+A pattern can describe a list by its shape: `[block]` matches a list of
+exactly one item and names it, `[first, ..]` one that has at least a first
+item. `copy_selected_blocks` uses it to ask "is one block copied, alone?" and
+get that block in the same line. In JS, `const [block] = blocks` also takes the
+first item, but never checks that it is the only one.
+→ [Book ch. 19.3](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html)
+
+## `[patch]` in `Cargo.toml`
+
+Tells Cargo to use our copy of a crate everywhere the original is asked for,
+even by another dependency: GPUI asks for `font-kit` and gets the one in
+`vendor/font-kit` ([ADR 0106](../adr/0106-a-changed-copy-of-font-kit.md)).
+Like replacing one engine plugin by a project copy in Unreal: nothing that
+uses it has to change.
+→ [Cargo Book: overriding dependencies](https://doc.rust-lang.org/cargo/reference/overriding-dependencies.html)

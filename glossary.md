@@ -12,8 +12,8 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 
 | Term | Meaning | In the code | Français |
 |---|---|---|---|
-| **Atelier** (common noun) | A person's workspaces and the devices that sync them: the level above a workspace, and what is synced. Written in lower case ("your atelier"), unlike Atelier, the app. [ADR 0106](adr/0106-one-atelier-across-devices.md). | `Atelier`, `AtelierSync` | atelier |
-| **Keyring** | The small encrypted, synced record of an atelier: its workspaces with their keys, and its devices ([ADR 0106](adr/0106-one-atelier-across-devices.md)). | `Atelier::keyring` | trousseau |
+| **Atelier** (common noun) | A person's workspaces and the devices that sync them: the level above a workspace, and what is synced. Written in lower case ("your atelier"), unlike Atelier, the app. [ADR 0110](adr/0110-one-atelier-across-devices.md). | `Atelier`, `AtelierSync` | atelier |
+| **Keyring** | The small encrypted, synced record of an atelier: its workspaces with their keys, and its devices ([ADR 0110](adr/0110-one-atelier-across-devices.md)). | `Atelier::keyring` | trousseau |
 | **Offload** | To free the space a workspace takes on this device: it stays on the others, and "Download" brings it back. Never "remove", which is for a device, nor "delete", which is everywhere. | `Atelier::offload` | libérer (« Offload ») |
 | **Workspace** | Everything one user has: one encrypted folder on disk, with its tree of documents and its settings. | `Workspace` | workspace |
 | **Document** | Anything that has a title and a place in the tree: a **page**, a **database** or a **whiteboard**. "Document" covers all three; say "page" only for a page. | `DocumentId`, `DocumentKind` | document |
@@ -35,10 +35,14 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Link** (on a whiteboard) | An element showing a document that lives elsewhere. Removing it never touches the document. | `ElementKind::Link` | lien |
 | **Section** | A titled frame on a whiteboard, always under the rest. What lies inside moves with it. | `ElementKind::Section` | section |
 | **Arrow**, **line** | What joins two elements, strokes or points of a whiteboard, with an optional label. Its ends follow what holds them. Several can join two holders, but not by the same two connection points ([ADR 0097](adr/0097-several-arrows-between-two-holders.md)). Without a label, it goes when one of its holders goes ([ADR 0095](adr/0095-what-holds-an-arrow.md)). | `Connector` | flèche, ligne |
-| **Stroke** | One line drawn by hand with the pen or the highlighter. Strokes are saved by **tile**, a square of the canvas. | `Stroke`, `Tile` | trait, tuile |
+| **Stroke** | One line drawn by hand with the pen, the pencil or the highlighter. Strokes are saved by **tile**, a square of the canvas. | `Stroke`, `Tile` | trait, tuile |
 | **Scene** | A named group of things on a whiteboard, invisible on it. A click in the list of scenes, or on a link to it in a page (written from the `@` menu), frames them. | `Scene`, `TextStyle::Scene` | scène |
 | **Holder** | The element or the stroke an arrow's end is held by. Sections and arrows hold none. | `ConnectorEnd::Attached`, `Whiteboard::can_hold_arrow` | support |
 | **Connection point** | The middle of a side of a holder, where an arrow holds: a dot on the desktop. | `ElementSide`, `Whiteboard::anchor_of` | point d'accroche |
+| **Sibling** | The element a click on a connection point makes: the same kind, form, size and colours, without the text, joined by an arrow. | `Whiteboard::add_sibling` | voisin |
+| **Sticky note** | A shape drawn as a piece of coloured paper, with a text. | `ShapeForm::StickyNote` | post-it |
+| **Tablet mode** | The whiteboards of a computer set for a pen and a touch screen: a bar of pens, lines that follow the pressure, fingers that move the board. Remembered on each device. | `BoardOptions::tablet_mode`, `tablet_input` | mode tablette |
+| **Lasso** | The tool that selects what is wholly inside the line it draws. | `BoardTool::Lasso`, `Whiteboard::inside_lasso` | lasso |
 | **Auto snap** | The end of an arrow released near a dot of an element or a stroke holds on it. Can be turned off on each device. | `arrows_snap`, `Whiteboard::anchors_near` | aimantation (« Auto snap ») |
 | **Linked pages** | The documents joined to the open page by an arrow of a whiteboard, listed under its last block. | `Workspace::linked_pages` | pages liées (« Linked pages ») |
 | **Board centre** | The middle of the part of a whiteboard holding the most cards, marked by a small cross. The zoom menu's button brings the view back to it, so nobody gets lost on the canvas. It moves as the cards move. | `Whiteboard::centre` | centre du board |
@@ -46,7 +50,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Backlinks** | The pages that mention the open page, listed under its last block. | `Workspace::backlinks` | rétroliens (« Backlinks ») |
 | **Icon**, **cover** | A document's emoji or symbol; a page's image or pattern above its title. | `PageIcon`, `PageCover` | icône, couverture |
 | **Toast** | A short message at the bottom of the window saying what was just done, which leaves by itself. Errors go to the notice bar. | `Toast` | toast |
-| **URL block** | A web address on its own line, drawn as a link; a click opens it. Reached by "Turn into" only (a pasted address becomes a link in the text); a linked image turns into one. | `BlockKind::Url` | bloc URL |
+| **URL block** | A web address on its own line, drawn as a link; a click opens it. Reached by "Turn into" on a linked image only, which gives its address back (a pasted address becomes a link in the text). | `BlockKind::Url` | bloc URL |
 | **Linked image** | An image shown from a web address: the block keeps the address, a light copy for offline, and on request the full-size copy. | `BlockKind::LinkedImage` | image liée |
 | **Asset** | An image or file kept, encrypted, inside the workspace's database. | `AssetId`, table `assets` | fichier joint |
 
@@ -89,7 +93,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Bridge** | A small program shipped inside the app, made of the upgrade code of the last release of an older major version, that brings an old workspace up to that release before the app's own steps. | `atelier-bridge-1`… | passerelle |
 | **Official build** | A build made by the release workflow: the only one that uses the data folder "Atelier" and has the updater. Every other build uses "Atelier Dev". | `OFFICIAL_BUILD` | version officielle |
 | **Update channel** | Which releases the updater offers: **Stable**, or **Release candidates** (each `-rc.N`, then the release). | | canal de mise à jour |
-| **Recovery phrase** | The 24 words that open the atelier, with all its workspaces, on any device: the atelier key is computed from them. They can be changed ([ADR 0106](adr/0106-one-atelier-across-devices.md) §10). | `RecoveryPhrase` | phrase de récupération |
+| **Recovery phrase** | The 24 words that open the atelier, with all its workspaces, on any device: the atelier key is computed from them. They can be changed ([ADR 0110](adr/0110-one-atelier-across-devices.md) §10). | `RecoveryPhrase` | phrase de récupération |
 | **Atelier key** | The key that opens the keyring; kept in the system keychain. A new recovery phrase makes a new one. | `Atelier`, `KeyVault` | clé de l'atelier |
 | **Workspace key** | The key that encrypts one workspace; kept in the keyring. | `WorkspaceKey`, `KeyVault` | clé du workspace |
 | **Sync** | Keeping a workspace the same on several devices: each device sends its changes, encrypted, and merges the others' block by block ([ADR 0081](adr/0081-sync-first-choices.md)). Not built yet. | | synchronisation (synchro) |
@@ -108,7 +112,7 @@ Rust words (trait, borrow…) are in the [Rust glossary](guide/rust-glossary.md)
 | **Omnisearch** (Cmd+K) | The palette that finds documents by title and content, and commands. | `omnisearch.rs` | recherche (Cmd+K) |
 | **Command** | An action with a name and maybe a shortcut, listed in the command registry. | `commands::COMMANDS` | commande |
 | **Block menu** | The menu of selected blocks (⋮⋮ handle, or Cmd+/): turn into, colour, duplicate, "Collapse to page"… | `block_menu.rs` | menu du bloc |
-| **Slash menu** | The menu opened by typing `/`, to insert a block. | | menu `/` |
+| **Slash menu** | The menu opened by typing `/` at the start of a block or after a space, to insert a block. | | menu `/` |
 | **Collapse to page** | Putting selected blocks or cards into a new page that takes their place. | `collapsing.rs` | « Collapse to page » |
 | **Paper** | The material of everything that floats: the floating sidebar and the menus. | `material.rs` | papier |
 | **Tint** | The app's colour, chosen per device (Blue, Ink, Sage, Lilac, Blush, Sand, Carbon): it gives the hue of the greys, the strokes, the accent and the CTA colour ([ADR 0044](adr/0044-a-flat-visual-system-with-tints-and-dark-mode.md)). "System", the default, takes the tint nearest to the system's accent colour ([ADR 0046](adr/0046-the-system-tint-follows-the-accent-colour.md)). | `Tint`, `TintChoice` | teinte |

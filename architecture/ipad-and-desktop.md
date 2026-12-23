@@ -12,8 +12,8 @@ in the whiteboard code**. Nothing else in the desktop breaks.
 > **Update, 2026-12-22**: the desktop builds
 > against this core. Done: the 14 errors, sticky notes, the new inks'
 > drawing, transforms, ink carried by shapes, arrows held by ink
-> ([ADR 0099](../adr/0099-sync-on-the-ipad.md)). Left: a tool to make sticky
-> notes, a swatch for a free colour, `add_connector` for new arrows, eraser
+> ([ADR 0099](../adr/0099-sync-on-the-ipad.md)). A tool makes sticky
+> notes ([ADR 0101](../adr/0101-a-shorter-whiteboard-toolbar.md)). Left: a swatch for a free colour, `add_connector` for new arrows, eraser
 > masks.
 
 ## What changed in the core
@@ -22,6 +22,7 @@ in the whiteboard code**. Nothing else in the desktop breaks.
 |---|---|---|
 | **Strokes format 2**: points in `f32`, `force` instead of `pressure`, a free colour (`StrokeColor`), eight inks (`StrokeTool`), brush values, transform, eraser mask, random seed, engine ids. Format 1 is still read. | `whiteboard/strokes.rs`, `strokes/saved.rs` | PencilKit's ink is kept bit for bit |
 | **Layout 24** rewrites every saved tile in format 2; **layout 25** drops older readers (sticky notes). Raising them is a migration ([ADR 0037](../adr/0037-data-migrations-from-the-first-release.md)). | `storage/migrations/layout_24.rs`, `layout_25.rs`, `storage/sqlite.rs` | an older Atelier can't open a workspace the iPad wrote |
+| **Layout 26** writes every whiteboard in format 4: an arrow gains the font of its text, set by `Whiteboard::set_arrow_font` (`set_arrow_font` in `atelier-ffi`), for the arrows that have text ([ADR 0108](../adr/0108-a-font-for-the-text-of-an-arrow.md)). | `whiteboard/saved.rs`, `storage/migrations/layout_26.rs` | the same three fonts as shapes and texts |
 | **`ShapeForm::StickyNote`**, a new last variant: a filled rectangle is no longer taken for a note. | `whiteboard/element.rs` | the iPad needs to tell them apart |
 | **Element records**, **picking** (what is at a point, what is in a lasso, strokes in a rectangle), **moves that carry ink** (a stroke with three quarters of its line on a shape moves with it). | `whiteboard/records.rs`, `picking.rs`, `editing.rs` | the hit and ink rules are the core's, not each app's |
 | **Shape recognition**: a drawn rectangle, ellipse, diamond or triangle becomes a real shape in one undo step. | `whiteboard/recognise.rs` | the iPad's "hold to perfect" |

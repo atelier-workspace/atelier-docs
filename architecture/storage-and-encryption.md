@@ -37,7 +37,7 @@ already open elsewhere.
 | `page_versions` | The history of each page ([ADR 0079](../adr/0079-page-history.md)) |
 | `crdt_snapshots`, `crdt_updates` | The Loro copy of each document (pages and databases since layout 19, whiteboards since 20), and of the workspace's own document under the nil id (since 21), for sync: a snapshot, then the changes of each save ([ADR 0082](../adr/0082-storing-documents-in-loro.md)). Written, not read yet |
 
-In the app's data folder ([ADR 0106](../adr/0106-one-atelier-across-devices.md)):
+In the app's data folder ([ADR 0110](../adr/0110-one-atelier-across-devices.md)):
 
 ```
 atelier/          the keyring: a folder like the one above, without documents

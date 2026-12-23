@@ -29,6 +29,8 @@ for the whiteboard (drawing many strokes at once).
 font (`.SystemUIFont`, San Francisco) a little too small: letter edges were
 cut off. Other fonts (Helvetica Neue, Avenir Next) looked right. Zed fixed
 it in March 2026 (pull request 47001), after the last crates.io release.
+That fix was not enough for big letters: see
+[ADR 0106](../adr/0106-a-changed-copy-of-font-kit.md) (December 2026).
 
 **What we did.**
 

@@ -1,6 +1,8 @@
 # ADR 0091: The Atelier file, to move documents between workspaces
 
 - **Status**: accepted (2026-12-18)
+- **Revised by**: [ADR 0108](0108-a-font-for-the-text-of-an-arrow.md) (every
+  file made since 0.1.0 is read).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0032](0032-never-lose-anything.md) (exports),
   [ADR 0024](0024-importing-from-notion.md) (importing, the import's own

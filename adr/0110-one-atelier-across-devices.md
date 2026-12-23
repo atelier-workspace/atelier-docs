@@ -1,11 +1,11 @@
-# ADR 0106: One atelier across devices, above its workspaces
+# ADR 0110: One atelier across devices, above its workspaces
 
 - **Status**: accepted (2026-12-23)
 - **Deciders**: Alexandre, Claude
 - **Revises**: [ADR 0083](0083-sync-on-the-local-network.md) (keys,
   proof and joining), [ADR 0086](0086-joining-a-workspace-with-the-recovery-phrase.md)
   (what a phrase joins), [ADR 0087](0087-the-workspace-s-list-of-devices.md)
-  (where the list of devices lives), [ADR 0104](0104-several-workspaces-on-a-device.md)
+  (where the list of devices lives), [ADR 0109](0109-several-workspaces-on-a-device.md)
   (several workspaces) and [ADR 0105](0105-pairing-a-device-on-the-local-network.md)
   (what pairing gives).
 

@@ -3,6 +3,8 @@
 - **Status**: accepted (2026-12-17). Alexandre chose to keep the address and
   a light copy instead of downloading every image. Built on 2026-12-17.
 - **Deciders**: Alexandre, Claude
+- **Revised on 2026-12-22**: "Turn into" offers URL on linked images only,
+  and `/url` is gone: a pasted address already becomes a link in the text.
 - **Builds on**: [ADR 0022](0022-tidying-up-when-the-app-quits.md)
   (unused assets are tidied up), [ADR 0038](0038-updating-the-app.md) (the
   app's only HTTP client), [ADR 0024](0024-importing-from-notion.md) (the

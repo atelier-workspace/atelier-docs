@@ -1,7 +1,7 @@
 # ADR 0105: Pairing a device on the local network
 
 - **Status**: accepted (2026-12-22)
-- **Revised by**: [ADR 0106](0106-one-atelier-across-devices.md).
+- **Revised by**: [ADR 0110](0110-one-atelier-across-devices.md).
 - **Deciders**: Alexandre, Claude
 - **Builds on**: [ADR 0083](0083-sync-on-the-local-network.md) (devices,
   discovery, the encrypted connection),
@@ -71,4 +71,4 @@ copy and takes a new identity.
   once a user allowed it.
 - A device on the network can make requests appear one after another on a
   member. There is no limit yet beyond one at a time.
-- Removing a device still does not revoke the key (ADR 0104).
+- Removing a device still does not revoke the key (ADR 0109).
