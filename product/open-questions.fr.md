@@ -19,7 +19,10 @@
 - ❓ Préfixe technique de nos bibliothèques Rust : « atelier » est déjà très
   utilisé sur crates.io (`atelier_core`, `atelier-ws`…). Proposition : garder
   `atelier-core` sans jamais publier sur crates.io.
-- ❓ Licence : AGPL (protège contre les copies fermées) ou plus permissive
+- ✅ ~~Licence : AGPL ou plus permissive~~ → **AGPL** pour le code
+  (`AGPL-3.0-or-later`, 4 décembre 2026) : elle protège contre les copies
+  fermées. La documentation est sous **CC BY-SA 4.0** (23 décembre 2026,
+  [LICENSE](../LICENSE)).
 - ✅ ~~GPUI ou autre chose pour l'interface~~ → **GPUI**, depuis le code de
   Zed (31 octobre 2026, [ADR 0006](../adr/0006-gpui-from-zed-repository.md),
   [étude](../research/gpui-evaluation.md)). Une seule app identique sur tous
