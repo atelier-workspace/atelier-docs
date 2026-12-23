@@ -18,6 +18,8 @@ Prints each broken link and exits with 1 if there is one.
 Usage, from anywhere: python3 scripts/check-links.py
 """
 
+import fnmatch
+import os
 import re
 import sys
 from pathlib import Path
@@ -29,6 +31,28 @@ LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 DOCS_PATH = re.compile(r"\b((?:adr|architecture|guide|product|roadmap|research)/[\w./-]+\.md)\b")
 ADR_NUMBER = re.compile(r"\bADR (\d{4})\b")
+
+# Folders that hold no source: git's own files and Cargo's build.
+SKIPPED_FOLDERS = {".git", "target"}
+
+
+def files_under(folder, name_pattern):
+    """The files under `folder` whose name matches `name_pattern`, sorted.
+
+    Never opens the skipped folders: a build running at the same time
+    removes files from `target/`, which would stop the check halfway.
+    """
+
+    def stop(error):
+        # Without this, a folder that can't be read would go unchecked.
+        raise error
+
+    found = []
+    for parent, subfolders, file_names in os.walk(folder, onerror=stop):
+        # Changing the list in place keeps `os.walk` out of these folders.
+        subfolders[:] = [name for name in subfolders if name not in SKIPPED_FOLDERS]
+        found += [Path(parent, name) for name in fnmatch.filter(file_names, name_pattern)]
+    return sorted(found)
 
 
 def without_code_blocks(text, keep_inline_code=False):
@@ -82,9 +106,7 @@ def check_markdown(path):
 def check_code(repository):
     broken = []
     adr_numbers = {path.name[:4] for path in (DOCS / "adr").glob("[0-9]*.md")}
-    for path in sorted(repository.rglob("*.rs")):
-        if "target" in path.parts:
-            continue
+    for path in files_under(repository, "*.rs"):
         for number, line in enumerate(path.read_text().splitlines(), 1):
             for docs_path in DOCS_PATH.findall(line):
                 if not (DOCS / docs_path).exists():
@@ -95,17 +117,21 @@ def check_code(repository):
     return broken
 
 
-def main():
-    markdown_files = [p for p in DOCS.rglob("*.md") if ".git" not in p.parts]
+def check_repository(repository):
+    """The broken links of a sibling repository: its READMEs and its code."""
     broken = []
-    for path in sorted(markdown_files):
+    for readme in files_under(repository, "README.md"):
+        broken += check_markdown(readme)
+    return broken + check_code(repository)
+
+
+def main():
+    broken = []
+    for path in files_under(DOCS, "*.md"):
         broken += check_markdown(path)
     for repository in SIBLINGS:
         if repository.exists():
-            for readme in sorted(repository.glob("**/README.md")):
-                if "target" not in readme.parts and ".git" not in readme.parts:
-                    broken += check_markdown(readme)
-            broken += check_code(repository)
+            broken += check_repository(repository)
     for line in broken:
         print(line)
     checked = "atelier-docs" + "".join(
