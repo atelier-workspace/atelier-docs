@@ -96,8 +96,8 @@ when, is in [the history](history.md); the words are defined in the
   its icon, a launch screen, version 0.1.0 and a smallest window size:
   checked in the simulator, installed on the iPad, not yet reviewed there.
   **Whiteboards have their menus**
-  ([ADR 0106](../adr/0106-pictures-of-a-board-and-its-menus-on-the-ipad.md),
-  on branches, checked in the simulator only): a menu at the end of a
+  ([ADR 0107](../adr/0107-pictures-of-a-board-and-its-menus-on-the-ipad.md),
+  checked in the simulator and tried on an iPad Air M1): a menu at the end of a
   lasso, colours, arrow routes, exports as PNG, PDF and SVG, Move To and
   Move to Bin, with the desktop's icons. Next there: the font of an arrow's
   text, aligning, "Collapse to page" (to design).
@@ -122,7 +122,7 @@ when, is in [the history](history.md); the words are defined in the
   is now a page, with links to the blocks concerned
   ([ADR 0062](../adr/0062-the-import-report-as-a-page.md)). What follows is
   in the [v1](v1.md) and the [v2](v2.md).
-- **On branches, to try before merging into `proto`**: the whiteboards'
+- **Just merged into `proto`** (2026-12-23): the whiteboards'
   shorter toolbar with sticky notes and a menu of documents
   ([ADR 0101](../adr/0101-a-shorter-whiteboard-toolbar.md)), siblings
   ([ADR 0102](../adr/0102-a-sibling-from-a-dot.md)), the tablet mode

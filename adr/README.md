@@ -125,11 +125,11 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0098 | [The size of a shape that changes form, and resizing with a finger](0098-resizing-shapes-on-the-ipad.md) | 2026-12-22 | accepted |
 | 0099 | [Sync on the iPad, and devices found by the app](0099-sync-on-the-ipad.md) | 2026-12-22 | accepted |
 | 0100 | [Reading pages on the iPad](0100-reading-pages-on-the-ipad.md) | 2026-12-22 | accepted |
-| 0106 | [Pictures of a whiteboard, and its menus on the iPad](0106-pictures-of-a-board-and-its-menus-on-the-ipad.md) | 2026-12-22 | accepted |
 | 0101 | [A shorter whiteboard toolbar, and sticky notes on the desktop](0101-a-shorter-whiteboard-toolbar.md) | 2026-12-22 | accepted |
 | 0102 | [A click on a dot makes a sibling](0102-a-sibling-from-a-dot.md) | 2026-12-22 | accepted |
 | 0103 | [A tablet mode for the desktop's whiteboards](0103-a-tablet-mode-for-the-desktop-whiteboards.md) | 2026-12-22 | accepted; revised by [0104](0104-grain-and-chisel-tip-inks.md) |
 | 0104 | [Grain for the pencil, a chisel tip for the highlighter](0104-grain-and-chisel-tip-inks.md) | 2026-12-22 | accepted |
+| 0107 | [Pictures of a whiteboard, and its menus on the iPad](0107-pictures-of-a-board-and-its-menus-on-the-ipad.md) | 2026-12-22 | accepted |
 
 ## Navigation, search and the window
 
@@ -155,6 +155,7 @@ Themes: [Project, process and releases](#project-process-and-releases) · [Stora
 | 0044 | [A flat visual system, with tints and a dark mode](0044-a-flat-visual-system-with-tints-and-dark-mode.md) | 2026-12-04 | accepted; revised by [0045](0045-secondary-text-reads-at-body-text-contrast.md), [0046](0046-the-system-tint-follows-the-accent-colour.md) |
 | 0045 | [Secondary text reads at body-text contrast](0045-secondary-text-reads-at-body-text-contrast.md) | 2026-12-04 | accepted |
 | 0046 | [The "System" tint follows the system's accent colour](0046-the-system-tint-follows-the-accent-colour.md) | 2026-12-05 | accepted |
+| 0106 | [A changed copy of `font-kit`, for whole letters on macOS](0106-a-changed-copy-of-font-kit.md) | 2026-12-22 | accepted |
 
 ## Import
 

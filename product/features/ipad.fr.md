@@ -47,7 +47,7 @@ reliée. À affiner à l'usage.
 ## Les menus du whiteboard
 
 Décisions du 22 décembre 2026
-([ADR 0106](../../adr/0106-pictures-of-a-board-and-its-menus-on-the-ipad.md)).
+([ADR 0107](../../adr/0107-pictures-of-a-board-and-its-menus-on-the-ipad.md)).
 
 - **À la fin d'un lasso**, un menu s'ouvre sous la sélection : créer une
   scène, copier ou partager la sélection (PNG ou SVG), supprimer. Aligner

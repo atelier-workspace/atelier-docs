@@ -1,4 +1,4 @@
-# ADR 0106: Pictures of a whiteboard, and its menus on the iPad
+# ADR 0107: Pictures of a whiteboard, and its menus on the iPad
 
 - **Status**: accepted (2026-12-22)
 - **Deciders**: Alexandre, Claude

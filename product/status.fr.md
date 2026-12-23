@@ -37,8 +37,8 @@ date, est dans [l'historique](../roadmap/history.md).
   icône, son écran de lancement, la version 0.1.0 et une taille de fenêtre
   minimale : installée sur ton iPad, pas encore relue dessus. Les
   **whiteboards ont leurs menus**
-  ([ADR 0106](../adr/0106-pictures-of-a-board-and-its-menus-on-the-ipad.md),
-  sur des branches, vérifiés au simulateur seulement) : menu du lasso,
+  ([ADR 0107](../adr/0107-pictures-of-a-board-and-its-menus-on-the-ipad.md),
+  vérifiés au simulateur et essayés sur l'iPad Air M1) : menu du lasso,
   couleurs, tracé des flèches, exports PNG, PDF et SVG, déplacement et Bin,
   avec les icônes du desktop. Il reste une
   coupure du Wi-Fi à essayer, l'édition des pages, les bases sur iPad et le
@@ -72,7 +72,7 @@ date, est dans [l'historique](../roadmap/history.md).
 
 ## En cours
 
-- **Les whiteboards sur ordinateur**, sur des branches à essayer : barre
+- **Les whiteboards sur ordinateur**, fusionnés dans `proto` : barre
   d'outils plus courte, post-it et menu des documents
   ([ADR 0101](../adr/0101-a-shorter-whiteboard-toolbar.md)), voisins créés
   d'un clic sur un point

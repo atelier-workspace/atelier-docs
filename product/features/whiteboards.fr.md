@@ -263,9 +263,17 @@ sélectionné, pour enchaîner. Depuis un document, une image ou un fichier, le
 clic trace la flèche et demande quoi poser au bout. **Option + une flèche du
 clavier** fait la même chose sans la souris, dans la direction choisie.
 
-**Au bout d'une flèche**, le menu est rangé par groupes : « New document »,
+**Au bout d'une flèche**, le menu est rangé par groupes : « Documents »
+(nouveau, ou « Link to a document » vers un document existant),
 « Text and notes », « Shapes » (sur deux colonnes), puis « Existing
 documents » quand on cherche.
+
+**Dessin des flèches** : les bouts et les pointes sont arrondis. Une flèche
+tenue par un élément s'arrête juste avant son bord et n'y entre jamais.
+
+**Style d'un texte** : on peut choisir la taille, la police ou la couleur
+avant d'écrire ou pendant ; l'écriture continue. Un texte laissé vide
+disparaît toujours quand on en sort.
 
 **Encres** ([ADR 0104](../../adr/0104-grain-and-chisel-tip-inks.md)) : le
 crayon a le grain du papier, plus dense quand on appuie ; le surligneur a une
